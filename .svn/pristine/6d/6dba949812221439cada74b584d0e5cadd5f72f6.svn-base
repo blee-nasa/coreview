@@ -1,0 +1,36 @@
+<% provide(:title, 'List of revisions') %>
+<!-- List the original document that was submitted and revisions -->
+<div class="container">
+  <h5>
+    <%= render "shared/help_link", object:@document.status_completed? ? 'index_attached_file_alt' : 'index_attached_file'%>
+    Revisions for
+    <span style="font-size: smaller"><%= @document.title.truncate(70) %> </span>
+  </h5>
+
+  <table class="table">
+    <tr>
+      <th>Uploaded by</th>
+      <th>Uploaded at</th>
+      <th>Download links</th>
+    </tr>
+    <% if @revisions %>
+      <tbody>
+      <% @revisions.each do |revision| %>
+        <tr>
+          <%= render 'attached_file', document: @document, revision: revision %>
+        </tr>
+      <% end %>
+      </tbody>
+    <% end %>
+  </table>
+
+  <% unless @revisions %>
+    <p>No documents.</p>
+  <% end %>
+
+  <p>
+    <%= render "shared/back_button",
+               object: back_path(current_user, @document)
+    %>
+  </p>
+</div>

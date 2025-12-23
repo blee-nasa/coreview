@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Unassigned</title>
+</head>
+<body style="font-size: 90%">
+<h4>
+    Unassigned
+</h4>
+<p>
+    This table lists the documents that were submitted but have not yet been assigned reviewers.
+    The DDTRB Review of a
+    document cannot proceed until you or a colleague assign reviewers to it.
+    Assignment of reviewers is restricted to branch management and
+    to group leaders:
+</p>
+<ul>
+
+    <li>
+        if you are a branch manager, the table lists all unassigned documents for the DDTRB, or
+    </li>
+    <li>
+        if you are a group leader (e.g., SRG, Metallic, & Composites), the table lists all the unassigned documents for
+        the group.
+    </li>
+</ul>
+<p>
+    A search box lets you search on key words
+    in the documents' titles
+    or the name of the corresponding author.
+</p>
+<p>
+    By default, the documents are ordered by the date that they were submitted to the website.
+    You can use the <span style="color: blue">blue column headers</span> to change the sort order.
+</p>
+<h4>Columns</h4>
+<!--- In-review -->
+<p>
+    <i>In review</i> indicates where the document is in the review process:
+    The value of in-review should be 'submitted'. This means that document
+    was submitted to the website but no reviewers have been assigned yet.
+</p>
+<!--- Title-->
+<p>
+    The <i>Title</i> column contains title links.
+    Clicking on a title redirects your screen to a page that displays information about the document,
+    and the names of the authors.
+    Long titles are truncated. Hovering the cursor over a truncated
+    title causes the full title to be displayed.
+</p>
+<!--- Document type -->
+<p>
+    <i>Document type</i> is the report type: TM (Technical Memorandum), TP (Technical Publication), CR (Contractor
+    Report), CP (Conference Proceeding), SP (Special Publication), Abstract, Journal Article, Conference Paper,
+    Conference Poster, Conference Presentation, Video, Book, Website, or Other.
+</p>
+<!-- Corr. author -->
+<p>
+    The <i>Corr. author</i> is the name
+    of the corresponding author.
+    Long names may be truncated.
+</p>
+<!--- Due-->
+<p>
+    <i>Due</i> is the date by which
+    the corresponding author
+    expects the final review to be completed.
+</p>
+<!--- Submitted-->
+<p>
+    <i>Submitted</i> is the date that
+    the corresponding author
+    submitted the document to the website.
+</p>
+<!-- Link -->
+<p>
+    The <i>Link</i> column contains the assign links.
+    The <em>assign</em> link redirects your screen to the form  which is used to assign
+    co-workers to review the document.
+</p>
+
+</body>
+</html>

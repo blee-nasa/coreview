@@ -1,0 +1,5 @@
+<h3>The document titled <q><%= @document.title %></q> was withdrawn by <%= @withdrawn_by.name %> from the DDTRB review.</h3>
+<h4>Document info</h4>
+<p>
+  <%= render "doc_info_del", object: @document%>
+</p>

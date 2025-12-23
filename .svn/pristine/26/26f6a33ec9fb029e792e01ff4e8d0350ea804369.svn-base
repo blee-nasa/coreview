@@ -1,0 +1,37 @@
+<% provide(:title, 'List subjects') %>
+<div class="container" style="width: 50%; font-size: larger">
+  <div class="row mb-3">
+    <div class="col-sm-6">
+      <h5>Subjects</h5>
+    </div>
+    <div class="col-sm-6" style="font-size: larger">
+      <%= link_to "+Add new subject", new_subject_path, class: "btn btn-primary btn-sm" %>
+    </div>
+  </div>
+
+  <% if @subjects.any? %>
+  <table class="table table-striped table-condensed table-hover">
+    <tbody id="subjects-list" data-update-url="<%= sort_subjects_path %>">
+    <% @subjects.each do |subject| %>
+      <tr id="subject_<%= subject.id %>">
+        <%= render subject %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+
+  <UL>
+    <LI>
+      To edit a subject's title, hover over the subject you want to change, click on it,
+      and start typing directly in the text area.
+    </LI>
+    <LI>
+      Subjects appear in the <em>submit new document</em> form in the same order as in the table.
+      You can reorder them by dragging and dropping the <strong>drag handle</strong> (☰) at the start of each row.
+    </LI>
+  </UL>
+
+  <% else %>
+    <p>No subjects to display.</p>
+  <% end %>
+</div>

@@ -1,0 +1,77 @@
+<% provide(:title, 'Show ongoing review') %>
+
+<div class="container">
+  <h5>
+    <%= render "shared/help_link", object: 'show_document' %>
+    Show ongoing review
+  </h5>
+
+  <%= render "shared/document_details", object: @document %>
+
+  <% can_send_comments = false %>
+
+  <table>
+
+    <tr>
+
+      <% if  @document.first_review? && current_user.has_role?(:branch_first, @document) %>
+        <% can_send_comments = true %>
+        <td style="padding: 10px">
+          <%= render partial: "approve_first_link", locals: { doc: @document } %>
+        </td>
+
+      <% elsif  @document.editorial_review? && current_user.has_role?(:chair_reviewer, @document) %>
+        <% can_send_comments = true %>
+        <td style="padding: 10px">
+          <%= render partial: "approve_chair_link", locals: { doc: @document } %>
+        </td>
+
+      <% elsif @document.editorial_review? && current_user.has_role?(:member_reviewer, @document) %>
+        <% can_send_comments = true %>
+
+      <% elsif  @document.sent_to_branch_final? && current_user.has_role?(:branch_final, @document) %>
+        <% can_send_comments = true %>
+        <td style="padding: 10px">
+          <%= render partial: "approve_final_link", locals: { doc: @document } %>
+        </td>
+      <% end %>
+
+      <% if can_send_comments %>
+        <td style="padding: 10px">
+          <%= button_to "Send revision to author",
+                        new_document_attached_file_path(@document),
+                        class: 'btn btn btn-primary', method: 'get' %>
+        </td>
+      <% end %>
+
+      <td style="padding: 10px">
+        <%= link_to 'View original document & revisions',
+                    document_attached_files_path(@document, my_context: :branch_first), class: 'btn btn-primary' %>
+      </td>
+
+      <td>
+        <%= render "shared/back_button", object: documents_path %>
+      <td>
+
+    </tr>
+
+  </table>
+
+  <% unless DocumentStatus.new(@document).call.eql?('FastTrack') %>
+    <% if @document.subject.name?('Space_Radiation') %>
+      <%= render partial: "rad_msg_to_reviewer", locals: { doc: @document, user: current_user } %>
+    <% else %>
+      <%= render partial: "msg_to_reviewer", locals: { doc: @document, user: current_user } %>
+    <% end %>
+  <% end %>
+
+  <!--
+      <p style="margin-top:10px;margin-bottom:10px;">
+        The "update" button updates document attributes using info you have entered into this form and returns you to home page.
+        The "upload" button is for uploading a new revision.
+        The "view" button displays a list of all revisions of this document that have been uploaded so far.
+        The "back" button returns you to the home page without doing any update.
+      </p>
+  -->
+
+</div>

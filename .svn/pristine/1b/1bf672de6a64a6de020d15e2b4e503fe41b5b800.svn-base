@@ -1,0 +1,44 @@
+<td><%= DocumentStatus.new(document, true).call %></td>
+
+<td>
+  <!--    <%#= document.id %>&nbsp;-->
+  <% if policy(document).edit? %>
+    <%= link_to document.title.truncate(60, separator: /\s/),
+                edit_document_path(document),
+                'data-toggle' => "tooltip", title: document.title
+    %>
+  <% elsif policy(document).show? %>
+    <%= link_to document.title.truncate(60, separator: /\s/),
+                document_path(document),
+                'data-toggle' => "tooltip", title: document.title
+    %>
+  <% end %>
+
+</td>
+
+<td><%= document.category %> </td>
+
+<!--- If show_author is true this must be Other Documents for Group/Branch table--->
+<% if show_author %>
+  <td><%= document.user.name.truncate(15) %></td>
+<% end %>
+
+<td><%= format_date(document.attached_files.last.created_at) %></td>
+
+<td><%= document.date_due %></td>
+
+<!--- If show_roles is true this must be Actions table--->
+<% if show_roles %>
+  <td>
+    <%= my_roles(document, current_user) %>
+  </td>
+<% end %>
+
+<!--- If show_roles & show_author are both false then this must be a row in the Your Documents In-review table--->
+<td>
+  <% if policy(document).destroy? %>
+    <%= link_to document_path(document), method: :delete, data: { confirm: "Are you sure?", class: "linky" } do %>
+      <i class="fa fa-remove" style="color:red"></i>
+    <% end %>
+  <% end %>
+</td>

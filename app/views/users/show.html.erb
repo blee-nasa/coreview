@@ -1,0 +1,167 @@
+<% provide(:title, 'Show user') %>
+
+<div class="container">
+  <h5>User Info</h5>
+  <div class="row">
+    <div class="col-sm-3">Name</div>
+    <div class="col-sm-7"><%= @user.name %></div>
+  </div>
+  <div class="row">
+    <div class="col-sm-3">Orgaination/affiliation</div>
+    <div class="col-sm-7"><%= @user.org %> /  <%= @user.affiliation %> </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-3">Phone number or LaRC extension</div>
+    <div class="col-sm-7"><%= @user.phone %></div>
+  </div>
+  <div class="row">
+    <div class="col-sm-3">Email</div>
+    <div class="col-sm-7"><%= @user.email %></div>
+  </div>
+  <div class="row">
+    <div class="col-sm-3">Site administration?</div>
+    <div class="col-sm-7"><%= @user.admin ? 'Yes' : 'No' %></div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-3">Branch management?</div>
+    <div class="col-sm-3"><%= @user.mgmt ?  'Yes' : 'No' %></div>
+  </div>
+
+  <% if @user.groups.any? %>
+    <div class="row">
+      <div class="col-sm-3">Group management?</div>
+      <div class="col-sm-3"><%= @user.groups.pluck(:name).to_sentence %></div>
+    </div>
+  <% end %>
+
+  <div class="row">
+    <div class="col-sm-3">Sign-in count</div>
+    <div class="col-sm-7"><%= @user.sign_in_count %></div>
+  </div>
+
+  <% if @user.current_sign_in_at %>
+    <div class="row">
+      <div class="col-sm-3">Sign in at</div>
+      <div class="col-sm-7"><%= @user.current_sign_in_at.strftime("%m/%d/%Y %I:%M %p") %></div>
+    </div>
+  <% end %>
+
+  <% if @user.current_sign_in_ip %>
+    <div class="row">
+      <div class="col-sm-3">Sign in ip</div>
+      <div class="col-sm-7"><%= @user.current_sign_in_ip %></div>
+    </div>
+  <% end %>
+
+  <% if @user.last_sign_in_at %>
+    <div class="row">
+      <div class="col-sm-3">Last sign-in at</div>
+      <div class="col-sm-7"><%= @user.last_sign_in_at.strftime("%m/%d/%Y %I:%M %p") %></div>
+    </div>
+  <% end %>
+
+  <% if @user.last_sign_in_ip %>
+    <div class="row">
+      <div class="col-sm-3">Last sign-in ip</div>
+      <div class="col-sm-7"><%= @user.last_sign_in_ip %></div>
+    </div>
+  <% end %>
+
+
+  <% if @user.invitation_token %>
+    <div class="row">
+      <div class="col-sm-3">Invitation token</div>
+      <div class="col-sm-7"><%= @user.invitation_token %></div>
+    </div>
+  <% end %>
+
+  <% if @user.invitation_created_at %>
+    <div class="row">
+      <div class="col-sm-3">Invitation created at</div>
+      <div class="col-sm-7"><%= @user.invitation_created_at.strftime("%m/%d/%Y %I:%M %p") %></div>
+    </div>
+  <% end %>
+
+  <% if @user.invitation_sent_at %>
+    <div class="row">
+      <div class="col-sm-3">Invitation sent at</div>
+      <div class="col-sm-7"><%= @user.invitation_sent_at.strftime("%m/%d/%Y %I:%M %p") %></div>
+    </div>
+  <% end %>
+
+
+  <% if @user.invitation_accepted_at %>
+    <div class="row">
+      <div class="col-sm-3">Invitation accepted at</div>
+      <div class="col-sm-7"><%= @user.invitation_accepted_at.strftime("%m/%d/%Y %I:%M %p") %></div>
+    </div>
+  <% end %>
+
+
+  <% if @user.invitation_limit %>
+    <div class="row">
+      <div class="col-sm-3">Invitation limit</div>
+      <div class="col-sm-7"><%= @user.invitation_limit %></div>
+    </div>
+  <% end %>
+
+  <% if @user.invited_by_id %>
+    <div class="row">
+      <div class="col-sm-3">Invited by</div>
+      <div class="col-sm-7"><%= get_inviter(@user.invited_by_id) %></div>
+    </div>
+  <% end %>
+
+  <% if @user.invitations_count %>
+    <div class="row">
+      <div class="col-sm-3">Invitations count</div>
+      <div class="col-sm-7"><%= @user.invitations_count %></div>
+    </div>
+  <% end %>
+
+
+  <% @user.documents.pluck(:title).each_with_index do |title, i| %>
+    <% if i == 0 %>
+      <h5 class="mt-1">Documents Submitted by User(i.e., corresponding author)</h5>
+    <% end %>
+    <%= title %><br>
+  <% end %>
+  <% if Document.with_roles([:branch_final, :branch_first, :chair_reviewer, :member_reviewer], @user).pluck(:id).count > 0 %>
+    <h5 class="mt-1">
+      User is Assigned to these Ongoing Reviews
+    </h5>
+  <% end %>
+  <% Document.not_status_completed.with_role(:branch_first, @user).each_with_index  do |doc, i| %>
+    <% if i == 0 %>
+      First Reviewer:<br>
+    <% end %>
+    <div style="margin-left: 30px"><%= doc.title %></div>
+  <% end %>
+
+  <% Document.not_status_completed.with_role(:chair_reviewer, @user).each_with_index do |doc, i| %>
+    <% if i == 0 %>
+      Committee Chair:<br>
+    <% end %>
+    <div style="margin-left: 30px"><%= doc.title %></div>
+  <% end %>
+  <% Document.not_status_completed.with_role(:member_reviewer, @user).each_with_index  do |doc, i| %>
+    <% if i == 0 %>
+      Committee Member:<br>
+    <% end %>
+    <div style="margin-left: 30px"><%= doc.title %></div>
+  <% end %>
+  <% Document.not_status_completed.with_role(:branch_final, @user).each_with_index do |doc, i| %>
+    <% if i == 0 %>
+      Final Reviewer:<br>
+    <% end %>
+    <div style="margin-left: 30px"><%= doc.title %></div>
+  <% end %>
+
+  <br>
+
+  <%= link_to users_path, class: "btn btn-default" do %>
+    <i class="fa fa-step-backward"></i> Back
+  <% end %>
+
+</div>

@@ -1,0 +1,7 @@
+<div class="nested-fields row">
+
+  <div class="col-sm-5">
+    <%=f.input :my_content, as: :file, label: "Content * (upload file containing content to be reviewed)"%>
+  </div>
+
+</div>

@@ -1,0 +1,61 @@
+# Files in the config/locales directory are used for internationalization
+# and are automatically loaded by Rails. If you want to use locales other
+# than English, add the necessary files in this directory.
+#
+# To use the locales, use `I18n.t`:
+#
+#     I18n.t 'hello'
+#
+# In views, this is aliased to just `t`:
+#
+#     <%= t('hello') %>
+#
+# To use a different locale, set it with `I18n.locale`:
+#
+#     I18n.locale = :es
+#
+# This would use the information in config/locales/es.yml.
+#
+# To learn more, please read the Rails Internationalization guide
+# available at http://guides.rubyonrails.org/i18n.html.
+
+en:
+  activerecord:
+    errors:
+      messages:
+        attached: is not attached
+    attributes:
+      document:
+        category: document type
+        category_list:
+          TM: TM (Technical memorandum)
+          TP: TP (Technical paper)
+          CR: CR (Contractor Report)
+          CP: CP (Contractor Proceeding)
+          SP: SP (Special Publication)
+          Abstract: Abstract
+          Journal_article: Journal article
+          Conf_paper: Conference paper
+          Conf_poster: Conference poster
+          Conf_presentation: Conference Presentation
+          Video: Oral/Visual Presentation
+          Book:  Book/Book Chapter
+          Website: Web Site/NASA Only or Public
+          Other: Other
+        subject_list:
+          Composite_Materials: Composite Materials
+          Metallic_Materials: Metallic Materials
+          Nonmetallic_Materials: Nonmetallic Materials
+          Structural_Mechanics: Structural Mechanics
+          Space_Radiation: Space Radiation
+          General_Engineering: General Engineering
+          Computer_Programming_and_Software: Computer Programming and Software
+          Numerical_Analysis: Numerical Analysis
+          Other: Other
+      user:
+        mgmt_list:
+          branch:  Branch head / assistant branch head
+          srg:     Space Radiation group leader
+          metals:  Metallic Materials group leader
+          composites: Composite Materials group leader
+          branch_admin: Branch Administration

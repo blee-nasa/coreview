@@ -1,0 +1,20 @@
+<%= search_form_for @qsort, url: assignments_path  do |f|  %>
+
+  <div class='row' style="margin-bottom: 5px">
+    <div class='col-sm-6 offset-sm-1'>
+      <%= f.text_field :title_or_user_name_cont,
+                         :placeholder => "Title or corr. author's name contains",
+                          :style => 'width: 250px' %>
+      <%= button_tag(type: "submit", class: "btn btn-link btn-sm") do %>
+        <i class="fa fa-search"></i>
+      <% end %>
+      <%= link_to "Clear", request.path %>
+
+    </div>
+
+    <div class='col-sm-5'>
+      Note: Titles link to info about document and its review.
+    </div>
+
+  </div>
+<% end %>

@@ -1,0 +1,18 @@
+<h5>
+  <% if object.new_record? %>
+    <%= render "shared/help_link", object: 'create_document' %>
+    Submit new document &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <% else %>
+    <%= render "shared/help_link", object: 'update_document' %>
+    Update document &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <% end %>
+  <span style="font-size: 14px">
+    Asterisk (*) next to  label indicates required input
+    </span>
+</h5>
+
+<div class="row">
+  <div class="col-sm-9 offset-sm-2">
+    <%= render "shared/error_messages", object: object %>
+  </div>
+</div>

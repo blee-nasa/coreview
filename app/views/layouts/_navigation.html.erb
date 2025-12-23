@@ -1,0 +1,84 @@
+<nav class="navbar navbar-expand-lg bg-light" style="padding-bottom: 20px">
+  <div class="container-fluid">
+    <a class="navbar-brand" style="font-size: larger;font-style: oblique" href="#"> DDTRB Document Review </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to 'Submit new document', new_document_path,
+                        class: controller.controller_name == "documents" && %w(new create).include?(controller.action_name) ? "nav-link active" : "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'List in-review', documents_path,
+                        class: controller.controller_name == "documents" && %w(new create).exclude?(controller.action_name) ? "nav-link active" : "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'List completed', approved_docs_path,
+                        class: controller.controller_name == "approved_docs" ? "nav-link active" : "nav-link"  %>
+          </li>
+          <li class="nav-item">
+            <%= link_to 'Archive', archived_docs_path,
+                        class: controller.controller_name == "archived_docs" ? "nav-link active" : "nav-link" %>
+          </li>
+        <% end %>
+
+        <% if current_user&.manages_documents? %>
+
+          <li class="nav-item dropdown">
+            <% if %w(invitations assignments).include?(controller.controller_name) %>
+              <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Branch </a>
+            <% else %>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Branch </a>
+            <% end %>
+            <ul class="dropdown-menu">
+              <li>
+                <%= link_to 'Invite users', new_user_invitation_path, class: "dropdown-item" %>
+              </li>
+              <li>
+                <%= link_to 'Assign reviewers', assignments_path, class: "dropdown-item" %>
+              </li>
+            </ul>
+          </li>
+        <% end %>
+
+        <% if current_user.try(:admin) %>
+
+          <li class="nav-item dropdown">
+            <% if %w(users groups subjects).include?(controller.controller_name) %>
+              <a class="nav-link active dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Admin </a>
+            <% else %>
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Admin </a>
+            <% end %>
+            <ul class="dropdown-menu">
+              <li>
+                <%= link_to 'User Accounts', users_path, class: "dropdown-item" %>
+              </li>
+              <li>
+                <%= link_to 'Subjects', subjects_path, class: "dropdown-item" %>
+              </li>
+              <li>
+                <%= link_to 'Special Interest Groups', groups_path, class: "dropdown-item" %>
+              </li>
+            </ul>
+          </li>
+        <% end %>
+
+      </ul>
+
+      <div class="d-flex">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <%= render 'layouts/nav_links_for_auth' %>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</nav>

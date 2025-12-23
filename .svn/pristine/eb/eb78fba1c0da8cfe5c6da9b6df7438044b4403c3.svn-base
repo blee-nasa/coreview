@@ -1,0 +1,3 @@
+<%= link_to "Approve document",
+            approve_document_path(doc),
+            {class: 'btn btn btn-primary'} %>

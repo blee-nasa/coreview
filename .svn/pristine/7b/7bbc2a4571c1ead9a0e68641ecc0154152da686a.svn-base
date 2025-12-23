@@ -1,0 +1,130 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Bayesian Symbolic Regression
+  subject: six
+  category: 1
+  status: 1
+  user: one
+
+two:
+  title: MyString
+  wbs: MyString
+  subject: two
+  other: MyString
+  category: 1
+  conference_name: MyString
+  conference_location: MyString
+  presenter: MyString
+  availability: MyString
+  status: 1
+  notes: MyText
+  date_due: 2024-11-06
+  date_conference: 2024-11-06
+  user: author
+
+three:
+  title: MyString
+  wbs: MyString
+  subject: one
+  other: MyString
+  category: 1
+  conference_name: MyString
+  conference_location: MyString
+  presenter: MyString
+  availability: MyString
+  status: 1
+  notes: MyText
+  date_due: 2024-11-06
+  date_conference: 2024-11-06
+  user: two
+
+four:
+  title: MyString
+  wbs: MyString
+  subject: one
+  other: MyString
+  category: 1
+  conference_name: MyString
+  conference_location: MyString
+  presenter: MyString
+  availability: MyString
+  status: 1
+  notes: MyText
+  date_due: 2024-11-06
+  date_conference: 2024-11-06
+  user: two
+
+new_submission:
+  title:  Analysis of Crack Propagation
+  subject: one
+  category: 5
+  conference_name: ASC
+  conference_location: San Diego
+  presenter: Carlos Davila
+  availability: Publicly Available
+  status: 1
+  notes: "These are my awesome notes"
+  date_due: 2024-10-06
+  date_conference: 2024-11-06
+  user: author
+
+in_first_review:
+  title: MyString
+  wbs: MyString
+  subject: one
+  other: MyString
+  category: 1
+  conference_name: MyString
+  conference_location: MyString
+  presenter: MyString
+  availability: MyString
+  status: 1
+  notes: MyText
+  date_due: 2024-11-06
+  date_conference: 2024-11-06
+  user: author
+
+srg:
+  title: Cross sections for space radiation protection
+  wbs:  089407.01.23
+  subject: four
+  category: 1
+  availability: Publicly Available
+  status: 1
+  user: author
+
+member1:
+  title: My Title
+  subject: eight
+  category: 1
+  status: 1
+  user: member1
+
+srg_doc:
+  title: My Title
+  subject: four
+  category: 1
+  status: 1
+  user: member1
+
+engineering_doc:
+  title: My Title
+  subject: five
+  category: 1
+  status: 6
+  user: member1
+
+another_doc:
+  title: My Title
+  subject: one
+  category: 1
+  status: 6
+  user: member1
+
+another_doc2:
+  title: My Title
+  subject: five
+  category: 1
+  status: 6
+  user: member2

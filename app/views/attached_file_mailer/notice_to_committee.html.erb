@@ -1,0 +1,35 @@
+<h3>
+  Start of <%= "SRG" if @document.subject.name?('Space_Radiation') %> editorial review
+</h3>
+
+<h4>Document info</h4>
+<p>
+  <%= render "doc_info", object: @document %>
+</p>
+
+<h4>Assignments</h4>
+<p>
+  <% if @document.subject.name?('Space_Radiation') %>
+    <%= render "assignments_rad" %>
+  <% else %>
+    <%= render "assignments" %>
+  <% end %>
+</p>
+
+<br><br>
+
+<h4>Instructions</h4>
+<%= render partial: "instructions1",
+           locals: { object: @document,
+                     my_review: 'an editorial committee' } %>
+<p>
+  <% if @document.subject.name?('Space_Radiation') %>
+    If you are the editorial chair person, there will also be a button
+    to approve the document and send it to the
+    <%= (@document.my_next == 'first') ? 'SRG mgmt' : 'branch final' %>
+    reviewer.
+  <% else %>
+    If you are the editorial chair person, there is also a button
+    to approve the document and send it to the final reviewer.
+  <% end %>
+</p>

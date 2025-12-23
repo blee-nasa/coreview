@@ -1,0 +1,20 @@
+<h3>End of review</h3>
+<h4>Document info</h4>
+<p>
+  <%= render "doc_info", object: @document%>
+</p>
+<h4>Instructions</h4>
+<p>
+  The document was approved by the final reviewer.
+</p>
+<p>
+  Please remember to delete your document from the website
+  once you no longer need to access
+  information about its review.
+</p>
+<% if @document.category_Conf_poster? %>
+  <p>
+    To support the initiative of printing and displaying branch members’ research posters in the building hallways,
+    this notification is also being shared with Susanne Waltz.
+  </p>
+<% end %>

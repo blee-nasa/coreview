@@ -1,0 +1,35 @@
+<div class="form-inputs">
+
+  <!-- Group Name Field -->
+  <div class="row mb-3">
+    <div class="col-sm-9">
+      <%= f.input :name, label: "Group Name", input_html: { class: 'form-control' } %>
+    </div>
+  </div>
+
+  <!-- Subject Category Field -->
+  <div class="row mb-3">
+    <div class="col-sm-9">
+      <%= f.input :subject_id,
+                  label: 'Subject category',
+                  collection: Subject.all.order("sort ASC"),
+                  label_method: :name,
+                  value_method: :id,
+                  :input_html => { class: 'form-select' } %>
+    </div>
+  </div>
+
+  <!-- Group Leaders Field -->
+  <div class="row mb-3">
+    <div class="col-sm-9">
+      <%= f.input :user_ids,
+                  label: 'Group leaders',
+                  collection: User.all.to_a.sort_by(&:alt_name),
+                  label_method: :alt_name,
+                  value_method: :id,
+                  include_hidden: false,
+                  hint: 'Hold down the control button to select multiple group leaders',
+                  :input_html => { class: 'form-select', :multiple => true, :size => 10 } %>
+    </div>
+  </div>
+</div>

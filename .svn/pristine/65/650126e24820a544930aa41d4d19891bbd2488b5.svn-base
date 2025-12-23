@@ -1,0 +1,36 @@
+// Place all the styles related to the document controller here.
+// They will automatically be included in application.css.
+// You can use Sass (SCSS) here: http://sass-lang.com/
+
+.submitted_state {
+  color: black;
+}
+.reviewers_assigned_state {
+  color: darkblue;
+}
+
+.first_branch_review_complete_state {
+  color: darkblue;
+}
+.comments_returned_to_author_state {
+  color: darkblue;
+}
+
+.reviewers_approved_state {
+  color: darkblue;
+}
+
+.second_branch_review_complete_state {
+  color: darkblue;
+}
+
+
+.card {
+  position: relative;
+  border-style: solid;
+  border-width: 2px;
+}
+
+.card-body {
+  margin: 10px;
+}

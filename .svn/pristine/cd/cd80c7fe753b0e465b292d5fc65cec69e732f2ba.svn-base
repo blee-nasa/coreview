@@ -1,0 +1,47 @@
+<%= simple_form_for [object, @af], :html => { :multipart => true } do |f| %>
+
+  <div class="row">
+
+    <div class="col-sm-3">
+      <%= f.input :my_content, as: :file,
+                  label_html: { style: "font-size: 140%"},
+                  label: "Content",
+                  hint: "Upload a file containing the content of the document being reviewed with your revisions." %>
+    </div>
+
+    <div class="col-sm-3">
+      <%= f.input :my_notes, as: :file,
+                  label_html: { style: "font-size: 140%"},
+                  label: "Notes",
+                  hint: "Upload a file containing additional notes or comments." %>
+    </div>
+
+  </div>
+
+  <div class="row">
+
+    <div class="col-sm-8" style="margin-top: 20px">
+      <%= f.input :message,
+                  as: :text,
+                  label: "Message",
+                  label_html: { style: "font-size: 110%"},
+                  input_html: { :rows => 3 },
+                  hint: "Message will be inserted into the notification"\
+                        " that is sent to the "\
+                        "#{send_to_author_or_reviewer(current_user, object)}."
+      %>
+    </div>
+
+  </div>
+
+  <div class="row" style="margin-top: 10px">
+    <div class="col-sm-5" style="text-align: left;">
+      <%= f.button :submit, "Submit", class: 'btn-primary pull-left', style: 'font-weight: bold' %>
+      &nbsp;&nbsp;&nbsp;
+      <%= render "shared/back_button",
+                 object: current_user.author?(object) ? edit_document_path(object) : document_path(object)
+      %>
+    </div>
+  </div>
+<% end %>
+
