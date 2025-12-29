@@ -1,6 +1,0 @@
-<%= link_to help_path(object),
-            onclick: "window.open(this.href,'Help', 'height=600, width=600');return false;",
-            class: "btn btn-link btn-lg" do %>
-  <i class="fa fa-info-circle"></i>
-<% end %>
-
