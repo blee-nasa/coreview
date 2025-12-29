@@ -4,7 +4,8 @@ services:
     ports:
       - 3000:3000
     volumes:
-      - sqlite_db:/data/db
+      - sqlite_db:/db
+      - ./app:/rails/app
     command: rails s -b 0.0.0.0
 
 volumes:
