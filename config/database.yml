@@ -6,40 +6,13 @@
 #
 default: &default
   adapter: mysql2
-  username: root
-  password: sbase123
-  socket: /var/lib/mysql/mysql.sock
+  host: localhost
+
   pool: 5
   timeout: 5000
 
-production:
-  <<: *default
-  database: ddtr_review_production
-  host: localhost
-  encoding: utf8mb4
-  collation: utf8mb4_unicode_ci
 
 development:
   <<: *default
-  database: ddtr_review_dev
-  host: localhost
-  encoding: utf8mb4
-  collation: utf8mb4_unicode_ci
-
-
-test:
-  <<: *default
-  database: ddtr_review_test
-  host: localhost
-  encoding: utf8mb4
-  collation: utf8mb4_unicode_ci
-# Warning: The database defined as "test" will be erased and
-# re-generated from your development database when you run "rake".
-# Do not set this db to the same as development or production.
-#test:
-#  <<: *default
-#  database: db/test.sqlite3
-#
-#production:
-#  <<: *default
-#  database: db/production.sqlite3
+  adapter: sqlite3
+  database: db/development.sqlite3

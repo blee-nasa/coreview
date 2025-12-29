@@ -1,14 +1,21 @@
 source 'https://rubygems.org'
 
-ruby '3.0.0'
-
 gem 'rails', '~> 7.0.3'
+
+# Added for compatibility with Rails 7.0.x
+gem 'logger'
+gem 'irb'
+gem 'base64'
+gem 'mutex_m'
+gem 'bigdecimal'
+gem 'benchmark'
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
 
 # Use mysql2 as the database for Active Record
 gem 'mysql2'
+gem 'sqlite3', '~> 1.4'
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", "~> 5.0"
