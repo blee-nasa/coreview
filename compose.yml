@@ -4,9 +4,31 @@ services:
     ports:
       - 3000:3000
     volumes:
-      - sqlite_db:/db
-      - ./app:/rails/app
+      - ./:/rails/
+      - rails_gem_cache:/usr/local/bundle
     command: rails s -b 0.0.0.0
+    depends_on:
+      - db
+  db:
+    image: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: pass
+    ports:
+      - 3306:3306
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/entrypoint/:/docker-entrypoint-initdb.d
+  phpmyadmin:
+    image: phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: pass
+    ports:
+      - 8080:80
+    depends_on:
+      - db
 
 volumes:
-  sqlite_db:
+  mariadb_data:
+  rails_gem_cache:

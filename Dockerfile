@@ -1,15 +1,14 @@
 FROM ruby
 
-RUN apt update && apt install -y nodejs sqlite3 libsqlite3-dev
+RUN apt update && apt install -y nodejs
 
 WORKDIR /rails
 
-COPY . .
+COPY Gemfile* .
 
 RUN bundle install
 
-RUN bundle exec rake db:create
-RUN bundle exec rake db:schema:load
+COPY . .
 
 EXPOSE 3000
 
