@@ -62,9 +62,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
   create_table "documents", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
     t.string "title"
     t.string "wbs"
-    t.string "subject_category"
     t.string "other"
-    t.string "document_type"
     t.string "conference_name"
     t.string "conference_location"
     t.string "presenter"
@@ -72,18 +70,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.integer "status"
     t.text "notes"
     t.date "date_due"
-    t.datetime "date_to_first", precision: nil
-    t.datetime "date_first_to_author", precision: nil
-    t.datetime "date_to_committee", precision: nil
-    t.datetime "date_committee_to_author", precision: nil
     t.datetime "date_final_review_complete", precision: nil
-    t.datetime "date_to_branch", precision: nil
-    t.datetime "date_final_to_author", precision: nil
-    t.date "date_NF1676_to_STRIVES"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.datetime "date_to_final", precision: nil
-    t.integer "strives_entry_by", default: 0
     t.boolean "submitted_to_strives", default: false
     t.date "date_conference"
     t.datetime "date_submitted_to_first", precision: nil
@@ -102,14 +91,14 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.index ["document_id"], name: "index_events_on_document_id"
   end
 
-  create_table "groups", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
+  create_table "groups", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.integer "subject_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "managers", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
+  create_table "managers", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "group_id", null: false
     t.datetime "created_at", null: false
@@ -129,7 +118,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
   end
 
-  create_table "subjects", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
+  create_table "subjects", charset: "utf8mb4", collation: "utf8mb4_unicode_ci", force: :cascade do |t|
     t.string "name"
     t.integer "sort"
     t.datetime "created_at", null: false
@@ -159,11 +148,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
-    t.boolean "management", default: false
-    t.boolean "r_management", default: false
-    t.boolean "m_management", default: false
-    t.boolean "c_management", default: false
-    t.boolean "branch_admin", default: false
     t.string "org"
     t.string "phone"
     t.string "affiliation"
