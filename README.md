@@ -28,9 +28,11 @@ cd ddtrb-document-review
 docker compose up
 ```
 
-Docker will then download the images, install dependencies, and start up the container. In this project, there is only one container specified:
+Docker will then download the images, install dependencies, and start up the container. In this project, there are three containers specified:
 
 - `rails`, a Ruby on Rails puma server in development mode
+- `db`, a MariaDB server
+- `phpmyadmin`, a web interface for viewing the database
 
 The Rails app can be accessed at [localhost:3000](http://localhost:3000).
 
