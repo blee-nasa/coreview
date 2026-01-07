@@ -2,3 +2,6 @@
 
 log/
 tmp/
+
+docker-entrypoint-initdb.d/
+dumps/

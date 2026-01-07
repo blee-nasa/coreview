@@ -6,7 +6,11 @@ services:
     volumes:
       - ./:/rails/
       - rails_gem_cache:/usr/local/bundle
-    command: rails s -b 0.0.0.0
+    command: bash -c "
+      rails db:create &&
+      rails db:schema:load &&
+      rails s -b 0.0.0.0
+      "
     depends_on:
       - db
   db:
@@ -17,7 +21,8 @@ services:
       - 3306:3306
     volumes:
       - mariadb_data:/var/lib/mysql
-      - ./db/entrypoint/:/docker-entrypoint-initdb.d
+      - ./docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
+      - ./dumps/:/dumps
   phpmyadmin:
     image: phpmyadmin
     environment:
