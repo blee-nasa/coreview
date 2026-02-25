@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Review concluded</title>
+</head>
+<body style="font-size:100%">
+
+<h1>Completed Review</h1>
+<h3>Document Details</h3>
+<p>
+    The <em>Document Details</em> table contains the meta-data associated with the document that was reviewed.
+</p>
+<h3>Activities</h3>
+<p>
+    The <em>Activities</em> table shows the dates that key events occurred.
+    These events are:
+</p>
+<ul>
+    <li style="margin-bottom: 4px">
+        <em>Submitted to website</em> is the date that the corresponding author submitted the document.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Due date</em> is the date by which the corresponding author requested the document's review to be finished.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Submitted to branch 1st</em>
+        is the last date
+        that a revision was sent to the first reviewer.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Branch 1st returned to author </em> is the date
+        that the first reviewer last sent edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Submitted to committee</em> is the date
+        that a revision was last sent to the editorial committee.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Committee returned to author</em>
+        is the date that
+        the editorial committee
+        last sent edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Submitted to branch final</em> is the date
+        that a revision was last sent to the branch final reviewer.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>Branch final returned to author</em> is the
+        date that the branch final reviewer last sent
+        his or her edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 4px">
+        <em>DDTR review ends</em> is the date that the
+        final branch reviewer approved the document.
+    </li>
+</ul>
+<h3>Reviewers</h3>
+<p>
+    The <em>Reviewers</em> table contains the names and email addresses of the people who
+    reviewed the document.
+</p>
+<h3>Authors</h3>
+<p>
+    The <em>Authors</em> table contains the names, affiliations, phone numbers and email addresses of the author and
+    co-authors.
+</p>
+<h3>View original document & revisions</h3>
+<p>
+    This button links to a list of all the revisions that were uploaded to the website during the review.
+    These revisions will remain available until the corresponding author or branch management
+    deletes the document from the list of <em>Documents with Completed Reviews</em>.
+</p>
+</body>
+</html>

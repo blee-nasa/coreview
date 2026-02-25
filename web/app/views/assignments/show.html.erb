@@ -1,0 +1,16 @@
+<% provide(:title, 'Review details') %>
+<div class="container">
+  <h4>
+    <%= render "shared/help_link", object:'show_document_alt' %>
+    Review Details for <span style="font-style: italic"><%= @assignment.document.title.truncate(50, separator: /\s/) %></span>
+  </h4>
+  <%= render "shared/document_details", object: @assignment.document  %>
+  <div style="margin-top: 20px">
+    <%= render "shared/back_button", object: assignments_path %>
+  </div>
+</div>
+
+
+
+
+

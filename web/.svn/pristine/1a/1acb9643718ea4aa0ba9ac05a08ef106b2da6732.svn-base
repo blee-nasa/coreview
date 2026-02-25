@@ -1,0 +1,11 @@
+1) Commands to remove all empty directories in a subtree:
+
+find . -type d -empty -delete
+
+-type d restricts to directories
+-empty restricts to empty ones
+-delete removes each directory
+The tree is walked from the leaves without the need to specify -depth as it is implied by -delete.
+
+THIS COMMAND MIGHT BE USEFUL FOR STORAGE DIRECTORY BECAUSE THE DIRECTORY TREE STORING THE FILE IS NOT
+DELETED WHEN A FILE IS DELETED.

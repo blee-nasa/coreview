@@ -1,0 +1,17 @@
+<h4>Submitted by reviewer</h4>
+<%= @submitted_by.name %>
+
+<h4>Sent to corresponding author</h4>
+<%= @document.user.name %>
+
+<h4>Document info & download links</h4>
+<p>
+  <%= render "doc_info", object: @document%>
+</p>
+
+<%unless @message.blank? %>
+  <h4>Message from <%= @submitted_by.name %></h4>
+   <p>
+     <%=@message%>
+   </p>
+<%end %>

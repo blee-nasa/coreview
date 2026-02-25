@@ -1,0 +1,32 @@
+<% provide(:title, "Change Log") %>
+
+<h4 style="text-align: center;">Change Log</h4>
+
+<p style="margin-left:20px; margin-right:20px;">
+  Not every change is recorded here, only those which explain
+  bug fixes and added or enhanced capabilities.
+  If you notice something that changed that is not mentioned and you
+  would like an explanation, contact jan.l.spangler@nasa.gov
+  (please include 'DDTR Review Website' in the subject line.)
+</p>
+
+<fieldset>
+
+  <div style="margin-left:20px; margin-right:20px;">
+    <% @doc.root.elements.each("entry") do |entry| %>
+      <p>
+        <%=entry.attributes["date"] %>
+      </p>
+      <div style="margin-top:10px;">
+        <ul>
+          <% entry.elements.each("item") do |item| %>
+            <li>
+              <%= item.text %>
+            </li>
+          <%end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+</fieldset>

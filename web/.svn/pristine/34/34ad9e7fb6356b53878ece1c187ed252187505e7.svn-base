@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Your Actions</title>
+</head>
+<body style="font-size:100%">
+
+<h4>Your Actions</h4>
+<p>
+    The  <i>Your Actions</i> table lists the documents that you have been assigned to review.
+    You can be assigned to be the first reviewer, the editorial chair,
+    a member of the editorial committee or the final reviewer.
+    An action will appear in this table only while the stage of review that you
+    are responsible for is in progress.
+</p>
+<p>
+    A search box lets you search on key words
+    in the documents' titles
+    or the name of the corresponding author.
+</p>
+<h3>Columns</h3>
+<ul>
+
+    <!--- In-review -->
+    <li  style="margin-bottom: 15px;">
+        <i>In review</i> indicates where the document is in the review process:
+        <ul>
+            <li style="margin-bottom: 15px;">
+                <i>Submitted</i> means that the document was submitted to the
+                website but no one has been assigned to review it yet.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>First branch</i> is the first stage of a standard review process.
+                The first branch review ends when branch management or
+                a group leader approves it for review by the editorial committee.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>Committee</i> is the second stage of the standard review process.
+                The committee review ends when the chair person approves it for
+                a final review by branch management
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>Final branch</i> is the last stage of the standard review process.
+                The DDTR review process ends when the branch head or assistant branch head
+                approves the document.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>Fast-track</i> applies only to abstracts, presentations, and videos. These
+                documents do not require a full review process. Instead, this type of document
+                enters directly into a branch final review as soon as a
+                the branch head or assistant branch head
+                is assigned to review it.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>SRG committee</i> applies only to documents related to space radiation.
+                The Space Radiation Group's (SRG) review process differs from the standard.
+                The editorial committee is the first review stage for a SRG document.
+                Once reviewers are assigned, the document enters directly into an SRG editorial committee review.
+                The SRG committee review ends when the chair of the SRG committee approves the document.
+            </li>
+            <li style="margin-bottom: 15px;">
+                <i>SRG mgmt</i> is the second review stage for a SRG document.
+                The SRG mgmt review ends when it is approved by the SRG group leader
+                for the final branch review.
+            </li>
+        </ul>
+    </li>
+    <li style="margin-bottom: 15px;">
+        The <i>Title</i> column contains the title links.
+        <ul>
+            <li>
+                Long titles are truncated. Hovering the cursor over a truncated
+                title causes the full title to be displayed.
+            </li>
+            <li>
+                Clicking on the <em>title</em> brings up a form that displays
+                detailed info about the document,
+                dates of key activities in the review process,
+                names of reviewers who are assigned to the document,
+                and a link for sending  revisions/comments to the author.
+            </li>
+            <li>
+                The form includes a button for approving the document
+                if you are the first branch reviewer, the chair of the
+                editorial committee, or the
+                branch final reviewer
+            </li>
+        </ul>
+    </li>
+    <li style="margin-bottom: 15px;">
+        <i>Document type</i> is either a journal article, book,
+        technical memorandum or paper, conference paper, presentation, video,
+        or an abstract.
+    </li>
+    <li style="margin-bottom: 15px;">
+       <i>Author</i> is the names of the corresponding author.
+        Long names may be truncated.
+    </li>
+    <li style="margin-bottom: 15px;">
+        <i>Last revision</i> is the date/time that a document's most
+        current revision (or notes) was uploaded to this website. The date
+        defaults to date of submission if the document has not yet been revised.
+    </li>
+    <li style="margin-bottom: 15px;">
+        <i>Date Due</i> is the date by which the final review needs to be completed.
+    </li>
+    <li style="margin-bottom: 15px;">
+        <i>Roles</i> is the role (or roles) that you have been assigned
+        regarding the review of the document.
+        The possible roles are:
+        first branch reviewer which is abbreviated as first, chair of the editorial committee abbreviated as ed.chair,
+        member of the editorial committee abbreviated as ed.member, and branch final reviewer abbreviated as final.
+    </li>
+</ul>
+
+</body>
+</html>

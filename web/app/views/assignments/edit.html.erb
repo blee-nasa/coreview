@@ -1,0 +1,107 @@
+<%= provide(:title, "Assign reviewers") %>
+
+<div class="row">
+  <div class="col-sm-9 offset-sm-2">
+    <%= render "shared/error_messages", object: @assignment %>
+  </div>
+</div>
+
+<div class="container">
+
+  <h5 style="margin-top: 0">
+    <%= render "shared/help_link", object: 'assignment_edit' %>
+    <%= @doc.status_DS_SUBMITTED? ?  'Assign' : 'Reassign' %>
+    reviewers for
+    <span style="font-size: smaller;font-style: italic"> <%= @doc.title.truncate(60) %> </span>
+  </h5>
+
+  <% my_collection = User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name) %>
+
+
+  <%= simple_form_for @assignment do |f| %>
+    <div class="form-inputs">
+      <%= f.hidden_field :doc_id, :value => @assignment.doc_id %>
+
+      <div class='row'>
+
+
+        <div class="col-sm-3  offset-sm-1">
+
+          <%= f.input :branch_first_id, label: first_reviewer_label(@doc), as: :select,
+                      collection: first_reviewer_collection(@doc),
+                      value_method: :id, label_method: :name,
+                      include_blank: true,
+                      disabled: @doc.first_branch_ended?,
+                      :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+          <% if @doc.first_branch_ended? %>
+            <%= f.hidden_field :branch_first_id, :value => @assignment.branch_first_id %>
+            <i>
+              <%= h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First') %> review has ended.
+            </i>
+          <% end %>
+        </div>
+
+        <div class='col-sm-3'>
+
+          <%= f.input :chair_id, label: "Committee chair", as: :select,
+                      collection: my_collection, value_method: :id, label_method: :name,
+                      include_blank: true,
+                      disabled: @doc.editorial_review_ended?,
+                      :input_html =>{ :style => 'width: 200px',  class: 'form-select'} %>
+          <% 5.times do |i| %>
+            <%= f.input my_committee_member(i), label: "Committee member", as: :select,
+                        collection: my_collection, value_method: :id, label_method: :name,
+                        include_blank: true,
+                        disabled: @doc.editorial_review_ended?,
+                        :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+          <% end %>
+
+          <% if @doc.editorial_review_ended? %>
+            <%= f.hidden_field :chair_id, :value => @assignment.chair_id %>
+            <%= f.hidden_field :member1_id, :value => @assignment.member1_id %>
+            <%= f.hidden_field :member2_id, :value => @assignment.member2_id %>
+            <%= f.hidden_field :member3_id, :value => @assignment.member3_id %>
+            <%= f.hidden_field :member4_id, :value => @assignment.member4_id %>
+            <%= f.hidden_field :member5_id, :value => @assignment.member5_id %>
+            <i>
+              Editorial committee review has ended.
+            </i>
+          <% end %>
+
+        </div>
+
+        <div class="<%= DocumentStatus.new(@assignment.document).call.eql?('FastTrack') ? 'col-sm-3 offset-sm-1' :
+                          'col-sm-3' %>">
+          <%= f.input :branch_final_id, label: "Branch final reviewer", as: :select,
+                      collection: @assignment.potential_final_reviewers, value_method: :id, label_method: :name,
+                      include_blank: true,
+                      :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+
+        </div>
+      </div>
+    </div>
+
+    <div class='row'>
+
+      <div class="col-sm-5 offset-sm-1">
+        <%= f.button :submit, "Submit",
+                     class: 'btn-primary pull-left' %>
+        &nbsp;&nbsp;&nbsp;
+        <%= render "shared/back_button", object: assignments_path %>
+      </div>
+    </div>
+
+
+  <% end %>    <!-- end simple_form-->
+
+  <div style="margin-top:20px">
+    <%= render "shared/number_of_reviewers_by_sumission_type" %>
+
+
+    <div>
+      * exceptions for external first author
+    </div>
+
+  </div>
+</div>
+

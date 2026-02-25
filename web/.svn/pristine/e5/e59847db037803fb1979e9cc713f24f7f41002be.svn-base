@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+# If document revision is submitted by corr. author
+#    Notify appropriate reviewer
+# Else if document is submitted by reviewer
+#    Notify the corr. author
+class SendRevision
+  def initialize(revision, document, user)
+    @revision = revision
+    @document = document
+    @user = user
+  end
+
+  def call
+    return 'Error: document cannot be revised once its review is ended.' if @document.status_completed?
+
+    @revision.create_label(@user)
+    if @revision.submitted_by_author
+      @document.status_DS_SUBMITTED? ? msg : SendRevisionToReviewer.new(@revision, @document).call
+    else
+      SendRevisionToAuthor.new(@revision, @document, @user).call
+    end
+  end
+
+  private
+
+  def msg
+    'Your revision is submitted'
+  end
+end

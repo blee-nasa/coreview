@@ -1,0 +1,156 @@
+<div class="form-inputs">
+  <h6>
+    Authors *
+  </h6>
+
+  <div id="authors">
+
+    <%= f.simple_fields_for :authors do |author| %>
+      <%= render 'author_fields', f: author %>
+    <% end %>
+
+
+    <div class="links row">
+
+      <div class="col-sm-2">
+        <%= link_to_add_association 'add author', f, :authors, class: 'btn btn-secondary' %>
+      </div>
+
+      <div class="col-sm-4">
+        <%= f.input :my_select, collection: author_list, label_method: :last, value_method: :first, label: false,
+                    prompt: "-- Select author from list --",
+                    :input_html => { :style => 'width: 275px', class: 'form-select' }
+        %>
+      </div>
+    </div>  <!--    end row     -->
+  </div>    <!--    id=authors  -->
+
+  <br>
+
+  <div class="row" style="margin-top: 15px;margin-bottom: 15px">
+    <div class="col-sm-9">
+      <%= f.input :title %>
+    </div>
+  </div>
+
+  <!-- use radio buttons to make it easier to make selection on create -->
+  <!-- use menu select to make form more compact on update -->
+  <!-- enum labels for categories supplied by the "translate_enum" gem; see config/locales/en.yml  -->
+
+  <% if object.new_record? %>
+    <div class="row" style="margin-top: 30px;margin-bottom: 5px">
+      Document Type *:<br>
+      <%= f.input :category,
+                  as: :radio_buttons,
+                  label: false,
+                  collection: Document::translated_categories,
+                  wrapper: :horizontal_collection_inline,
+                  :item_wrapper_class => 'form-check form-check-inline' %>
+    </div>
+    <div class="row" style="margin-bottom: 30px">
+      <div class="col-sm-4">
+        <%= f.input :other_doc_type, label: "Specify type if \'other\'' is selected" %>
+      </div>
+    </div>
+  <% else %>
+    <div class="row">
+      <div class="col-sm-3">
+        <%= f.input :category, collection: Document::translated_categories, :input_html => { class: 'form-select' } %>
+      </div>
+      <div class="col-sm-4">
+        <%= f.input :other_doc_type, label: "Specify type if \'other\'' is selected" %>
+      </div>
+    </div>
+  <% end %>
+
+  <!--  disabled/readonly attribute not working correctly for radio buttons in when running simple_form on rails (july 2024) -->
+
+  <% if object.new_record? %>
+    <div class="row" style="margin-top: 30px;margin-bottom:5px">
+      Subject category *:<br>
+      <%= f.input :subject_id,
+                  label: false,
+                  as: :radio_buttons,
+                  collection: Subject.all.order("sort ASC"),
+                  label_method: :name,
+                  value_method: :id,
+                  wrapper: :horizontal_collection_inline,
+                  :item_wrapper_class => 'form-check form-check-inline' %>
+    </div>
+    <%end %>
+
+    <div class="row" style="margin-bottom: 30px">
+      <% unless  object.new_record? %>
+      <div class="col-sm-3">
+        <%= f.input :subject_id,
+                    collection: Subject.all.order("sort ASC"),
+                    label_method: :name,
+                    value_method: :id,
+                    disabled: true,
+                    :input_html => { class: 'form-select' } %>
+      </div>
+  <% end %>
+
+  <div class="col-sm-4">
+    <%= f.input :other, label: "Specify category if \'other\' is selected" %>
+  </div>
+  <% unless object.new_record? %>
+    <div class="col-sm-2">
+      Subject-category cannot be changed after document has been submitted.
+    </div>
+  <% end %>
+  </div>
+
+  <% if object.new_record? %>
+    <div id="attached_files" style="margin-bottom: 30px">
+      <%= f.simple_fields_for :attached_files do |af| %>
+        <%= render 'attached_file_fields', f: af, upload_notes: false %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="row" style="margin-bottom: 15px">
+
+    <div class="col-sm-2 form_inline">
+      <%= f.label "Due date:" %><br>
+      <%= f.date_field :date_due, { class: 'form-control', include_blank: false,
+                                    min: Date.today } %>
+    </div>
+
+    <div class="col-sm-2">
+      <%= f.input :wbs, label: "WBS" %>
+    </div>
+
+    <div class="col-sm-3">
+      <%= f.input :availability, as: :select, collection: availability_types, include_blank: true,
+                  :input_html => { class: 'form-select' } %>
+    </div>
+  </div>
+
+
+  <div class="row">
+    <div class="col-sm-3">
+      <%= f.input :conference_name %>
+    </div>
+
+    <div class="col-sm-2">
+      <%= f.label "Conf location:" %><br>
+      <%= f.input :conference_location, label: false %>
+    </div>
+
+    <div class="col-sm-2 form_inline">
+      <%= f.label "Conf date:" %><br>
+      <%= f.date_field :date_conference, { class: 'form-control', include_blank: false, label: false,
+                                           min: Date.today } %>
+    </div>
+    <div class="col-sm-2">
+      <%= f.input :presenter %>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top: 15px;margin-bottom: 15px">
+    <div class="col-sm-9">
+      <%= f.input :notes %>
+    </div>
+  </div>
+</div>

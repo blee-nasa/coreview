@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Your documents in review</title>
+</head>
+<body style="font-size:100%">
+
+<p>
+    In-review means that a document has either not been assigned reviewers or
+    its review is in-progress.
+</p>
+
+<h4>Your documents in review</h4>
+<p>
+    The <i>Your documents in review</i> table lists the documents that you have submitted
+    which are currently in review.
+    You are the corresponding author for these documents.
+</p>
+<p>
+    A search box lets you search on key words
+    in the documents' titles.
+</p>
+
+<h4>Columns</h4>
+<ul>
+    <li  style="margin-bottom: 5px;">
+        <i>In review</i> indicates where the document is in the review process:
+        <ul>
+            <li style="margin-bottom: 5px;">
+                <i>Submitted</i> means that the document was submitted to the
+                website but no one has been assigned to review it yet.
+            </li>
+            <li style="margin-bottom: 5px;">
+                <i>First branch</i> is the first stage of a standard review process.
+                The first branch review ends when branch management or
+                a group leader approves it for review by the editorial committee.
+            </li>
+            <li style="margin-bottom: 5px;">
+                <i>Committee</i> is the second stage of the standard review process.
+                The committee review ends when the chair person approves it for
+                a final review by branch management
+            </li>
+            <li style="margin-bottom: 5px;">
+                <i>Final branch</i> is the last stage of the standard review process.
+                The DDTR review process ends when the branch head or assistant branch head
+                approves the document.
+            </li>
+            <li style="margin-bottom: 5px;">
+            <i>Fast-track</i> applies to documents that only require a final review. The document
+                enters directly into a branch final review as soon as a
+                the branch head is assigned to review it.
+            </li>
+            <li style="margin-bottom: 5px;">
+               <i>SRG committee</i> applies only to documents related to space radiation.
+                The Space Radiation Group's (SRG) review process differs from the standard.
+                The editorial committee is the first review stage for a SRG document.
+                Once reviewers are assigned, the document enters directly into an SRG editorial committee review.
+                The SRG committee review ends when the chair of the SRG committee approves the document.
+            </li>
+            <li style="margin-bottom: 5px;">
+                <i>SRG mgmt</i> is the second review stage for a SRG document.
+                The SRG mgmt review ends when it is approved by the SRG group leader
+                for the final branch review.
+            </li>
+        </ul>
+    </li>
+    <li style="margin-top: 10px;margin-bottom: 5px;">
+        The <i>Title</i> column contains the title links.
+        Clicking on the link brings up a form with
+        input fields for editing your document's attributes.
+        The form also displays
+        who has been assigned to review your document,
+        dates of key activities in the review process,
+        and links for viewing past revisions and uploading a new revision.
+        <p>
+        Long titles are truncated. Hovering the cursor over a truncated
+        title causes the full title to be displayed.
+        </p>
+    </li>
+    <li style="margin-top: 10px;margin-bottom: 5px;">
+        <i>Document type</i> is the report type: TM (Technical Memorandum), TP (Technical Publication), CR (Contractor
+        Report), CP (Conference Proceeding), SP (Special Publication), Abstract, Journal Article, Conference Paper,
+        Conference Poster, Conference Presentation, Video, Book, Website, or Other.
+    </li>
+    <li style="margin-top: 10px;margin-bottom: 5px;">
+        <i>Last revision</i> is the date/time that a document's most
+        current revision (or notes) was uploaded to this website. The date
+        defaults to date of submission if the document has not yet been revised.
+    </li>
+    <li style="margin-top: 10px;margin-bottom: 5px;">
+        <i>Date due</i> is the date by which you
+        need the documents' reviews to be finished.
+        This date can be input when you submit a document.
+        To revise a due date, click on the <em>title</em>
+        link to bring up the edit form, enter the new date, and click the
+        'Update document metadata' button.
+    </li>
+    <li style="margin-top: 10px;margin-bottom: 5px;">
+        The <em>Delete</em> (<span style="color:#FF0000">X</span>) link removes your document and all of its revisions
+        from this website's database.
+        The delete link is not available unless the value in the 'In review' column is 'Submitted' (i.e.,
+        no reviewers have been assigned.)
+        Please contact the branch head or your group lead
+        if you need to remove a document which is currently being reviewed.
+        Deletes are permanent and cannot be undone.
+    </li>
+</ul>
+
+</body>
+</html>

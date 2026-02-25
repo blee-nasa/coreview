@@ -1,0 +1,52 @@
+<% provide(:title, 'Show Group') %>
+
+<div class="container" style="width: 70%">
+  <h5>
+    <%= render "shared/help_link", object: 'groups' %>
+    Show Group
+  </h5>
+
+  <div class="row mb-3">
+    <div class="col-sm-2">
+      Group Name:
+    </div>
+    <div class="col-sm-10">
+      <%= @group.name %>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-sm-2">
+      Subject:
+    </div>
+    <div class="col-sm-10">
+      <%= @group.subject.name %>
+    </div>
+  </div>
+
+
+  <div class="row mb-3">
+    <div class="col-sm-2">
+      Group leader(s):
+    </div>
+    <div class="col-sm-10">
+      <table>
+        <tr>
+          <th style="padding: 10px">Name</th>
+          <th style="padding: 10px">Org</th>
+          <th style="padding: 10px">Phone</th>
+          <th style="padding: 10px">Email address</th>
+        </tr>
+      <% @group.users.each do |u| %>
+        <tr>
+          <td style="padding: 10px"><%= u.name %></td>
+          <td style="padding: 10px"><%= u.org %></td>
+          <td style="padding: 10px"><%= u.phone %></td>
+          <td style="padding: 10px"><%= u.email %></td>
+        </tr>
+      <% end %>
+    </table>
+    </div>
+  </div>
+  <%= render "shared/back_button", object: groups_path %>]
+</div>

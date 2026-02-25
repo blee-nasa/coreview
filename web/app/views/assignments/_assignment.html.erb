@@ -1,0 +1,26 @@
+<tr>
+  <td><%= DocumentStatus.new(object, true).call %></td>
+  <td>
+    <%= link_to object.title.truncate(40, separator: /\s/),
+                assignment_path(object),
+                'data-toggle' => "tooltip", title: object.title
+    %>
+  </td>
+
+  <td><%= object.category %></td>
+
+  <td><%= object.user.name.truncate(15) %></td>
+
+  <td><%= object.date_due %></td>
+
+  <td><%= format_date(object.created_at,  '%Y-%m-%d') %></td>
+
+  <td>
+    <%#= object.id %>
+    <%=link_to link_label,
+               edit_assignment_path(object.id),
+               'data-toggle'=> "tooltip", title:"Assign reviewers"
+    %> &nbsp;&nbsp;
+  </td>
+
+</tr>

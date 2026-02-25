@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>New Revision</title>
+</head>
+<body style="font-size:100%">
+
+<h1>New revision</h1>
+<p>
+    The purpose of this form is to submit a new revision of the document.
+</p>
+<h3>Upload links</h3>
+
+<p>
+    This page contains two upload links.
+</p>
+<ul>
+    <li>
+        The <em>content</em>  link  is for uploading a copy of the document itself with your revisions.
+    </li>
+    <li>
+        The <em>notes</em> link is for uploading  a file containing your comments or notes.
+    </li>
+</ul>
+<p>
+    You can choose to upload just content, just notes or both content ans notes.
+</p>
+<h3>Submit button</h3>
+<p>
+    Clicking the <em>Submit button</em> causes two events to occur:
+</p>
+<ul>
+    <li style="margin-bottom: 5px;">
+        The document is uploaded to the website.
+    </li>
+    <li style="margin-bottom: 5px;">
+        A notification is sent stating that a new
+        revision of the document is available.
+        The notification will have links to the uploaded
+        content and/or notes. The notification will also
+        include any text that you entered in the
+        <em>Message</em> box. Inclusion of a message
+        is optional.
+    </li>
+</ul>
+
+<p>
+    If you are a reviewer, then the corresponding author
+    is notified.
+</p>
+<p>
+    If you are the author, then either the first reviewer,
+    all members of the editorial committee, or the
+    final branch reviewer is notified. Which reviewer
+    or reviewers depends on which stage of the DDTR review
+    is in progress.
+</p>
+
+<h4>Note to first reviewer, chair person and final branch reviewer</h4>
+<p>
+    When you approve a document, a notification is sent to the
+    next reviewer or reviewers in line.
+    For example, if you were
+    the first reviewer then the editorial committee would be
+    notified.
+    The notification contains a link to the
+    last revision that was uploaded to the website.
+    Before approving a the document,
+    please check that the most recent revision includes content and
+    not just notes.
+</p>
+</body>
+</html>

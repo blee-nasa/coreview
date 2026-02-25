@@ -1,0 +1,34 @@
+<% provide(:title, 'List users') %>
+<div class="container">
+  <%= render 'filter' %>
+  <h5>Users</h5>
+  <%= will_paginate = will_paginate @users,
+                                    param_name: 'page',
+                                    renderer: WillPaginate::ActionView::BootstrapLinkRenderer
+  %>
+  <table class="table table-striped table-condensed table-hover">
+
+    <thead>
+    <tr>
+      <th><%= sort_link(@qsort, :email) %></th>
+      <th><%= sort_link(@qsort, :name) %></th>
+      <th><%= sort_link(@qsort, :sign_in_count) %></th>
+      <!--
+      <th><%#= sort_link(@qsort, :current_sign_in_at) %></th>
+      <th><%#= sort_link(@qsort, :last_sign_in_at) %></th>
+      -->
+      <th><%= sort_link(@qsort, :last_seen) %></th>
+      <th width="15%">links</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <% @users.each do |user| %>
+
+      <tr>
+        <%= render user %>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

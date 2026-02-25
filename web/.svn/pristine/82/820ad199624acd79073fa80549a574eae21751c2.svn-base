@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Show review</title>
+</head>
+<body style="font-size:100%">
+
+<h3>Show review</h3>
+<p>
+    This page show information about an ongoing review.
+</p>
+<h4>Links</h4>
+<p>
+    <em>View original document & revisions</em> lists all the revisions that have been uploaded during the review of the document.
+</p>
+<p>
+    <em>Send to author</em>
+    provides upload links for sending your notes or edited content to the corresponding author.
+    This link is only present when you are participating in the stage of the review process
+    that is ongoing.
+    For example, this link would be present if the committee review was ongoing and you were a committee member.
+    After you upload a revision, the website notifies the corresponding author.
+</p>
+<p>
+    <em>Approve & send</em> is only present if you are the first reviewer, the committee chair or the final reviewer.
+    Click this link to end your stage of the review.
+    The website sends a notification to:
+</p>
+<ul>
+    <li>the ed. committee if you are the first branch reviewer.</li>
+    <li>the final branch reviewer if you are the ed. chair.</li>
+    <li>the corresponding author and branch administration if you are the final branch reviewer.</li>
+</ul>
+<p>
+    The notification contains a link to the last revision of the document that was uploaded to the website.
+    Before approving a document, please check that the last uploaded revision includes the content of
+    the revised document and not just notes from the reviewer.
+</p>
+
+<h4>Document details</h4>
+<p>
+    The <em>Document Details</em> table contains the meta-data associated with the document being reviewed.
+</p>
+<h4>Activities</h4>
+<p>
+    The <em>Activities</em> table shows the dates of key events that have occurred.
+    These events are:
+</p>
+<ul>
+    <li style="margin-bottom: 3px">
+        <em>Submitted to website</em> is the date that the corresponding author submitted the document.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Due date</em> is the date by which the corresponding author requested the document's review to be finished.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Submitted to branch 1st</em>
+        is the date
+        that a revision was last sent to the first reviewer.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Branch 1st returned to author</em> is the date
+        that the first reviewer last sent edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Submitted to committee</em> is the date
+        that a revision was last sent to the editorial committee.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Committee returned to author</em>
+        is the date that
+        the editorial committee
+        last sent edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Submitted to branch final</em> is the date
+        that a revision was last sent to the branch final reviewer.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>Branch final returned to author</em> is the
+        date that the branch final reviewer last sent
+        his or her edits to the corresponding author.
+    </li>
+    <li style="margin-bottom: 3px">
+        <em>DDTR review ends</em> is the date that the
+        final branch reviewer approved the document.
+    </li>
+</ul>
+<p>
+    Names of key events differ for the SRG review procedure. For example, 'Submitted to SRG mgmt'
+    replaces 'Submitted to branch 1st' and 'SRG mgmt returned to author' replaces .
+    'Branch 1st returned to author'
+</p>
+<h4>Reviewers</h4>
+<p>
+    The <em>Reviewers</em> table contains the names and email addresses of the people who
+    are assigned to review the document.
+</p>
+<h4>Authors</h4>
+<p>
+    The <em>Authors</em> table contains the names, affiliations, phone numbers and email addresses of the author and
+    co-authors.
+</p>
+</body>
+</html>
