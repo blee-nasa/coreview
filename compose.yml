@@ -1,0 +1,53 @@
+services:
+  rails:
+    container_name: rails
+    build: ./web/
+    ports:
+      - 3000:3000
+    volumes:
+      - ./web/:/web/
+      - rails_gem_cache:/usr/local/bundle
+      - mysql_socket:/run/mysqld
+    command: bash -c "
+      rails db:create &&
+      rails db:schema:load &&
+      rails db:migrate &&
+      rails s -b 0.0.0.0
+      "
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    container_name: mariadb
+    image: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: sbase123
+    ports:
+      - 3306:3306
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
+      - ./db/dumps/:/dumps
+      - mysql_socket:/run/mysqld
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: pass
+    ports:
+      - 8080:80
+    depends_on:
+      - db
+
+volumes:
+  mariadb_data:
+  rails_gem_cache:
+  mysql_socket:
