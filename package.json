@@ -1,7 +1,7 @@
 {
   "scripts": {
     "rails": "docker compose exec rails rails",
-    "db:reset": "docker compose exec rails rails db:reset",
-    "console": "docker compose exec rails rails c"
+    "db:reset": "npm run rails db:reset",
+    "console": "npm run rails c"
   }
 }

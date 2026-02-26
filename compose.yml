@@ -8,12 +8,6 @@ services:
       - ./web/:/web/
       - rails_gem_cache:/usr/local/bundle
       - mysql_socket:/run/mysqld
-    command: bash -c "
-      rails db:create &&
-      rails db:schema:load &&
-      rails db:migrate &&
-      rails s -b 0.0.0.0
-      "
     depends_on:
       db:
         condition: service_healthy
