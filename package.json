@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "start": "docker compose up -d",
     "rails": "docker compose exec rails rails",
     "db:reset": "npm run rails db:reset",
     "console": "npm run rails c"
