@@ -10,6 +10,8 @@
 // Read Sprockets README (https://github.com/sstephenson/sprockets#sprockets-directives) for details
 // about supported directives.
 //
+//= require react
+//= require_tree ./components
 //= require jquery3
 //= require popper
 //= require bootstrap-sprockets
@@ -19,6 +21,7 @@
 //= require jquery-ui/effects/effect-highlight
 //= require cocoon
 //= require turbolinks
+//= require react_ujs
 //= require best_in_place
 //= require_tree .
 
@@ -27,4 +30,4 @@ $(document).on('turbolinks:load', function () {
     $('[data-toggle="tooltip"]').tooltip(); // Optional
 });
 
-$('a[data-popup]').on('click', function(e) { window.open($(this).attr('href')); e.preventDefault(); });
+$('a[data-popup]').on('click', function (e) { window.open($(this).attr('href')); e.preventDefault(); });
