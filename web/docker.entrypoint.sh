@@ -2,6 +2,6 @@
 set -e
 
 rm -f tmp/server.pid
-rails db:reset
+# rails db:reset
 
 exec "$@"

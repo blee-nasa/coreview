@@ -11,6 +11,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    develop:
+      watch:
+        - action: restart
+          path: ./web/app/
   db:
     container_name: mariadb
     image: mariadb
