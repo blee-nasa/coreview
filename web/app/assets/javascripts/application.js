@@ -11,7 +11,7 @@
 // about supported directives.
 //
 //= require react
-//= require_tree ./components
+//= require_tree ./react
 //= require jquery3
 //= require popper
 //= require bootstrap-sprockets

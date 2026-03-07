@@ -17,28 +17,32 @@
 
   <% my_collection = User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name) %>
 
-
   <%= simple_form_for @assignment do |f| %>
     <div class="form-inputs">
       <%= f.hidden_field :doc_id, :value => @assignment.doc_id %>
 
       <div class='row'>
 
-
         <div class="col-sm-3  offset-sm-1">
-
           <%= f.input :branch_first_id, label: first_reviewer_label(@doc), as: :select,
                       collection: first_reviewer_collection(@doc),
                       value_method: :id, label_method: :name,
                       include_blank: true,
                       disabled: @doc.first_branch_ended?,
-                      :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+                      :input_html => { class: 'form-select'} %>
           <% if @doc.first_branch_ended? %>
             <%= f.hidden_field :branch_first_id, :value => @assignment.branch_first_id %>
             <i>
               <%= h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First') %> review has ended.
             </i>
           <% end %>
+          
+          <div class="d-flex justify-content-center p-3">
+            <%= react_component( "AssignmentsInitialReviewBypass", {
+              assignment: @assignment,
+            } ) %>
+          </div>
+
         </div>
 
         <div class='col-sm-3'>
@@ -47,13 +51,13 @@
                       collection: my_collection, value_method: :id, label_method: :name,
                       include_blank: true,
                       disabled: @doc.editorial_review_ended?,
-                      :input_html =>{ :style => 'width: 200px',  class: 'form-select'} %>
+                      :input_html =>{ class: 'form-select'} %>
           <% 5.times do |i| %>
             <%= f.input my_committee_member(i), label: "Committee member", as: :select,
                         collection: my_collection, value_method: :id, label_method: :name,
                         include_blank: true,
                         disabled: @doc.editorial_review_ended?,
-                        :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+                        :input_html => { class: 'form-select'} %>
           <% end %>
 
           <% if @doc.editorial_review_ended? %>
@@ -75,7 +79,7 @@
           <%= f.input :branch_final_id, label: "Branch final reviewer", as: :select,
                       collection: @assignment.potential_final_reviewers, value_method: :id, label_method: :name,
                       include_blank: true,
-                      :input_html => { :style => 'width: 200px',  class: 'form-select'} %>
+                      :input_html => { class: 'form-select', } %>
 
         </div>
       </div>
@@ -84,8 +88,13 @@
     <div class='row'>
 
       <div class="col-sm-5 offset-sm-1">
-        <%= f.button :submit, "Submit",
-                     class: 'btn-primary pull-left' %>
+
+        <%= f.button :submit,
+          "Submit",
+          class: 'btn-primary pull-left',
+          "data-react-id": "react-submit-button"
+        %>
+
         &nbsp;&nbsp;&nbsp;
         <%= render "shared/back_button", object: assignments_path %>
       </div>

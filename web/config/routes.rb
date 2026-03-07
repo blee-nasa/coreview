@@ -23,6 +23,7 @@ Rails.application.routes.draw do
     resources :attached_files
     member do
       get 'approve'
+      get 'bypass'
     end
   end
 

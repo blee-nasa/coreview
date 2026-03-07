@@ -63,6 +63,10 @@ class DocumentsController < ApplicationController
     redirect_to @document.status_completed? ? approved_docs_path : documents_path
   end
 
+  def bypass
+    render json: {}, status: :ok
+  end
+
   private
 
   def document_params
