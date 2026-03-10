@@ -21,6 +21,13 @@ class ApproveDocument
     end
   end
 
+  def bypass
+    return :already_approved if @doc.first_branch_ended?
+    approval = approval_from_first_reviewer
+    return :error if !approval
+    :success
+  end
+
   private
 
   def approval_from_first_reviewer

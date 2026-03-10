@@ -8,10 +8,10 @@ const fetchRails = (url, data, options = {}) => fetch(url, {
   ...options,
   ...(data ? { body: JSON.stringify(data) } : null),
 })
-  .then(response => {
-    console.log({ response })
-    if (!response.ok) {
-      return response.json().then(err => Promise.reject(err));
-    }
-    return response.json();
+  .then(async response => {
+    const data = response.headers.get('content-type').includes('application/json')
+      ? await response.json()
+      : { error: `Unexpected response: ${response.status}` };
+
+    return response.ok ? Promise.resolve(data) : Promise.reject(data.error)
   })

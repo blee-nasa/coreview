@@ -39,7 +39,10 @@
           
           <div class="d-flex justify-content-center p-3">
             <%= react_component( "AssignmentsInitialReviewBypass", {
-              assignment: @assignment,
+              documentId: @assignment.doc_id,
+              disabled: ( @doc.first_branch_ended? or !@assignment.branch_first_id )
+            }, {
+              class: "flex-grow-1 justify-content-center"
             } ) %>
           </div>
 
