@@ -60,7 +60,7 @@ const Dropdown = ({
           </label>
         )
       }
-      <select className={selectClassName} onChange={callback} {...props}>
+      <select className={selectClassName} onChange={callback} disabled={disabled} {...props}>
         <option />
         {
           options.map(({ label, value }) => (

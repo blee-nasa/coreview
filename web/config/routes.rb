@@ -41,6 +41,8 @@ Rails.application.routes.draw do
     collection { get :change_log }
   end
 
+  get "/sandbox", to: "sandbox#index"
+
   root to: 'documents#index'
   get 'changelog', to: 'static_pages#change_log'
 
