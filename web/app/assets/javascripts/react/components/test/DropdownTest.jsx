@@ -1,3 +1,5 @@
+const { useState } = React;
+
 const DropdownTest = () => {
 
   const [isValid, setIsValid] = useState();
@@ -11,10 +13,10 @@ const DropdownTest = () => {
 
   return (
     <div style={{ borderWidth: 1, borderColor: 'black' }}>
-      <span>Dropdown Test</span>
-      <Dropdown label="Dropdown Label" isValid={isValid} disabled={!isEnabled} />
+      <Dropdown label="Dropdown Label" isValid={isValid} disabled={!isEnabled} required />
       <Submit title="Toggle Validation" onClick={handleToggleValidation} />
       <Submit title={!isEnabled ? "Enable" : "Disable"} onClick={handleToggleEnabled} />
+      <Search />
     </div>
   )
 }

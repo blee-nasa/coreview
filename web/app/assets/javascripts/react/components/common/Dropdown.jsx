@@ -1,5 +1,3 @@
-const { useState, useEffect } = React;
-
 const DEFAULT_LABEL_CLASSES = [
   "form-control-label",
   "select",
@@ -22,12 +20,12 @@ const DEFAULT_OPTIONS = [
 
 const Dropdown = ({
   label,
+  labelProps = DEFAULT_LABEL_PROPS,
   options = DEFAULT_OPTIONS,
   callback = () => { },
   className = [],
-  disabled = false,
-  optional = true,
-  labelProps = DEFAULT_LABEL_PROPS,
+  disabled,
+  required,
   isValid,
   style,
   ...props
@@ -37,14 +35,14 @@ const Dropdown = ({
     ...DEFAULT_LABEL_CLASSES,
     ...labelProps.className.split ? labelProps.className.split(" ") : labelProps.className,
     disabled ? "disabled" : null,
-    optional ? "optional" : "required",
+    !required ? "optional" : "required",
   ].filter(cn => !!cn).join(" ");
 
   const selectClassName = [
     ...DEFAULT_SELECT_CLASSES,
     ...className.split ? className.split(" ") : className,
     disabled ? "disabled" : null,
-    optional ? "optional" : "required",
+    !required ? "optional" : "required",
     isValid === true ? "is-valid" : isValid === false ? "is-invalid" : null,
   ].filter(cn => !!cn).join(" ");
 
@@ -55,8 +53,8 @@ const Dropdown = ({
           <label
             className={labelClassName}
           >
-            {label}
-            {optional ? null : <abbr title="Required">*</abbr>}
+            {label}{" "}
+            {!required ? null : <abbr title="Required">*</abbr>}
           </label>
         )
       }
