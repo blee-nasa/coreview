@@ -10,6 +10,8 @@ RUN bundle install
 
 COPY . .
 
+RUN bundle exec rails assets:precompile
+
 COPY docker.entrypoint.sh /usr/bin/entrypoint.sh
 RUN chmod +x /usr/bin/entrypoint.sh
 

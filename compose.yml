@@ -1,27 +1,28 @@
 services:
   rails:
+    environment:
+      RAILS_ENV: ${RAILS_ENV-development}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      RAILS_SERVE_STATIC_FILES: 1
     container_name: rails
     build: web/
     ports:
-      - 3000:3000
+      - ${RAILS_PORT-3000}:3000
     volumes:
       - ./web/:/web/
       - rails_gem_cache:/usr/local/bundle
       - mysql_socket:/run/mysqld
     depends_on:
-      db:
+      mariadb:
         condition: service_healthy
-    develop:
-      watch:
-        - action: restart
-          path: ./web/app/
-  db:
+  mariadb:
     container_name: mariadb
     image: mariadb
     environment:
-      MARIADB_ROOT_PASSWORD: sbase123
+      MARIADB_ROOT_PASSWORD: ${DB_PASS-pass}
     ports:
-      - 3306:3306
+      - ${DB_PORT-3306}:3306
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
@@ -37,13 +38,13 @@ services:
     container_name: phpmyadmin
     image: phpmyadmin
     environment:
-      PMA_HOST: db
-      PMA_PORT: 3306
-      MYSQL_ROOT_PASSWORD: pass
+      PMA_HOST: mariadb
+      PMA_PORT: ${DB_PORT-3306}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS-pass}
     ports:
-      - 8080:80
+      - ${PMA_PORT-8080}:80
     depends_on:
-      - db
+      - mariadb
 
 volumes:
   mariadb_data:

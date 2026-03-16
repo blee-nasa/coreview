@@ -2,6 +2,7 @@
 set -e
 
 rm -f tmp/server.pid
-# rails db:reset
+rails db:create
+rails db:environment:set RAILS_ENV=$RAILS_ENV
 
 exec "$@"
