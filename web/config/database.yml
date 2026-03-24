@@ -7,16 +7,16 @@ default: &default
 
 production:
   <<: *default
-  database: ddtr_review_production
+  database: <%= ENV[ "DB_PROD" ] %>
   username: <%= ENV[ "DB_USER" ] %>
   password: <%= ENV[ "DB_PASS" ] %>
 
 development:
   <<: *default
-  database: ddtr_review_dev
+  database: <%= ENV.fetch( "DB_DEV", "coreview_dev" ) %>
   username: <%= ENV.fetch( "DB_USER", "root" ) %>
   password: <%= ENV.fetch( "DB_PASS", "pass" ) %>
 
 test:
   <<: *default
-  database: ddtr_review_test
+  database: coreview_test

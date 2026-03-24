@@ -2,8 +2,10 @@ services:
   rails:
     environment:
       RAILS_ENV: ${RAILS_ENV-development}
-      DB_USER: ${DB_USER}
-      DB_PASS: ${DB_PASS}
+      DB_USER: ${DB_USER-user}
+      DB_PASS: ${DB_PASS-pass}
+      DB_PROD: ${DB_PROD}
+      DB_DEV: ${DB_DEV}
       RAILS_SERVE_STATIC_FILES: 1
     container_name: rails
     build: web/
@@ -18,11 +20,14 @@ services:
         condition: service_healthy
   mariadb:
     container_name: mariadb
-    image: mariadb
+    image: mariadb:10.11
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_PASS-pass}
+      MARIADB_USER: ${DB_USER-user}
+      MARIADB_PASSWORD: ${DB_PASS-pass}
+      MARIADB_DATABASE: ${DB_NAME-coreview_dev}
     ports:
-      - ${DB_PORT-3306}:3306
+      - 3306:3306
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
