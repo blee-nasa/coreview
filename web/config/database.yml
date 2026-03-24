@@ -20,3 +20,4 @@ development:
 test:
   <<: *default
   database: coreview_test
+  database_tasks: false
