@@ -35,10 +35,18 @@ class AssignmentsController < ApplicationController
     authorize Assignment
     if @assignment.valid?
       flash[:notice] = assign_and_notify
-      redirect_to assignments_path
+      respond_to do |format|
+        format.html { redirect_to assignments_path }
+        format.json { render json: { assignment: @assignment }, status: :created }
+      end
     else
       @doc = @assignment.document
-      render :edit
+      respond_to do |format|
+        format.html { render :edit }
+        format.json do
+          render json: { error: "Invalid assignment" }, status: :unprocessable_entity
+        end
+      end
     end
   end
 

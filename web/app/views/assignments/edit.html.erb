@@ -20,9 +20,17 @@
   <%= simple_form_for @assignment do |f| %>
     <div class="form-inputs">
       <%= f.hidden_field :doc_id, :value => @assignment.doc_id %>
+        
+        <%#=
+          react_component 'AssignmentsView',
+          {
+            assignment: @assignment,
+            document: @doc,
+          },
+          { class: "mb-2" }
+        %>
 
-      <div class='row'>
-
+      <div class="row">
         <div class="col-sm-3  offset-sm-1">
           <%= f.input :branch_first_id, label: first_reviewer_label(@doc), as: :select,
                       collection: first_reviewer_collection(@doc),
@@ -116,4 +124,3 @@
 
   </div>
 </div>
-
