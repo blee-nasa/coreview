@@ -12,9 +12,6 @@ class Assignment
   validates :branch_final_id, presence: true
   validates :chair_id, presence: { message: 'person is required if committee members are assigned' },
             unless: proc { |u| u.member_ids.empty? }
-  # If reviewers reassigned then must have first reviewer if doc currently in 1st review
-  validates :branch_first_id, presence: { message: 'reviewer cannot be blank because first review is in progress' },
-            if: proc { |u| u.document.first_review? }
   # If reviewers reassigned then must have chair if doc currently in editorial review
   validates :chair_id, presence: { message: 'person cannot be blank because committee review is in progress' },
             if: proc { |u| u.document.editorial_review? }

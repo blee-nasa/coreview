@@ -1,16 +1,7 @@
 const { useState, useReducer } = React;
 
 
-const ASSIGNMENTS_VIEW_ELEMENT_NAMES = {
-  INITIAL: "branch_first_id",
-  CHAIR: "chair_id",
-  FINAL: "branch_final_id",
-  MEMBER_1: "member1_id",
-  MEMBER_2: "member2_id",
-  MEMBER_3: "member3_id",
-  MEMBER_4: "member4_id",
-  MEMBER_5: "member5_id",
-}
+const ASSIGNMENTS_VIEW_ELEMENT_NAMES = AssignmentsService.ELEMENT_NAMES;
 
 const setReviewersReducer = (prev, next) => {
   const convertToStrings = obj => Object.fromEntries(
@@ -120,8 +111,13 @@ const AssignmentsView = ({
         AssignmentsService.updateAssignments({
           documentId,
           assignments: reviewers,
+          reviewPhase: currentReviewPhase,
         })
-          .then(({ assignment }) => setSavedReviewers(assignment))
+          .then(({ assignment, reviewPhase, notice }) => {
+            setSavedReviewers(assignment);
+            setCurrentReviewPhase(reviewPhase);
+            console.log({ notice }) // TODO: Toasts!
+          })
           .finally(() => setIsLoading(false))
       } else {
         setValidFinal(false);

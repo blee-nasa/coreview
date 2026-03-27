@@ -12,6 +12,17 @@ class AssignmentsService {
     COMMITTEE_REVIEW_ENDED: "Editorial committee review has ended.",
   }
 
+  static ELEMENT_NAMES = {
+    INITIAL: "branch_first_id",
+    CHAIR: "chair_id",
+    FINAL: "branch_final_id",
+    MEMBER_1: "member1_id",
+    MEMBER_2: "member2_id",
+    MEMBER_3: "member3_id",
+    MEMBER_4: "member4_id",
+    MEMBER_5: "member5_id",
+  }
+
   static getCanReassignInitial = reviewPhase =>
     [
       this.REVIEW_PHASE.INITIAL,
@@ -30,10 +41,22 @@ class AssignmentsService {
       this.REVIEW_PHASE.FINAL,
     ].includes(reviewPhase);
 
-  static updateAssignments = async ({ documentId, assignments = {} }) =>
-    await fetchRails(`/assignments/`, {
+  static bypassFirstReview = async ({ documentId }) => {
+    return fetchRails(`/documents/${documentId}/bypass`, null, { method: "GET" })
+  }
+
+  static updateAssignments = async ({ documentId, assignments = {}, reviewPhase }) => {
+    const shouldBypass = reviewPhase === this.REVIEW_PHASE.INITIAL && !assignments[this.ELEMENT_NAMES.INITIAL];
+
+    const bypass = async () =>
+      shouldBypass ? this.bypassFirstReview({ documentId }) : Promise.resolve();
+
+    const update = () => fetchRails(`/assignments/`, {
       "doc_id": documentId,
       ...assignments,
-    })
+    });
+
+    return await bypass().then(update);
+  }
 
 }

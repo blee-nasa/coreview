@@ -34,10 +34,20 @@ class AssignmentsController < ApplicationController
     @assignment = Assignment.new(attr)
     authorize Assignment
     if @assignment.valid?
-      flash[:notice] = assign_and_notify
+      notice = assign_and_notify
       respond_to do |format|
-        format.html { redirect_to assignments_path }
-        format.json { render json: { assignment: @assignment }, status: :created }
+        format.html {
+          flash[:notice] = notice
+          redirect_to assignments_path
+        }
+        format.json {
+          render json: {
+            assignment: @assignment,
+            reviewPhase: @assignment.document.editorial_review_ended? ? "final" : @assignment.document.first_branch_ended? ? "committee" : "initial",
+            notice: notice
+          },
+          status: :created
+        }
       end
     else
       @doc = @assignment.document
