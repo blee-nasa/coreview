@@ -1,4 +1,6 @@
-const fetchRails = (url, data, options = {}) => fetch(url, {
+const RAILS_URL = ""
+
+const fetchRails = (url, data, options = {}) => fetch(`${RAILS_URL}${url}`, {
   method: "POST",
   headers: {
     'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
