@@ -4,6 +4,8 @@ tmp/
 log/
 storage/
 public/assets/
+vendor/bundle
+.bundle/
 
 /config/master.key
 
