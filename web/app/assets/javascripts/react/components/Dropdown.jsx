@@ -6,7 +6,7 @@ const Dropdown = ({
   placeholder = "Select ...",
   options = [
     { label: "Option 1", value: "1", group: "Group 1" },
-    { label: "Option 2", value: "2", group: "Group 2" },
+    { label: "Option 2", value: "2", group: "Group 2", disabled: true },
     { label: "Option 3", value: "3", group: "Group 2" },
   ],
   className = [],
@@ -22,8 +22,8 @@ const Dropdown = ({
 
   const groups = [...new Set(options.filter(option => !!option.group).map(option => option.group))];
 
-  const Options = ({ list }) => list.map(({ label, value }) => (
-    <option key={value} value={value}>{label}</option>
+  const Options = ({ list }) => list.map(({ label, value, disabled }) => (
+    <option key={value} value={value} disabled={disabled}>{label}</option>
   ))
 
   const OptionGroup = ({ label }) => (
@@ -89,7 +89,13 @@ const Dropdown = ({
           )
         }
         <div className="d-flex col">
-          <select className={selectClassNames} value={value} onChange={onChange} {...props}>
+          <select
+            className={selectClassNames}
+            value={value}
+            onChange={onChange}
+            disabled={disabled}
+            {...props}
+          >
             <option disabled hidden value="">{placeholder}</option>
             {
               !!groups.length ? groups.map(group => (

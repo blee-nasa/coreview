@@ -1,4 +1,4 @@
-const { useReducer } = React;
+const { useState, useReducer } = React;
 
 
 const ASSIGNMENTS_VIEW_ELEMENT_NAMES = {
@@ -35,13 +35,18 @@ const setReviewersReducer = (prev, next) => {
 
 const AssignmentsView = ({
   assignment = {},
-  document = {},
+  documentId,
+  reviewPhase = AssignmentsService.REVIEW_PHASE.INITIAL,
+  firstReviewerLabel = DocumentsService.REVIEWER_TITLES.INITIAL.DEFAULT,
+  firstReviewEndedMessage = AssignmentsService.MESSAGES.FIRST_REVIEW_ENDED,
+  firstReviewers = [],
+  committeeReviewers = [],
+  finalReviewers = [],
 }) => {
 
-  console.log({ document })
-
   const { REVIEW_PHASE, getCanReassignCommittee } = AssignmentsService;
-  const { REVIEWER_TITLES, getInitialReviewerTitle, getFinalReviewerTitle } = DocumentsService;
+  const { REVIEWER_TITLES, getFinalReviewerTitle } = DocumentsService;
+  const { mapUsersToDropdownOptions } = UsersService;
 
   const ELEMENT_NAMES = ASSIGNMENTS_VIEW_ELEMENT_NAMES;
 
@@ -56,7 +61,7 @@ const AssignmentsView = ({
     [ELEMENT_NAMES.MEMBER_5]: "",
   }
 
-  const [reviewPhase, setReviewPhase] = useState(REVIEW_PHASE.INITIAL);
+  const [currentReviewPhase, setCurrentReviewPhase] = useState(REVIEW_PHASE.INITIAL);
   const [savedReviewers, setSavedReviewers] = useReducer(setReviewersReducer, { ...INITIAL_STATE });
   const [reviewers, setReviewers] = useReducer(setReviewersReducer, { ...INITIAL_STATE })
   const [hasChanges, setHasChanges] = useState(false);
@@ -64,7 +69,27 @@ const AssignmentsView = ({
   const [validFinal, setValidFinal] = useState(false);
   const [attemptedSave, setAttemptedSave] = useState(false);
 
-  const options = undefined; // TODO
+  const [firstReviewerOptions, setFirstReviewerOptions] = useState([]);
+  const [committeeReviewerOptions, setCommitteeReviewerOptions] = useState([]);
+  const [finalReviewerOptions, setFinalReviewerOptions] = useState([]);
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    setFirstReviewerOptions(mapUsersToDropdownOptions(firstReviewers))
+  }, [firstReviewers])
+
+  useEffect(() => {
+    setCommitteeReviewerOptions(mapUsersToDropdownOptions(committeeReviewers))
+  }, [committeeReviewers])
+
+  useEffect(() => {
+    setFinalReviewerOptions(mapUsersToDropdownOptions(finalReviewers))
+  }, [finalReviewers])
+
+  useEffect(() => {
+    setCurrentReviewPhase(reviewPhase);
+  }, [reviewPhase])
 
   useEffect(() => {
     setReviewers(assignment);
@@ -91,11 +116,13 @@ const AssignmentsView = ({
       setAttemptedSave(true);
       const valid = reviewers[ELEMENT_NAMES.FINAL] !== "";
       if (valid) {
+        setIsLoading(true);
         AssignmentsService.updateAssignments({
-          documentId: 2,
+          documentId,
           assignments: reviewers,
         })
           .then(({ assignment }) => setSavedReviewers(assignment))
+          .finally(() => setIsLoading(false))
       } else {
         setValidFinal(false);
       }
@@ -103,7 +130,7 @@ const AssignmentsView = ({
     const handleRevert = () => setReviewers({ ...savedReviewers });
     const handleGoBack = () => { }
 
-    const canSave = hasChanges;
+    const canSave = hasChanges && !isLoading;
 
     return (
       <div className="d-flex col justify-content-center gap-3 pb-3">
@@ -118,7 +145,7 @@ const AssignmentsView = ({
           icon={IconsService.ICONS.UNDO}
           title="Revert"
           onClick={handleRevert}
-          disabled={!hasChanges}
+          disabled={!canSave}
         />
         <Button
           className="btn-light"
@@ -131,38 +158,56 @@ const AssignmentsView = ({
   }
 
   const InitialReviewer = () => {
-    canReassignInitial = AssignmentsService.getCanReassignInitial(reviewPhase)
+    const firstReviewEnded = currentReviewPhase !== REVIEW_PHASE.INITIAL;
+    const hasValue = reviewers[ELEMENT_NAMES.INITIAL];
 
-    const shouldShowMessage = (
-      hasChanges
-      && reviewers[ELEMENT_NAMES.INITIAL] === ""
-      && savedReviewers[ELEMENT_NAMES.INITIAL] !== ""
-    );
-
-    const infoMessage = !shouldShowMessage ? "" :
-      AssignmentsService.MESSAGES.WARN_DESELECT_INITIAL_REVIEWER;
+    const emoji = firstReviewEnded ? "ℹ️" : "⚠️";
+    const infoMessage = firstReviewEnded ? firstReviewEndedMessage :
+      hasChanges && !hasValue ? AssignmentsService.MESSAGES.WARN_DESELECT_INITIAL_REVIEWER :
+        "";
 
     return (
       <div className="col">
         <Dropdown
-          label={getInitialReviewerTitle()}
+          label={firstReviewerLabel}
           placeholder="Select Initial Reviewer ..."
           name={ELEMENT_NAMES.INITIAL}
-          options={options}
+          options={firstReviewerOptions}
           value={reviewers[ELEMENT_NAMES.INITIAL]}
           onChange={handleChange}
-          disabled={!canReassignInitial}
+          disabled={firstReviewEnded}
           isValid={!hasChanges && !!reviewers[ELEMENT_NAMES.INITIAL] ? true : null}
         />
-        <InfoMessage emoji="⚠️" message={infoMessage} className="my-2 mx-3" />
+        <InfoMessage emoji={emoji} message={infoMessage} className="my-2 mx-3" />
       </div>
     )
   }
 
   const CommitteeReviewers = () => {
-    const canReassignCommittee = getCanReassignCommittee(reviewPhase);
+    const canReassignCommittee = getCanReassignCommittee(currentReviewPhase);
 
     const memberPlaceholder = "Select Committee Member ...";
+
+    const infoMessage = !canReassignCommittee ? AssignmentsService.MESSAGES.COMMITTEE_REVIEW_ENDED : "";
+
+    const getExclusiveCommitteeOptions = name => {
+      const members = [
+        ELEMENT_NAMES.CHAIR,
+        ELEMENT_NAMES.MEMBER_1,
+        ELEMENT_NAMES.MEMBER_2,
+        ELEMENT_NAMES.MEMBER_3,
+        ELEMENT_NAMES.MEMBER_4,
+        ELEMENT_NAMES.MEMBER_5,
+      ]
+        .filter(elementName => !!reviewers[elementName] && elementName != name)
+        .map(elementName => reviewers[elementName]);
+
+      return committeeReviewerOptions.map(option => ({
+        ...option,
+        label: members.includes(option.value) ? `${option.label} (On Committee)` : option.label,
+        disabled: members.includes(option.value),
+      }))
+    }
 
     return (
       <div className="col">
@@ -181,7 +226,7 @@ const AssignmentsView = ({
               label={label}
               placeholder={placeholder}
               name={name}
-              options={options}
+              options={getExclusiveCommitteeOptions(name)}
               value={reviewers[name]}
               onChange={handleChange}
               disabled={!canReassignCommittee}
@@ -189,6 +234,7 @@ const AssignmentsView = ({
             />
           ))
         }
+        <InfoMessage emoji="ℹ️" message={infoMessage} className="my-2 mx-3" />
       </div>
     )
   }
@@ -199,7 +245,7 @@ const AssignmentsView = ({
     const infoMessage = !showInvalidFinal ? "" :
       AssignmentsService.MESSAGES.INVALID_FINAL_REVIEWER;
 
-    const canReassignFinal = AssignmentsService.getCanReassignFinal(reviewPhase);
+    const canReassignFinal = AssignmentsService.getCanReassignFinal(currentReviewPhase);
     const saved = !hasChanges && !!reviewers[ELEMENT_NAMES.FINAL];
 
     useEffect(() => {
@@ -212,7 +258,7 @@ const AssignmentsView = ({
           label={getFinalReviewerTitle()}
           placeholder="Select Final Reviewer ..."
           name={ELEMENT_NAMES.FINAL}
-          options={options}
+          options={finalReviewerOptions}
           value={reviewers[ELEMENT_NAMES.FINAL]}
           onChange={handleChange}
           disabled={!canReassignFinal}

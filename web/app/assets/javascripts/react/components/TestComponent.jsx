@@ -1,5 +1,9 @@
 
-const TestComponent = ({ message }) => <div>Hello from React! "{message}"</div>
+const TestComponent = ({ message, ...props }) => {
+  console.log({ props })
+
+  return <div>Hello from React! "{message}"</div>
+}
 
 
 /** React component usage in Rails:

@@ -8,6 +8,8 @@ class AssignmentsService {
   static MESSAGES = {
     WARN_DESELECT_INITIAL_REVIEWER: "Leaving this value empty will bypass the first review phase when saved.",
     INVALID_FINAL_REVIEWER: "A final reviewer is required.",
+    FIRST_REVIEW_ENDED: "First review has ended.",
+    COMMITTEE_REVIEW_ENDED: "Editorial committee review has ended.",
   }
 
   static getCanReassignInitial = reviewPhase =>

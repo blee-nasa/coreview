@@ -16,103 +16,21 @@
   </h5>
 
   <% my_collection = User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name) %>
-
-  <%= simple_form_for @assignment do |f| %>
-    <div class="form-inputs">
-      <%= f.hidden_field :doc_id, :value => @assignment.doc_id %>
         
-        <%#=
-          react_component 'AssignmentsView',
-          {
-            assignment: @assignment,
-            document: @doc,
-          },
-          { class: "mb-2" }
-        %>
-
-      <div class="row">
-        <div class="col-sm-3  offset-sm-1">
-          <%= f.input :branch_first_id, label: first_reviewer_label(@doc), as: :select,
-                      collection: first_reviewer_collection(@doc),
-                      value_method: :id, label_method: :name,
-                      include_blank: true,
-                      disabled: @doc.first_branch_ended?,
-                      :input_html => { class: 'form-select'} %>
-          <% if @doc.first_branch_ended? %>
-            <%= f.hidden_field :branch_first_id, :value => @assignment.branch_first_id %>
-            <i>
-              <%= h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First') %> review has ended.
-            </i>
-          <% end %>
-          
-          <div class="d-flex justify-content-center p-3">
-            <%= react_component( "AssignmentsInitialReviewBypass", {
-              documentId: @assignment.doc_id,
-              disabled: ( @doc.first_branch_ended? or !@assignment.branch_first_id )
-            }, {
-              class: "flex-grow-1 justify-content-center"
-            } ) %>
-          </div>
-
-        </div>
-
-        <div class='col-sm-3'>
-
-          <%= f.input :chair_id, label: "Committee chair", as: :select,
-                      collection: my_collection, value_method: :id, label_method: :name,
-                      include_blank: true,
-                      disabled: @doc.editorial_review_ended?,
-                      :input_html =>{ class: 'form-select'} %>
-          <% 5.times do |i| %>
-            <%= f.input my_committee_member(i), label: "Committee member", as: :select,
-                        collection: my_collection, value_method: :id, label_method: :name,
-                        include_blank: true,
-                        disabled: @doc.editorial_review_ended?,
-                        :input_html => { class: 'form-select'} %>
-          <% end %>
-
-          <% if @doc.editorial_review_ended? %>
-            <%= f.hidden_field :chair_id, :value => @assignment.chair_id %>
-            <%= f.hidden_field :member1_id, :value => @assignment.member1_id %>
-            <%= f.hidden_field :member2_id, :value => @assignment.member2_id %>
-            <%= f.hidden_field :member3_id, :value => @assignment.member3_id %>
-            <%= f.hidden_field :member4_id, :value => @assignment.member4_id %>
-            <%= f.hidden_field :member5_id, :value => @assignment.member5_id %>
-            <i>
-              Editorial committee review has ended.
-            </i>
-          <% end %>
-
-        </div>
-
-        <div class="<%= DocumentStatus.new(@assignment.document).call.eql?('FastTrack') ? 'col-sm-3 offset-sm-1' :
-                          'col-sm-3' %>">
-          <%= f.input :branch_final_id, label: "Branch final reviewer", as: :select,
-                      collection: @assignment.potential_final_reviewers, value_method: :id, label_method: :name,
-                      include_blank: true,
-                      :input_html => { class: 'form-select', } %>
-
-        </div>
-      </div>
-    </div>
-
-    <div class='row'>
-
-      <div class="col-sm-5 offset-sm-1">
-
-        <%= f.button :submit,
-          "Submit",
-          class: 'btn-primary pull-left',
-          "data-react-id": "react-submit-button"
-        %>
-
-        &nbsp;&nbsp;&nbsp;
-        <%= render "shared/back_button", object: assignments_path %>
-      </div>
-    </div>
-
-
-  <% end %>    <!-- end simple_form-->
+  <%=
+    react_component 'AssignmentsView',
+    {
+      assignment: @assignment,
+      documentId: @doc.id,
+      firstReviewerLabel: first_reviewer_label(@doc),
+      firstReviewers: first_reviewer_collection(@doc),
+      firstReviewEndedMessage: "#{h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First')} review has ended.",
+      reviewPhase: @doc.editorial_review_ended? ? "final" : @doc.first_branch_ended? ? "committee" : "initial",
+      finalReviewers: @assignment.potential_final_reviewers,
+      committeeReviewers: my_collection
+    },
+    { class: "mb-2" }
+  %>
 
   <div style="margin-top:20px">
     <%= render "shared/number_of_reviewers_by_sumission_type" %>
