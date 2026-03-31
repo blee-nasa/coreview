@@ -69,6 +69,8 @@ const AssignmentsView = ({
 
   const [isLoading, setIsLoading] = useState(false);
 
+  const title = `${isReassignment ? 'Reassign' : 'Assign'} Reviewers`;
+
   useEffect(() => {
     setFirstReviewerOptions(mapUsersToDropdownOptions(firstReviewers))
   }, [firstReviewers])
@@ -104,11 +106,16 @@ const AssignmentsView = ({
     setAttemptedSave(false);
   }, [reviewers])
 
+  useEffect(() => {
+    ApplicationService.setTitle({ title });
+  }, []);
+
   const Header = () => {
     return (
       <SectionInfoHeader
-        title={`${isReassignment ? 'Reassign' : 'Assign'} reviewers for`}
+        title={`${title} for`}
         subtitle={documentTitle}
+        helpLink="assignment_edit.html"
       />
     )
   }

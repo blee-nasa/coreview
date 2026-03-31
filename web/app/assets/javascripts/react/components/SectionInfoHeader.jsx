@@ -1,7 +1,11 @@
 const SectionInfoHeader = ({
   title = "Section Header",
   subtitle = "",
+  helpLink = "",
 }) => {
+  //TODO: Replace everywhere that uses this sort of popup with a modal, once modals are implemented.
+
+  const url = `/help_files/${RAILS_URL}${helpLink}`;
 
   const Subtitle = () => (
     <span className="fst-italic" style={{ fontSize: "smaller" }}>
@@ -9,9 +13,25 @@ const SectionInfoHeader = ({
     </span>
   )
 
+  const popupSettings = [
+    "width=600",
+    "height=400",
+    "scrollbars=yes",
+    "resizable=yes",
+  ].join();
+
+  const handleClick = event => {
+    event.preventDefault();
+    window.open(
+      url,
+      'Help',
+      popupSettings
+    );
+  }
+
   return (
     <h5>
-      <a className="btn btn-link btn-lg" href="/">
+      <a href={url} className="btn btn-link btn-lg" onClick={handleClick}>
         <i className="fa fa-info-circle" />
       </a>
       {title}

@@ -1,9 +1,6 @@
 <%=
   react_component 'AssignmentsView',
   {
-    # TODO: Create endpoints to fetch these collections, props, etc
-    # instead of passing them all here. To be done when the application
-    # is a full SPA and we can remove the Rails views.
     assignment: @assignment,
     isReassignment: !@doc.status_DS_SUBMITTED?,
     documentId: @doc.id,
