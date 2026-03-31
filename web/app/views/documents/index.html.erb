@@ -2,33 +2,6 @@
 <!-- List of Current users' Documents in review -->
 <div class="container">
   <%= render 'filter_documents' %>
-  <!-- List of documents submitted by current_user -->
-  <h5>
-    <%= render "shared/help_link", object: 'in_review' %>
-    Your documents in review
-  </h5>
-
-  <% if @submitted_by_user.any? %>
-    <table class="table table-striped table-condensed table-hover">
-      <tr>
-        <th>In review</th>
-        <th><%= sort_link(@qsort, :title) %></th>
-        <th>Document type</th>
-        <th>Last revised</th>
-        <th>Date due</th>
-        <th>Delete</th>
-      </tr>
-
-      <% @submitted_by_user.each do |document| %>
-        <tr>
-          <%= render partial: "document", locals: { document: document, is_corr_author: true, show_roles: false, show_author: false } %>
-        </tr>
-      <% end %>
-    </table>
-  <% else %>
-    <p>You are not the corresponding author of any documents with ongoing reviews.</p>
-  <% end %>
-</div>
 
 <!-- List of documents assigned to current_user -->
 <div class="container">
@@ -57,6 +30,34 @@
     </table>
   <% else %>
     <p>There are currently no documents pending your review.</p>
+  <% end %>
+</div>
+
+  <!-- List of documents submitted by current_user -->
+  <h5>
+    <%= render "shared/help_link", object: 'in_review' %>
+    Your documents in review
+  </h5>
+
+  <% if @submitted_by_user.any? %>
+    <table class="table table-striped table-condensed table-hover">
+      <tr>
+        <th>In review</th>
+        <th><%= sort_link(@qsort, :title) %></th>
+        <th>Document type</th>
+        <th>Last revised</th>
+        <th>Date due</th>
+        <th>Delete</th>
+      </tr>
+
+      <% @submitted_by_user.each do |document| %>
+        <tr>
+          <%= render partial: "document", locals: { document: document, is_corr_author: true, show_roles: false, show_author: false } %>
+        </tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p>You are not the corresponding author of any documents with ongoing reviews.</p>
   <% end %>
 </div>
 
