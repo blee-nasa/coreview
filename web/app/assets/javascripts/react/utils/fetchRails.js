@@ -1,4 +1,8 @@
-const RAILS_URL = ""
+let RAILS_URL = "";
+
+document.addEventListener("DOMContentLoaded", () => {
+  RAILS_URL = document.body?.dataset?.env || "";
+});
 
 const fetchRails = (url, data, options = {}) => fetch(`${RAILS_URL}${url}`, {
   method: "POST",
