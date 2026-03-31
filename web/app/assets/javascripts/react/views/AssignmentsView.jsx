@@ -26,13 +26,16 @@ const setReviewersReducer = (prev, next) => {
 
 const AssignmentsView = ({
   assignment = {},
+  isReassignment = false,
   documentId,
+  documentTitle = "document",
   reviewPhase = AssignmentsService.REVIEW_PHASE.INITIAL,
   firstReviewerLabel = DocumentsService.REVIEWER_TITLES.INITIAL.DEFAULT,
   firstReviewEndedMessage = AssignmentsService.MESSAGES.FIRST_REVIEW_ENDED,
   firstReviewers = [],
   committeeReviewers = [],
   finalReviewers = [],
+  errors = [],
 }) => {
 
   const { REVIEW_PHASE, getCanReassignCommittee } = AssignmentsService;
@@ -100,6 +103,15 @@ const AssignmentsView = ({
   useEffect(() => {
     setAttemptedSave(false);
   }, [reviewers])
+
+  const Header = () => {
+    return (
+      <SectionInfoHeader
+        title={`${isReassignment ? 'Reassign' : 'Assign'} reviewers for`}
+        subtitle={documentTitle}
+      />
+    )
+  }
 
   const ButtonControls = () => {
 
@@ -267,13 +279,16 @@ const AssignmentsView = ({
   }
 
   return (
-    <div>
+    <div className="container">
+      <InlineErrorMessage errors={errors} />
+      <Header />
       <ButtonControls />
       <div className="row">
         <InitialReviewer />
         <CommitteeReviewers />
         <FinalReviewer />
       </div>
+      <StrivesTable />
     </div>
   )
 }

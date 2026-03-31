@@ -1,44 +1,20 @@
-<%= provide(:title, "Assign reviewers") %>
-
-<div class="row">
-  <div class="col-sm-9 offset-sm-2">
-    <%= render "shared/error_messages", object: @assignment %>
-  </div>
-</div>
-
-<div class="container">
-
-  <h5 style="margin-top: 0">
-    <%= render "shared/help_link", object: 'assignment_edit' %>
-    <%= @doc.status_DS_SUBMITTED? ?  'Assign' : 'Reassign' %>
-    reviewers for
-    <span style="font-size: smaller;font-style: italic"> <%= @doc.title.truncate(60) %> </span>
-  </h5>
-
-  <% my_collection = User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name) %>
-        
-  <%=
-    react_component 'AssignmentsView',
-    {
-      assignment: @assignment,
-      documentId: @doc.id,
-      firstReviewerLabel: first_reviewer_label(@doc),
-      firstReviewers: first_reviewer_collection(@doc),
-      firstReviewEndedMessage: "#{h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First')} review has ended.",
-      reviewPhase: @doc.editorial_review_ended? ? "final" : @doc.first_branch_ended? ? "committee" : "initial",
-      finalReviewers: @assignment.potential_final_reviewers,
-      committeeReviewers: my_collection
-    },
-    { class: "mb-2" }
-  %>
-
-  <div style="margin-top:20px">
-    <%= render "shared/number_of_reviewers_by_sumission_type" %>
-
-
-    <div>
-      * exceptions for external first author
-    </div>
-
-  </div>
-</div>
+<%=
+  react_component 'AssignmentsView',
+  {
+    # TODO: Create endpoints to fetch these collections, props, etc
+    # instead of passing them all here. To be done when the application
+    # is a full SPA and we can remove the Rails views.
+    assignment: @assignment,
+    isReassignment: !@doc.status_DS_SUBMITTED?,
+    documentId: @doc.id,
+    documentTitle: @doc.title,
+    firstReviewerLabel: first_reviewer_label(@doc),
+    firstReviewers: first_reviewer_collection(@doc),
+    firstReviewEndedMessage: "#{h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First')} review has ended.",
+    reviewPhase: @doc.editorial_review_ended? ? "final" : @doc.first_branch_ended? ? "committee" : "initial",
+    finalReviewers: @assignment.potential_final_reviewers,
+    committeeReviewers: User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name),
+    errors: @assignment.errors.full_messages,
+  },
+  { class: "mb-2" }
+%>
