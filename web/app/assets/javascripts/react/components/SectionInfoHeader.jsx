@@ -5,7 +5,7 @@ const SectionInfoHeader = ({
 }) => {
   //TODO: Replace everywhere that uses this sort of popup with a modal, once modals are implemented.
 
-  const url = `/help_files/${RAILS_URL}${helpLink}`;
+  const url = `/help_files${RAILS_URL}${helpLink}`;
 
   const Subtitle = () => (
     <span className="fst-italic" style={{ fontSize: "smaller" }}>
