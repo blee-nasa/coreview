@@ -1,8 +1,13 @@
 # DDTR Review - Ruby on Rails
 
+> [!WARNING]
+> ## ⚠️ NOTICE: REPO PATH CHANGING SOON
+> The location of this repository will be changing on Monday, April 6 2026.
+> Please use the path `https://gitlab.larc.nasa.gov/blee31/coreview` past the above date.
+
 ## Description
 
-This repo is a containerized version of the [DDTR Review](https://datalab.larc.nasa.gov/ddtr_review) (CoReview) app.  Right now, it's set up for development environments, with plans for production mode deployment in the very near future.
+This repo is a containerized version of the [DDTR Review](https://datalab.larc.nasa.gov/ddtr_review) (CoReview) app.
 
 > [!NOTE]
 > DDTR Review currently lives on **datalab**. \
