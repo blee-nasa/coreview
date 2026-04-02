@@ -10,3 +10,7 @@ const TestComponent = ({ message, ...props }) => {
  *  
  *  <%= react_component( 'TestComponent', { message: "Message from Rails" } ) %>
  */
+
+if (typeof module !== "undefined") {
+  module.exports = { TestComponent };
+}
