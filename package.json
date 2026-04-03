@@ -4,8 +4,7 @@
   "scripts": {
     "start": "docker compose up -d",
     "rails": "docker compose exec rails rails",
-    "db:reset": "npm run rails db:reset",
-    "console": "npm run rails c",
+    "deploy": "bash scripts/deploy.sh",
     "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d"
   }
 }
