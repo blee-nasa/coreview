@@ -1,7 +1,7 @@
 {
   "name": "coreview-react",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json --outfile=../web/app/assets/javascripts/react-bundle.js",
+    "build": "esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json \"--banner:js=var require=function(m){return{react:React}[m];};\" --outfile=../web/app/assets/javascripts/react-bundle.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage && bun scripts/serve-coverage.js",
