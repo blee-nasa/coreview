@@ -1,2 +1,4 @@
 node_modules/
 coverage/
+
+web/app/assets/javascripts/react-bundle.js

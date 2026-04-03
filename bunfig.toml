@@ -1,0 +1,2 @@
+[bundle]
+alias = { "@components" = "./src/components/index.js", "@api" = "./src/api/index.js", "@views" = "./src/views/index.js", "@hooks" = "./src/hooks/index.js", "@utils" = "./src/utils/index.js" }

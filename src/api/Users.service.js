@@ -1,4 +1,4 @@
-class UsersService {
+export class UsersService {
 
   static mapUserToDropdownOption = ({ name, id }) => ({
     label: name,

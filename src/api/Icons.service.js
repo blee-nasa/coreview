@@ -1,4 +1,4 @@
-class IconsService {
+export class IconsService {
   static ICONS = {
     DEFAULT: "fa fa-icons",
     DELETE: "fa fa-xmark",

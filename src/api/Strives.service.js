@@ -1,4 +1,4 @@
-class StrivesService {
+export class StrivesService {
   static SUBMISSION_TYPES = {
     ABSTRACTS: {
       NAME: "Abstracts",

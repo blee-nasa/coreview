@@ -1,4 +1,4 @@
-const InfoMessage = ({
+export const InfoMessage = ({
   emoji = ℹ️,
   message = "",
   style = {},
@@ -17,6 +17,3 @@ const InfoMessage = ({
   )
 }
 
-if (typeof module !== "undefined") {
-  module.exports = { InfoMessage };
-}

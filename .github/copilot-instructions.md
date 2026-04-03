@@ -43,6 +43,14 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
     module.exports = { MyClass };
   }
   ```
+- To approximate ES6 imports (for testability and to make dependencies explicit), add a CommonJS require guard at the top of each file that has dependencies:
+  ```js
+  if (typeof require !== "undefined") {
+    var { MyService } = require('../api/My.service');
+  }
+  ```
+  Use `var` — not `const`/`let` — so the binding is function-scoped and visible throughout the file. In production, Sprockets provides these as globals; the guard loads them explicitly in the test environment.
+- Both guards are temporary scaffolding. When the app transitions to a standalone SPA, they become proper `import`/`export` statements.
 - Test files (`.test.js`, `.test.jsx`) are never processed by Sprockets and may use `import`/`require` freely.
 
 **React state management:**

@@ -1,6 +1,6 @@
 const { useEffect, useRef } = React;
 
-const useClickOutside = callback => {
+export const useClickOutside = callback => {
 
   const ref = useRef();
 

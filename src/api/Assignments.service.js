@@ -1,4 +1,4 @@
-class AssignmentsService {
+export class AssignmentsService {
   static REVIEW_PHASE = {
     INITIAL: "initial",
     COMMITTEE: "committee",

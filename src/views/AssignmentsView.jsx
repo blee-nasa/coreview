@@ -1,4 +1,7 @@
-const { useState, useReducer } = React;
+import { AssignmentsService, ApplicationService, DocumentsService, IconsService, UsersService } from '@api';
+import { Button, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
+
+const { useState, useReducer, useEffect } = React;
 
 
 const ASSIGNMENTS_VIEW_ELEMENT_NAMES = AssignmentsService.ELEMENT_NAMES;
@@ -24,18 +27,21 @@ const setReviewersReducer = (prev, next) => {
   }
 }
 
+const EMPTY_ASSIGNMENT = {};
+const EMPTY_ARRAY = [];
+
 const AssignmentsView = ({
-  assignment = {},
+  assignment = EMPTY_ASSIGNMENT,
   isReassignment = false,
   documentId,
   documentTitle = "document",
   reviewPhase = AssignmentsService.REVIEW_PHASE.INITIAL,
   firstReviewerLabel = DocumentsService.REVIEWER_TITLES.INITIAL.DEFAULT,
   firstReviewEndedMessage = AssignmentsService.MESSAGES.FIRST_REVIEW_ENDED,
-  firstReviewers = [],
-  committeeReviewers = [],
-  finalReviewers = [],
-  errors = [],
+  firstReviewers = EMPTY_ARRAY,
+  committeeReviewers = EMPTY_ARRAY,
+  finalReviewers = EMPTY_ARRAY,
+  errors = EMPTY_ARRAY,
 }) => {
 
   const { REVIEW_PHASE, getCanReassignCommittee } = AssignmentsService;
@@ -143,7 +149,7 @@ const AssignmentsView = ({
       }
     }
     const handleRevert = () => setReviewers({ ...savedReviewers });
-    const handleGoBack = () => { }
+    const handleGoBack = () => ApplicationService.navigateTo(ApplicationService.ROUTES.ASSIGNMENTS.PATH)
 
     const canSave = hasChanges && !isLoading;
 

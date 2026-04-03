@@ -1,4 +1,6 @@
-const StrivesTable = () => {
+import { StrivesService } from '@api';
+
+export const StrivesTable = () => {
   const strivesTypes = StrivesService.getStrivesTypes();
 
   const TableHeader = () => (
@@ -44,6 +46,3 @@ const StrivesTable = () => {
   )
 }
 
-if (typeof module !== "undefined") {
-  module.exports = { StrivesTable };
-}

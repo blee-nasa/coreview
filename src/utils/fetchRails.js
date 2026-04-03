@@ -1,10 +1,6 @@
-let RAILS_URL = "";
+import { ApplicationService } from '@api';
 
-document.addEventListener("DOMContentLoaded", () => {
-  RAILS_URL = document.body?.dataset?.env || "";
-});
-
-const fetchRails = (url, data, options = {}) => fetch(`${RAILS_URL}${url}`, {
+export const fetchRails = (url, data, options = {}) => fetch(`${ApplicationService.RAILS_URL}${url}`, {
   method: "POST",
   headers: {
     'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
