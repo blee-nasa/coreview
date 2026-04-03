@@ -127,11 +127,11 @@ bash scripts/deploy.sh
 ```
 
 The script will:
-- Build the React bundle using esbuild (Node 18 / npx)
+- Build the React bundle (Bun)
 - Precompile Rails assets for production
 - Restart Phusion Passenger
 
-> **First-time setup on a new release:** A `.env` file must exist in the repository root. Copy `.env.example` and set `RAILS_RELATIVE_URL_ROOT` to the correct value for this instance. The `.env` file is gitignored and must be created once per checkout.
+> **First-time setup on a new release:** See the First Release Setup section below.
 
 ---
 
@@ -150,9 +150,6 @@ cd 20260218
 2. **Configure the instance:**
 
 ```bash
-cp .env.example .env
-# Edit .env and set RAILS_RELATIVE_URL_ROOT for this instance
-
 cp web/config/application.yml.example web/config/application.yml
 # Edit web/config/application.yml and fill in all values for this instance
 ```

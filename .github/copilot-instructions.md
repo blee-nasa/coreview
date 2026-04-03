@@ -18,7 +18,8 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
 
 - **Backend:** Ruby on Rails (RESTful API role, in progress)
 - **Frontend:** React via `react-rails`, currently implemented as islands of React embedded in Rails/ERB views
-  - React source lives in `web/app/assets/javascripts/react`
+  - React source lives in `react/src/` (repo root, outside `web/`)
+  - The source is compiled into `web/app/assets/javascripts/react-bundle.js` by `react/scripts/build.js` via `npm run build` / `bun run build`
   - Islands will progressively grow until the app can be served as a full SPA
 - **Database:** MariaDB
 - **Styling:** Bootstrap (already in use); raw CSS is acceptable
@@ -27,31 +28,27 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
 ## Folder Structure
 
 - `web/` — the Rails application. This folder is mounted into the Docker image. It should only contain what Rails needs to run: app code, config, assets, gems, etc.
+- `react/` — React source (`react/src/`). Compiled by `scripts/build.js` into `web/app/assets/javascripts/react-bundle.js`. Never edited directly by Rails.
 - Anything that supports *development* but is not required to *run* the app (e.g., JS test suites, tooling config) lives **outside `web/`**, at the repo root.
 - The Docker image provides a controlled environment for Rails: specific Ruby/Node versions, legacy dependencies, etc. It is not a general-purpose dev environment.
-- `web/` could be renamed if needed — Docker references (and any other references) would need updating.
+- `react/` could also be renamed — `react/scripts/build.js`, `react/tsconfig.json`, `react/vitest.config.js`, and any path aliases would need updating.
 
 ## Conventions
 
 **Language:**
-- JavaScript for all React code while in the react-rails islands phase
-- TypeScript once the app transitions to a standalone SPA
-- **No `import`/`export` in source files** — Sprockets requires JS files to be globally scoped scripts. ES6 module syntax will break the asset pipeline. This applies to all files under `web/app/assets/javascripts/`.
-- To make source files testable, add a CommonJS export guard at the bottom of each file:
-  ```js
-  if (typeof module !== "undefined") {
-    module.exports = { MyClass };
-  }
-  ```
-- To approximate ES6 imports (for testability and to make dependencies explicit), add a CommonJS require guard at the top of each file that has dependencies:
-  ```js
-  if (typeof require !== "undefined") {
-    var { MyService } = require('../api/My.service');
-  }
-  ```
-  Use `var` — not `const`/`let` — so the binding is function-scoped and visible throughout the file. In production, Sprockets provides these as globals; the guard loads them explicitly in the test environment.
-- Both guards are temporary scaffolding. When the app transitions to a standalone SPA, they become proper `import`/`export` statements.
-- Test files (`.test.js`, `.test.jsx`) are never processed by Sprockets and may use `import`/`require` freely.
+- TypeScript (`.ts`/`.tsx`) for all React source files in `react/src/`
+- Types are being added incrementally — files may not yet be fully typed. This is expected and acceptable.
+- **No `import`/`export` in files under `web/app/assets/`** — Sprockets requires JS files to be globally scoped scripts. ES6 module syntax will break the asset pipeline. This constraint does not apply to `react/src/` (those files are compiled to a bundle before Rails sees them).
+- React source uses standard ES module `import`/`export` syntax.
+- `react/scripts/build.js` (esbuild CLI via `npm run build` / `bun run build`) is the single build entrypoint for both development and production. It outputs `web/app/assets/javascripts/react-bundle.js`.
+- Test files (`.test.ts`, `.test.tsx`) use `import` freely.
+
+**TypeScript errors:**
+- TypeScript errors are informative — treat them as real problems to fix, not obstacles to suppress.
+- Do not silence errors with `as any`, `@ts-ignore`, `@ts-expect-error`, or non-null assertions (`!`) unless there is a documented reason why the type system genuinely cannot express the constraint.
+- When a TS error points to a missing property or wrong type, fix the source definition — add the missing property, narrow the type, or correct the interface. Do not widen to `any`.
+- `strict` is `true` in `tsconfig.json`. The codebase is being typed incrementally so not all files are fully clean yet — this is expected.
+- When adding types to existing untyped code, add only what is needed for correctness at that callsite. Do not over-annotate.
 
 **React state management:**
 - Islands phase: component-local state (`useState`) only — shared state across islands is not feasible
@@ -61,8 +58,8 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
 
 **API calls:** Components do not make API calls directly. All fetch/API calls are handled by a service. If a component needs data from the API and no suitable service exists, create one.
 
-**New components:** When asked to create a component without detailed requirements, generate a minimal shell only — correct name, valid JSX, no assumed functionality. Example:
-```jsx
+**New components:** When asked to create a component without detailed requirements, generate a minimal shell only — correct name, valid TSX, no assumed functionality. Example:
+```tsx
 const TitleCard = () => (
   <div>Title Card</div>
 )
@@ -70,18 +67,28 @@ const TitleCard = () => (
 
 **Testing:** Every code change must be accompanied by a unit test.
 
-Every component must render meaningfully with no props passed in. The first test written for any new component must verify this, and it must be created at the same time as the shell component. Example:
-```jsx
-import { render } from '@testing-library/react';
-import { TitleCard } from './TitleCard.jsx';
+Every component must render meaningfully with no props passed in. The first test written for any new component must verify this, and it must be created at the same time as the shell component.
 
-describe('TitleCard', () => {
+Test file conventions:
+- `describe` blocks for components use the JSX tag name: `describe('<TitleCard />', ...)`
+- `describe` blocks for services/hooks use the class or function name: `describe('ApplicationService', ...)`
+- The no-props render test is always the first `it` block in a component's describe
+
+Example:
+```tsx
+import React from 'react';
+import { render } from '@testing-library/react';
+import { TitleCard } from './TitleCard';
+
+describe('<TitleCard />', () => {
   it('renders without props', () => {
     const { container } = render(<TitleCard />);
     expect(container).toBeTruthy();
   });
 });
 ```
+
+**Test-driven development:** This project follows a TDD workflow. When working on a bug fix or new behavior, write the failing test first — stop there and do not modify source code until asked. Only fix the implementation after the test is in place. Do not anticipate or pre-apply the fix while setting up a test.
 
 **Deviations from best practices:** If asked to implement something that breaks from standard conventions or well-established best practices, flag it to the developer. If there is a good reason for the deviation, ask whether it should be documented here in the AI instructions.
 

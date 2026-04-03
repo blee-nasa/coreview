@@ -14,5 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release process established: `release/x.y.z` branch flow, MR template with changelog checklist.
 - Changelog moved from in-app XML view to `CHANGELOG.md` in the repository. App footer now links to the GitLab repo changelog via `ENV['CHANGELOG_URL']`.
 
+### Fixed
+- Help link on section headers now correctly resolves in production environments where the app is served under a relative URL path.
+
+## [1.0.0] — 2026-01-20
 
 See [CHANGELOG-ARCHIVE.md](https://gitlab.larc.nasa.gov/blee31/ddtrb-document-review/-/wikis/Changelog-Archive) for details.
