@@ -152,6 +152,9 @@ cd 20260218
 ```bash
 cp .env.example .env
 # Edit .env and set RAILS_RELATIVE_URL_ROOT for this instance
+
+cp web/config/application.yml.example web/config/application.yml
+# Edit web/config/application.yml and fill in all values for this instance
 ```
 
 3. **Create the temporary PDF storage directory:**

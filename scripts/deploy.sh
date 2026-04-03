@@ -49,7 +49,7 @@ echo "    Done."
 echo ""
 echo "==> Precompiling assets..."
 cd web
-RAILS_ENV=production RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" bin/rails assets:precompile
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
 cd ..
 echo "    Done."
 
