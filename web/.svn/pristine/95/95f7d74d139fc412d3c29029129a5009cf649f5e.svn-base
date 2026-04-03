@@ -1,2 +1,0 @@
-<%= link_to 'Link to DDTR Review website sign-in', user_session_url%>
-<br>

@@ -1,3 +1,0 @@
-<%= link_to "Approve & Send to #{doc.my_next.eql?('final') ? 'final' : 'SRG mgmt'} review",
-            approve_document_path(doc),
-            class: 'btn btn-primary' %>
