@@ -1,11 +1,11 @@
 
 # Generated Rails files
-tmp/
-log/
-storage/
-public/assets/
-vendor/bundle
-.bundle/
+*/tmp/
+*/log/
+*/storage/
+*/public/assets/
+*/vendor/bundle
+*/.bundle/
 
 # Generates JS files
 node_modules/
@@ -16,5 +16,3 @@ react-bundle.js
 application.yml
 master.key
 .env
-
-.svn/
