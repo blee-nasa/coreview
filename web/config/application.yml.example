@@ -2,19 +2,16 @@
 # Copy this file to application.yml and fill in the values for this instance.
 # application.yml is gitignored — do not commit it.
 
-# Admin account for the seeded superuser
+# Displayed names
 ADMIN_NAME: ""
-ADMIN_PASSWORD: ""
+BRANCH_HEAD_NAME: ""
+GRAPHICS_NAME: ""
 
 # Email recipients for notification mailers
 ADMIN_EMAIL: ""
 BRANCH_RECIPIENT: ""
 RADIATION_RECIPIENT: ""
 GRAPHICS_EMAIL: ""
-GRAPHICS_NAME: ""
-
-# Footer display
-BRANCH_HEAD_NAME: ""
 
 # URL configuration
 MY_RELATIVE_URL_ROOT: ""
