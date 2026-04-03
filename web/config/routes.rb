@@ -37,14 +37,11 @@ Rails.application.routes.draw do
 
   resources :assignments
 
-  resources :static_pages do
-    collection { get :change_log }
-  end
+  resources :static_pages
 
   get "/sandbox", to: "sandbox#index"
 
   root to: 'documents#index'
-  get 'changelog', to: 'static_pages#change_log'
 
   mount PdfjsViewer::Rails::Engine => '/pdfjs', as: 'pdfjs'
 end

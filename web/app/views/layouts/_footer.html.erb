@@ -16,7 +16,7 @@
   </div>
 
   <div class="col-sm-4 offset-sm-2" style="margin-top: 10px">
-    <%= link_to("Change Log", changelog_url) %> |
+    <%= link_to("Change Log", ENV['CHANGELOG_URL'], target: "_blank", rel: "noopener noreferrer") %> |
 
     <%= mail_to ENV['ADMIN_EMAIL'],
                 "Send request",
