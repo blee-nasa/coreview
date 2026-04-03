@@ -7,7 +7,7 @@
 */vendor/bundle
 */.bundle/
 
-# Generates JS files
+# Generated JS files
 node_modules/
 coverage/
 react-bundle.js
