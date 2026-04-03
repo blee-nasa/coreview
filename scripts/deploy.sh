@@ -50,6 +50,7 @@ echo ""
 echo "==> Clobbering stale assets..."
 cd web
 RAILS_ENV=production rails assets:clobber
+rm -rf tmp/cache/assets
 echo "    Done."
 
 echo ""
