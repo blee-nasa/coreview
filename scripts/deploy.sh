@@ -14,9 +14,7 @@ set -euo pipefail
 echo ""
 echo "==> Building React bundle..."
 cd react
-npm install
-npm run build
-cd ..
+npx esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json "--banner:js=var require=function(m){return{react:React}[m];};" --outfile=../web/app/assets/javascripts/react-bundle.js
 echo "    Done."
 
 # ---------------------------------------------------------------------------
@@ -26,13 +24,13 @@ echo "    Done."
 echo ""
 echo "==> Clobbering stale assets..."
 cd web
-RAILS_ENV=production rails assets:clobber
+rails assets:clobber
 rm -rf tmp/cache/assets
 echo "    Done."
 
 echo ""
 echo "==> Precompiling assets..."
-RAILS_ENV=production rails assets:precompile
+rails assets:precompile
 cd ..
 echo "    Done."
 
