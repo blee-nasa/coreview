@@ -1,5 +1,5 @@
 import { IconsService } from '@api';
-import { Button } from './Button.jsx';
+import { Button } from './Button';
 
 export const Dropdown = ({
   label,

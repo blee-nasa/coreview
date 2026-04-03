@@ -1,9 +1,0 @@
-export { Button } from './Button.jsx';
-export { Dropdown } from './Dropdown.jsx';
-export { Icon } from './Icon.jsx';
-export { InfoMessage } from './InfoMessage.jsx';
-export { InlineErrorMessage } from './InlineErrorMessage.jsx';
-export { Search } from './Search.jsx';
-export { SectionInfoHeader } from './SectionInfoHeader.jsx';
-export { StrivesTable } from './StrivesTable.jsx';
-export { TestComponent } from './TestComponent.jsx';

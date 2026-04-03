@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { AssignmentsView } from './AssignmentsView.jsx';
+import { AssignmentsView } from './AssignmentsView';
 
 describe('<AssignmentsView />', () => {
   it('renders without props', () => {

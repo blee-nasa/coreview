@@ -1,4 +1,4 @@
-const { ApplicationService } = require('./Application.service.js');
+import { ApplicationService } from './Application.service';
 
 describe('ApplicationService', () => {
   describe('setTitle', () => {

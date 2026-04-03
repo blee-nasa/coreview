@@ -1,5 +1,5 @@
 
-import { Icon } from './Icon.jsx';
+import { Icon } from './Icon';
 
 export const Button = ({
   title = "OK",

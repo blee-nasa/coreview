@@ -1,4 +1,4 @@
-const { useEffect, useRef } = React;
+import { useEffect, useRef } from 'react';
 
 export const useClickOutside = callback => {
 

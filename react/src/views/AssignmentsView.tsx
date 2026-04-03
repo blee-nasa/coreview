@@ -1,7 +1,7 @@
 import { AssignmentsService, ApplicationService, DocumentsService, IconsService, UsersService } from '@api';
 import { Button, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
 
-const { useState, useReducer, useEffect } = React;
+import { useState, useReducer, useEffect } from 'react';
 
 
 const ASSIGNMENTS_VIEW_ELEMENT_NAMES = AssignmentsService.ELEMENT_NAMES;

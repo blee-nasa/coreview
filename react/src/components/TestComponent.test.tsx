@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { TestComponent } from './TestComponent.jsx';
+import { TestComponent } from './TestComponent';
 
 describe('TestComponent', () => {
   it('renders without props', () => {
