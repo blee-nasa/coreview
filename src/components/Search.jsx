@@ -1,6 +1,7 @@
 
+import { useClickOutside } from '@hooks';
 
-const Search = () => {
+export const Search = () => {
 
   const [resultsOpen, setResultsOpen] = useState(false);
 

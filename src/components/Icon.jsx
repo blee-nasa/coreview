@@ -1,4 +1,6 @@
-const Icon = ({
+import { IconsService } from '@api';
+
+export const Icon = ({
   name = IconsService.ICONS.DEFAULT,
   className,
   ...props
@@ -12,8 +14,4 @@ const Icon = ({
   return !name ? null : (
     <i className={classNames} {...props} />
   )
-}
-
-if (typeof module !== "undefined") {
-  module.exports = { Icon };
 }

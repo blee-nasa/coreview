@@ -1,11 +1,13 @@
-const SectionInfoHeader = ({
+import { ApplicationService } from '@api';
+
+export const SectionInfoHeader = ({
   title = "Section Header",
   subtitle = "",
   helpLink = "",
 }) => {
   //TODO: Replace everywhere that uses this sort of popup with a modal, once modals are implemented.
 
-  const url = `${RAILS_URL}/help_files/${helpLink}`;
+  const url = `${ApplicationService.RAILS_URL}/help_files/${helpLink}`;
 
   const Subtitle = () => (
     <span className="fst-italic" style={{ fontSize: "smaller" }}>
@@ -41,6 +43,3 @@ const SectionInfoHeader = ({
   )
 }
 
-if (typeof module !== "undefined") {
-  module.exports = { SectionInfoHeader };
-}

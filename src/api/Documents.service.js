@@ -1,4 +1,4 @@
-class DocumentsService {
+export class DocumentsService {
 
   // TODO: Refactor to API call, DB entries
 

@@ -1,5 +1,7 @@
 
-const Button = ({
+import { Icon } from './Icon.jsx';
+
+export const Button = ({
   title = "OK",
   className = "btn-primary",
   icon = false,
@@ -29,8 +31,4 @@ const Button = ({
       {title || ""}
     </button>
   )
-}
-
-if (typeof module !== "undefined") {
-  module.exports = { Button };
 }

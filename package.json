@@ -8,7 +8,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage && bun scripts/serve-coverage.js",
-    "test:coverage:watch": "bun scripts/coverage-watch.js"
+    "test:coverage:watch": "bun scripts/coverage-watch.js",
+    "build": "bun scripts/build.js"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",

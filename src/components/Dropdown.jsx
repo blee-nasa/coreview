@@ -1,4 +1,7 @@
-const Dropdown = ({
+import { IconsService } from '@api';
+import { Button } from './Button.jsx';
+
+export const Dropdown = ({
   label,
   labelProps = {
     className: [],
@@ -110,6 +113,3 @@ const Dropdown = ({
   )
 }
 
-if (typeof module !== "undefined") {
-  module.exports = { Dropdown };
-}
