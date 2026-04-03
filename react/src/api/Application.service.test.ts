@@ -9,7 +9,7 @@ describe('ApplicationService', () => {
   });
 
   describe('navigateTo', () => {
-    let assignMock;
+    let assignMock: Function;
 
     beforeEach(() => {
       assignMock = vi.fn();

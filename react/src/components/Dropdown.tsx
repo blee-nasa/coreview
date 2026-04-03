@@ -1,3 +1,4 @@
+import React from 'react';
 import { IconsService } from '@api';
 import { Button } from './Button';
 

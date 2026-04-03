@@ -6,10 +6,13 @@
       "DOM",
       "DOM.Iterable"
     ],
+    "types": [
+      "vitest/globals"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react",
-    "strict": false,
+    "strict": true,
     "skipLibCheck": true,
     "paths": {
       "@components": [

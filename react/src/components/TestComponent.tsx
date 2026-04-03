@@ -1,7 +1,9 @@
+import React from 'react';
 
-export const TestComponent = ({ message, ...props }) => {
-  console.log({ props })
-
+export const TestComponent = ({
+  message = "Message from Rails",
+  ...props
+}) => {
   return <div>Hello from React! "{message}"</div>
 }
 

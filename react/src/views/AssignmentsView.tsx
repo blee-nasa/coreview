@@ -1,6 +1,7 @@
 import { AssignmentsService, ApplicationService, DocumentsService, IconsService, UsersService } from '@api';
 import { Button, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
 
+import React from 'react';
 import { useState, useReducer, useEffect } from 'react';
 
 
@@ -30,7 +31,7 @@ const setReviewersReducer = (prev, next) => {
 const EMPTY_ASSIGNMENT = {};
 const EMPTY_ARRAY = [];
 
-const AssignmentsView = ({
+export const AssignmentsView = ({
   assignment = EMPTY_ASSIGNMENT,
   isReassignment = false,
   documentId,
@@ -306,6 +307,3 @@ const AssignmentsView = ({
   )
 }
 
-if (typeof module !== "undefined") {
-  module.exports = { AssignmentsView };
-}

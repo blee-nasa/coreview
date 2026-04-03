@@ -1,3 +1,5 @@
+import React from 'react';
+
 export const InfoMessage = ({
   emoji = ℹ️,
   message = "",
