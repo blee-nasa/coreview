@@ -1,6 +1,20 @@
+
+# Generated Rails files
+tmp/
+log/
+storage/
+public/assets/
+vendor/bundle
+.bundle/
+
+# Generates JS files
 node_modules/
 coverage/
+react-bundle.js
 
+# Instance-specific secrets — never commit; see config/application.yml.example
+application.yml
+master.key
 .env
 
-web/app/assets/javascripts/react-bundle.js
+.svn/
