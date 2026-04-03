@@ -15,6 +15,7 @@ GRAPHICS_EMAIL: ""
 
 # URL configuration
 MY_RELATIVE_URL_ROOT: ""
+CHANGELOG_URL: ""
 
 # Email provider credentials (Gmail SMTP)
 GMAIL_USERNAME: ""

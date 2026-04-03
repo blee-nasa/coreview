@@ -91,7 +91,24 @@ describe('TitleCard', () => {
 
 - `main` — production code
 - `staging` — staging server code
-- Feature branching and merge pipeline are being developed; defer to the developer on branch strategy until further notice
+- Feature branches are cut from `staging` and merged back via MR
+
+**Release process:**
+1. Cut a `release/x.y.z` branch from `staging`
+2. Test and gather approvals against that branch
+3. Merge into `main` and tag `vx.y.z`
+
+**Versioning:** Semantic versioning. Version is the single source of truth in `package.json`. Increment rules:
+- `MAJOR` — breaking change to an existing user workflow
+- `MINOR` — new feature, backward-compatible
+- `PATCH` — bug fix, no new features
+
+**Changelog:** `CHANGELOG.md` at the repo root is the active log.
+- Every PR to `staging` must add at least one item under `[Unreleased]`
+- When a release is cut, rename `[Unreleased]` to `[x.y.z] — YYYY-MM-DD`
+- `CHANGELOG-ARCHIVE.md` is read-only legacy history (pre-v1.0.0) — do not modify it
+- The app footer links to the GitLab repo changelog via `ENV['CHANGELOG_URL']`; there is no in-app changelog view
+- An MR template at `.gitlab/merge_request_templates/Default.md` prompts humans to update the changelog on every MR
 
 ## Off-limits
 
