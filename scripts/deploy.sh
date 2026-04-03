@@ -21,6 +21,7 @@ echo ""
 echo "==> Building React bundle..."
 cd react
 npx esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json "--banner:js=var require=function(m){return{react:React}[m];};" --outfile=../web/app/assets/javascripts/react-bundle.js
+cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
