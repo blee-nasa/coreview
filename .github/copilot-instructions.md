@@ -88,6 +88,8 @@ describe('<TitleCard />', () => {
 });
 ```
 
+**Test-driven development:** This project follows a TDD workflow. When working on a bug fix or new behavior, write the failing test first — stop there and do not modify source code until asked. Only fix the implementation after the test is in place. Do not anticipate or pre-apply the fix while setting up a test.
+
 **Deviations from best practices:** If asked to implement something that breaks from standard conventions or well-established best practices, flag it to the developer. If there is a good reason for the deviation, ask whether it should be documented here in the AI instructions.
 
 **General:** Conventions are being established fresh. Do not assume patterns based on existing legacy code.
