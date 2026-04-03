@@ -9,3 +9,6 @@ vendor/bundle
 
 /config/master.key
 
+# Instance-specific secrets — never commit; see config/application.yml.example
+/config/application.yml
+

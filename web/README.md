@@ -89,107 +89,93 @@ bin/rails server
 
 ## Deployment to Production
 
-The production instance of **CoReview** is deployed manually on datalab using a Capistrano-style directory layout under:
+There are three production instances of CoReview, all hosted on datalab under the `rail_admin2` account:
 
-```
-/users0/rail_admin2/Rails/_ddtr_review/
-```
+| Instance         | Path                                               | URL root             | Branch    |
+| ---------------- | -------------------------------------------------- | -------------------- | --------- |
+| DDTRB CoReview   | `/users0/rail_admin2/Rails/_ddtr_review/`          | `/ddtr_review`       | `main`    |
+| SMCB CoReview    | `/users0/rail_admin2/Rails/_smcb_review/`          | `/smcb_review`       | `main`    |
+| CoReview Staging | `/users0/rail_admin2/Rails/_coreview_staging/`     | `/coreview_staging`  | `staging` |
 
-### Directory Structure
+Each instance uses a Capistrano-style directory layout:
 
 ```
 _ddtr_review/
-├── current/        → Symlink to latest release in /releases/
-├── releases/       → Contains full app checkouts for each release
+├── current/    → Symlink to the active release's web/ folder
+├── releases/   → Full repo checkouts (one per release)
 └── shared/
     └── storage/    → Persistent storage for uploaded files
 ```
+
+Phusion Passenger serves the app via the `current/` symlink, which points to the `web/` subdirectory of the active release. All instances run in production mode.
 
 ---
 
 ### Deployment Steps
 
-1. **Checkout latest code into a new release directory using %Y%m%d format to name release:**
+1. **Pull the latest changes:**
+
+```bash
+cd /users0/rail_admin2/Rails/_ddtr_review/releases/<release>
+git pull
+```
+
+2. **Run the deploy script:**
+
+```bash
+bash scripts/deploy.sh
+```
+
+The script will:
+- Build the React bundle using esbuild (Node 18 / npx)
+- Precompile Rails assets for production
+- Restart Phusion Passenger
+
+> **First-time setup on a new release:** A `.env` file must exist in the repository root. Copy `.env.example` and set `RAILS_RELATIVE_URL_ROOT` to the correct value for this instance. The `.env` file is gitignored and must be created once per checkout.
+
+---
+
+### First Release Setup (New Checkout Only)
+
+When creating a new release directory for the first time:
+
+1. **Clone the repository into a dated release directory:**
 
 ```bash
 cd /users0/rail_admin2/Rails/_ddtr_review/releases
-svn co svn://ruby.larc.nasa.gov/datalab_project/ddtr_review/trunk 20260218  
+git clone <repo-url> 20260218
 cd 20260218
 ```
 
-2. **Install required gems:**
+2. **Configure the instance:**
 
 ```bash
-bundle config set --local deployment true
-bundle config set --local without 'development test'
-bundle config set --local path 'vendor/bundle'
+cp .env.example .env
+# Edit .env and set RAILS_RELATIVE_URL_ROOT for this instance
+
+cp web/config/application.yml.example web/config/application.yml
+# Edit web/config/application.yml and fill in all values for this instance
 ```
 
-3. **Run database migrations:**
+3. **Create the temporary PDF storage directory:**
 
 ```bash
-RAILS_ENV=production bin/rails db:migrate
+mkdir -p web/tmp/pdfs
 ```
 
-> If `secret_key_base` is not set in `config/secrets.yml`, generate one with `rails secret` and add it under the `production` section.
-
-4. **Precompile assets:**
-
-```bash
-RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/ddtr_review bin/rails assets:precompile
-```
-
-5. **Link persistent storage for uploads:**
-
-```bash
-ln -s ../../shared/storage storage
-```
-
-6. **Create temporary PDF storage directory:**
-
-```bash
-mkdir -p tmp/pdfs
-```
-
-7. **Update the `current/` symlink to the new release:**
+4. **Update the `current/` symlink to point to the new release's `web/` folder:**
 
 ```bash
 cd /users0/rail_admin2/Rails/_ddtr_review
-ln -sfn releases/20260218 current
+ln -sfn releases/20260218/web current
 ```
 
-8. **Restart the Rails application (Apache/Passenger):**
+5. **Run the deploy script:**
 
 ```bash
-touch current/tmp/restart.txt
+cd releases/20260218
+bash scripts/deploy.sh
 ```
-
----
-
-### Routine Updates
-
-For minor updates (no DB migrations or asset changes):
-
-```bash
-cd /users0/rail_admin2/Rails/_ddtr_review/current
-svn update
-touch tmp/restart.txt
-```
-
----
-
-### Quick Reference: Deployment Commands
-
-| Task                  | Command                                                                                 |
-| --------------------- | --------------------------------------------------------------------------------------- |
-| Checkout new release  | `svn co .../trunk 20260218`                                                             |
-| Install gems          | `bundle install --without development test`                                             |
-| Migrate DB            | `RAILS_ENV=production bin/rails db:migrate`                                             |
-| Precompile assets     | `RAILS_ENV=production RAILS_RELATIVE_URL_ROOT=/ddtr_review bin/rails assets:precompile` |
-| Link shared storage   | `ln -s ../../shared/storage storage`                                                    |
-| Switch to new release | `ln -sfn releases/20260218 current`                                                     |
-| Restart app           | `touch current/tmp/restart.txt`                                                         |
-| Routine update        | `svn update && touch tmp/restart.txt`                                                   |
 
 ---
 
