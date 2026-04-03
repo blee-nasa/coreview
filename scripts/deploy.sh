@@ -5,7 +5,13 @@ set -euo pipefail
 # Run from the repository root after pulling the latest changes.
 #
 # Usage:
-#   bash scripts/deploy.sh
+#   RAILS_RELATIVE_URL_ROOT=/coreview_staging bash scripts/deploy.sh
+
+if [[ -z "${RAILS_RELATIVE_URL_ROOT:-}" ]]; then
+  echo "Error: RAILS_RELATIVE_URL_ROOT is not set." >&2
+  echo "Usage: RAILS_RELATIVE_URL_ROOT=/your_app_path bash scripts/deploy.sh" >&2
+  exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # Step 1: Build the React bundle
