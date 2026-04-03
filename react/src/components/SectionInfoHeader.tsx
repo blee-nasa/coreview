@@ -1,14 +1,15 @@
 import React from 'react';
 import { ApplicationService } from '@api';
 
+const { getRailsUrl } = ApplicationService;
+
 export const SectionInfoHeader = ({
   title = "Section Header",
   subtitle = "",
   helpLink = "",
 }) => {
-  //TODO: Replace everywhere that uses this sort of popup with a modal, once modals are implemented.
 
-  const url = `${ApplicationService.RAILS_URL}/help_files/${helpLink}`;
+  const url = `${getRailsUrl()}/help_files/${helpLink}`;
 
   const Subtitle = () => (
     <span className="fst-italic" style={{ fontSize: "smaller" }}>
@@ -23,7 +24,7 @@ export const SectionInfoHeader = ({
     "resizable=yes",
   ].join();
 
-  const handleClick = event => {
+  const handleClick = (event: React.MouseEvent) => {
     event.preventDefault();
     window.open(
       url,
