@@ -10,7 +10,7 @@
   <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
   <%= csrf_meta_tags %>
 </head>
-<body  data-env="<%= ENV['RAILS_RELATIVE_URL_ROOT'] %>" style="font-size: 0.8em; font-family: verdana, arial, helvetica, sans-serif">
+<body  data-env="<%= request.env['SCRIPT_NAME'] %>" style="font-size: 0.8em; font-family: verdana, arial, helvetica, sans-serif">
 <header>
   <%= render 'layouts/navigation' %>
 </header>
