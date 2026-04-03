@@ -47,8 +47,13 @@ echo "    Done."
 # ---------------------------------------------------------------------------
 
 echo ""
-echo "==> Precompiling assets..."
+echo "==> Clobbering stale assets..."
 cd web
+RAILS_ENV=production rails assets:clobber
+echo "    Done."
+
+echo ""
+echo "==> Precompiling assets..."
 RAILS_ENV=production RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
 cd ..
 echo "    Done."
