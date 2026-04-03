@@ -4,16 +4,27 @@
 
 # Admin account for the seeded superuser
 ADMIN_NAME: ""
-ADMIN_EMAIL: ""
 ADMIN_PASSWORD: ""
 
 # Email recipients for notification mailers
+ADMIN_EMAIL: ""
 BRANCH_RECIPIENT: ""
 RADIATION_RECIPIENT: ""
+GRAPHICS_EMAIL: ""
+GRAPHICS_NAME: ""
+
+# Footer display
+BRANCH_HEAD_NAME: ""
+
+# URL configuration
+MY_RELATIVE_URL_ROOT: ""
 
 # Email provider credentials (Gmail SMTP)
 GMAIL_USERNAME: ""
 GMAIL_PASSWORD: ""
+
+# ActionMailer configuration
+MAILER_DELIVERIES_ENABLED: ""
 
 # Production database connection
 DB_PROD: ""

@@ -73,7 +73,7 @@ class AttachedFileMailer < ApplicationMailer
   # Send author/branch admin notification that document is approved
   def approval_notice
     to_list = [@document.user.email]
-    to_list << 's.waltz@nasa.gov' if @document.category_Conf_poster?
+    to_list << ENV['GRAPHICS_EMAIL'] if @document.category_Conf_poster?
     mail(to: to_list,
          subject: 'DTTRB Review website: approved by final reviewer')
   end
