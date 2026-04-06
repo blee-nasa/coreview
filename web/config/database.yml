@@ -20,5 +20,7 @@ development:
 
 test:
   <<: *default
+  socket: /var/run/mysqld/mysqld.sock
   database: coreview_test
-  database_tasks: false
+  username: <%= ENV.fetch( "DB_USER", "root" ) %>
+  password: <%= ENV.fetch( "DB_PASS", "pass" ) %>

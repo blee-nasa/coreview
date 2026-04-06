@@ -4,7 +4,6 @@ services:
       RAILS_ENV: ${RAILS_ENV-development}
       DB_USER: ${DB_USER-user}
       DB_PASS: ${DB_PASS-pass}
-      DB_PROD: ${DB_PROD}
       DB_DEV: ${DB_DEV-coreview_dev}
       RAILS_SERVE_STATIC_FILES: 1
     container_name: rails
