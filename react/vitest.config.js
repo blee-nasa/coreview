@@ -11,8 +11,10 @@ export default defineConfig({
       '@views': resolve(__dirname, 'src/views/index.ts'),
       '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
       '@utils': resolve(__dirname, 'src/utils/index.ts'),
+      '@changelog': resolve(__dirname, '../CHANGELOG.md'),
     },
   },
+  assetsInclude: ['**/*.md'],
   test: {
     environment: 'jsdom',
     globals: true,

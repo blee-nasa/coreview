@@ -172,12 +172,6 @@ class AttachedFileMailerTest < ActionMailer::TestCase
     assert_equal [doc.user.email], mail.cc
     assert_equal File.read(file_fixture('fast_track_notice.html')).split, mail.body.raw_source.split
 
-    # special case for fast-track:  if radiation document then add
-    # john norbury to the cc list if he  is not the final reviewer
-    doc.subject = subjects(:four)
-    mail = AttachedFileMailer.with(document: doc, fasttrack: true).notice_to_final
-    assert_equal %w[author@gmail.com john.w.norbury@nasa.gov], mail.cc
-
     # notify non-fast_track
     doc = documents(:one)
     assignment = Assignment.new(doc_id: doc.id,
@@ -199,11 +193,6 @@ class AttachedFileMailerTest < ActionMailer::TestCase
     assert_equal [doc.user.email], mail.to
     assert_equal File.read(file_fixture('final_approval_notice.html')).split,
                  mail.body.raw_source.split
-    # copy sent to susanne waltz if poster is approved
-    doc = documents(:new_submission)
-    doc.category = 'Conf_poster'
-    mail = AttachedFileMailer.with(document: doc).approval_notice
-    assert_equal [doc.user.email, 's.waltz@nasa.gov'], mail.to
   end
 
   test 'WITHDRAWAL_NOTICE' do

@@ -41,6 +41,8 @@ Rails.application.routes.draw do
 
   get "/sandbox", to: "sandbox#index"
 
+  get "/changelog", to: "changelog#index"
+
   root to: 'documents#index'
 
   mount PdfjsViewer::Rails::Engine => '/pdfjs', as: 'pdfjs'
