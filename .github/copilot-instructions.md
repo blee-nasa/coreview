@@ -68,6 +68,14 @@ const TitleCard = () => (
 
 **Testing:** Every code change must be accompanied by a unit test.
 
+**Rails test suites:** There are two separate test suites in the Rails app:
+- **Minitest** (`web/test/`) — hooked into SimpleCov via `web/test/test_helper.rb`. Only tests in this suite contribute to the coverage report. Controller tests go here as `ActionDispatch::IntegrationTest` subclasses under `web/test/controllers/`.
+- **RSpec** (`web/spec/`) — used for feature specs (Capybara), model specs, and policy specs. Does not feed SimpleCov. Follow existing patterns in `spec/features/`, `spec/models/`, `spec/policies/`.
+
+When adding a Rails controller, always add a corresponding Minitest integration test in `web/test/controllers/` to ensure coverage is tracked.
+
+As the app migrates to React, ERB views become thin wrappers (`react_component` calls only). View-level RSpec feature specs are not required for new React-backed pages — the React component tests and Minitest controller tests together provide sufficient coverage.
+
 Every component must render meaningfully with no props passed in. The first test written for any new component must verify this, and it must be created at the same time as the shell component.
 
 Test file conventions:
