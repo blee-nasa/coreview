@@ -1,4 +1,7 @@
+export { Author, AuthorProps } from './Author';
+export { Bullet } from './Bullet';
 export { Button } from './Button';
+export { DocumentInformation } from './DocumentInformation';
 export { Dropdown } from './Dropdown';
 export { Icon } from './Icon';
 export { InfoMessage } from './InfoMessage';

@@ -24,4 +24,11 @@ describe('<SectionInfoHeader />', () => {
 
     delete document.body.dataset.env;
   });
+
+  it('renders the Document icon if no help link is provided', () => {
+    const { container } = render(<SectionInfoHeader />);
+    const icon = container.querySelector('i.fa-file-lines');
+    expect(icon).toBeTruthy();
+  })
+
 });
