@@ -1,5 +1,6 @@
 import { AssignmentsService, ApplicationService, DocumentsService, IconsService, UsersService } from '@api';
-import { Button, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
+import { Button, DocumentInformation, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
+import type { AuthorProps } from '@components';
 
 import React from 'react';
 import { useState, useReducer, useEffect } from 'react';
@@ -29,13 +30,37 @@ const setReviewersReducer = (prev, next) => {
 }
 
 const EMPTY_ASSIGNMENT = {};
-const EMPTY_ARRAY = [];
+const EMPTY_ARRAY: any[] = [];
+
+interface AssignmentsViewProps {
+  assignment?: Record<string, any>,
+  isReassignment?: boolean,
+  documentId?: number,
+  documentTitle?: string,
+  documentType?: string,
+  subjectCategory?: string,
+  dueDate?: string,
+  notes?: string,
+  authorList?: AuthorProps[],
+  reviewPhase?: string,
+  firstReviewerLabel?: string,
+  firstReviewEndedMessage?: string,
+  firstReviewers?: Array<Record<string, any>>,
+  committeeReviewers?: Array<Record<string, any>>,
+  finalReviewers?: Array<Record<string, any>>,
+  errors?: Array<string>,
+}
 
 export const AssignmentsView = ({
   assignment = EMPTY_ASSIGNMENT,
   isReassignment = false,
   documentId,
   documentTitle = "document",
+  documentType,
+  subjectCategory,
+  dueDate,
+  notes,
+  authorList = EMPTY_ARRAY,
   reviewPhase = AssignmentsService.REVIEW_PHASE.INITIAL,
   firstReviewerLabel = DocumentsService.REVIEWER_TITLES.INITIAL.DEFAULT,
   firstReviewEndedMessage = AssignmentsService.MESSAGES.FIRST_REVIEW_ENDED,
@@ -43,7 +68,7 @@ export const AssignmentsView = ({
   committeeReviewers = EMPTY_ARRAY,
   finalReviewers = EMPTY_ARRAY,
   errors = EMPTY_ARRAY,
-}) => {
+}: AssignmentsViewProps) => {
 
   const { REVIEW_PHASE, getCanReassignCommittee } = AssignmentsService;
   const { REVIEWER_TITLES, getFinalReviewerTitle } = DocumentsService;
@@ -117,15 +142,24 @@ export const AssignmentsView = ({
     ApplicationService.setTitle({ title });
   }, []);
 
-  const Header = () => {
-    return (
-      <SectionInfoHeader
-        title={`${title} for`}
-        subtitle={documentTitle}
-        helpLink="assignment_edit.html"
-      />
-    )
-  }
+  const DocInfo = () => (
+    <DocumentInformation
+      className="mt-3 mb-2 mx-4 py-2 px-4 border rounded"
+      title={documentTitle}
+      authorList={authorList}
+      documentType={documentType}
+      subjectCategory={subjectCategory}
+      dueDate={dueDate}
+      notes={notes}
+    />
+  )
+
+  const AssignReviewersHeader = () => (
+    <SectionInfoHeader
+      title={title}
+      helpLink="assignment_edit.html"
+    />
+  )
 
   const ButtonControls = () => {
 
@@ -295,7 +329,8 @@ export const AssignmentsView = ({
   return (
     <div className="container">
       <InlineErrorMessage errors={errors} />
-      <Header />
+      <DocInfo />
+      <AssignReviewersHeader />
       <ButtonControls />
       <div className="row">
         <InitialReviewer />
