@@ -1,5 +1,5 @@
 Rails.application.configure do
-  #config.relative_url_root = "/ddtr_review_test"
+  config.relative_url_root = ENV['MY_RELATIVE_URL_ROOT'].presence
   # Settings specified here will take precedence over those in config/application.rb.
 
   # Code is not reloaded between requests.

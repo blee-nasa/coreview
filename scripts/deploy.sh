@@ -5,7 +5,13 @@ set -euo pipefail
 # Run from the repository root after pulling the latest changes.
 #
 # Usage:
-#   bash scripts/deploy.sh
+#   RAILS_RELATIVE_URL_ROOT=/coreview_staging bash scripts/deploy.sh
+
+if [[ -z "${RAILS_RELATIVE_URL_ROOT:-}" ]]; then
+  echo "Error: RAILS_RELATIVE_URL_ROOT is not set." >&2
+  echo "Usage: RAILS_RELATIVE_URL_ROOT=/your_app_path bash scripts/deploy.sh" >&2
+  exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # Step 1: Build the React bundle
@@ -14,8 +20,7 @@ set -euo pipefail
 echo ""
 echo "==> Building React bundle..."
 cd react
-npm install
-npm run build
+npx esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json "--banner:js=var require=function(m){return{react:React}[m];};" --outfile=../web/app/assets/javascripts/react-bundle.js
 cd ..
 echo "    Done."
 
@@ -26,13 +31,13 @@ echo "    Done."
 echo ""
 echo "==> Clobbering stale assets..."
 cd web
-RAILS_ENV=production rails assets:clobber
+rails assets:clobber
 rm -rf tmp/cache/assets
 echo "    Done."
 
 echo ""
 echo "==> Precompiling assets..."
-RAILS_ENV=production rails assets:precompile
+rails assets:precompile
 cd ..
 echo "    Done."
 
