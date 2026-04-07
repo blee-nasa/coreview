@@ -9,12 +9,13 @@
     subjectCategory: @doc.document_subject,
     dueDate: @doc.date_due,
     notes: @doc.notes,
-    # TODO: remove fake authors
-    authorList: [
-      { name: 'Ada Lovelace', affiliation: 'Analytical Engine Group', email: 'ada.lovelace@nasa.gov' },
-      { name: 'Margaret Hamilton', affiliation: 'Flight Software Division', email: 'margaret.hamilton@nasa.gov' },
-      { name: 'Katherine Johnson', affiliation: 'Trajectory Analysis', email: 'katherine.johnson@nasa.gov' },
-    ],
+    authorList: @doc.authors.map { |author|
+      {
+        name: author.name,
+        affiliation: author.affiliation,
+        email: author.email,
+      }
+    },
     firstReviewerLabel: first_reviewer_label(@doc),
     firstReviewers: first_reviewer_collection(@doc),
     firstReviewEndedMessage: "#{h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First')} review has ended.",
