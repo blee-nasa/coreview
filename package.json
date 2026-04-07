@@ -1,6 +1,6 @@
 {
   "name": "coreview",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "scripts": {
     "start": "docker compose up -d",
     "rails": "docker compose exec rails rails",

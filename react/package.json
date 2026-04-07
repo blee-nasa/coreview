@@ -1,7 +1,8 @@
 {
   "name": "coreview-react",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json \"--banner:js=var require=function(m){return{react:React}[m];};\" --outfile=../web/app/assets/javascripts/react-bundle.js",
+    "build": "bun scripts/build.mjs",
+    "build:watch": "bun scripts/build.mjs --watch",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage && bun scripts/serve-coverage.js",
@@ -19,5 +20,8 @@
     "react-dom": "^19.2.4",
     "typescript": "^6.0.2",
     "vitest": "^4.1.2"
+  },
+  "dependencies": {
+    "react-markdown": "^10.1.0"
   }
 }

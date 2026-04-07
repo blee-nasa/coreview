@@ -28,7 +28,7 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
 ## Folder Structure
 
 - `web/` — the Rails application. This folder is mounted into the Docker image. It should only contain what Rails needs to run: app code, config, assets, gems, etc.
-- `react/` — React source (`react/src/`). Compiled by `scripts/build.js` into `web/app/assets/javascripts/react-bundle.js`. Never edited directly by Rails.
+- `react/` — React source (`react/src/`). Compiled by `scripts/build.mjs` into `web/app/assets/javascripts/react-bundle.js`. Never edited directly by Rails.
 - Anything that supports *development* but is not required to *run* the app (e.g., JS test suites, tooling config) lives **outside `web/`**, at the repo root.
 - The Docker image provides a controlled environment for Rails: specific Ruby/Node versions, legacy dependencies, etc. It is not a general-purpose dev environment.
 - `react/` could also be renamed — `react/scripts/build.js`, `react/tsconfig.json`, `react/vitest.config.js`, and any path aliases would need updating.
@@ -40,7 +40,8 @@ The app is a Ruby on Rails application inherited from a predecessor, currently b
 - Types are being added incrementally — files may not yet be fully typed. This is expected and acceptable.
 - **No `import`/`export` in files under `web/app/assets/`** — Sprockets requires JS files to be globally scoped scripts. ES6 module syntax will break the asset pipeline. This constraint does not apply to `react/src/` (those files are compiled to a bundle before Rails sees them).
 - React source uses standard ES module `import`/`export` syntax.
-- `react/scripts/build.js` (esbuild CLI via `npm run build` / `bun run build`) is the single build entrypoint for both development and production. It outputs `web/app/assets/javascripts/react-bundle.js`.
+- `react/scripts/build.mjs` (esbuild JS API via `npm run build` / `bun run build`) is the single build entrypoint for both development and production. It outputs `web/app/assets/javascripts/react-bundle.js`.
+- **Every new component or view that needs to be used by Rails must be registered in `react/src/index.ts`** — imported and added to the `Object.assign(globalThis, { ... })` call. Without this, `react_component` calls in ERB will not find the component at runtime.
 - Test files (`.test.ts`, `.test.tsx`) use `import` freely.
 
 **TypeScript errors:**
@@ -114,7 +115,7 @@ describe('<TitleCard />', () => {
 - Every PR to `staging` must add at least one item under `[Unreleased]`
 - When a release is cut, rename `[Unreleased]` to `[x.y.z] — YYYY-MM-DD`
 - `CHANGELOG-ARCHIVE.md` is read-only legacy history (pre-v1.0.0) — do not modify it
-- The app footer links to the GitLab repo changelog via `ENV['CHANGELOG_URL']`; there is no in-app changelog view
+- The app footer links to `/changelog`, which renders `ChangelogView`
 - An MR template at `.gitlab/merge_request_templates/Default.md` prompts humans to update the changelog on every MR
 
 ## Off-limits
