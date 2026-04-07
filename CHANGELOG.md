@@ -7,17 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### **Unreleased**
 
-###### Changed
-- Replaced Changelog link with Rails route.
-
-##### **Version 0.1.0** — 2026-04-03
-
 ###### Added
-- Established semantic versioning. Version tracked in `package.json`; history maintained in `CHANGELOG.md`.
-- Release process established: `release/x.y.z` branch flow, MR template with changelog checklist.
-- Changelog moved from in-app XML view to `CHANGELOG.md` in the repository. App footer now links to the GitLab repo changelog via `ENV['CHANGELOG_URL']`.
+- The **reviewer assignment screen** now shows document information: title, authors, document type, subject, notes, and due date, so reviewers can be assigned with full context visible on the same page.
 
 ###### Fixed
-- Help link on section headers now correctly resolves in production environments where the app is served under a relative URL path.
+- **Changelog link** in the app footer now works correctly.
 
-This file tracks changes made since the 0.1.0 prerelease. See [CHANGELOG-ARCHIVE.md](https://gitlab.larc.nasa.gov/blee31/coreview/-/wikis/Changelog-Archive) for changes previous to 0.1.0.
+##### **Prerelease Version** — 2026-04-03
+
+###### Fixed
+- **Help links** throughout the app now work correctly when the app is accessed via a URL path prefix.
+
+This file tracks changes made since the prerelease. See [CHANGELOG-ARCHIVE.md](https://gitlab.larc.nasa.gov/blee31/coreview/-/wikis/Changelog-Archive) for changes previous to what's documented here.

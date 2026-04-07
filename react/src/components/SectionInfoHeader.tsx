@@ -1,7 +1,11 @@
 import React from 'react';
-import { ApplicationService } from '@api';
+
+import { ApplicationService, IconsService } from '@api';
+
+import { Icon } from '@components';
 
 const { getRailsUrl } = ApplicationService;
+const { ICONS } = IconsService;
 
 export const SectionInfoHeader = ({
   title = "Section Header",
@@ -33,11 +37,21 @@ export const SectionInfoHeader = ({
     );
   }
 
+  const InfoIcon = () => (
+    <a href={url} className="btn btn-link btn-lg" onClick={handleClick}>
+      <Icon name={ICONS.HELP} />
+    </a>
+  )
+
+  const StandardIcon = () => (
+    <span className="btn-lg p-3 d-inline-block">
+      <Icon name={ICONS.DOCUMENT} />
+    </span>
+  )
+
   return (
     <h5>
-      <a href={url} className="btn btn-link btn-lg" onClick={handleClick}>
-        <i className="fa fa-info-circle" />
-      </a>
+      {!!helpLink ? <InfoIcon /> : <StandardIcon />}
       {title}
       {" "}
       <Subtitle />

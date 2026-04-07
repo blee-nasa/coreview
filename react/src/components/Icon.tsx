@@ -3,7 +3,7 @@ import { IconsService } from '@api';
 
 export const Icon = ({
   name = IconsService.ICONS.DEFAULT,
-  className,
+  className = "",
   ...props
 }) => {
 
