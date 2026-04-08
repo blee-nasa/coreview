@@ -162,6 +162,7 @@ export const AssignmentsView = ({
   )
 
   const ButtonControls = () => {
+    const { navigateTo, ROUTES: { ASSIGNMENTS } } = ApplicationService;
 
     const handleSave = () => {
       setAttemptedSave(true);
@@ -184,7 +185,7 @@ export const AssignmentsView = ({
       }
     }
     const handleRevert = () => setReviewers({ ...savedReviewers });
-    const handleGoBack = () => ApplicationService.navigateTo(ApplicationService.ROUTES.ASSIGNMENTS.PATH)
+    const handleGoBack = () => navigateTo(ASSIGNMENTS);
 
     const canSave = hasChanges && !isLoading;
 

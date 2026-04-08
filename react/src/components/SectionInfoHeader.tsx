@@ -4,7 +4,7 @@ import { ApplicationService, IconsService } from '@api';
 
 import { Icon } from '@components';
 
-const { getRailsUrl } = ApplicationService;
+const { getEnv } = ApplicationService;
 const { ICONS } = IconsService;
 
 export const SectionInfoHeader = ({
@@ -13,7 +13,7 @@ export const SectionInfoHeader = ({
   helpLink = "",
 }) => {
 
-  const url = `${getRailsUrl()}/help_files/${helpLink}`;
+  const url = `${getEnv().relativeUrl}/help_files/${helpLink}`;
 
   const Subtitle = () => (
     <span className="fst-italic" style={{ fontSize: "smaller" }}>
