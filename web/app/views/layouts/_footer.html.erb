@@ -1,36 +1,18 @@
-<div class="d-flex mt-4 mb-2" style="border-top: 1px solid darkgrey;">
-  <div class="col-sm-1 offset-sm-1" style="margin-top: 10px">
-    <a href="http://www.nasa.gov/" target="_blank">
-      <%= image_tag("nasa_foot_nasa1.gif", id: "nasafootr", width: "51", height: "48", alt: "NASA Logo - nasa.gov") %>
-    </a>
-  </div>
-
-  <div class="col-sm-4" style="margin-top: 10px">
-    <%= mail_to ENV['BRANCH_RECIPIENT'], "NASA Responsible Official: #{ENV['BRANCH_HEAD_NAME']}" %> <br>
-    Last Updated: 21 January 2026 <br>
-
-    <% if user_signed_in? %>
-      Logged in as <i><%= current_user ? current_user.name : "unknown" %></i>
-      (<%= Time.now.strftime('%m/%d/%Y') %>)
-    <% end %>
-  </div>
-
-  <div class="col-sm-4 offset-sm-2" style="margin-top: 10px">
-    <%= link_to("Change Log", changelog_path) %> |
-
-    <%= mail_to ENV['ADMIN_EMAIL'],
-                "Send request",
-                subject: "DDTR-Review-Site User Request" %>
-    &nbsp;|
-
-    <%= mail_to ENV['ADMIN_EMAIL'],
-                "Report bug",
-                subject: "DDTR-Review-Site Report bug" %><br>
-
-    Help links show as
-    <%= link_to '<i class="fa fa-info-circle"></i>'.html_safe,
-                "#",
-                class: 'btn btn-link',
-                onclick: "return false;" %>
-  </div>
-</div>
+<%=
+  react_component(
+    "Footer",
+    {
+      responsibleOfficial: {
+        name: ENV['RESPONSIBLE_OFFICIAL_NAME'],
+        email: ENV['RESPONSIBLE_OFFICIAL_EMAIL']
+      },
+      responsibleDeveloper: {
+        name: ENV['RESPONSIBLE_DEVELOPER_NAME'],
+        email: ENV['RESPONSIBLE_DEVELOPER_EMAIL']
+      }
+    },
+    {
+      class: "py-3 border-top border-secondary"
+    }
+  )
+%>

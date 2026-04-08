@@ -4,6 +4,9 @@ import { resolve } from 'path';
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
   resolve: {
     alias: {
       '@components': resolve(__dirname, 'src/components/index.ts'),
@@ -12,6 +15,7 @@ export default defineConfig({
       '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
       '@utils': resolve(__dirname, 'src/utils/index.ts'),
       '@changelog': resolve(__dirname, '../CHANGELOG.md'),
+      '@packageJson': resolve(__dirname, '../package.json'),
     },
   },
   assetsInclude: ['**/*.md'],

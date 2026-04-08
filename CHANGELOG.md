@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ###### Fixed
 - **Changelog link** in the app footer now works correctly.
 
+###### Changed
+- **CoReview Branding** and **Branch Names** now show in the header and footer.
+
 ##### **Prerelease Version** — 2026-04-03
 
 ###### Fixed

@@ -21,16 +21,16 @@ describe('ApplicationService', () => {
     });
 
     afterEach(() => {
-      delete document.body.dataset.env;
+      delete document.body.dataset.app;
     });
 
-    it('navigates to the path without a prefix when data-env is not set', () => {
+    it('navigates to the path without a prefix when data-app is not set', () => {
       ApplicationService.navigateTo('/assignments');
       expect(assignMock).toHaveBeenCalledWith('/assignments');
     });
 
-    it('prepends the data-env prefix when navigating', () => {
-      document.body.dataset.env = '/ddtr_review';
+    it('prepends the data-app prefix when navigating', () => {
+      document.body.dataset.app = JSON.stringify({ relativeUrl: '/ddtr_review' });
       ApplicationService.navigateTo('/assignments');
       expect(assignMock).toHaveBeenCalledWith('/ddtr_review/assignments');
     });
