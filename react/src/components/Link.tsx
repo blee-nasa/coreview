@@ -24,7 +24,7 @@ const normalizeUrl = (url: string) => {
   return `/${url}`;
 };
 
-const { ROUTES } = ApplicationService;
+const { ROUTES, getEnv } = ApplicationService;
 
 export const Link = ({
   to, href, src, url,
@@ -40,6 +40,10 @@ export const Link = ({
   const isExternal = isValidUrl && (linkUrl.startsWith('http://') || linkUrl.startsWith('https://'));
 
   const isValidInternal = !isExternal && Object.values(ROUTES).some(route => normalizeUrl(route.PATH) === normalizeUrl(linkUrl));
+
+  const resolvedHref = isExternal
+    ? linkUrl
+    : `${getEnv().relativeUrl}${normalizeUrl(linkUrl)}`;
 
   useEffect(() => {
     if (children && typeof children !== 'string' && !ariaLabel) {
@@ -67,7 +71,7 @@ export const Link = ({
 
   const ValidLink = () => (
     <a
-      href={normalizeUrl(linkUrl)}
+      href={resolvedHref}
       aria-label={ariaLabel}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}

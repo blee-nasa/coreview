@@ -146,4 +146,13 @@ describe('<Link />', () => {
     render(<Link url="/changelog" text="Ignored">Change Log</Link>);
     expect(spy).toHaveBeenCalledWith(expect.stringContaining('<Link /> was provided both a text prop and children'));
   });
+
+  // --- Relative URL prefix ---
+
+  it('prepends the relativeUrl to internal link hrefs', () => {
+    document.body.dataset.app = JSON.stringify({ relativeUrl: '/ddtr_review' });
+    render(<Link url="/changelog" text="Change Log" />);
+    expect(screen.getByRole('link').getAttribute('href')).toBe('/ddtr_review/changelog');
+    delete document.body.dataset.app;
+  });
 });
