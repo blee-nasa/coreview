@@ -4,6 +4,6 @@
 
 ## Checklist
 
-- [ ] `CHANGELOG.md` updated under `[Unreleased]`
+- [ ] `CHANGELOG.md` updated under `[Unreleased]`, or no user-facing changes
 - [ ] Tests added or updated for all changed code
 - [ ] Tested manually in the app

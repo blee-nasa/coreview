@@ -9,6 +9,11 @@ const IMG_DEFAULT = {
   HEIGHT: 64,
 }
 
+const {
+  getImage,
+  IMAGES,
+} = ApplicationService;
+
 interface ImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src?: string;
   alt: string;
@@ -39,12 +44,12 @@ export const Img = ({
     const image = new Image();
     image.onload = () => handleSetValid(true);
     image.onerror = () => handleSetValid(false);
-    image.src = src;
+    image.src = getImage(src);
   }, [src]);
 
   const ValidImage = () => (
     <img
-      src={src}
+      src={getImage(src)}
       alt={alt}
       {...props}
     />
@@ -52,7 +57,7 @@ export const Img = ({
 
   const FallbackImage = () => (
     <img
-      src={ApplicationService.IMAGES.FALLBACK}
+      src={getImage(IMAGES.FALLBACK)}
       alt="Image not available"
       width={props.width ? props.width : IMG_DEFAULT.WIDTH}
       height={props.height ? props.height : IMG_DEFAULT.HEIGHT}
