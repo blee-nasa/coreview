@@ -14,18 +14,32 @@ if [[ -z "${RAILS_RELATIVE_URL_ROOT:-}" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
-# Step 1: Build the React bundle
+# Step 1: Install Ruby gems
+# ---------------------------------------------------------------------------
+
+echo ""
+echo "==> Installing Ruby gems..."
+cd web
+bundle config set --local deployment true
+bundle config set --local without 'development test'
+bundle config set --local path 'vendor/bundle'
+bundle install
+cd ..
+echo "    Done."
+
+# ---------------------------------------------------------------------------
+# Step 2: Build the React bundle
 # ---------------------------------------------------------------------------
 
 echo ""
 echo "==> Building React bundle..."
 cd react
-npx esbuild src/index.ts --bundle --format=iife --external:react --jsx=transform --tsconfig=tsconfig.json "--banner:js=var require=function(m){return{react:React}[m];};" --outfile=../web/app/assets/javascripts/react-bundle.js
+RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" node scripts/build.mjs
 cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
-# Step 2: Precompile Rails assets
+# Step 3: Precompile Rails assets
 # ---------------------------------------------------------------------------
 
 echo ""
@@ -37,12 +51,12 @@ echo "    Done."
 
 echo ""
 echo "==> Precompiling assets..."
-rails assets:precompile
+RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
 cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
-# Step 3: Restart Phusion Passenger
+# Step 4: Restart Phusion Passenger
 # ---------------------------------------------------------------------------
 
 echo ""

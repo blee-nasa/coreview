@@ -1,20 +1,24 @@
-# DDTR Review - Ruby on Rails
+# CoReview - Ruby on Rails
 
 ## Description
 
-This repo is a containerized version of the [DDTR Review](https://datalab.larc.nasa.gov/ddtr_review) (CoReview) app.
+This repo is a containerized version of the [CoReview](https://datalab.larc.nasa.gov/ddtr_review) app.
 
 > [!NOTE]
-> DDTR Review currently lives on **datalab**. \
-> url: [https://datalab.larc.nasa.gov/ddtr_review](https://datalab.larc.nasa.gov/ddtr_review) \
-> path: `/users0/rail_admin2/Rails/_ddtr_review/current/public`
+> CoReview currently lives on **datalab** in three instances:
+>
+> | Instance | URL | Path |
+> |---|---|---|
+> | Production | [https://datalab.larc.nasa.gov/ddtr_review](https://datalab.larc.nasa.gov/ddtr_review) | `/users0/rail_admin2/Rails/_ddtr_review/current` |
+> | Staging | [https://datalab.larc.nasa.gov/coreview_staging](https://datalab.larc.nasa.gov/coreview_staging) | `/users0/rail_admin2/Rails/_coreview_staging/current` |
+> | SMCB | [https://datalab.larc.nasa.gov/smcb_review](https://datalab.larc.nasa.gov/smcb_review) | `/users0/rail_admin2/Rails/_smcb_review/current` |
 
 ## Requirements
 
-- [Git](https://git-scm.com/install/) (Optional; just [download a zip](https://gitlab.larc.nasa.gov/blee31/ddtrb-document-review/-/archive/main/ddtrb-document-review-main.zip) otherwise)
+- [Git](https://git-scm.com/install/) (Optional; just [download a zip](https://gitlab.larc.nasa.gov/blee31/coreview/-/archive/main/coreview-main.zip) otherwise)
 - [Docker](https://www.docker.com/get-started/)
 
-## Using the example
+## Using the local development environment
 
 > [!IMPORTANT]
 > You will need [Docker](https://docker.com) installed on your **local machine** to run this dev environment.
@@ -22,11 +26,11 @@ This repo is a containerized version of the [DDTR Review](https://datalab.larc.n
 To get started, clone the repo and compose the environment (or unzip the downloaded archive):
 
 ```
-git clone https://gitlab.larc.nasa.gov/blee31/ddtrb-document-review.git
+git clone https://gitlab.larc.nasa.gov/blee31/coreview.git
 ```
 
 ```
-cd ddtrb-document-review
+cd coreview
 ```
 
 ```
@@ -41,12 +45,8 @@ Docker will then download the images, install dependencies, and start up the con
 
 The Rails app can be accessed at [localhost:3000](http://localhost:3000).
 
-Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `/app/` directory.
-
-## Roadmap
-
-- Establish an automated production build process
+Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `/web/` directory.
 
 ## Support/Contributing
 
-Feel free to submit change requests, bug reports, etc. to **[open issues](https://gitlab.larc.nasa.gov/blee31/ddtrb-document-review/-/issues)** on gitlab. You can also submit merge requests, but it might be some time before they're considered for incorporation into the `main` branch.
+Feel free to submit change requests, bug reports, etc. to **[open issues](https://gitlab.larc.nasa.gov/blee31/coreview/-/issues)** on gitlab. You can also submit merge requests, but it might be some time before they're considered for incorporation into the `main` branch.

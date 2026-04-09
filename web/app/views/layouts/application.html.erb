@@ -10,7 +10,21 @@
   <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
   <%= csrf_meta_tags %>
 </head>
-<body data-env="<%= request.env['SCRIPT_NAME'] %>" style="font-size: 0.8em; font-family: verdana, arial, helvetica, sans-serif">
+<body
+  data-env="<%= request.env['SCRIPT_NAME'] %>"
+  data-app="<%=
+    JSON.generate({
+      relativeUrl: request.env['SCRIPT_NAME'] || '',
+      branchName: ENV['BRANCH_NAME'] || 'No Branch Name Provided',
+      branchNameShort: ENV['BRANCH_NAME_SHORT'] || 'NO_BRANCH',
+      images: {
+        'fallback.svg' => asset_path('fallback.svg'),
+        'nasa_foot_nasa1.gif' => asset_path('nasa_foot_nasa1.gif'),
+      }
+    })
+  %>"
+  style="font-size: 0.8em; font-family: verdana, arial, helvetica, sans-serif"
+>
 <header>
   <%= render 'layouts/navigation' %>
 </header>
