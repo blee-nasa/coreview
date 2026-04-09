@@ -9,7 +9,9 @@ describe('<SectionInfoHeader />', () => {
   });
 
   it('opens the help link with the correct URL in a new window when the info icon is clicked', () => {
-    document.body.dataset.env = '/relative_url';
+    document.body.dataset.app = JSON.stringify({
+      relativeUrl: '/relative_url',
+    });
     const windowOpen = vi.spyOn(window, 'open').mockImplementation(() => null);
 
     const { container } = render(<SectionInfoHeader helpLink="some-page" />);
@@ -22,7 +24,7 @@ describe('<SectionInfoHeader />', () => {
       expect.any(String)
     );
 
-    delete document.body.dataset.env;
+    delete document.body.dataset.app;
   });
 
   it('renders the Document icon if no help link is provided', () => {

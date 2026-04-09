@@ -32,6 +32,9 @@
       ],
       "@changelog": [
         "../CHANGELOG.md"
+      ],
+      "@packageJson": [
+        "../package.json"
       ]
     }
   },

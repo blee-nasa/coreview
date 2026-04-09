@@ -5,7 +5,7 @@ class UserMailer < ApplicationMailer
   def registration_notification(user)
     mail(
       to: user.email,
-      cc: ENV['ADMIN_EMAIL'],
+      cc: ENV['RESPONSIBLE_DEVELOPER_EMAIL'],
       subject: 'Welcome: new account created on CoReview website'
     )
   end

@@ -1,4 +1,9 @@
 export { Author, AuthorProps } from './Author';
+export { Footer } from './Footer';
+export { Header } from './Header';
+export { Img } from './Img';
+export { Link } from './Link';
+export { Mailto } from './Mailto';
 export { Bullet } from './Bullet';
 export { Button } from './Button';
 export { DocumentInformation } from './DocumentInformation';

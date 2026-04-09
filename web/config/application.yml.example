@@ -2,16 +2,20 @@
 # Copy this file to application.yml and fill in the values for this instance.
 # application.yml is gitignored — do not commit it.
 
-# Displayed names
-ADMIN_NAME: ""
-BRANCH_HEAD_NAME: ""
-GRAPHICS_NAME: ""
+# Responsible individuals
+RESPONSIBLE_OFFICIAL_NAME: ""
+RESPONSIBLE_OFFICIAL_EMAIL: ""
+RESPONSIBLE_DEVELOPER_NAME: ""
+RESPONSIBLE_DEVELOPER_EMAIL: ""
+RESPONSIBLE_DESIGNER_NAME: ""
+RESPONSIBLE_DESIGNER_EMAIL: ""
+
+# Branch/instance identity
+BRANCH_NAME: ""
+BRANCH_NAME_SHORT: ""
 
 # Email recipients for notification mailers
-ADMIN_EMAIL: ""
-BRANCH_RECIPIENT: ""
 RADIATION_RECIPIENT: ""
-GRAPHICS_EMAIL: ""
 
 # URL configuration
 MY_RELATIVE_URL_ROOT: ""
