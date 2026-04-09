@@ -8,6 +8,30 @@ describe('ApplicationService', () => {
     });
   });
 
+  describe('getImage', () => {
+    afterEach(() => {
+      delete document.body.dataset.app;
+    });
+
+    it('returns the fingerprinted URL from the images map when present', () => {
+      document.body.dataset.app = JSON.stringify({
+        relativeUrl: '/ddtr_review',
+        images: { 'fallback.svg': '/ddtr_review/assets/fallback-abc123.svg' },
+      });
+      expect(ApplicationService.getImage('fallback.svg')).toBe('/ddtr_review/assets/fallback-abc123.svg');
+    });
+
+    it('falls back to relativeUrl + path when the key is not in the images map', () => {
+      document.body.dataset.app = JSON.stringify({ relativeUrl: '/ddtr_review', images: {} });
+      expect(ApplicationService.getImage('unknown.png')).toBe('/ddtr_review/assets/unknown.png');
+    });
+
+    it('falls back gracefully when images is not present in env', () => {
+      document.body.dataset.app = JSON.stringify({ relativeUrl: '' });
+      expect(ApplicationService.getImage('fallback.svg')).toBe('/assets/fallback.svg');
+    });
+  });
+
   describe('navigateTo', () => {
     let assignMock: Function;
 

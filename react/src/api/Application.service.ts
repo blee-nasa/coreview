@@ -6,6 +6,7 @@ const ENV_DEFAULTS = {
   relativeUrl: '',
   branchName: 'No Branch Name Provided',
   branchNameShort: 'NO_BRANCH',
+  images: {} as Record<string, string>,
 }
 
 export class ApplicationService {
@@ -37,9 +38,14 @@ export class ApplicationService {
   }
 
   static IMAGES = {
-    FALLBACK: `${this.getEnv().relativeUrl}/assets/fallback.svg`,
-    NASA_LOGO: `${this.getEnv().relativeUrl}/assets/nasa_foot_nasa1.gif`,
+    FALLBACK: 'fallback.svg',
+    NASA_LOGO: 'nasa_foot_nasa1.gif',
   }
+
+  static getImage = (image: string) => {
+    const env = this.getEnv();
+    return env.images?.[image] ?? `${env.relativeUrl}/assets/${image}`;
+  };
 
   static setTitle = ({
     title = "",
@@ -47,6 +53,6 @@ export class ApplicationService {
 
   static navigateTo = (path: string | { PATH: string }) => {
     const resolved = typeof path === 'string' ? path : path.PATH;
-    window.location.assign(`${this.getEnv().relativeUrl}${resolved}`);
+    window.location.assign(`${this.getEnv().relativeUrl}${resolved.startsWith('/') ? '' : '/'}${resolved}`);
   };
 }
