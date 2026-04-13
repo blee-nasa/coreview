@@ -1,6 +1,6 @@
 import { ApplicationService } from '@api';
 
-export const fetchRails = (url, data, options = {}) => fetch(`${ApplicationService.RAILS_URL}${url}`, {
+export const fetchRails = (url, data, options = {}) => fetch(`${ApplicationService.getEnv().relativeUrl}${url}`, {
   method: "POST",
   headers: {
     'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,

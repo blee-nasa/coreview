@@ -1,3 +1,5 @@
+import { fetchRails } from "@utils";
+
 export class AssignmentsService {
   static REVIEW_PHASE = {
     INITIAL: "initial",
