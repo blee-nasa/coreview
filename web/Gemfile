@@ -47,6 +47,8 @@ gem 'cocoon'
 gem "best_in_place", git: "https://github.com/mmotherwell/best_in_place"
 ## rexml library is required for changelog
 gem 'rexml'
+## premailer-rails generates plain-text email parts from HTML automatically
+gem 'premailer-rails'
 ## whenever gem  provides a clear syntax for writing and deploying cron jobs
 gem 'whenever', require: false
 

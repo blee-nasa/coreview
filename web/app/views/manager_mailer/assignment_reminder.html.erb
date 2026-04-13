@@ -1,0 +1,25 @@
+<p>
+  <%= @phrases[:listed_below] %>
+</p>
+
+<table>
+  <tr style="background-color: #f0f0f0; font-weight: bold;">
+    <th>Document Title</th>
+    <th>Category</th>
+    <th>Submitted By</th>
+  </tr>
+  <% @docs_pending_assignment.each do |doc| %>
+
+    <tr>
+      <td style="padding: 4px"><%= doc.title %></td>
+      <td style="padding: 4px" width="15%"><%= doc.subject.name %></td>
+      <td style="padding: 4px" width="15%"><%= doc.user.name %></td>
+    </tr>
+  <% end %>
+</table>
+
+<p>
+  If you have received this email, then you share responsibility for
+  assigning reviewers to
+  <%= @phrases[:at_least_one] %>
+</p>

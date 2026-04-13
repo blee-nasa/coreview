@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ###### Changed
 - **CoReview Branding** and **Branch Names** now show in the header and footer.
+- **Email subject lines** now use consistent CoReview branding: all notification emails include "CoReview" and the branch short name in the subject.
+- **Email footer** is now included in all outgoing emails with support links and a bug report link.
 
 ##### **Prerelease Version** — 2026-04-03
 

@@ -9,7 +9,7 @@ class AttachedFileMailer < ApplicationMailer
   # Sent when the user submits new document.
   def submission_notice
     to_list = submission_to_list
-    mail(to: to_list, cc: submission_cc_list(to_list).uniq, subject: 'DTTRB Review website: new document submitted')
+    mail(to: to_list, cc: submission_cc_list(to_list).uniq, subject: branded_subject('New Document Submitted'))
   end
 
   # Sends revisions to the corresponding_author
@@ -17,7 +17,7 @@ class AttachedFileMailer < ApplicationMailer
     @message = params[:message]
     mail(to: to_reviewer.pluck(:email),
          cc: @document.user.email,
-         subject: 'DTTRB Review website: revision submitted by author')
+         subject: branded_subject('New Revision Submitted by Author'))
   end
 
   # Sends revisions to a reviewer
@@ -26,7 +26,7 @@ class AttachedFileMailer < ApplicationMailer
     @submitted_by = params[:from]
     mail(to: @document.user.email,
          cc: @submitted_by.email,
-         subject: 'DTTRB Review website: comments for the author')
+         subject: branded_subject('New Comment on Your Submission'))
   end
 
   # Notification of branch final review of document
@@ -42,7 +42,7 @@ class AttachedFileMailer < ApplicationMailer
     end
     mail(to: recipient,
          cc: my_cc,
-         subject: "DTTRB Review website: #{@fast_track ? 'fast-track' : 'start final'}")
+         subject: branded_subject(@fast_track ? 'Final Branch Review Assignment - Fast Track' : 'Final Branch Review Assignment'))
   end
 
   # Sent after reviewers have been assigned
@@ -51,7 +51,7 @@ class AttachedFileMailer < ApplicationMailer
     @reviewers = ReviewerNames.new(@document).call
     mail(to: committee,
          cc: @document.user.email,
-         subject: 'DTTRB Review website: editorial committee')
+         subject: branded_subject('Editorial Committee Assignment'))
   end
 
   # Sent after reviewers have been assigned
@@ -60,14 +60,13 @@ class AttachedFileMailer < ApplicationMailer
     @reviewers = ReviewerNames.new(@document).call
     mail(to: ReviewerAttrFinder.new(@document, :branch_first, :email).call,
          cc: @document.user.email,
-         subject: 'DTTRB Review website: start of '\
-                   "#{@document.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'first branch'} review")
+         subject: branded_subject(@document.subject.name?('Space_Radiation') ? 'SRG Management Review Assignment' : 'First Branch Review Assignment'))
   end
 
   # Sent when management revises assignments
   def change_notice
     @reviewers = ReviewerNames.new(@document).call
-    mail(to: assigned_to_doc, subject: 'DTTRB Review website: change in reviewers assigned')
+    mail(to: assigned_to_doc, subject: branded_subject('Reviewer Assignment Update'))
   end
 
   # Send author/branch admin notification that document is approved
@@ -75,13 +74,13 @@ class AttachedFileMailer < ApplicationMailer
     to_list = [@document.user.email]
     to_list << ENV['RESPONSIBLE_DESIGNER_EMAIL'] if @document.category_Conf_poster?
     mail(to: to_list,
-         subject: 'DTTRB Review website: approved by final reviewer')
+         subject: branded_subject('Document Approved'))
   end
 
   # Send author/reviewers notification that document has been withdrawn
   def withdrawal_notice
     @withdrawn_by = params[:user]
-    mail(to: assigned_to_doc, subject: 'DTTRB Review website: document withdrawn')
+    mail(to: assigned_to_doc, subject: branded_subject('Document Withdrawn'))
   end
 
   private

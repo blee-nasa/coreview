@@ -19,5 +19,5 @@ Due date: <%= object.date_due %><br>
   Presenter: <%= object.presenter %><br>
 <%end%>
 <%unless object.status.blank? %>
-  Status: withdrawn from DDTRB Review <br>
+  Status: withdrawn from CoReview - <%= ENV['BRANCH_NAME_SHORT'] %> <br>
 <%end%>
