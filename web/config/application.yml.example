@@ -25,7 +25,11 @@ GMAIL_USERNAME: ""
 GMAIL_PASSWORD: ""
 
 # ActionMailer configuration
+MAILER_FROM_ADDRESS: ""
 MAILER_DELIVERIES_ENABLED: ""
+SHOW_MAILER_PREVIEWS: ""
+MAILER_BUG_REPORT_URL: ""
+MAILER_CONTRIBUTE_URL: ""
 
 # Production database connection
 DB_PROD: ""

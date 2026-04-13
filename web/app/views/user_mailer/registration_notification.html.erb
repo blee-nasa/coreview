@@ -1,6 +1,14 @@
-<h2>Welcome</h2>
+<h4>
+  Hi <%= @user.name %>,
+</h4>
+
 <p>
-  You have successfully signed up for the  ddtr_review web app.
+  Welcome, and thank you for registering for
+  <strong>CoReview - <%= ENV['BRANCH_NAME_SHORT'] %></strong>!
 </p>
-<%= render "shared/contact_info"%>
-<p>Thanks for signing up and have a great day!</p>
+
+<p>
+  We look forward to your contributions and feedback as we continue to improve the application,
+  and we hope it serves as a valuable tool for facilitating document review and collaboration within the
+  <%= ENV['BRANCH_NAME'] %>.
+</p>

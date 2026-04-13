@@ -10,12 +10,11 @@
 
   <% if @document.subject.name?('Space_Radiation') %>
 
-    Assignment of reviewers can be made by either Steve Blattnig, Chris Mertens (if Steve is unavailable) or John Norbury (if
-    Steve and Chris are both unavailable.)
+    Assignment of reviewers can be made by the <%= ENV['RADIATION_RECIPIENT_NAME'] %>.
 
   <% else %>
     The
     <%= @document.org_name %>
     management is responsible for assigning reviewers for this document.
   <% end %>
-  To make assignments, sign in to the DDTRB's Document Review website and select <em>Branch->Assign Reviewers</em>.
+  To make assignments, sign in to CoReview - <%= ENV['BRANCH_NAME_SHORT']%> and select <em>Branch -> Assign Reviewers</em>.

@@ -1,0 +1,10 @@
+<%= @phrases[:listed_below] %>
+<% @docs_pending_assignment.each do |doc| %>
+
+  TITLE: <%= doc.title %> 
+  SUBJECT: <%= doc.subject.name %>
+  SUBMITTED BY: <%= doc.user.name %>
+  URL: <%# TODO: CoReview#11 - Add document urls to emails %>
+<% end %>
+
+If you have received this email, then you share responsibility for assigning reviewers to <%= @phrases[:at_least_one] %>

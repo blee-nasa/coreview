@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "scripts": {
     "start": "docker compose up -d",
-    "restart": "touch web/tmp/restart.txt",
+    "restart": "rm -f web/tmp/pids/server.pid && touch web/tmp/restart.txt",
     "rails": "docker compose exec rails rails",
     "deploy": "bash scripts/deploy.sh",
     "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
     "test:rails": "docker compose exec rails rails test",
+    "test:rails:watch": "bunx nodemon --watch web/test --watch web/app --ext rb,erb --exec \"docker compose exec -T rails rails test\"",
     "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 web/coverage"
   }
 }
