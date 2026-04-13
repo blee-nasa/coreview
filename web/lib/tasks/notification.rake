@@ -6,7 +6,7 @@ namespace :notification do
     puts Time.now.strftime("%d/%m/%Y %H:%M") + ' ... in manager_email'
     # create array of documents which hsve not been assigned reviewers
     pending_assignment = Document.status_DS_SUBMITTED
-    ManagerMailer.email(pending_assignment).deliver_now unless pending_assignment.empty?
+    ManagerMailer.assignment_reminder(pending_assignment).deliver_now unless pending_assignment.empty?
   end
 end
 
