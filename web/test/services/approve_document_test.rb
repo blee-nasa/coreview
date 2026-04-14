@@ -51,7 +51,7 @@ class ApproveDocumentTest < ActiveSupport::TestCase
                  'SRG MGMT REVIEWER did not approve radiation document for final review.'
   end
 
-  test 'FIRST REVIEWER SENDS DOCUMENT TO FINAL WHEN NO COMMITTEE IS ASSIGNED' do
+  test 'first reviewer sends document to final when no committee is assigned' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,
@@ -68,7 +68,7 @@ class ApproveDocumentTest < ActiveSupport::TestCase
                  'FIRST REVIEWER did not approve radiation document for final review when no committee assigned.'
   end
 
-  test 'CHAIR SENDS RADIATION DOCUMENT TO FINAL WHEN NO SRG-MGMT REVIEWER IS ASSIGNED' do
+  test 'chair sends radiation document to final when no SRG-mgmt reviewer is assigned' do
     doc = documents(:srg)
     assignment = Assignment.new(doc_id: doc.id,
                                 chair_id: users(:chair).id,
@@ -84,7 +84,7 @@ class ApproveDocumentTest < ActiveSupport::TestCase
                  'FIRST REVIEWER did not approve radiation document for final review when no committee assigned.'
   end
 
-  test 'FINAL REVIEWER ENDS REVIEW' do
+  test 'final reviewer ends review' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id, branch_final_id: users(:branch_final).id)
     AssignReviewersToDocument.new(assignment).call

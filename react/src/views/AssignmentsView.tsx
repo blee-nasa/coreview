@@ -172,7 +172,6 @@ export const AssignmentsView = ({
         AssignmentsService.updateAssignments({
           documentId,
           assignments: reviewers,
-          reviewPhase: currentReviewPhase,
         })
           .then(({ assignment, reviewPhase, notice }) => {
             setSavedReviewers(assignment);

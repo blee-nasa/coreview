@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ###### Fixed
 - **Changelog link** in the app footer now works correctly.
+- **Reviewer assignment** now correctly advances the document to committee review when no initial reviewer is selected but a committee chair is assigned. Previously, two incorrect status messages appeared in this scenario.
+- **Reviewer reassignment** now correctly advances the document to the next phase when the initial reviewer is removed - to committee if a committee is assigned, or to final review if only a final reviewer remains.
 
 ###### Changed
 - **CoReview Branding** and **Branch Names** now show in the header and footer.

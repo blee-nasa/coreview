@@ -73,6 +73,7 @@ Subject.find_or_create_by!(name: 'Other')
   doc.authors.build(name: author.name, affiliation: author.affiliation, email: author.email)
   doc.attached_files.build(label: 'Draft', submitted_by_author: true)
   doc.save!(validate: false)
+  author.add_role(:corr_author, doc)
 end
 
 # ---------------------------------------------------------------------------

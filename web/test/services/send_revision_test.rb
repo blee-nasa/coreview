@@ -10,7 +10,7 @@ class SendRevisionTest < ActiveSupport::TestCase
     attached_file.save
   end
 
-  test 'AUTHOR UPLOADS REVISION BEFORE REVIEWERS ARE ASSIGNED TO DOCUMENT' do
+  test 'author uploads revision before reviewers are assigned to document' do
     doc = documents(:new_submission)
     SubmitDocument.new(doc, doc.user).call
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
@@ -18,7 +18,7 @@ class SendRevisionTest < ActiveSupport::TestCase
                  'Author unable to upload revision before reviewers are assigned.'
   end
 
-  test 'AUTHOR SENDS REVISION TO REVIEWER' do
+  test 'author sends revision to reviewer' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,
@@ -47,7 +47,7 @@ class SendRevisionTest < ActiveSupport::TestCase
                  'Author able to upload revision for completed document.'
   end
 
-  test 'REVIEWER SENDS REVISION TO AUTHOR' do
+  test 'reviewer sends revision to author' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,

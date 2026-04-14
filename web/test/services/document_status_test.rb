@@ -33,7 +33,7 @@ class DocumentStatusTest < ActiveSupport::TestCase
     assert_equal DocumentStatus.new(doc, false).call, 'Submitted'
   end
 
-  test 'DISPLAY STATUS FOR DOCUMENT IN-REVIEW [first, committee, final]' do
+  test 'displays status for document in-review [first, committee, final]' do
     doc = documents(:new_submission)
     SubmitDocument.new(doc, doc.user).call
     assignment = Assignment.new(doc_id: doc.id,
@@ -52,7 +52,7 @@ class DocumentStatusTest < ActiveSupport::TestCase
     assert_equal DocumentStatus.new(doc, false).call, 'Final branch review'
   end
 
-  test 'DISPLAY STATUS FOR RADIATION DOCUMENT IN-REVIEW [committee, srg_mgmt, final]' do
+  test 'displays status for radiation document in-review [committee, srg_mgmt, final]' do
     doc = documents(:srg)
     SubmitDocument.new(doc, doc.user).call
     assignment = Assignment.new(doc_id: doc.id,

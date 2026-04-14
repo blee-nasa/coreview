@@ -63,21 +63,6 @@ class DocumentsController < ApplicationController
     redirect_to @document.status_completed? ? approved_docs_path : documents_path
   end
 
-  def bypass
-    document = Document.find(params[:id])
-    result = ApproveDocument.new( document ).bypass
-
-    case result
-      when :success
-        render json: { message: "First review bypassed successfully" }
-      when :already_approved
-        render json: { error: "First review has already ended" }, status: :unprocessable_entity
-      else
-        render json: { error: "Unknown error: #{ result }" }, status: :internal_server_error
-    end
-    
-  end
-
   private
 
   def document_params

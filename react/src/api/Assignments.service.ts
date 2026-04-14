@@ -1,3 +1,13 @@
+import { fetchRails } from "@utils";
+
+interface UpdateAssignmentsParams {
+  documentId: number;
+  assignments: {
+    [key: string]: string;
+  };
+}
+
+
 export class AssignmentsService {
   static REVIEW_PHASE = {
     INITIAL: "initial",
@@ -23,40 +33,28 @@ export class AssignmentsService {
     MEMBER_5: "member5_id",
   }
 
-  static getCanReassignInitial = reviewPhase =>
+  static getCanReassignInitial = (reviewPhase: string) =>
     [
       this.REVIEW_PHASE.INITIAL,
     ].includes(reviewPhase);
 
-  static getCanReassignCommittee = reviewPhase =>
+  static getCanReassignCommittee = (reviewPhase: string) =>
     [
       this.REVIEW_PHASE.INITIAL,
       this.REVIEW_PHASE.COMMITTEE,
     ].includes(reviewPhase);
 
-  static getCanReassignFinal = reviewPhase =>
+  static getCanReassignFinal = (reviewPhase: string) =>
     [
       this.REVIEW_PHASE.INITIAL,
       this.REVIEW_PHASE.COMMITTEE,
       this.REVIEW_PHASE.FINAL,
     ].includes(reviewPhase);
 
-  static bypassFirstReview = async ({ documentId }) => {
-    return fetchRails(`/documents/${documentId}/bypass`, null, { method: "GET" })
-  }
-
-  static updateAssignments = async ({ documentId, assignments = {}, reviewPhase }) => {
-    const shouldBypass = reviewPhase === this.REVIEW_PHASE.INITIAL && !assignments[this.ELEMENT_NAMES.INITIAL];
-
-    const bypass = async () =>
-      shouldBypass ? this.bypassFirstReview({ documentId }) : Promise.resolve();
-
-    const update = () => fetchRails(`/assignments/`, {
+  static updateAssignments = async ({ documentId, assignments = {} }: UpdateAssignmentsParams) =>
+    fetchRails(`/assignments/`, {
       "doc_id": documentId,
       ...assignments,
     });
-
-    return await bypass().then(update);
-  }
 
 }
