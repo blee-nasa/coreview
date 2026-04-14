@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ###### Added
 - The **reviewer assignment screen** now shows document information: title, authors, document type, subject, notes, and due date, so reviewers can be assigned with full context visible on the same page.
+- Added a temporary **favicon**.
 
 ###### Fixed
 - **Changelog link** in the app footer now works correctly.
