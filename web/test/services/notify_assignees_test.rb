@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class NotifyAssigneesTest < ActiveSupport::TestCase
-  test 'STARTS WITH BRANCH-FINAL-REVIEW WHEN FAST TRACK REVIEW' do
+  test 'starts with branch final review when fast track review' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id, branch_final_id: users(:branch_final).id)
     AssignReviewersToDocument.new(assignment).call
@@ -12,7 +12,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'Final reviewer not notified of fast track review'
   end
 
-  test 'ALL REVIEWERS NOTIFIED WHEN THERE ARE CHANGES IN WHO IS ASSIGNED TO DOCUMENT' do
+  test 'notifies all reviewers when assignments are changed' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id, branch_final_id: users(:branch_final).id)
     AssignReviewersToDocument.new(assignment).call
@@ -23,7 +23,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'Failed to notify that the final reviewer had been changed'
   end
 
-  test 'STARTS WITH BRANCH FIRST WHEN DOCUMENT IS  ASSIGNED 3-STAGE REVIEW [FIRST, COMMITTEE, FINAL]' do
+  test 'starts with branch first when document is assigned 3-stage review [first, committee, final]' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id,
                                 branch_first_id: users(:branch_first).id,
@@ -35,7 +35,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'First reviewer not notified'
   end
 
-  test 'STARTS WITH BRANCH FIRST WHEN DOCUMENT IS  ASSIGNED 2-STAGE REVIEW [FIRST, FINAL]' do
+  test 'starts with branch first when document is assigned 2-stage review [first, final]' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id,
                                 branch_first_id: users(:branch_first).id,
@@ -46,7 +46,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'First reviewer not notified'
   end
 
-  test 'STARTS WITH COMMITTEE WHEN DOCUMENT IS ASSIGNED 2-STAGE REVIEW [COMMITTEE, FINAL]' do
+  test 'starts with committee when document is assigned 2-stage review [committee, final]' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id, branch_final_id: users(:branch_final).id,
                                 chair_id: users(:chair).id)
@@ -57,7 +57,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'Committee not notified'
   end
 
-  test 'STARTS WITH SRG COMMITTEE WHEN RADIATION DOC ASSIGNED 3-STAGE REVIEW [COMMITTEE, SRG_MGMT, FINAL]' do
+  test 'starts with SRG committee when radiation doc is assigned 3-stage review [committee, srg_mgmt, final]' do
     users(:two).add_role :corr_author, documents(:srg)
     assignment = Assignment.new(doc_id: documents(:srg).id, branch_first_id: users(:srg_mgmt).id,
                                 chair_id: users(:chair).id, branch_final_id: users(:branch_final).id)
@@ -68,7 +68,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'Chair not notified that committee review of radiation document has started.'
   end
 
-  test 'STARTS WITH SRG COMMITTEE WHEN  RADIATION DOC HAS 2-STAGE REVIEW [COMMITTEE, FINAL]' do
+  test 'starts with SRG committee when radiation doc has 2-stage review [committee, final]' do
     users(:two).add_role :corr_author, documents(:srg)
     assignment = Assignment.new(doc_id: documents(:srg).id, branch_first_id: users(:srg_mgmt).id,
                                 branch_final_id: users(:branch_final).id)
@@ -78,7 +78,7 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'Srg-mgmt-reviewer not notified that srg-mgmt review of radiation document has started.'
   end
 
-  test 'STARTS WITH SRG MGMT REVIEW WHEN RADIATION DOC HAS 2-STAGE REVIEW [SRG_MGMT, FINAL]' do
+  test 'starts with SRG mgmt review when radiation doc has 2-stage review [srg_mgmt, final]' do
     users(:two).add_role :corr_author, documents(:srg)
     assignment = Assignment.new(doc_id: documents(:srg).id, branch_first_id: users(:srg_mgmt).id,
                                 branch_final_id: users(:branch_final).id)
@@ -86,5 +86,15 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
     assert_equal NotifyAssignees.new(documents(:srg)).call,
                  'The SRG mgmt reviewer, srg_mgmt, was notified that the document is ready for review.',
                  'SRG mgmt not notified of first review'
+  end
+
+  test 'sets first-branch-ended status when starting committee review without a first reviewer' do
+    users(:one).add_role :corr_author, documents(:one)
+    assignment = Assignment.new(doc_id: documents(:one).id, chair_id: users(:chair).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(documents(:one)).call
+    assert documents(:one).reload.status_DS_FIRST_BRANCH_REV_ENDED?,
+           'status should be DS_FIRST_BRANCH_REV_ENDED when committee review starts with no first reviewer'
   end
 end

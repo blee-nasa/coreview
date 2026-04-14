@@ -10,7 +10,7 @@ class SendRevisionToAuthorTest < ActiveSupport::TestCase
     attachedfile.save
   end
 
-  test 'REVIEWER SENDS REVISION TO AUTHOR' do
+  test 'reviewer sends revision to author' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,

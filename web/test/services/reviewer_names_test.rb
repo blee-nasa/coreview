@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class ReviewerNamesTest < ActiveSupport::TestCase
-  test 'RETURNS HASH CONTAINING NAMES OF REVIEWERS WHO ARE ASSIGNED TO DOCUMENT' do
+  test 'returns hash containing names of reviewers who are assigned to document' do
     users(:author).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id,
                                 branch_final_id: users(:branch_final).id,
@@ -17,7 +17,7 @@ class ReviewerNamesTest < ActiveSupport::TestCase
     assert_equal hsh['chair_reviewer'], ['Joe_Blow']
     assert_equal hsh['member_reviewer'], %w[Dolly_Parton Janis_Joplin]
   end
-  test 'NO KEY IN HASH IF ROLE IS UNASSIGNED' do
+  test 'no key in hash if role is unassigned' do
     users(:author).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id, branch_final_id: users(:branch_final).id)
     AssignReviewersToDocument.new(assignment).call

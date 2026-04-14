@@ -3,7 +3,7 @@
 require 'test_helper'
 
 class SubmitDocumentTest < ActiveSupport::TestCase
-  test 'AUTHOR SHOULD BE ABLE TO SUBMIT VALIDATED DOCUMENT' do
+  test 'author can submit a validated document' do
     doc = documents(:new_submission)
     assert SubmitDocument.new(doc, doc.user).call
     assert doc.status_DS_SUBMITTED?, 'status not updated for newly submitted document'
@@ -12,7 +12,7 @@ class SubmitDocumentTest < ActiveSupport::TestCase
     assert doc.user.has_role?(:corr_author, doc), 'author not assigned role as corr_author'
   end
 
-  test 'AUTHOR SHOULD BE ABLE TO SUBMIT INVALID DOCUMENT' do
+  test 'author cannot submit an invalid document' do
     doc = Document.new
     doc.user = users(:author)
     assert_not SubmitDocument.new(doc, doc.user).call
