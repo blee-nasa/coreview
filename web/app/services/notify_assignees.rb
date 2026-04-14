@@ -18,8 +18,16 @@ class NotifyAssignees
 
     # previous assignments have been changed
     else
-      AttachedFileMailer.with(document: @document).change_notice.deliver_now
-      'Reviewers notified of changed assignments'
+      if @document.first_review? && !@document.roles.pluck(:name).include?('branch_first')
+        if only_final?
+          SendDocumentToFinal.new(@document, :undefined).call
+        else
+          @document.subject.name?('Space_Radiation') ? notify_rad : notify
+        end
+      else
+        AttachedFileMailer.with(document: @document).change_notice.deliver_now
+        'Reviewers notified of changed assignments'
+      end
     end
   end
 
@@ -29,7 +37,7 @@ class NotifyAssignees
     if @document.roles.pluck(:name).include?('branch_first')
       SendDocumentToFirst.new(@document).call
     else
-      SendDocumentToCommittee.new(@document, :undefined).call
+      SendDocumentToCommittee.new(@document, :branch_first).call
     end
   end
 
@@ -43,6 +51,6 @@ class NotifyAssignees
 
   # It must be fast-track final if the only reviewer assigned is the branch_final
   def only_final?
-    @document.roles.pluck(:name).eql?(%w[corr_author branch_final])
+    @document.roles.pluck(:name).sort == %w[branch_final corr_author]
   end
 end

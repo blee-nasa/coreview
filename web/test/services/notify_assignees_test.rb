@@ -88,6 +88,14 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
                  'SRG mgmt not notified of first review'
   end
 
+  test 'routes directly to final when only a final reviewer is assigned regardless of role insertion order' do
+    users(:branch_final).add_role :branch_final, documents(:one)
+    users(:one).add_role :corr_author, documents(:one)
+    assert_equal NotifyAssignees.new(documents(:one)).call,
+                 'The final reviewer, final_reviewer, was notified that the document is ready for final review.',
+                 'Fast-track to final failed when branch_final role was inserted before corr_author'
+  end
+
   test 'sets first-branch-ended status when starting committee review without a first reviewer' do
     users(:one).add_role :corr_author, documents(:one)
     assignment = Assignment.new(doc_id: documents(:one).id, chair_id: users(:chair).id,
@@ -96,5 +104,41 @@ class NotifyAssigneesTest < ActiveSupport::TestCase
     NotifyAssignees.new(documents(:one)).call
     assert documents(:one).reload.status_DS_FIRST_BRANCH_REV_ENDED?,
            'status should be DS_FIRST_BRANCH_REV_ENDED when committee review starts with no first reviewer'
+  end
+
+  test 'advances to committee when first reviewer is removed during reassignment' do
+    users(:one).add_role :corr_author, documents(:one)
+    # initial assignment with first reviewer
+    assignment = Assignment.new(doc_id: documents(:one).id,
+                                branch_first_id: users(:branch_first).id,
+                                chair_id: users(:chair).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(documents(:one)).call
+    # reassignment - remove first reviewer, keep committee and final
+    reassignment = Assignment.new(doc_id: documents(:one).id,
+                                  chair_id: users(:chair).id,
+                                  branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(reassignment).call
+    NotifyAssignees.new(documents(:one).reload).call
+    assert documents(:one).reload.status_DS_FIRST_BRANCH_REV_ENDED?,
+           'status should advance to DS_FIRST_BRANCH_REV_ENDED when first reviewer is removed during reassignment'
+  end
+
+  test 'advances to final when first reviewer is removed and no committee during reassignment' do
+    users(:one).add_role :corr_author, documents(:one)
+    # initial assignment with first reviewer
+    assignment = Assignment.new(doc_id: documents(:one).id,
+                                branch_first_id: users(:branch_first).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(documents(:one)).call
+    # reassignment - remove first reviewer, only final remains
+    reassignment = Assignment.new(doc_id: documents(:one).id,
+                                  branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(reassignment).call
+    NotifyAssignees.new(documents(:one).reload).call
+    assert documents(:one).reload.sent_to_branch_final?,
+           'document should advance to final review when first reviewer is removed and no committee assigned'
   end
 end
