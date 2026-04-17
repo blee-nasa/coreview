@@ -7,7 +7,9 @@ services:
       DB_DEV: ${DB_DEV-coreview_dev}
       RAILS_SERVE_STATIC_FILES: 1
     container_name: rails
-    build: web/
+    build:
+      context: .
+      dockerfile: web/Dockerfile
     ports:
       - ${RAILS_PORT-3000}:3000
     volumes:
