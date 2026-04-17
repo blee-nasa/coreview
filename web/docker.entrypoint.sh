@@ -1,9 +1,14 @@
 #!/bin/bash
 set -e
 
-rm -f tmp/pids/server.pid
-rails db:create
+cp /react-bundle/react-bundle.js /web/app/assets/javascripts/react-bundle.js
+
+if ! rails runner 'exit User.any? ? 0 : 1' 2>/dev/null; then
+  rails db:reset
+fi
 rails db:environment:set RAILS_ENV=$RAILS_ENV
-RAILS_ENV=test rails db:drop db:create db:schema:load
+if ! RAILS_ENV=test rails runner 'exit User.any? ? 0 : 1' 2>/dev/null; then
+  RAILS_ENV=test rails db:reset
+fi
 
 exec "$@"

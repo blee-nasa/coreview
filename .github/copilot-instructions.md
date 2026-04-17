@@ -97,7 +97,7 @@ describe('<TitleCard />', () => {
 });
 ```
 
-**Test-driven development:** This project follows a TDD workflow. When working on a bug fix or new behavior, write the failing test first — stop there and do not modify source code until asked. Only fix the implementation after the test is in place. Do not anticipate or pre-apply the fix while setting up a test.
+**Test-driven development:** This project follows a TDD workflow — failing test first, then implementation. Every code change ships with a test.
 
 **Deviations from best practices:** If asked to implement something that breaks from standard conventions or well-established best practices, flag it to the developer. If there is a good reason for the deviation, ask whether it should be documented here in the AI instructions.
 
@@ -119,13 +119,9 @@ describe('<TitleCard />', () => {
 - `MINOR` — new feature, backward-compatible
 - `PATCH` — bug fix, no new features
 
-**Changelog:** `CHANGELOG.md` at the repo root is the active log.
-- Every PR to `staging` must add at least one item under `[Unreleased]`
+**Changelog:** `CHANGELOG.md` at the repo root is the active log. It is user-facing — only user-visible changes (features, behavior-affecting bug fixes, UI changes) go here. Skip entries for infrastructure, tooling, Docker, CI, and internal refactors.
+- PRs to `staging` that include user-visible changes must add at least one item under `[Unreleased]`
 - When a release is cut, rename `[Unreleased]` to `[x.y.z] — YYYY-MM-DD`
 - `CHANGELOG-ARCHIVE.md` is read-only legacy history (pre-v1.0.0) — do not modify it
 - The app footer links to `/changelog`, which renders `ChangelogView`
 - An MR template at `.gitlab/merge_request_templates/Default.md` prompts humans to update the changelog on every MR
-
-## Off-limits
-
-- **No git or repo operations** — no committing, pushing, pulling, branching, or any other VCS actions. File edits only.
