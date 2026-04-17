@@ -5,7 +5,8 @@ You have been invited to join the CoReview website.<br><br>
 
 Please use this link to access the site. <br><br>
 
-<%= accept_invitation_url(@resource, invitation_token: @token) %>
+<% invitation_url = accept_invitation_url(@resource, invitation_token: @token) %>
+<a href="<%= invitation_url %>"><%= invitation_url %></a>
 
 <br><br>
 
