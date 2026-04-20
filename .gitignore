@@ -2,7 +2,9 @@
 # Generated Rails files
 */tmp/
 */log/
+*/log
 */storage/
+*/storage
 */public/assets/
 */vendor/bundle
 */.bundle/

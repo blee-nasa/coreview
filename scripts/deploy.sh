@@ -5,16 +5,80 @@ set -euo pipefail
 # Run from the repository root after pulling the latest changes.
 #
 # Usage:
-#   RAILS_RELATIVE_URL_ROOT=/coreview_staging bash scripts/deploy.sh
+#   bash scripts/deploy.sh
+#
+# RAILS_RELATIVE_URL_ROOT is read from shared/config/application.yml.
+#
+# Expected server directory layout:
+#   _coreview_staging/
+#     releases/
+#       04202026/    <- repo root; run this script from here
+#         web/
+#     shared/
+#       config/
+#         application.yml
+#       storage/
+#     current -> releases/04202026/web/
 
-if [[ -z "${RAILS_RELATIVE_URL_ROOT:-}" ]]; then
-  echo "Error: RAILS_RELATIVE_URL_ROOT is not set." >&2
-  echo "Usage: RAILS_RELATIVE_URL_ROOT=/your_app_path bash scripts/deploy.sh" >&2
+# Resolve shared paths relative to repo root (../../shared/)
+SHARED_PATH="$(cd ../.. && pwd)/shared"
+SHARED_STORAGE_PATH="${SHARED_PATH}/storage"
+SHARED_CONFIG_PATH="${SHARED_PATH}/config"
+
+# ---------------------------------------------------------------------------
+# Preflight checks
+# ---------------------------------------------------------------------------
+
+if [[ ! -d "${SHARED_STORAGE_PATH}" ]]; then
+  echo "Error: shared/storage not found at ${SHARED_STORAGE_PATH}." >&2
+  echo "Verify this script is run from the repo root inside a releases/ subdirectory." >&2
+  exit 1
+fi
+
+if [[ ! -f "${SHARED_CONFIG_PATH}/application.yml" ]]; then
+  echo "Error: ${SHARED_CONFIG_PATH}/application.yml not found." >&2
+  echo "Copy web/config/application.yml.example to ${SHARED_CONFIG_PATH}/application.yml and fill in the values before deploying." >&2
+  exit 1
+fi
+
+RAILS_RELATIVE_URL_ROOT=$(grep '^RAILS_RELATIVE_URL_ROOT:' "${SHARED_CONFIG_PATH}/application.yml" | awk '{print $2}' | tr -d '"' || true)
+if [[ -z "${RAILS_RELATIVE_URL_ROOT}" ]]; then
+  echo "Error: RAILS_RELATIVE_URL_ROOT is not set in ${SHARED_CONFIG_PATH}/application.yml." >&2
   exit 1
 fi
 
 # ---------------------------------------------------------------------------
-# Step 1: Install Ruby gems
+# Step 1: Ensure shared symlinks
+# ---------------------------------------------------------------------------
+
+echo ""
+echo "==> Checking config symlink..."
+if [[ -L "web/config/application.yml" ]]; then
+  echo "    Already a symlink, skipping."
+elif [[ ! -e "web/config/application.yml" ]]; then
+  ln -s "${SHARED_CONFIG_PATH}/application.yml" web/config/application.yml
+  echo "    Created symlink web/config/application.yml -> ${SHARED_CONFIG_PATH}/application.yml."
+else
+  echo "Error: web/config/application.yml exists and is not a symlink." >&2
+  echo "Remove or convert it manually before deploying." >&2
+  exit 1
+fi
+
+echo ""
+echo "==> Checking storage symlink..."
+if [[ -L "web/storage" ]]; then
+  echo "    Already a symlink, skipping."
+elif [[ ! -e "web/storage" ]]; then
+  ln -s "${SHARED_STORAGE_PATH}" web/storage
+  echo "    Created symlink web/storage -> ${SHARED_STORAGE_PATH}."
+else
+  echo "Error: web/storage exists and is not a symlink." >&2
+  echo "Remove or convert it manually before deploying." >&2
+  exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# Step 2: Install Ruby gems
 # ---------------------------------------------------------------------------
 
 echo ""
@@ -28,8 +92,15 @@ cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
-# Step 2: Build the React bundle
+# Step 3: Build the React bundle
 # ---------------------------------------------------------------------------
+
+echo ""
+echo "==> Installing JS dependencies..."
+cd react
+npm ci
+cd ..
+echo "    Done."
 
 echo ""
 echo "==> Building React bundle..."
@@ -39,7 +110,7 @@ cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
-# Step 3: Precompile Rails assets
+# Step 4: Precompile Rails assets
 # ---------------------------------------------------------------------------
 
 echo ""
@@ -56,7 +127,7 @@ cd ..
 echo "    Done."
 
 # ---------------------------------------------------------------------------
-# Step 4: Restart Phusion Passenger
+# Step 5: Restart Phusion Passenger
 # ---------------------------------------------------------------------------
 
 echo ""
