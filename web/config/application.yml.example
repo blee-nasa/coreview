@@ -18,6 +18,7 @@ BRANCH_NAME_SHORT: ""
 RADIATION_RECIPIENT: ""
 
 # URL configuration
+MY_RELATIVE_URL_ROOT: ""
 RAILS_RELATIVE_URL_ROOT: ""
 
 # Email provider credentials (Gmail SMTP)
