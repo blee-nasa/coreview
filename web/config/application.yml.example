@@ -19,6 +19,7 @@ RADIATION_RECIPIENT: ""
 
 # URL configuration
 MY_RELATIVE_URL_ROOT: ""
+RAILS_RELATIVE_URL_ROOT: ""
 
 # Email provider credentials (Gmail SMTP)
 GMAIL_USERNAME: ""

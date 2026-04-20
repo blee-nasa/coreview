@@ -66,7 +66,7 @@ const TitleCard = () => (
 )
 ```
 
-**Testing:** Every code change must be accompanied by a unit test.
+**Testing:** Every code change must be accompanied by a unit test. Shell scripts are exempt - the project has no shell testing framework and deploy.sh is the only shell script.
 
 **Rails test suites:** There are two separate test suites in the Rails app:
 - **Minitest** (`web/test/`) — hooked into SimpleCov via `web/test/test_helper.rb`. Only tests in this suite contribute to the coverage report. Controller tests go here as `ActionDispatch::IntegrationTest` subclasses under `web/test/controllers/`.
