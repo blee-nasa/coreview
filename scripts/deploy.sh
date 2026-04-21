@@ -41,9 +41,17 @@ if [[ ! -f "${SHARED_CONFIG_PATH}/application.yml" ]]; then
   exit 1
 fi
 
-RAILS_RELATIVE_URL_ROOT=$(grep '^RAILS_RELATIVE_URL_ROOT:' "${SHARED_CONFIG_PATH}/application.yml" | awk '{print $2}' | tr -d '"' || true)
-if [[ -z "${RAILS_RELATIVE_URL_ROOT}" ]]; then
-  echo "Error: RAILS_RELATIVE_URL_ROOT is not set in ${SHARED_CONFIG_PATH}/application.yml." >&2
+if [[ -z "${RAILS_RELATIVE_URL_ROOT:-}" ]]; then
+  echo "Error: RAILS_RELATIVE_URL_ROOT is not set." >&2
+  echo "Pass it on the command line: RAILS_RELATIVE_URL_ROOT=/your_path npm run deploy" >&2
+  exit 1
+fi
+
+YML_URL_ROOT=$(grep '^RAILS_RELATIVE_URL_ROOT:' "${SHARED_CONFIG_PATH}/application.yml" | awk '{print $2}' | tr -d '"' || true)
+if [[ -n "${YML_URL_ROOT}" ]]; then
+  echo "Warning: RAILS_RELATIVE_URL_ROOT is set in application.yml (\"${YML_URL_ROOT}\")." >&2
+  echo "This will conflict with Passenger's sub-URI mounting and break the running app." >&2
+  echo "Clear that value in ${SHARED_CONFIG_PATH}/application.yml before deploying." >&2
   exit 1
 fi
 
@@ -116,13 +124,13 @@ echo "    Done."
 echo ""
 echo "==> Clobbering stale assets..."
 cd web
-rails assets:clobber
+RAILS_ENV=production rails assets:clobber
 rm -rf tmp/cache/assets
 echo "    Done."
 
 echo ""
 echo "==> Precompiling assets..."
-RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
+RAILS_ENV=production RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
 cd ..
 echo "    Done."
 
