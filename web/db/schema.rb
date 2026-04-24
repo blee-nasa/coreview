@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
+ActiveRecord::Schema[7.0].define(version: 2026_04_24_205353) do
   create_table "active_storage_attachments", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -123,6 +123,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.integer "sort"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "display_name"
   end
 
   create_table "users", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
