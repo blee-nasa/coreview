@@ -3,15 +3,9 @@
   "displayName": "CoReview",
   "version": "1.0.0",
   "scripts": {
-    "start": "docker compose up -d",
-    "restart": "rm -f web/tmp/pids/server.pid && touch web/tmp/restart.txt",
-    "rails": "docker compose exec rails rails",
-    "deploy": "bash scripts/deploy.sh",
-    "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
-    "test:rails": "docker compose exec rails bundle exec rspec",
-    "test:rails:watch": "bunx nodemon --watch web/spec --watch web/app --ext rb,erb --exec \"docker compose exec -T rails bundle exec rspec\"",
-    "test:rails:coverage": "docker compose exec rails bundle exec rspec && npx serve -l tcp://127.0.0.1:17394 web/coverage",
-    "test:react": "cd react && vitest run",
-    "build:watch": "cd react && npm run build:watch"
+    "install": "cd react && \"$npm_execpath\" install && cd ../web && docker compose build",
+    "build:react": "cd react && npm run build",
+    "build:react:watch": "cd react && npx nodemon --watch src --ext ts,tsx --exec \"npm run build\"",
+    "dev": "npx concurrently \"npm run build:react:watch\" \"cd web && npm run dev\""
   }
 }

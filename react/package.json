@@ -1,12 +1,7 @@
 {
-  "name": "coreview-react",
+  "displayName": "CoReview React",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:watch": "node scripts/build.mjs --watch",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage && node scripts/serve-coverage.js",
-    "test:coverage:watch": "node scripts/coverage-watch.js"
+    "build": "node scripts/build.mjs"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.2",
@@ -19,9 +14,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "typescript": "^6.0.2",
-    "vitest": "^4.1.2"
-  },
-  "dependencies": {
+    "vitest": "^4.1.2",
     "react-markdown": "^10.1.0"
   }
 }
