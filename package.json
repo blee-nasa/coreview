@@ -1,7 +1,7 @@
 {
   "name": "coreview",
   "displayName": "CoReview",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "install": "cd react && \"$npm_execpath\" install && cd ../web && docker compose build",
     "build:react": "cd react && npm run build",
