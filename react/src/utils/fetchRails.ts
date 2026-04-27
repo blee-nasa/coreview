@@ -1,4 +1,4 @@
-import { ApplicationService } from '@api';
+import { ApplicationService } from '@services';
 
 export const fetchRails = (url, data, options = {}) => fetch(`${ApplicationService.getEnv().relativeUrl}${url}`, {
   method: "POST",

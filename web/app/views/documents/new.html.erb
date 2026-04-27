@@ -1,5 +1,6 @@
 <% provide(:title, 'Submit document') %>
-<div class="container">
+<div class="position-relative">
+<div class="container opacity-50 position-absolute">
 
   <%= render 'title', { object: @document } %>
 
@@ -21,3 +22,6 @@
 
   <% end %>
 </div>
+</div>
+
+<%= react_component "NewDocumentView" %>
