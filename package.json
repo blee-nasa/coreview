@@ -6,6 +6,10 @@
     "install": "cd react && \"$npm_execpath\" install && cd ../web && docker compose build",
     "build:react": "cd react && npm run build",
     "build:react:watch": "cd react && npx nodemon --watch src --ext ts,tsx --exec \"npm run build\"",
-    "dev": "npx concurrently \"npm run build:react:watch\" \"cd web && npm run dev\""
+    "dev": "npx concurrently \"npm run build:react:watch\" \"cd web && npm run dev\"",
+    "deploy": "bash scripts/deploy.sh",
+    "test": "npx concurrently \"cd react && npx vitest\" \"docker compose exec rails bundle exec rspec\"",
+    "test:react": "cd react && npx vitest",
+    "test:rails": "docker compose exec rails bundle exec rspec"
   }
 }

@@ -129,10 +129,16 @@ GEM
     devise_invitable (2.0.11)
       actionmailer (>= 5.0)
       devise (>= 4.6)
+    diff-lcs (1.6.2)
     docile (1.4.1)
     drb (2.2.3)
     erubi (1.13.1)
     execjs (2.10.0)
+    factory_bot (6.5.6)
+      activesupport (>= 6.1.0)
+    factory_bot_rails (6.5.1)
+      factory_bot (~> 6.5)
+      railties (>= 6.1.0)
     ffi (1.17.3)
     ffi (1.17.3-arm64-darwin)
     ffi (1.17.3-x86_64-darwin)
@@ -288,6 +294,23 @@ GEM
     rexml (3.4.4)
     rolify (6.0.1)
     rouge (4.7.0)
+    rspec-core (3.13.6)
+      rspec-support (~> 3.13.0)
+    rspec-expectations (3.13.5)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-mocks (3.13.8)
+      diff-lcs (>= 1.2.0, < 2.0)
+      rspec-support (~> 3.13.0)
+    rspec-rails (7.1.1)
+      actionpack (>= 7.0)
+      activesupport (>= 7.0)
+      railties (>= 7.0)
+      rspec-core (~> 3.13)
+      rspec-expectations (~> 3.13)
+      rspec-mocks (~> 3.13)
+      rspec-support (~> 3.13)
+    rspec-support (3.13.7)
     rubocop (1.82.1)
       json (~> 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -394,6 +417,7 @@ DEPENDENCIES
   combine_pdf
   devise
   devise_invitable
+  factory_bot_rails
   figaro
   font-awesome-sass (~> 6.2.0)
   hexapdf
@@ -413,6 +437,7 @@ DEPENDENCIES
   react-rails
   rexml
   rolify
+  rspec-rails
   rubocop
   rubocop-rails
   sass-rails
