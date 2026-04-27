@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const InlineErrorMessage = ({ errors }) => {
+export const InlineErrorMessage = ({ errors = [] }) => {
   const errorCount = errors.length;
   const errorWord = errorCount === 1 ? "An error" : `${errorCount} errors`;
 

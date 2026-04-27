@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Header } from './Header';
-import { ApplicationService } from '../api/Application.service';
+import { ApplicationService } from '@services';
 
 describe('<Header />', () => {
   it('renders without props', () => {
