@@ -6,7 +6,7 @@ services:
       DB_PASS: ${DB_PASS-pass}
       DB_DEV: ${DB_DEV-coreview_dev}
       RAILS_SERVE_STATIC_FILES: 1
-    container_name: rails
+    container_name: coreview_rails
     build:
       context: .
       dockerfile: web/Dockerfile
@@ -20,7 +20,7 @@ services:
       mariadb:
         condition: service_healthy
   mariadb:
-    container_name: mariadb
+    container_name: coreview_mariadb
     image: mariadb:10.11
     environment:
       MARIADB_ROOT_PASSWORD: ${DB_PASS-pass}
@@ -41,7 +41,7 @@ services:
       retries: 10
       start_period: 15s
   phpmyadmin:
-    container_name: phpmyadmin
+    container_name: coreview_phpmyadmin
     image: phpmyadmin
     environment:
       PMA_HOST: mariadb
