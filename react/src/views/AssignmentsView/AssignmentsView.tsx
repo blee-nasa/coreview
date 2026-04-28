@@ -4,12 +4,13 @@ import type { AuthorProps } from '@components';
 
 import React from 'react';
 import { useState, useReducer, useEffect } from 'react';
+import { DropdownOption } from '@/components/Dropdown/Dropdown';
 
 
 const ASSIGNMENTS_VIEW_ELEMENT_NAMES = AssignmentsService.ELEMENT_NAMES;
 
-const setReviewersReducer = (prev, next) => {
-  const convertToStrings = obj => Object.fromEntries(
+const setReviewersReducer = (prev: Record<string, any>, next: Record<string, any>) => {
+  const convertToStrings = (obj: Record<string, any>) => Object.fromEntries(
     Object.entries(obj)
       .map(([key, value]) =>
       ([
@@ -18,7 +19,7 @@ const setReviewersReducer = (prev, next) => {
       ]))
   )
 
-  const filterExtraneousValues = obj => Object.fromEntries(
+  const filterExtraneousValues = (obj: Record<string, any>) => Object.fromEntries(
     Object.entries(obj)
       .filter(([key, value]) => Object.values(ASSIGNMENTS_VIEW_ELEMENT_NAMES).includes(key))
   )
@@ -29,13 +30,13 @@ const setReviewersReducer = (prev, next) => {
   }
 }
 
-const EMPTY_ASSIGNMENT = {};
+const EMPTY_ASSIGNMENT: Record<string, any> = {};
 const EMPTY_ARRAY: any[] = [];
 
 interface AssignmentsViewProps {
   assignment?: Record<string, any>,
   isReassignment?: boolean,
-  documentId?: number,
+  documentId?: number | undefined,
   documentTitle?: string,
   documentType?: string,
   subjectCategory?: string,
@@ -132,7 +133,10 @@ export const AssignmentsView = ({
     setHasChanges(changed);
   }, [reviewers, savedReviewers]);
 
-  const handleChange = ({ target: { name, value } }) => setReviewers({ [name]: value });
+  const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = event.target;
+    setReviewers({ [name]: value });
+  };
 
   useEffect(() => {
     setAttemptedSave(false);
@@ -144,7 +148,6 @@ export const AssignmentsView = ({
 
   const DocInfo = () => (
     <DocumentInformation
-      className="mt-3 mb-2 mx-4 py-2 px-4 border rounded"
       title={documentTitle}
       authorList={authorList}
       documentType={documentType}
@@ -166,7 +169,7 @@ export const AssignmentsView = ({
 
     const handleSave = () => {
       setAttemptedSave(true);
-      const valid = reviewers[ELEMENT_NAMES.FINAL] !== "";
+      const valid = reviewers[ELEMENT_NAMES.FINAL] !== "" && !!documentId;
       if (valid) {
         setIsLoading(true);
         AssignmentsService.updateAssignments({
@@ -232,7 +235,7 @@ export const AssignmentsView = ({
           value={reviewers[ELEMENT_NAMES.INITIAL]}
           onChange={handleChange}
           disabled={firstReviewEnded}
-          isValid={!hasChanges && !!reviewers[ELEMENT_NAMES.INITIAL] ? true : null}
+          isValid={!hasChanges && !!reviewers[ELEMENT_NAMES.INITIAL] ? true : undefined}
         />
         <InfoMessage emoji={emoji} message={infoMessage} className="my-2 mx-3" />
       </div>
@@ -246,7 +249,7 @@ export const AssignmentsView = ({
 
     const infoMessage = !canReassignCommittee ? AssignmentsService.MESSAGES.COMMITTEE_REVIEW_ENDED : "";
 
-    const getExclusiveCommitteeOptions = name => {
+    const getExclusiveCommitteeOptions = (name: string) => {
       const members = [
         ELEMENT_NAMES.CHAIR,
         ELEMENT_NAMES.MEMBER_1,
@@ -258,7 +261,7 @@ export const AssignmentsView = ({
         .filter(elementName => !!reviewers[elementName] && elementName != name)
         .map(elementName => reviewers[elementName]);
 
-      return committeeReviewerOptions.map(option => ({
+      return committeeReviewerOptions.map((option: DropdownOption) => ({
         ...option,
         label: members.includes(option.value) ? `${option.label} (On Committee)` : option.label,
         disabled: members.includes(option.value),
@@ -286,7 +289,7 @@ export const AssignmentsView = ({
               value={reviewers[name]}
               onChange={handleChange}
               disabled={!canReassignCommittee}
-              isValid={!hasChanges && !!reviewers[name] ? true : null}
+              isValid={!hasChanges && !!reviewers[name] ? true : undefined}
             />
           ))
         }
@@ -319,7 +322,7 @@ export const AssignmentsView = ({
           onChange={handleChange}
           disabled={!canReassignFinal}
           required
-          isValid={showInvalidFinal ? false : saved ? true : null}
+          isValid={showInvalidFinal ? false : saved ? true : undefined}
         />
         <InfoMessage emoji="❌" message={infoMessage} className="my-2 mx-3" />
       </div>

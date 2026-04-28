@@ -15,3 +15,5 @@ export { Search } from './Search/Search';
 export { SectionInfoHeader } from './SectionInfoHeader/SectionInfoHeader';
 export { StrivesTable } from './StrivesTable/StrivesTable';
 export { TestComponent } from './TestComponent/TestComponent';
+export { Modal } from './Modal/Modal';
+export { TextInput } from './TextInput/TextInput';

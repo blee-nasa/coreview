@@ -6,12 +6,12 @@ import { Icon } from '@/components/Icon/Icon';
 import { IconsService } from '@services';
 
 interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> {
-  title?: string;
-  authorList?: AuthorProps[];
+  authorList?: AuthorProps[] | null;
   documentType?: string | null;
   subjectCategory?: string | null;
   notes?: string | null;
   dueDate?: string | null;
+  className?: string;
 }
 
 const DEFAULT_TITLE = 'No Title Provided';
@@ -28,8 +28,20 @@ export const DocumentInformation = ({
   subjectCategory = DEFAULT_SUBJECT_CATEGORY,
   notes = DEFAULT_NOTES,
   dueDate = DEFAULT_DUE_DATE,
+  className,
   ...props
 }: DocumentInformationProps) => {
+
+  const classNames = [
+    ...(className || '').split(' '),
+    "mt-3",
+    "mb-2",
+    "mx-4",
+    "py-2",
+    "px-4",
+    "border",
+    "rounded",
+  ].join(' ');
 
   const normalizeText = (value: string | null | undefined, fallback: string) => {
     if (value === null || value === undefined) return fallback;
@@ -41,7 +53,7 @@ export const DocumentInformation = ({
   const normalizedSubjectCategory = normalizeText(subjectCategory, DEFAULT_SUBJECT_CATEGORY);
   const normalizedNotes = normalizeText(notes, DEFAULT_NOTES);
   const normalizedDueDate = normalizeText(dueDate, DEFAULT_DUE_DATE);
-  const normalizedAuthorList = authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
+  const normalizedAuthorList = authorList && authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
 
   const hasNotes = normalizedNotes !== DEFAULT_NOTES;
   const hasDueDate = normalizedDueDate !== DEFAULT_DUE_DATE;
@@ -105,7 +117,7 @@ export const DocumentInformation = ({
   )
 
   return (
-    <div {...props}>
+    <div className={classNames} {...props}>
       <TypeAndCategory />
       <Title />
       <Authors />
