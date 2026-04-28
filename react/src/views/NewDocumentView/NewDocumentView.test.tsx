@@ -72,7 +72,7 @@ describe('<NewDocumentView />', () => {
   });
 
   describe('<SubmitButton />', () => {
-    it.todo('validates required fields before submitting');
+    it.todo('stays disabled until all required fields are filled out');
     it.todo('shows an error message if submission fails');
     it.todo('redirects to the document view page after successful submission');
   });

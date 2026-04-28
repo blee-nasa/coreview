@@ -17,3 +17,4 @@ export { StrivesTable } from './StrivesTable/StrivesTable';
 export { TestComponent } from './TestComponent/TestComponent';
 export { Modal } from './Modal/Modal';
 export { TextInput } from './TextInput/TextInput';
+export { TextArea } from './TextArea/TextArea';

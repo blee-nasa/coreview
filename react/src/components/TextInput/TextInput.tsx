@@ -1,5 +1,10 @@
 import React from 'react';
 
-export const TextInput = () => (
-  <div>TextInput</div>
+interface TextInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  maxLength?: number;
+  placeholder?: string;
+}
+
+export const TextInput = ({ maxLength, placeholder, ...props }: TextInputProps) => (
+  <input type="text" className="form-control" placeholder={placeholder} maxLength={maxLength} {...props} />
 );

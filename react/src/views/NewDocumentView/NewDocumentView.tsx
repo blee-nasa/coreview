@@ -1,4 +1,6 @@
-import { AuthorProps, Button, DocumentInformation, Dropdown, Modal } from '@components';
+import { TextArea } from '@/components/TextArea/TextArea';
+import { Button, DocumentInformation, Dropdown, Modal, TextInput } from '@components';
+import { IconsService } from '@services';
 import React, { useState } from 'react';
 
 export const NewDocumentView = () => {
@@ -8,6 +10,7 @@ export const NewDocumentView = () => {
 
     const handleOpenModal = () => setShowModal(true);
     const handleCloseModal = () => setShowModal(false);
+
 
     const ModalButtons = () => <Button onClick={handleCloseModal}>OK</Button>
 
@@ -26,63 +29,52 @@ export const NewDocumentView = () => {
     )
   }
 
-  const TitleInput = () => {
-    const maxLength = 255;
-
-    const [value, setValue] = useState("");
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      setValue(e.target.value);
-    };
-
-    return (
-      <div>
-        <input type="text" placeholder="Document Title" maxLength={maxLength} value={value} onChange={handleChange} />
-        <div>{`${value?.length || 0}/${maxLength}`}</div>
-      </div>
-    );
-  }
-
+  const TitleInput = () => <TextInput maxLength={255} placeholder="Document Title" />
   const AuthorSelection = () => <div>Author Selection</div>
-
-  const DocumentTypeSelector = () => (
-    <Dropdown placeholder="Document Type" />
-  )
-
-  const SubjectSelector = () => (
-    <Dropdown placeholder="Subject" />
-  )
-
+  const DocumentTypeSelector = () => <Dropdown placeholder="Document Type" />
+  const SubjectSelector = () => <Dropdown placeholder="Subject" />
   const FileUpload = () => <div>File Upload</div>
 
   const Metadata = () => (
     <div>
-      <input type="text" placeholder="Due Date" />
-      <input type="text" placeholder="WBS" />
+      <TextInput placeholder="Due Date" />
+      <TextInput placeholder="WBS" />
       <Dropdown placeholder="Availability" />
-      <input type="text" placeholder="Conference Name" />
-      <input type="text" placeholder="Conference Location" />
-      <input type="text" placeholder="Conference Date" />
-      <input type="text" placeholder="Presenter" />
-      <textarea placeholder="Notes" />
+      <TextInput placeholder="Conference Name" />
+      <TextInput placeholder="Conference Location" />
+      <TextInput placeholder="Conference Date" />
+      <TextInput placeholder="Presenter" />
+      <TextArea placeholder="Notes" />
     </div>
   )
 
-  const SubmitButton = () => <button>Submit</button>
+  const SubmitButton = (props: { disabled?: boolean }) => (
+    <div className="d-flex justify-content-center mt-3 mb-1">
+      <Button
+        icon={IconsService.ICONS.DOCUMENT}
+        className={props.disabled ? "btn-secondary" : undefined}
+        {...props}
+      >
+        Submit This Document For Review
+      </Button>
+    </div>
+  )
 
   const Layout = () => {
+
+    const documentIsValid = false; // Placeholder for actual validation logic
 
     return (
       <div className="container mt-2 mb-3">
         <PageHeader />
         <DocumentInformation />
+        <SubmitButton disabled={!documentIsValid} />
         <FileUpload />
         <TitleInput />
         <AuthorSelection />
         <DocumentTypeSelector />
         <SubjectSelector />
         <Metadata />
-        <SubmitButton />
       </div>
     );
   }
