@@ -31,11 +31,22 @@ export const NewDocumentView = () => {
 
   const TitleInput = () => <TextInput maxLength={255} placeholder="Document Title" />
 
-  const AuthorSelection = () => (
-    <FormSection>
-      <AuthorSelector />
-    </FormSection>
-  )
+  const AuthorSelection = () => {
+
+    const searchItems = [
+      { name: 'Alice Smith', affiliation: 'University A', phone: '123-456-7890', email: 'alice.smith@universitya.edu' },
+      { name: 'Bob Johnson', affiliation: 'University B', phone: '234-567-8901', email: 'bob.johnson@universityb.edu' },
+      { name: 'Carol Williams', affiliation: 'University C', phone: '345-678-9012', email: 'carol.williams@universityc.edu' },
+    ];
+
+    const [value, setValue] = useState<typeof searchItems[0] | undefined>(undefined);
+
+    return (
+      <FormSection>
+        <AuthorSelector searchItems={searchItems} onSelect={setValue} value={value} />
+      </FormSection>
+    )
+  }
 
   const DocumentTypeSelector = () => <Dropdown placeholder="Document Type" />
   const SubjectSelector = () => <Dropdown placeholder="Subject" />
