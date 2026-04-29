@@ -1,7 +1,7 @@
 import { TextArea } from '@/components/TextArea/TextArea';
 import { AuthorSelector, Button, DocumentInformation, Dropdown, FormSection, Modal, TextInput, FileUpload } from '@components';
 import { IconsService } from '@services';
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 
 export const NewDocumentView = () => {
 
@@ -39,31 +39,28 @@ export const NewDocumentView = () => {
     { name: 'Carol Williams', affiliation: 'University C', phone: '345-678-9012', email: 'carol.williams@universityc.edu' },
   ];
 
-  const AuthorSelection = ({ authors, onAuthorChange, onAddAuthor }: {
-    authors: (Author | undefined)[];
+  const AuthorSelection = ({ authors, onAuthorChange, onAddAuthor, onRemoveAuthor }: {
+    authors: { key: number; value: Author | undefined }[];
     onAuthorChange: (index: number, author: Author | undefined) => void;
     onAddAuthor: () => void;
-  }) => {
-    const hasAnyAuthor = authors.some((a) => a !== undefined);
-    return (
-      <FormSection className="d-flex flex-column gap-2">
-        {authors.map((author, index) => (
-          <AuthorSelector
-            key={index}
-            searchItems={searchItems}
-            onSelect={(a) => onAuthorChange(index, a)}
-            onCommitField={(field, val) => onAuthorChange(index, { ...(author ?? { name: '', affiliation: '', phone: '', email: '' }), [field]: val })}
-            value={author}
-          />
-        ))}
-        {hasAnyAuthor && (
-          <div>
-            <Button onClick={onAddAuthor}>Add Author</Button>
-          </div>
-        )}
-      </FormSection>
-    );
-  };
+    onRemoveAuthor: (index: number) => void;
+  }) => (
+    <FormSection className="d-flex flex-column gap-2">
+      {authors.map(({ key, value: author }, index) => (
+        <AuthorSelector
+          key={key}
+          searchItems={searchItems}
+          onSelect={(a) => onAuthorChange(index, a)}
+          onCommitField={(field, val) => onAuthorChange(index, { ...(author ?? { name: '', affiliation: '', phone: '', email: '' }), [field]: val })}
+          onRemove={() => onRemoveAuthor(index)}
+          value={author}
+        />
+      ))}
+      <div className="d-flex">
+        <Button className="flex-grow-1 btn-primary" icon={IconsService.ICONS.ADD} onClick={onAddAuthor}>Add Author</Button>
+      </div>
+    </FormSection>
+  );
 
   const DocumentTypeSelector = () => <Dropdown placeholder="Document Type" />
   const SubjectSelector = () => <Dropdown placeholder="Subject" />
@@ -100,19 +97,28 @@ export const NewDocumentView = () => {
   const Layout = () => {
 
     const documentIsValid = false; // Placeholder for actual validation logic
-    const [authors, setAuthors] = useState<(Author | undefined)[]>([undefined]);
+    const nextKey = useRef(1);
+    const [authors, setAuthors] = useState<{ key: number; value: Author | undefined }[]>([{ key: 0, value: undefined }]);
 
     const handleAuthorChange = (index: number, author: Author | undefined) => {
-      setAuthors((prev) => prev.map((a, i) => (i === index ? author : a)));
+      setAuthors((prev) => prev.map((a, i) => i === index ? { ...a, value: author } : a));
     };
 
     const handleAddAuthor = () => {
-      setAuthors((prev) => [...prev, undefined]);
+      setAuthors((prev) => [...prev, { key: nextKey.current++, value: undefined }]);
     };
 
+    const handleRemoveAuthor = (index: number) => {
+      setAuthors((prev) => prev.filter((_, i) => i !== index));
+    };
+
+    useLayoutEffect(() => {
+      if (!authors.length) setAuthors([{ key: nextKey.current++, value: undefined }]);
+    }, [authors])
+
     const authorList = authors
-      .filter((a): a is Author => !!a?.name)
-      .map(({ name, affiliation, email }) => ({ name, affiliation, email }));
+      .filter((a): a is { key: number; value: Author } => !!a.value?.name)
+      .map(({ value: { name, affiliation, email } }) => ({ name, affiliation, email }));
 
     return (
       <div className="container mt-2 mb-3">
@@ -122,7 +128,7 @@ export const NewDocumentView = () => {
         <FormSection className="my-3 d-flex flex-column gap-2">
           <FileUpload />
           <TitleInput />
-          <AuthorSelection authors={authors} onAuthorChange={handleAuthorChange} onAddAuthor={handleAddAuthor} />
+          <AuthorSelection authors={authors} onAuthorChange={handleAuthorChange} onAddAuthor={handleAddAuthor} onRemoveAuthor={handleRemoveAuthor} />
           <FormSection className="d-flex flex-row gap-1">
             <DocumentTypeSelector />
             <SubjectSelector />

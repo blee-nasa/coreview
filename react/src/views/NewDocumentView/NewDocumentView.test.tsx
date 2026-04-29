@@ -168,6 +168,39 @@ describe('<NewDocumentView />', () => {
       expect(getByText('Alice Smith')).toBeTruthy();
       expect(getByText('Bob Johnson')).toBeTruthy();
     });
+
+    it('removes the row when the remove button is clicked, unless it is the last row', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getAllByPlaceholderText, getByText, queryByText } = render(<NewDocumentView />);
+
+      // Add Alice, then add a second row and add Bob
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Alice');
+      fireEvent.click(getByText('Alice Smith'));
+
+      fireEvent.click(getByText('Add Author'));
+      const nameInputs = getAllByPlaceholderText('Author Name');
+      await user.click(nameInputs[1]);
+      await user.type(nameInputs[1], 'Bob');
+      fireEvent.click(getByText('Bob Johnson'));
+
+      // Two rows should exist
+      expect(getAllByPlaceholderText('Author Name').length).toBe(2);
+
+      // Remove the first row
+      const removeButtons = document.querySelectorAll('.btn-danger');
+      fireEvent.click(removeButtons[0]);
+
+      // Only one row should remain - Bob's
+      expect(getAllByPlaceholderText('Author Name').length).toBe(1);
+      expect(queryByText('Alice Smith')).toBeNull();
+      expect(getByText('Bob Johnson')).toBeTruthy();
+
+      // Remove the last remaining row - the row should stay (can't go below one)
+      fireEvent.click(document.querySelector('.btn-danger')!);
+      expect(getAllByPlaceholderText('Author Name').length).toBe(1);
+    });
   });
 
   describe('<DocumentTypeSelector />', () => {
