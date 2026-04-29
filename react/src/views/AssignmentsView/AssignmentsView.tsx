@@ -138,6 +138,10 @@ export const AssignmentsView = ({
     setReviewers({ [name]: value });
   };
 
+  const onClear = (name: string) => {
+    setReviewers({ [name]: "" });
+  }
+
   useEffect(() => {
     setAttemptedSave(false);
   }, [reviewers])
@@ -234,6 +238,7 @@ export const AssignmentsView = ({
           options={firstReviewerOptions}
           value={reviewers[ELEMENT_NAMES.INITIAL]}
           onChange={handleChange}
+          onClear={() => onClear(ELEMENT_NAMES.INITIAL)}
           disabled={firstReviewEnded}
           isValid={!hasChanges && !!reviewers[ELEMENT_NAMES.INITIAL] ? true : undefined}
         />
@@ -288,6 +293,7 @@ export const AssignmentsView = ({
               options={getExclusiveCommitteeOptions(name)}
               value={reviewers[name]}
               onChange={handleChange}
+              onClear={() => onClear(name)}
               disabled={!canReassignCommittee}
               isValid={!hasChanges && !!reviewers[name] ? true : undefined}
             />
@@ -323,6 +329,7 @@ export const AssignmentsView = ({
           disabled={!canReassignFinal}
           required
           isValid={showInvalidFinal ? false : saved ? true : undefined}
+          onClear={() => onClear(ELEMENT_NAMES.FINAL)}
         />
         <InfoMessage emoji="❌" message={infoMessage} className="my-2 mx-3" />
       </div>

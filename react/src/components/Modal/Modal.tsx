@@ -7,30 +7,29 @@ interface ModalProps extends BSModalProps {
   show?: boolean;
   setShow?: React.Dispatch<React.SetStateAction<boolean>>;
   children?: React.ReactNode;
-  Buttons?: () => JSX.Element;
+  buttons?: JSX.Element;
 }
-
-const DefaultButtons = ({ setShow }: { setShow: React.Dispatch<React.SetStateAction<boolean>> }) => (
-  <>
-    <Button variant="secondary" onClick={() => setShow(false)}>Close</Button>
-    <Button variant="primary">Save changes</Button>
-  </>
-)
 
 export const Modal = ({
   title = 'Modal Title',
   show = true,
   setShow = () => { },
   children = <>...</>,
-  Buttons = () => <DefaultButtons setShow={setShow} />
+  buttons,
+  ...props
 }: ModalProps) => (
-  <BSModal show={show} onHide={() => setShow(false)} centered>
+  <BSModal show={show} onHide={() => setShow(false)} centered {...props}>
     <BSModal.Header closeButton>
       <BSModal.Title>{title}</BSModal.Title>
     </BSModal.Header>
     <BSModal.Body>{children}</BSModal.Body>
     <BSModal.Footer>
-      <Buttons />
+      {buttons ? buttons : (
+        <>
+          <Button variant="secondary" onClick={() => setShow(false)}>Close</Button>
+          <Button variant="primary">Save changes</Button>
+        </>
+      )}
     </BSModal.Footer>
   </BSModal>
 );

@@ -18,3 +18,8 @@ export { TestComponent } from './TestComponent/TestComponent';
 export { Modal } from './Modal/Modal';
 export { TextInput } from './TextInput/TextInput';
 export { TextArea } from './TextArea/TextArea';
+export { FormSection } from './FormSection/FormSection';
+export { FileUpload } from './FileUpload/FileUpload';
+export { DateSelector } from './DateSelector/DateSelector';
+export { AuthorSelector } from './AuthorSelector/AuthorSelector';
+export { FuzzySearch } from './FuzzySearch/FuzzySearch';

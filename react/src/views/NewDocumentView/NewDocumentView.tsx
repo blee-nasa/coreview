@@ -1,5 +1,5 @@
 import { TextArea } from '@/components/TextArea/TextArea';
-import { Button, DocumentInformation, Dropdown, Modal, TextInput } from '@components';
+import { AuthorSelector, Button, DocumentInformation, Dropdown, FormSection, Modal, TextInput, FileUpload } from '@components';
 import { IconsService } from '@services';
 import React, { useState } from 'react';
 
@@ -11,9 +11,6 @@ export const NewDocumentView = () => {
     const handleOpenModal = () => setShowModal(true);
     const handleCloseModal = () => setShowModal(false);
 
-
-    const ModalButtons = () => <Button onClick={handleCloseModal}>OK</Button>
-
     return (
       <div className="d-flex justify-content-between align-items-center">
         <h1>Submit a New Document</h1>
@@ -21,7 +18,10 @@ export const NewDocumentView = () => {
         <Modal
           show={showModal}
           setShow={setShowModal}
-          Buttons={ModalButtons}
+          buttons={
+            <Button onClick={handleCloseModal}>OK</Button>
+          }
+          size='lg'
         >
           This is the help modal content.
         </Modal>
@@ -30,20 +30,29 @@ export const NewDocumentView = () => {
   }
 
   const TitleInput = () => <TextInput maxLength={255} placeholder="Document Title" />
-  const AuthorSelection = () => <div>Author Selection</div>
+
+  const AuthorSelection = () => (
+    <FormSection>
+      <AuthorSelector />
+    </FormSection>
+  )
+
   const DocumentTypeSelector = () => <Dropdown placeholder="Document Type" />
   const SubjectSelector = () => <Dropdown placeholder="Subject" />
-  const FileUpload = () => <div>File Upload</div>
 
   const Metadata = () => (
-    <div>
-      <TextInput placeholder="Due Date" />
-      <TextInput placeholder="WBS" />
-      <Dropdown placeholder="Availability" />
-      <TextInput placeholder="Conference Name" />
-      <TextInput placeholder="Conference Location" />
-      <TextInput placeholder="Conference Date" />
-      <TextInput placeholder="Presenter" />
+    <div className="d-flex flex-column gap-2">
+      <FormSection className="d-flex flex-row gap-1">
+        <TextInput placeholder="Due Date" />
+        <TextInput placeholder="WBS" />
+        <Dropdown placeholder="Availability" />
+      </FormSection>
+      <FormSection className="d-flex flex-row gap-1">
+        <TextInput placeholder="Conference Name" />
+        <TextInput placeholder="Conference Location" />
+        <TextInput placeholder="Conference Date" />
+        <TextInput placeholder="Presenter" />
+      </FormSection>
       <TextArea placeholder="Notes" />
     </div>
   )
@@ -69,12 +78,16 @@ export const NewDocumentView = () => {
         <PageHeader />
         <DocumentInformation />
         <SubmitButton disabled={!documentIsValid} />
-        <FileUpload />
-        <TitleInput />
-        <AuthorSelection />
-        <DocumentTypeSelector />
-        <SubjectSelector />
-        <Metadata />
+        <FormSection className="my-3 d-flex flex-column gap-2">
+          <FileUpload />
+          <TitleInput />
+          <AuthorSelection />
+          <FormSection className="d-flex flex-row gap-1">
+            <DocumentTypeSelector />
+            <SubjectSelector />
+          </FormSection>
+          <Metadata />
+        </FormSection>
       </div>
     );
   }

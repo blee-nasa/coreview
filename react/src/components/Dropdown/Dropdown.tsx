@@ -105,7 +105,6 @@ export const Dropdown = ({
       "form-control",
       "select",
       "form-select",
-      "form-select-sm",
     ],
     ...className.split ? className.split(" ") : className,
     disabled ? "disabled" : null,
@@ -129,35 +128,33 @@ export const Dropdown = ({
   )
 
   return (
-    <div className="d-flex col">
-      <div className="flex-grow-1">
-        {
-          !label ? null : (
-            <label
-              className={labelClassNames}
-            >
-              {label}{" "}
-              {!required ? null : <abbr title="Required">*</abbr>}
-            </label>
-          )
-        }
-        <div className="d-flex col">
-          <select
-            className={selectClassNames}
-            value={value}
-            onChange={onChange}
-            disabled={disabled}
-            {...props}
+    <div className="d-flex flex-column gap-1 flex-grow-1">
+      {
+        !label ? null : (
+          <label
+            className={labelClassNames}
           >
-            <option disabled hidden value="">{placeholder}</option>
-            {
-              !!groups.length ? groups.map(group => (
-                <OptionGroup key={group} label={group} />
-              )) : <Options list={options} />
-            }
-          </select>
-          <ClearButton />
-        </div>
+            {label}{" "}
+            {!required ? null : <abbr title="Required">*</abbr>}
+          </label>
+        )
+      }
+      <div className="d-flex flex-row gap-1">
+        <select
+          className={selectClassNames}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          {...props}
+        >
+          <option disabled hidden value="">{placeholder}</option>
+          {
+            !!groups.length ? groups.map(group => (
+              <OptionGroup key={group} label={group} />
+            )) : <Options list={options} />
+          }
+        </select>
+        <ClearButton />
       </div>
     </div>
   )
