@@ -7,6 +7,7 @@ interface FuzzySearchProps<T> {
   searchKeys?: (keyof T)[];
   renderResult?: (item: T) => React.ReactNode;
   onSelect?: (item: T) => void;
+  onCommit?: (value: string) => void;
   placeholder?: string;
   className?: string;
   value?: string;
@@ -17,6 +18,7 @@ export const FuzzySearch = <T extends object>({
   searchKeys = [],
   renderResult,
   onSelect,
+  onCommit,
   placeholder = 'Search...',
   className = '',
   value,
@@ -27,6 +29,7 @@ export const FuzzySearch = <T extends object>({
   const fuse = new Fuse(items, {
     keys: searchKeys as string[],
     threshold: 0.4,
+    ignoreLocation: true,
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,18 +40,19 @@ export const FuzzySearch = <T extends object>({
     } else {
       setResults(fuse.search(value).map((r) => r.item));
     }
+    onCommit?.(value);
   };
 
   const handleSelect = (item: T) => {
     onSelect?.(item);
-    setQuery('');
     setResults([]);
+    setQuery("");
   };
 
   return (
     <div className="position-relative flex-grow-1">
       <TextInput
-        value={value ?? query}
+        value={query || value || ''}
         onChange={handleChange}
         placeholder={placeholder}
         className={`fuzzy-search ${className}`}
@@ -66,6 +70,7 @@ export const FuzzySearch = <T extends object>({
               aria-selected={false}
               className="list-group-item list-group-item-action"
               style={{ cursor: 'pointer' }}
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => handleSelect(item)}
             >
               {renderResult ? renderResult(item) : String(item)}

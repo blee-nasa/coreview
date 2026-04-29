@@ -53,10 +53,121 @@ describe('<NewDocumentView />', () => {
   });
 
   describe('<AuthorSelection />', () => {
-    it.todo('allows adding authors to the document');
-    it.todo('allows removing authors from the document');
-    it.todo('allows searching for authors by name or email');
-    it.todo('allows authors who are not users');
+    it('allows adding authors to the document', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getByText } = render(<NewDocumentView />);
+
+      // Author Name field is one of the FuzzySearch inputs in AuthorSelector
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Alice');
+      fireEvent.click(getByText('Alice Smith'));
+
+      // The DocumentInformation preview at the top should reflect the added author
+      expect(getByText('Alice Smith')).toBeTruthy();
+    });
+
+    it('allows removing authors from the document', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getByText, queryByText } = render(<NewDocumentView />);
+
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Bob');
+      fireEvent.click(getByText('Bob Johnson'));
+
+      // Confirm they appear first
+      expect(getByText('Bob Johnson')).toBeTruthy();
+
+      // The remove button (btn-danger) on the AuthorSelector row should remove the author
+      const removeButtons = document.querySelectorAll('.btn-danger');
+      fireEvent.click(removeButtons[0]);
+
+      expect(queryByText('Bob Johnson')).toBeNull();
+    });
+
+    it('allows searching for authors by name or email', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getByText } = render(<NewDocumentView />);
+
+      // Search by name
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Carol');
+      expect(getByText('Carol Williams')).toBeTruthy();
+      fireEvent.click(getByText('Carol Williams'));
+
+      // Search by email
+      const emailInput = getByPlaceholderText('Email');
+      await user.click(emailInput);
+      await user.clear(emailInput);
+      await user.type(emailInput, 'bob.johnson');
+      expect(getByText('Bob Johnson')).toBeTruthy();
+    });
+
+    it('allows authors who are not users', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getByText } = render(<NewDocumentView />);
+
+      // Type a name that is not in the search items list
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Diana Prince');
+
+      // Pressing Enter should add the typed value as a freeform author
+      fireEvent.keyDown(nameInput, { key: 'Enter' });
+
+      // The author should appear in the DocumentInformation preview
+      expect(getByText('Diana Prince')).toBeTruthy();
+    });
+
+    it('allows freeform entry in all fields, not just name', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getByText } = render(<NewDocumentView />);
+
+      // Commit a freeform name
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Diana Prince');
+      fireEvent.keyDown(nameInput, { key: 'Enter' });
+
+      // Commit a freeform affiliation - not in searchItems
+      const affiliationInput = getByPlaceholderText('Affiliation');
+      await user.click(affiliationInput);
+      await user.clear(affiliationInput);
+      await user.type(affiliationInput, 'Themyscira Institute');
+      fireEvent.keyDown(affiliationInput, { key: 'Enter' });
+
+      // The affiliation should appear in the DocumentInformation preview
+      expect(getByText('Themyscira Institute', { exact: false })).toBeTruthy();
+    });
+
+    it('allows multiple authors to be added', async () => {
+      const user = userEvent.setup();
+      const { getByPlaceholderText, getAllByPlaceholderText, getByText } = render(<NewDocumentView />);
+
+      // Add the first author
+      const nameInput = getByPlaceholderText('Author Name');
+      await user.click(nameInput);
+      await user.type(nameInput, 'Alice');
+      fireEvent.click(getByText('Alice Smith'));
+
+      // An "Add Author" button should appear after the first author is added
+      fireEvent.click(getByText('Add Author'));
+
+      // A second Author Name input should now be present
+      const nameInputs = getAllByPlaceholderText('Author Name');
+      expect(nameInputs.length).toBe(2);
+
+      // Add the second author in the new row
+      await user.click(nameInputs[1]);
+      await user.type(nameInputs[1], 'Bob');
+      fireEvent.click(getByText('Bob Johnson'));
+
+      // Both authors should appear in the DocumentInformation preview
+      expect(getByText('Alice Smith')).toBeTruthy();
+      expect(getByText('Bob Johnson')).toBeTruthy();
+    });
   });
 
   describe('<DocumentTypeSelector />', () => {
