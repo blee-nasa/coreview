@@ -1,2 +1,3 @@
-export { AssignmentsView } from './AssignmentsView';
-export { ChangelogView } from './ChangelogView';
+export { AssignmentsView } from './AssignmentsView/AssignmentsView';
+export { ChangelogView } from './ChangelogView/ChangelogView';
+export { NewDocumentView } from './NewDocumentView/NewDocumentView';

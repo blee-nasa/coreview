@@ -1,0 +1,6 @@
+{
+  "displayName": "CoReview Rails",
+  "scripts": {
+    "dev": "docker compose up -d"
+  }
+}

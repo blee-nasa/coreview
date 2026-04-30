@@ -1,13 +1,9 @@
-describe User do
+require 'rails_helper'
 
-  before(:each) { @user = User.new(email: 'user@example.com') }
-
-  subject { @user }
-
-  it { should respond_to(:email) }
-
-  it "#email returns a string" do
-    expect(@user.email).to match 'user@example.com'
+RSpec.describe User, type: :model do
+  it 'is valid with required attributes' do
+    expect(build(:user)).to be_valid
   end
 
+  it 'has a todo test'
 end
