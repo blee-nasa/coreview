@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  group: one
+
+two:
+  user:  metals_mgmt
+  group: two
+
+three:
+  user:  srg_mgmt
+  group: three
+
+four:
+  user: combo_mgmt
+  group: three
+
+five:
+  user: combo_mgmt
+  group: one

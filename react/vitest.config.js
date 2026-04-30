@@ -10,11 +10,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@components': resolve(__dirname, 'src/components/index.ts'),
-      '@/components': resolve(__dirname, 'src/components'),
-      '@services': resolve(__dirname, 'src/services/index.ts'),
-      '@/services': resolve(__dirname, 'src/services'),
+      '@api': resolve(__dirname, 'src/api/index.ts'),
       '@views': resolve(__dirname, 'src/views/index.ts'),
-      '@/views': resolve(__dirname, 'src/views'),
       '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
       '@utils': resolve(__dirname, 'src/utils/index.ts'),
       '@changelog': resolve(__dirname, '../CHANGELOG.md'),

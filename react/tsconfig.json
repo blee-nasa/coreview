@@ -18,20 +18,11 @@
       "@components": [
         "./src/components/index.ts"
       ],
-      "@/components/*": [
-        "./src/components/*"
-      ],
-      "@services": [
-        "./src/services/index.ts"
-      ],
-      "@/services/*": [
-        "./src/services/*"
+      "@api": [
+        "./src/api/index.ts"
       ],
       "@views": [
         "./src/views/index.ts"
-      ],
-      "@/views/*": [
-        "./src/views/*"
       ],
       "@hooks": [
         "./src/hooks/index.ts"

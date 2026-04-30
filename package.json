@@ -1,15 +1,15 @@
 {
   "name": "coreview",
   "displayName": "CoReview",
-  "version": "1.1.0",
+  "version": "1.0.1",
   "scripts": {
-    "install": "cd react && \"$npm_execpath\" install && cd ../web && docker compose build",
-    "build:react": "cd react && npm run build",
-    "build:react:watch": "cd react && npx nodemon --watch src --ext ts,tsx --exec \"npm run build\"",
-    "dev": "npx concurrently \"npm run build:react:watch\" \"cd web && npm run dev\"",
+    "start": "docker compose up -d",
+    "restart": "rm -f web/tmp/pids/server.pid && touch web/tmp/restart.txt",
+    "rails": "docker compose exec rails rails",
     "deploy": "bash scripts/deploy.sh",
-    "test": "npx concurrently \"cd react && npx vitest\" \"docker compose exec rails bundle exec rspec\"",
-    "test:react": "cd react && npx vitest",
-    "test:rails": "docker compose exec rails bundle exec rspec"
+    "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
+    "test:rails": "docker compose exec rails rails test",
+    "test:rails:watch": "bunx nodemon --watch web/test --watch web/app --ext rb,erb --exec \"docker compose exec -T rails rails test\"",
+    "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 web/coverage"
   }
 }

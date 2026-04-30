@@ -19,9 +19,4 @@ class Subject < ApplicationRecord
   def name?(str)
     name.eql?(str)
   end
-
-  def display_name
-    display = super
-    display.nil? || display.empty? ? name : display
-  end
 end

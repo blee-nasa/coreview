@@ -17,7 +17,7 @@ const config = {
     js: 'var require=function(m){function jsx(t,p,k){if(k!==void 0){p=Object.assign({},p,{key:k});}return React.createElement(t,p);}return{react:React,"react/jsx-runtime":{jsx:jsx,jsxs:jsx,Fragment:React.Fragment}}[m];};',
   },
   loader: { '.md': 'text' },
-  alias: { '@changelog': '../CHANGELOG.md', '@packageJson': '../package.json', '@/components': './src/components', '@services': './src/services/index.ts', '@/services': './src/services', '@/views': './src/views' },
+  alias: { '@changelog': '../CHANGELOG.md', '@packageJson': '../package.json' },
   define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
   outfile: '../web/app/assets/javascripts/react-bundle.js',
 };
