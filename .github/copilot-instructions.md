@@ -108,7 +108,7 @@ describe('<TitleCard />', () => {
 - `main` — production code
 - `staging` — staging server code
 - Feature branches are cut from `staging` and merged back via MR
-- The wiki is a git submodule at `wiki/`. When wiki changes are made, push the wiki repo first, then update the submodule pointer in the main repo: `cd wiki && git push`, then `cd .. && git add wiki && git commit && git push`.
+- The wiki lives at `wiki/` as a local-only, gitignored working copy of the GitLab wiki repo (`coreview.wiki.git`). It is not tracked by this repo. Push wiki changes from inside `wiki/` directly to its own remote.
 
 **Release process:**
 1. Cut a `release/x.y.z` branch from `staging`

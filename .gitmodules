@@ -1,5 +1,0 @@
-[submodule "wiki"]
-	path = wiki
-	url = https://gitlab.larc.nasa.gov/blee31/coreview.wiki.git
-	branch = main
-	
