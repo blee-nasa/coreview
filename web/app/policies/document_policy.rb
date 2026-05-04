@@ -54,7 +54,7 @@ class DocumentPolicy
   end
 
   def edit?
-    return false if @model.status_completed?
+    return false if @model.status_completed? && @model.user_id != @user.id
 
     @model.user_id == @user.id
   end
@@ -86,7 +86,7 @@ class DocumentPolicy
   end
 
   def create_attached_file?
-    return false if @model.status_completed?
+    return false if @model.status_completed? && @model.user_id != @user.id
 
     @model.user_id == @user.id || approve? ||
       @model.editorial_review? && @user.has_role?(:member_reviewer, @model)

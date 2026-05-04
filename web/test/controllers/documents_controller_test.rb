@@ -34,4 +34,34 @@ class DocumentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :redirect
   end
+
+  # --- completed status ---
+
+  test 'GET /documents/:id/edit returns 200 for corresponding author after completed' do
+    sign_in users(:author)
+    document = documents(:completed_by_author)
+
+    get edit_document_path(document)
+
+    assert_response :success
+  end
+
+  test 'PATCH /documents/:id updates metadata for corresponding author after completed' do
+    sign_in users(:author)
+    document = documents(:completed_by_author)
+
+    patch document_path(document), params: { document: { title: 'Updated After Completion' } }
+
+    assert_redirected_to documents_path
+    assert_equal 'Updated After Completion', document.reload.title
+  end
+
+  test 'GET /documents/:id/edit redirects non-owners after completed' do
+    sign_in users(:member2)
+    document = documents(:completed_by_author)
+
+    get edit_document_path(document)
+
+    assert_response :redirect
+  end
 end
