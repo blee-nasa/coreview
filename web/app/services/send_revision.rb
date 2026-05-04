@@ -15,7 +15,9 @@ class SendRevision
     return 'Error: document cannot be revised once its review is ended.' if @document.status_completed?
 
     @revision.create_label(@user)
-    if @revision.submitted_by_author
+    if @document.status_DS_REVIEWERS_APPROVED?
+      SendRevisionAfterApproval.new(@revision, @document).call
+    elsif @revision.submitted_by_author
       @document.status_DS_SUBMITTED? ? msg : SendRevisionToReviewer.new(@revision, @document).call
     else
       SendRevisionToAuthor.new(@revision, @document, @user).call

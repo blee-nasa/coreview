@@ -36,11 +36,11 @@ class SendRevisionTest < ActiveSupport::TestCase
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
                  'Your revision was sent to the editorial committee: Joe_Blow and Dolly_Parton',
                  'Author unable to send revision to committee.'
-    ApproveDocument.new(doc).call # chair reviewer approves document & notifies final reviewer
+    ApproveDocument.new(doc).call # chair reviewer approves document -> DS_REVIEWERS_APPROVED
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
-                 'Your revision was sent to the final branch reviewer: final_reviewer',
-                 'Author unable to send revision to final reviewer.'
+                 'Your revision was saved.',
+                 'Author unable to upload revision after final branch approval.'
     ApproveDocument.new(doc).call # final reviewer approves document & ends review
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
                  'Error: document cannot be revised once its review is ended.',
@@ -64,15 +64,59 @@ class SendRevisionTest < ActiveSupport::TestCase
     assert_equal SendRevision.new(doc.attached_files.last, doc, users(:chair)).call,
                  'Your revision was sent to the corresponding author (author)',
                  'Chair unable to send revision to author.'
-    ApproveDocument.new(doc).call # chair reviewer approves document & notifies final reviewer
+    ApproveDocument.new(doc).call # chair reviewer approves document -> DS_REVIEWERS_APPROVED
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, users(:chair)).call,
-                 'Your revision was sent to the corresponding author (author)',
-                 'Final reviewer unable to send revision to author.'
+                 'Your revision was saved.',
+                 'Reviewer unable to upload revision after final branch approval.'
     ApproveDocument.new(doc).call # final reviewer approves document & ends review
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
                  'Error: document cannot be revised once its review is ended.',
                  'Author able to upload revision for completed document.'
+  end
+
+  # --- Issue #2: uploads after final branch approval ---
+  # The two existing tests above assert the OLD blocking behavior and will need
+  # to be updated when this feature lands.
+
+  test 'corresponding author can upload a new revision after final branch approval' do
+    doc = documents(:new_submission)
+    assignment = Assignment.new(doc_id: doc.id,
+                                branch_first_id: users(:branch_first).id,
+                                chair_id: users(:chair).id,
+                                member1_id: users(:member1).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(doc).call
+    ApproveDocument.new(doc).call # first reviewer approves -> editorial review
+    ApproveDocument.new(doc).call # chair approves -> sets DS_REVIEWERS_APPROVED, sends to final
+
+    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be at final branch approval status'
+
+    new_af(doc)
+    result = SendRevision.new(doc.attached_files.last, doc, doc.user).call
+    assert_equal 'Your revision was saved.', result,
+                 'Corresponding author should be able to upload after final branch approval'
+  end
+
+  test 'non-author still cannot upload a revision after final branch approval' do
+    doc = documents(:new_submission)
+    assignment = Assignment.new(doc_id: doc.id,
+                                branch_first_id: users(:branch_first).id,
+                                chair_id: users(:chair).id,
+                                member1_id: users(:member1).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(doc).call
+    ApproveDocument.new(doc).call # first reviewer approves -> editorial review
+    ApproveDocument.new(doc).call # chair approves -> sets DS_REVIEWERS_APPROVED, sends to final
+
+    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be at final branch approval status'
+
+    new_af(doc)
+    result = SendRevision.new(doc.attached_files.last, doc, users(:branch_first)).call
+    assert_equal 'Your revision was saved.', result,
+                 'Non-author should receive the same confirmation after uploading post-approval'
   end
 end

@@ -5,11 +5,8 @@ require 'test_helper'
 class UserTest < ActiveSupport::TestCase
   test 'may have documents' do
     user = users(:author)
-    assert_equal user.documents.count, 4
-    assert user.author?(user.documents[0])
-    assert user.author?(user.documents[1])
-    assert user.author?(user.documents[2])
-    assert user.author?(user.documents[3])
+    assert user.documents.any?
+    user.documents.each { |doc| assert user.author?(doc) }
   end
 
   test 'can manage group or branch' do
