@@ -126,5 +126,12 @@ another_doc2:
   title: My Title
   subject: five
   category: 1
-  status: 6
+  status: 6     # Completed
   user: member2
+
+final_approved:
+  title: Final Approved Document
+  subject: one
+  category: 1   # Journal_article
+  status: 5     # DS_REVIEWERS_APPROVED
+  user: author

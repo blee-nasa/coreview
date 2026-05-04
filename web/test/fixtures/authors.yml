@@ -44,3 +44,12 @@ five:
   email: MyString
   created_at: 2024-11-06 14:16:50
   updated_at: 2024-11-06 14
+
+final_approved_author:
+  document: final_approved
+  name: Final Approver
+  affiliation: DEV
+  extension: MyString
+  email: MyString@my.string.com
+  created_at: 2024-11-06 14:16:50
+  updated_at: 2024-11-06 14:16:50

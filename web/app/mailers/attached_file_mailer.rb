@@ -20,6 +20,12 @@ class AttachedFileMailer < ApplicationMailer
          subject: branded_subject('New Revision Submitted by Author'))
   end
 
+  # Sent when author uploads a new revision after final branch approval
+  def revision_after_approval
+    to_list = submission_to_list
+    mail(to: to_list, subject: branded_subject('New Revision Submitted After Approval'))
+  end
+
   # Sends revisions to a reviewer
   def revision_to_author
     @message = params[:message]
