@@ -16,6 +16,18 @@
                       document_attached_files_path(@document, my_context: :branch_first),
                       class: 'btn btn-primary' %>
           &nbsp;&nbsp;
+          <% if DocumentPolicy.new(current_user, @document).edit? %>
+            <%= link_to 'Update document metadata',
+                        edit_document_path(@document),
+                        class: 'btn btn-default' %>
+            &nbsp;&nbsp;
+          <% end %>
+          <% if DocumentPolicy.new(current_user, @document).create_attached_file? %>
+            <%= link_to 'Upload new version',
+                        new_document_attached_file_path(@document),
+                        class: 'btn btn-default' %>
+            &nbsp;&nbsp;
+          <% end %>
           <%= render "shared/back_button", object: approved_docs_path %>
         <td>
       </tr>

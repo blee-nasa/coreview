@@ -47,4 +47,46 @@ class DocumentPolicyTest < ActiveSupport::TestCase
 
     refute policy.create_attached_file?
   end
+
+  # --- edit? / update? / create_attached_file? after completed ---
+
+  test 'edit? permits the corresponding author after completed' do
+    user = users(:author)
+    document = documents(:completed_by_author)
+    policy = DocumentPolicy.new(user, document)
+
+    assert policy.edit?
+  end
+
+  test 'edit? still denies non-owners after completed' do
+    user = users(:member2)
+    document = documents(:completed_by_author)
+    policy = DocumentPolicy.new(user, document)
+
+    refute policy.edit?
+  end
+
+  test 'update? permits the corresponding author after completed' do
+    user = users(:author)
+    document = documents(:completed_by_author)
+    policy = DocumentPolicy.new(user, document)
+
+    assert policy.update?
+  end
+
+  test 'create_attached_file? permits the corresponding author after completed' do
+    user = users(:author)
+    document = documents(:completed_by_author)
+    policy = DocumentPolicy.new(user, document)
+
+    assert policy.create_attached_file?
+  end
+
+  test 'create_attached_file? denies non-owners after completed' do
+    user = users(:member2)
+    document = documents(:completed_by_author)
+    policy = DocumentPolicy.new(user, document)
+
+    refute policy.create_attached_file?
+  end
 end

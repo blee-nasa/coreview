@@ -135,3 +135,10 @@ final_approved:
   category: 1   # Journal_article
   status: 5     # DS_REVIEWERS_APPROVED
   user: author
+
+completed_by_author:
+  title: Completed Document
+  subject: one
+  category: 1   # Journal_article
+  status: 6     # completed
+  user: author

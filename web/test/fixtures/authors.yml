@@ -47,6 +47,21 @@ five:
 
 final_approved_author:
   document: final_approved
+  name: MyString
+  affiliation: MyString
+  extension: MyString
+  email: MyString
+  created_at: 2024-11-06 14:16:50
+  updated_at: 2024-11-06 14:16:50
+
+completed_by_author_author:
+  document: completed_by_author
+  name: MyString
+  affiliation: MyString
+  extension: MyString
+  email: MyString
+  created_at: 2024-11-06 14:16:50
+  updated_at: 2024-11-06 14:16:50
   name: Final Approver
   affiliation: DEV
   extension: MyString

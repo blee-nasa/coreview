@@ -41,10 +41,11 @@ class SendRevisionTest < ActiveSupport::TestCase
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
                  'Your revision was saved.',
                  'Author unable to upload revision after final branch approval.'
-    ApproveDocument.new(doc).call # final reviewer approves document & ends review
+    ApproveDocument.new(doc).call # final reviewer approves document -> completed
+    new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
-                 'Error: document cannot be revised once its review is ended.',
-                 'Author able to upload revision for completed document.'
+                 'Your revision was saved.',
+                 'Author able to upload revision after review is completed.'
   end
 
   test 'reviewer sends revision to author' do
@@ -69,11 +70,11 @@ class SendRevisionTest < ActiveSupport::TestCase
     assert_equal SendRevision.new(doc.attached_files.last, doc, users(:chair)).call,
                  'Your revision was saved.',
                  'Reviewer unable to upload revision after final branch approval.'
-    ApproveDocument.new(doc).call # final reviewer approves document & ends review
+    ApproveDocument.new(doc).call # final reviewer approves document -> completed
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
-                 'Error: document cannot be revised once its review is ended.',
-                 'Author able to upload revision for completed document.'
+                 'Your revision was saved.',
+                 'Author able to upload revision after review is completed.'
   end
 
   # --- Issue #2: uploads after final branch approval ---
@@ -118,5 +119,41 @@ class SendRevisionTest < ActiveSupport::TestCase
     result = SendRevision.new(doc.attached_files.last, doc, users(:branch_first)).call
     assert_equal 'Your revision was saved.', result,
                  'Non-author should receive the same confirmation after uploading post-approval'
+  end
+
+  test 'corresponding author can upload a new revision after review is completed' do
+    doc = documents(:new_submission)
+    assignment = Assignment.new(doc_id: doc.id,
+                                branch_first_id: users(:branch_first).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(doc).call
+    ApproveDocument.new(doc).call # first reviewer approves -> final review
+    ApproveDocument.new(doc).call # final reviewer approves -> completed
+
+    assert doc.status_completed?, 'Expected document to be completed'
+
+    new_af(doc)
+    result = SendRevision.new(doc.attached_files.last, doc, doc.user).call
+    assert_equal 'Your revision was saved.', result,
+                 'Corresponding author should be able to upload after review is completed'
+  end
+
+  test 'non-author cannot upload a revision after review is completed' do
+    doc = documents(:new_submission)
+    assignment = Assignment.new(doc_id: doc.id,
+                                branch_first_id: users(:branch_first).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(doc).call
+    ApproveDocument.new(doc).call
+    ApproveDocument.new(doc).call
+
+    assert doc.status_completed?, 'Expected document to be completed'
+
+    new_af(doc)
+    result = SendRevision.new(doc.attached_files.last, doc, users(:branch_first)).call
+    assert_equal 'Error: document cannot be revised once its review is ended.', result,
+                 'Non-author should not be able to upload after review is completed'
   end
 end
