@@ -15,7 +15,8 @@ coverage/
 react-bundle.js
 
 # Wiki — kept locally, not tracked
-wiki/
+.wiki/*
+.agents/*
 
 # Instance-specific secrets — never commit; see config/application.yml.example
 application.yml
