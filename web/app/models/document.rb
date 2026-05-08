@@ -18,6 +18,7 @@ class Document < ApplicationRecord
   # AUTHORS_COUNT_MIN = 1
   # AF_COUNT_MIN = 1
 
+  before_validation :sanitize_title
   before_destroy :delete_attached_files
 
   # authors and co-authors of document
@@ -51,7 +52,8 @@ class Document < ApplicationRecord
 =end
 
   # VALIDATIONS
-  validates :title, :category, :authors, :attached_files, presence: true
+  validates :title, presence: true, length: { maximum: 500, message: "is too long (maximum is 500 characters)" }
+  validates :category, :authors, :attached_files, presence: true
 
   validates :other_doc_type, presence: true, if: proc { |u| u.category.eql? 'Other' }
 
@@ -156,6 +158,13 @@ class Document < ApplicationRecord
   end
 
   private
+
+  def sanitize_title
+    return if title.blank?
+    # Strip non-printable characters (common when copy/pasting from PDFs)
+    # but preserve standard whitespace
+    self.title = title.gsub(/[^[:print:]\s]/, '').strip.squeeze(' ')
+  end
 
   def sent_to_branch_1st?
     events.pluck(:e_type).include?('sent_to_branch_1st')
