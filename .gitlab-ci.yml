@@ -1,0 +1,39 @@
+stages:
+  - version
+
+bump-patch-version:
+  stage: version
+  rules:
+    - if: '$CI_COMMIT_MESSAGE =~ /\[skip ci\]/'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_MESSAGE =~ /^Merge branch/ && $CI_COMMIT_BRANCH =~ /^(develop|release)\//'
+      when: always
+    - when: never
+  script:
+    - |
+      # Extract current version
+      CURRENT_VERSION=$(grep '"version"' package.json | head -1 | sed 's/.*"version": *"\([^"]*\)".*/\1/')
+      echo "Current version: $CURRENT_VERSION"
+
+      # Split and bump patch
+      MAJOR=$(echo "$CURRENT_VERSION" | cut -d. -f1)
+      MINOR=$(echo "$CURRENT_VERSION" | cut -d. -f2)
+      PATCH=$(echo "$CURRENT_VERSION" | cut -d. -f3)
+      NEW_PATCH=$((PATCH + 1))
+      NEW_VERSION="${MAJOR}.${MINOR}.${NEW_PATCH}"
+      echo "New version: $NEW_VERSION"
+
+      # Update package.json at root
+      sed -i "s/\"version\": \"${CURRENT_VERSION}\"/\"version\": \"${NEW_VERSION}\"/" package.json
+
+      # Update react/package.json if it has a version field
+      if grep -q '"version"' react/package.json 2>/dev/null; then
+        sed -i "s/\"version\": \"${CURRENT_VERSION}\"/\"version\": \"${NEW_VERSION}\"/" react/package.json
+      fi
+
+      # Commit and push
+      git config user.email "ci@coreview.larc.nasa.gov"
+      git config user.name "CoReview CI"
+      git add package.json react/package.json
+      git commit -m "chore: bump version to ${NEW_VERSION} [skip ci]"
+      git push "https://oauth2:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:${CI_COMMIT_REF_NAME}
