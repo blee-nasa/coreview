@@ -31,6 +31,28 @@
     <% else %>
       <p>There are currently no documents pending your review.</p>
     <% end %>
+
+    <% if @pending_assignment.any? %>
+      <h6>Awaiting reviewer assignment</h6>
+      <table class="table table-striped table-condensed table-hover">
+        <tr>
+          <th>Title</th>
+          <th>Document type</th>
+          <th>Author</th>
+          <th>Submitted</th>
+          <th>Action</th>
+        </tr>
+        <% @pending_assignment.each do |document| %>
+          <tr>
+            <td><%= link_to document.title, document_path(document) %></td>
+            <td><%= document.category %></td>
+            <td><%= document.user.name %></td>
+            <td><%= document.created_at.strftime('%Y-%m-%d') %></td>
+            <td><%= link_to "assign", edit_assignment_path(document) %></td>
+          </tr>
+        <% end %>
+      </table>
+    <% end %>
   </div>
 
     <!-- List of documents submitted by current_user -->
