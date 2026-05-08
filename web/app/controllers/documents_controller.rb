@@ -13,6 +13,12 @@ class DocumentsController < ApplicationController
     @submitted_by_user = result.submitted_by_user(current_user)
     @assigned_to_user = result.select { |doc| reviewer_of_doc?(doc, current_user) }
     @managed_by_user = FetchManagedDocuments.new(result, current_user).call - @assigned_to_user
+    @pending_assignment = if current_user.branch_mgmt? || current_user.group_leader?
+                            AssignmentPolicy::Scope.new(current_user, Document).resolve
+                              .select { |doc| doc.status_DS_SUBMITTED? }
+                          else
+                            []
+                          end
   end
 
   # Called when "Submit new document" is selected from the main menu

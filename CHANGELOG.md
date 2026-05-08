@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ###### Added
 - **Inactive users** - administrators can now mark users as inactive, removing them from reviewer selection dropdowns while preserving their records.
+- **Assign Reviewers** tasks now appear in the "Your actions" section on the homepage for branch managers and group leaders.
 - **Notification emails** now include direct links to the document page or reviewer assignment page instead of generic "sign in" text.
 
 ##### **1.0.0** - 2026-04-21
