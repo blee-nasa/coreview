@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+###### Fixed
+- **Document submission** no longer fails when titles exceed 255 characters or contain non-printable characters from PDF copy/paste.
+
 ###### Added
 - **Notification emails** now include direct links to the document page or reviewer assignment page instead of generic "sign in" text.
 

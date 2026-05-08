@@ -60,7 +60,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
   end
 
   create_table "documents", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
-    t.string "title"
+    t.text "title"
     t.string "wbs"
     t.string "other"
     t.string "conference_name"
