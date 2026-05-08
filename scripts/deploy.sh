@@ -56,6 +56,29 @@ if [[ -n "${YML_URL_ROOT}" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
+# Verify 'current' symlink points to this release
+# ---------------------------------------------------------------------------
+
+CURRENT_SYMLINK="$(cd ../.. && pwd)/current"
+
+if [[ -L "${CURRENT_SYMLINK}" ]]; then
+  CURRENT_TARGET="$(readlink -f "${CURRENT_SYMLINK}")"
+  EXPECTED_TARGET="$(readlink -f "$(pwd)/web")"
+  if [[ "${CURRENT_TARGET}" != "${EXPECTED_TARGET}" ]]; then
+    echo "Error: The 'current' symlink does not point to this release." >&2
+    echo "  current -> ${CURRENT_TARGET}" >&2
+    echo "  expected: ${EXPECTED_TARGET}" >&2
+    echo "Run this script from the correct release directory, or update the 'current' symlink first." >&2
+    exit 1
+  fi
+elif [[ ! -e "${CURRENT_SYMLINK}" ]]; then
+  echo "Warning: No 'current' symlink found at ${CURRENT_SYMLINK}." >&2
+  echo "         This may be the first deploy. Continuing..." >&2
+else
+  echo "Warning: ${CURRENT_SYMLINK} exists but is not a symlink. Continuing..." >&2
+fi
+
+# ---------------------------------------------------------------------------
 # Step 1: Ensure shared symlinks
 # ---------------------------------------------------------------------------
 
