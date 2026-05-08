@@ -17,4 +17,4 @@
     <%= @document.org_name %>
     management is responsible for assigning reviewers for this document.
   <% end %>
-  To make assignments, sign in to CoReview - <%= ENV['BRANCH_NAME_SHORT']%> and select <em>Branch -> Assign Reviewers</em>.
+  To make assignments, <%= link_to "sign in to CoReview - #{ENV['BRANCH_NAME_SHORT']}", edit_assignment_url(@document) %> and select <em>Branch -> Assign Reviewers</em>.

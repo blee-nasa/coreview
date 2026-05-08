@@ -11,7 +11,7 @@
   To send your revisions to the corresponding author:
 </p>
 <ul>
-  <li>Sign in to <em>CoReview - <%= ENV['BRANCH_NAME_SHORT'] %></em>.</li>
+  <li><%= link_to "Sign in to CoReview - #{ENV['BRANCH_NAME_SHORT']}", document_url(@document) %>.</li>
   <li>Click on the document's title in the <em>Your Actions</em> list.</li>
   <li>
     The

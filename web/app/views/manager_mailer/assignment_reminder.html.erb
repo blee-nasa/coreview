@@ -11,7 +11,7 @@
   <% @docs_pending_assignment.each do |doc| %>
 
     <tr>
-      <td style="padding: 4px"><%= doc.title %></td>
+      <td style="padding: 4px"><%= link_to doc.title, document_url(doc) %></td>
       <td style="padding: 4px" width="15%"><%= doc.subject.name %></td>
       <td style="padding: 4px" width="15%"><%= doc.user.name %></td>
     </tr>
