@@ -24,7 +24,7 @@
     <div class="col-sm-9">
       <%= f.input :user_ids,
                   label: 'Group leaders',
-                  collection: User.all.to_a.sort_by(&:alt_name),
+                  collection: User.active.to_a.sort_by(&:alt_name),
                   label_method: :alt_name,
                   value_method: :id,
                   include_hidden: false,

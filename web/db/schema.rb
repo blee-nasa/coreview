@@ -153,6 +153,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.string "affiliation"
     t.datetime "last_seen"
     t.boolean "mgmt"
+    t.boolean "active", default: true, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invitations_count"], name: "index_users_on_invitations_count"

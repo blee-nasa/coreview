@@ -67,6 +67,6 @@ class UsersController < ApplicationController
   private
 
   def secure_params
-    params.require(:user).permit(:admin, :mgmt, :email, :name, :phone, :org, :affiliation)
+    params.require(:user).permit(:admin, :mgmt, :active, :email, :name, :phone, :org, :affiliation)
   end
 end

@@ -51,6 +51,12 @@
   </div>
 
   <div class="row">
+    <div class="col-sm-6 offset-sm-1">
+      <%= f.input :active,  label: "   Active account?"%>
+    </div>
+  </div>
+
+  <div class="row">
     <div class="col-sm-11 offset-sm-1">
       <%= f.button :submit, @user.new_record? ? "Create user account" : "Update user account", class: 'btn-primary pull-left' %>
       &nbsp;&nbsp;&nbsp;

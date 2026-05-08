@@ -21,7 +21,7 @@
     firstReviewEndedMessage: "#{h(@doc.subject.name?('Space_Radiation') ? 'SRG mgmt' : 'First')} review has ended.",
     reviewPhase: @doc.editorial_review_ended? ? "final" : @doc.first_branch_ended? ? "committee" : "initial",
     finalReviewers: @assignment.potential_final_reviewers,
-    committeeReviewers: User.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name),
+    committeeReviewers: User.active.except_id(@doc.user.id.to_i).to_a.sort_by(&:alt_name),
     errors: @assignment.errors.full_messages,
   },
   { class: "mb-2" }
