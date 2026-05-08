@@ -48,7 +48,7 @@ class Assignment
 
   def potential_final_reviewers
     doc = Document.find(doc_id)
-    collection = User.where(mgmt:1).to_a - [doc.user]
+    collection = User.active.where(mgmt:1).to_a - [doc.user]
     if doc.subject.name?('Space_Radiation')
       u = User.find_by_email(ENV['RADIATION_RECIPIENT'])
       collection += [u] if u

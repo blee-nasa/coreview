@@ -12,6 +12,7 @@ class User < ApplicationRecord
   has_many :groups, through: :managers
 
   scope :except_id, ->(id) { where('id != ?', id) }
+  scope :active, -> { where(active: true) }
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable

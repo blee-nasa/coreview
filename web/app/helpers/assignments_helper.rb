@@ -17,11 +17,11 @@ module AssignmentsHelper
   def first_reviewer_collection(doc)
     group = doc.subject&.group
     if group
-      collection = group.users.to_a.reject { |user| user.id == doc.user_id }
+      collection = group.users.active.to_a.reject { |user| user.id == doc.user_id }
     else
-      collection = User.where(mgmt: 1).to_a.reject { |user| user.id == doc.user_id }
+      collection = User.active.where(mgmt: 1).to_a.reject { |user| user.id == doc.user_id }
     end
-    collection.empty? ? User.where(mgmt: 1) : collection
+    collection.empty? ? User.active.where(mgmt: 1) : collection
   end
 
   def my_committee_member(i)
