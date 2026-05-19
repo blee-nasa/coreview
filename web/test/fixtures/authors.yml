@@ -24,6 +24,7 @@ three:
   affiliation: MyString
   extension: MyString
   email: MyString
+  user: author
   created_at: 2024-11-06 14:16:50
   updated_at: 2024-11-06 14:16:50
 

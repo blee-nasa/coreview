@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
+ActiveRecord::Schema[7.0].define(version: 2026_05_19_000000) do
   create_table "active_storage_attachments", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -56,7 +56,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_02_26_195520) do
     t.string "email"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
+    t.bigint "user_id"
     t.index ["document_id"], name: "index_authors_on_document_id"
+    t.index ["user_id"], name: "index_authors_on_user_id"
   end
 
   create_table "documents", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|

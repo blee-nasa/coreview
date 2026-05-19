@@ -123,7 +123,7 @@
 
   <% @user.documents.pluck(:title).each_with_index do |title, i| %>
     <% if i == 0 %>
-      <h5 class="mt-1">Documents Submitted by User(i.e., corresponding author)</h5>
+      <h5 class="mt-1">Documents Submitted by User (i.e., point of contact)</h5>
     <% end %>
     <%= title %><br>
   <% end %>

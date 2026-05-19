@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inactive users** - administrators can now mark users as inactive, removing them from reviewer selection dropdowns while preserving their records.
 - **Assign Reviewers** tasks now appear in the "Your actions" section on the homepage for branch managers and group leaders.
 - **Notification emails** now include direct links to the document page or reviewer assignment page instead of generic "sign in" text.
+- **Point of Contact** — submitting a document no longer prevents the submitter from being assigned as a reviewer. The submitter is now labeled "Point of Contact" rather than "Corresponding Author." When starting a new submission, the submitter's information is pre-populated in the author list and can be removed if they are submitting on behalf of someone else.
 
 ##### **1.0.0** - 2026-04-21
 

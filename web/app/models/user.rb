@@ -66,7 +66,7 @@ class User < ApplicationRecord
   end
 
   def author?(doc)
-    doc.user.id == id
+    doc.authors.where(user_id: id).exists?
   end
 
   def alt_name

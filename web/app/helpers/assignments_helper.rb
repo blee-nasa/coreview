@@ -15,11 +15,12 @@ module AssignmentsHelper
   end
 
   def first_reviewer_collection(doc)
+    author_user_ids = doc.authors.pluck(:user_id).compact
     group = doc.subject&.group
     if group
-      collection = group.users.active.to_a.reject { |user| user.id == doc.user_id }
+      collection = group.users.active.to_a.reject { |user| author_user_ids.include?(user.id) }
     else
-      collection = User.active.where(mgmt: 1).to_a.reject { |user| user.id == doc.user_id }
+      collection = User.active.where(mgmt: 1).to_a.reject { |user| author_user_ids.include?(user.id) }
     end
     collection.empty? ? User.active.where(mgmt: 1) : collection
   end

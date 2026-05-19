@@ -25,6 +25,13 @@ class DocumentsController < ApplicationController
   def new
     @document = authorize Document.new
     @document.attached_files.build
+    @document.authors.build(
+      name: current_user.name,
+      affiliation: current_user.org,
+      extension: current_user.phone,
+      email: current_user.email,
+      user_id: current_user.id
+    )
   end
 
   # Called when form for new document is submitted
@@ -76,7 +83,7 @@ class DocumentsController < ApplicationController
       :title, :wbs, :subject_id, :conference_name, :conference_location,
       :date_conference, :presenter, :availability, :status, :date_due,
       :other, :notes, :my_select, :other_doc_type, :category,
-      authors_attributes: %i[name affiliation extension email _destroy id],
+      authors_attributes: %i[name affiliation extension email user_id _destroy id],
       attached_files_attributes: %i[label my_content my_notes user_id _destroy]
     )
   end
