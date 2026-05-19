@@ -21,6 +21,11 @@ class AttachedFilePolicy
     create?
   end
 
+  def tag?
+    doc = @model.document
+    doc.user_id == @user.id || @user.branch_mgmt?
+  end
+
   def destroy?
     doc = @model.document
     doc.status_completed? || doc.user_id == @user.id && doc.status_DS_SUBMITTED?

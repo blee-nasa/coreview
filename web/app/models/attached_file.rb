@@ -8,6 +8,13 @@ class AttachedFile < ApplicationRecord
 
   attr_accessor :message, :my_context # my_context is role of user who is uploading
 
+  enum :version_tag, {
+    branch_approved: 1,
+    strives_approved: 2,
+    submitted_to_journal: 3,
+    accepted_by_journal: 4
+  }, prefix: :tag
+
   validate :at_least_one_attachment
 
   def delete_content

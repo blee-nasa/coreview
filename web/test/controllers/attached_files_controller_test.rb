@@ -47,4 +47,49 @@ class AttachedFilesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :redirect
   end
+
+  # Tests covering Issue #2: version tagging
+  test 'PATCH tag updates version_tag for corresponding author' do
+    sign_in users(:author)
+    document = documents(:completed_by_author)
+    revision = attached_files(:completed_by_author_file)
+
+    patch tag_document_attached_file_path(document, revision), params: { version_tag: 'strives_approved' }
+
+    assert_redirected_to document_attached_files_path(document)
+    assert_equal 'strives_approved', revision.reload.version_tag
+  end
+
+  test 'PATCH tag clears version_tag when blank value sent' do
+    sign_in users(:author)
+    document = documents(:completed_by_author)
+    revision = attached_files(:completed_by_author_file)
+
+    patch tag_document_attached_file_path(document, revision), params: { version_tag: '' }
+
+    assert_redirected_to document_attached_files_path(document)
+    assert_nil revision.reload.version_tag
+  end
+
+  test 'PATCH tag is rejected for a non-owner' do
+    sign_in users(:member2)
+    document = documents(:completed_by_author)
+    revision = attached_files(:completed_by_author_file)
+
+    patch tag_document_attached_file_path(document, revision), params: { version_tag: 'strives_approved' }
+
+    assert_redirected_to root_url
+    assert_equal 'branch_approved', revision.reload.version_tag
+  end
+
+  test 'PATCH tag is allowed for branch management' do
+    sign_in users(:branch_final) # mgmt: 1
+    document = documents(:completed_by_author)
+    revision = attached_files(:completed_by_author_file)
+
+    patch tag_document_attached_file_path(document, revision), params: { version_tag: 'submitted_to_journal' }
+
+    assert_redirected_to document_attached_files_path(document)
+    assert_equal 'submitted_to_journal', revision.reload.version_tag
+  end
 end

@@ -8,26 +8,40 @@
     <%= format_date(revision.created_at, '%-m/%d/%y, %I:%M %p', false)%>
   </td>
 
-  <td style="color: gray">
-      <% if revision.my_content.attached?   %>
-        <%=link_to("Download content", rails_blob_path(revision.my_content, disposition: "attachment")) %>
-      <% else %>
-      <%=link_to_if(false, "Download content", "#") %>
+  <td>
+    <% if revision.version_tag.present? %>
+      <span class="badge badge-secondary"><%= revision.version_tag.humanize.gsub('Strives', 'STRIVES') %></span>
+    <% end %>
+    <% if policy(revision).tag? %>
+      <%= form_with url: tag_document_attached_file_path(document, revision), method: :patch, local: true, style: 'display:inline-block; margin-left: 4px;' do |f| %>
+        <%= f.select :version_tag,
+              options_for_select(
+                [['(none)', ''],
+                 ['Branch Approved', 'branch_approved'],
+                 ['STRIVES Approved', 'strives_approved'],
+                 ['Submitted to Journal', 'submitted_to_journal'],
+                 ['Accepted by Journal', 'accepted_by_journal']],
+                revision.version_tag.to_s
+              ),
+              {},
+              class: 'form-control form-control-sm d-inline-block', style: 'width: auto;' %>
+        <%= f.submit 'Set', class: 'btn btn-sm btn-outline-secondary' %>
       <% end %>
-      &nbsp;|&nbsp;
-    <% if revision.my_notes.attached?   %>
+    <% end %>
+  </td>
+
+  <td style="color: gray">
+    <% if revision.my_content.attached? %>
+      <%=link_to("Download content", rails_blob_path(revision.my_content, disposition: "attachment")) %>
+    <% else %>
+      <%=link_to_if(false, "Download content", "#") %>
+    <% end %>
+    &nbsp;|&nbsp;
+    <% if revision.my_notes.attached? %>
       <%=link_to("Download notes", rails_blob_path(revision.my_notes, disposition: "attachment")) %>
     <% else %>
       <%=link_to_if(false, "Download notes", "#") %>
     <% end %>
-
-    <%#if policy(revision).destroy?  %>
-      <%#= link_to document_attached_file_path(document, revision), method: :delete, data: {confirm: "Are you sure?", class: "linky"} do %>
-      <!--        <i class="glyphicon glyphicon-remove" style="color:red">remove</i>-->
-      <%# end %>
-    <%#end%>
-
   </td>
 
 </tr>
-  </td>
