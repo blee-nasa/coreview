@@ -23,7 +23,7 @@
   <td><%= document.user.name.truncate(15) %></td>
 <% end %>
 
-<td><%= format_date(document.attached_files.last.created_at) %></td>
+<td><%= format_date(document.attached_files.last&.created_at) %></td>
 
 <td><%= document.date_due %></td>
 
