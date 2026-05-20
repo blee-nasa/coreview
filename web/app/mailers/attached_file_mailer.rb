@@ -43,8 +43,8 @@ class AttachedFileMailer < ApplicationMailer
     @reviewers = ReviewerNames.new(@document).call
     recipient = ReviewerAttrFinder.new(@document, :branch_final, :email).call
     my_cc = [@document.user.email]
-    if @fast_track && @document.subject.name?('Space_Radiation') && !recipient.eql?(ENV['RADIATION_RECIPIENT'])
-      my_cc.append(ENV['RADIATION_RECIPIENT'])
+    if @fast_track && @document.subject.name?('Space_Radiation') && !recipient.eql?(ENV['RADIATION_RECIPIENT_EMAIL'])
+      my_cc.append(ENV['RADIATION_RECIPIENT_EMAIL'])
     end
     mail(to: recipient,
          cc: my_cc,

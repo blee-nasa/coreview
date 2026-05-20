@@ -15,7 +15,8 @@ BRANCH_NAME: ""
 BRANCH_NAME_SHORT: ""
 
 # Email recipients for notification mailers
-RADIATION_RECIPIENT: ""
+RADIATION_RECIPIENT_NAME: ""
+RADIATION_RECIPIENT_EMAIL: ""
 
 # URL configuration
 MY_RELATIVE_URL_ROOT: ""

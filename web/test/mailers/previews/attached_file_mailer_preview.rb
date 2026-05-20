@@ -13,6 +13,10 @@ class AttachedFileMailerPreview < ActionMailer::Preview
     AttachedFileMailer.with(document: document).submission_notice
   end
 
+  def submission_notice_radiation
+    AttachedFileMailer.with(document: radiation_document).submission_notice
+  end
+
   def revision_to_reviewer
     AttachedFileMailer.with(document: document_at_first_review, message: 'Please review the attached revision.').revision_to_reviewer
   end
@@ -57,6 +61,13 @@ class AttachedFileMailerPreview < ActionMailer::Preview
 
   def document
     Document.first
+  end
+
+  def radiation_document
+    doc = Document.first
+    fake_subject = Subject.new(name: 'Space_Radiation')
+    doc.define_singleton_method(:subject) { fake_subject }
+    doc
   end
 
   def document_with_reviewers
