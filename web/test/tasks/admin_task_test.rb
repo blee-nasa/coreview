@@ -31,14 +31,14 @@ class AdminTaskTest < ActiveSupport::TestCase
     ENV.delete('RESPONSIBLE_DEVELOPER_EMAIL')
     ENV['RESPONSIBLE_DEVELOPER_NAME'] = 'Dev User'
 
-    assert_raises(SystemExit) { Rake::Task['admin:bootstrap'].invoke }
+    capture_io { assert_raises(SystemExit) { Rake::Task['admin:bootstrap'].invoke } }
   end
 
   test 'aborts with a message if RESPONSIBLE_DEVELOPER_NAME is not set' do
     ENV['RESPONSIBLE_DEVELOPER_EMAIL'] = 'dev@example.nasa.gov'
     ENV.delete('RESPONSIBLE_DEVELOPER_NAME')
 
-    assert_raises(SystemExit) { Rake::Task['admin:bootstrap'].invoke }
+    capture_io { assert_raises(SystemExit) { Rake::Task['admin:bootstrap'].invoke } }
   end
 
   test 'skips creation if an admin user already exists' do
@@ -46,7 +46,7 @@ class AdminTaskTest < ActiveSupport::TestCase
     ENV['RESPONSIBLE_DEVELOPER_NAME']  = 'Dev User'
 
     # Create a pre-existing admin via the task
-    Rake::Task['admin:bootstrap'].invoke
+    capture_io { Rake::Task['admin:bootstrap'].invoke }
     Rake::Task['admin:bootstrap'].reenable
 
     # Second invocation should not create another admin
