@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Inactive users** - administrators can now mark users as inactive, removing them from reviewer selection dropdowns while preserving their records.
 - **Assign Reviewers** tasks now appear in the "Your actions" section on the homepage for branch managers and group leaders.
 - **Notification emails** now include direct links to the document page or reviewer assignment page instead of generic "sign in" text.
+- **Version tags** - document versions on completed documents can now be tagged with their post-approval lifecycle state: Branch Approved (auto-applied on final approval), STRIVES Approved, Submitted to Journal, or Accepted by Journal. Tags are visible on the revision history page and can be updated by the corresponding author or branch management.
 
 ##### **1.0.0** - 2026-04-21
 

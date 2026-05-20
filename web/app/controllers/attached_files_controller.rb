@@ -31,6 +31,15 @@ class AttachedFilesController < ApplicationController
     end
   end
 
+  def tag
+    @document = Document.find(params[:document_id])
+    @af = authorize AttachedFile.find(params[:id]), :tag?
+    tag_value = params[:version_tag].presence
+    @af.update_column(:version_tag, tag_value ? AttachedFile.version_tags[tag_value] : nil)
+    redirect_to document_attached_files_path(@document),
+                notice: 'Version tag updated.'
+  end
+
   def destroy
     @document = Document.find(params[:document_id])
     @af = authorize AttachedFile.find params[:id]

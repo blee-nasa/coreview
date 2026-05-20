@@ -20,7 +20,11 @@ Rails.application.routes.draw do
 
   resources :documents do
     resources :authors
-    resources :attached_files
+    resources :attached_files do
+      member do
+        patch :tag
+      end
+    end
     member do
       get 'approve'
       get 'bypass'

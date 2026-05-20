@@ -50,8 +50,14 @@ class ApproveDocument
     @doc.status_completed!
     @doc.create_event(:final_review_ends)
     @doc.update_attribute(:date_final_review_complete, Time.now)
+    tag_latest_version_branch_approved
     AttachedFileMailer.with(document: @doc).approval_notice.deliver_now
     "The corr. author (#{@doc.user.name}) was notified that" \
       " the review of '#{@doc.title.truncate(30)}' is complete."
+  end
+
+  def tag_latest_version_branch_approved
+    latest = @doc.attached_files.order(created_at: :desc).first
+    latest&.update_column(:version_tag, AttachedFile.version_tags[:branch_approved])
   end
 end
