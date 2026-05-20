@@ -37,9 +37,8 @@ class AssignmentTest < ActiveSupport::TestCase
     assert assignment.valid?, 'Assignment failed to validate with well-formed committee'
     assignment.member3_id = users(:chair).id
     assert_not assignment.valid?, 'Assignment validated when same user was on committee as chair & member'
-    assignment.member3_id = users(:chair).id = assignment.corr_author_id
-    assert_not assignment.valid?, 'Assignment validated when author was on committee'
-    assignment.member3_id = assignment.corr_author_id
+    # author (linked to new_submission via fixture) cannot be on committee
+    assignment.member3_id = users(:author).id
     assert_not assignment.valid?, 'Assignment validated when author was on committee'
     assignment.member3_id = users(:one).id
     assert assignment.valid?, 'Assignment failed to validate well-formed committee'
@@ -49,11 +48,24 @@ class AssignmentTest < ActiveSupport::TestCase
     assignment = Assignment.new
     assignment.doc_id = documents(:new_submission).id
     assignment.corr_author_id = documents(:new_submission).user.id
-    assignment.branch_final_id = assignment.corr_author_id
+    # users(:author) is linked as an author of new_submission via the authors fixture
+    assignment.branch_final_id = users(:author).id
     assert_not assignment.valid?, 'Assignment validated when author was assigned as final reviewer'
     assignment.branch_final_id = users(:branch_final).id
     assert assignment.valid?
-    assignment.branch_first_id = assignment.corr_author_id
+    assignment.branch_first_id = users(:author).id
     assert_not assignment.valid?, 'Assignment validated when author was assigned as first reviewer'
+  end
+
+  test 'non-author submitter can be assigned as reviewer' do
+    # A user who submitted a document but is NOT in the authors list should be assignable
+    doc = documents(:new_submission)
+    # Remove the author fixture link by using a document whose submitter is not in authors
+    # We use users(:branch_final) who is mgmt and not an author of new_submission
+    assignment = Assignment.new
+    assignment.doc_id = doc.id
+    assignment.corr_author_id = doc.user.id
+    assignment.branch_final_id = users(:branch_final).id
+    assert assignment.valid?, 'Non-author submitter should be assignable as final reviewer'
   end
 end

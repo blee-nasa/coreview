@@ -64,4 +64,17 @@ class DocumentsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :redirect
   end
+
+  # --- Issue #1: pre-populated author on new document form ---
+
+  test 'GET /documents/new pre-populates first author with current user data' do
+    user = users(:author)
+    sign_in user
+
+    get new_document_path
+
+    assert_response :success
+    assert_select 'input[name="document[authors_attributes][0][name]"][value=?]', user.name
+    assert_select 'input[name="document[authors_attributes][0][email]"][value=?]', user.email
+  end
 end

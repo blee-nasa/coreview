@@ -48,7 +48,8 @@ class Assignment
 
   def potential_final_reviewers
     doc = Document.find(doc_id)
-    collection = User.active.where(mgmt:1).to_a - [doc.user]
+    author_user_ids = doc.authors.pluck(:user_id).compact
+    collection = User.active.where(mgmt: 1).to_a.reject { |user| author_user_ids.include?(user.id) }
     if doc.subject.name?('Space_Radiation')
       u = User.find_by_email(ENV['RADIATION_RECIPIENT'])
       collection += [u] if u
@@ -65,17 +66,19 @@ class Assignment
   def good_committee
     return if committee_ids.empty?
 
+    author_user_ids = document.authors.pluck(:user_id).compact
     a = committee_ids
     if a.uniq.length != a.length
       errors.add :base, 'Same person cannot be assigned to editorial committee more than once.'
-    elsif a.include?(corr_author_id.to_i)
-      errors.add :base, 'corresponding author cannot be on the editorial committee.'
+    elsif a.any? { |id| author_user_ids.include?(id) }
+      errors.add :base, 'an author cannot be on the editorial committee.'
     end
   end
 
   def author_not_reviewer
-    return unless branch_first_id.to_i == document.user.id.to_i || branch_final_id.to_i == document.user.id.to_i
+    author_user_ids = document.authors.pluck(:user_id).compact
+    return unless author_user_ids.include?(branch_first_id.to_i) || author_user_ids.include?(branch_final_id.to_i)
 
-    errors.add :base, 'author cannot be first or final reviewer'
+    errors.add :base, 'an author cannot be first or final reviewer'
   end
 end

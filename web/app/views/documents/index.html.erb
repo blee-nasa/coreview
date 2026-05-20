@@ -38,7 +38,7 @@
         <tr>
           <th>Title</th>
           <th>Document type</th>
-          <th>Author</th>
+          <th>Point of Contact</th>
           <th>Submitted</th>
           <th>Action</th>
         </tr>
@@ -80,7 +80,7 @@
         <% end %>
       </table>
     <% else %>
-      <p>You are not the corresponding author of any documents with ongoing reviews.</p>
+      <p>You have not submitted any documents with ongoing reviews.</p>
     <% end %>
   </div>
 
@@ -98,7 +98,7 @@
             <th>In review</th>
             <th><%= sort_link(@qsort, :title) %></th>
             <th>Document type</th>
-            <th>Author</th>
+            <th>Point of Contact</th>
             <th>Last revised</th>
             <th>Date due</th>
             <th>Delete</th>

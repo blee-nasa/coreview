@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Assign Reviewers** tasks now appear in the "Your actions" section on the homepage for branch managers and group leaders.
 - **Notification emails** now include direct links to the document page or reviewer assignment page instead of generic "sign in" text.
 - **Version tags** - document versions on completed documents can now be tagged with their post-approval lifecycle state: Branch Approved (auto-applied on final approval), STRIVES Approved, Submitted to Journal, or Accepted by Journal. Tags are visible on the revision history page and can be updated by the corresponding author or branch management.
+- **Point of Contact** — submitting a document no longer prevents the submitter from being assigned as a reviewer. The submitter is now labeled "Point of Contact" rather than "Corresponding Author." When starting a new submission, the submitter's information is pre-populated in the author list and can be removed if they are submitting on behalf of someone else.
 
 ##### **1.0.0** - 2026-04-21
 

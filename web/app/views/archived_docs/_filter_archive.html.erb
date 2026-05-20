@@ -42,9 +42,9 @@
                        class: "form-select form-select-sm" %>
         </div>
 
-        <!-- Corr. Author -->
+        <!-- Point of Contact -->
         <div class="col-lg-3 col-md-6">
-          <%= f.label :user_id_eq, "Corr. Author", class: "form-label" %>
+          <%= f.label :user_id_eq, "Point of Contact", class: "form-label" %>
           <%= f.select :user_id_eq,
                        options_from_collection_for_select(@users, :id, :name, params.dig(:q, :user_id_eq)),
                        { include_blank: "All Authors" },
