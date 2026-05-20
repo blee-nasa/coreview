@@ -42,6 +42,17 @@ class AttachedFileMailerTest < ActionMailer::TestCase
     assert_equal [doc.user.email], mail.cc
   end
 
+  test 'submission_notice body includes radiation recipient name for radiation documents' do
+    original = ENV['RADIATION_RECIPIENT_NAME']
+    ENV['RADIATION_RECIPIENT_NAME'] = 'Jane Doe'
+
+    mail = AttachedFileMailer.with(document: documents(:srg)).submission_notice
+    assert_match 'Jane Doe', mail.body.encoded
+    assert_match 'Contact Jane Doe to make reviewer assignments', mail.body.encoded
+  ensure
+    ENV['RADIATION_RECIPIENT_NAME'] = original
+  end
+
   test 'revision_to_reviewer sends to current reviewer based on document stage' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,

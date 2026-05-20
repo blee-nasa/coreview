@@ -51,7 +51,7 @@ class Assignment
     author_user_ids = doc.authors.pluck(:user_id).compact
     collection = User.active.where(mgmt: 1).to_a.reject { |user| author_user_ids.include?(user.id) }
     if doc.subject.name?('Space_Radiation')
-      u = User.find_by_email(ENV['RADIATION_RECIPIENT'])
+      u = User.find_by_email(ENV['RADIATION_RECIPIENT_EMAIL'])
       collection += [u] if u
     end
     collection
