@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 namespace :notification do
-  desc 'TODO'
+  desc 'Send pending assignment reminder emails to branch managers and group leaders'
   task manager_email: :environment do
     puts Time.now.strftime("%d/%m/%Y %H:%M") + ' ... in manager_email'
-    # create array of documents which hsve not been assigned reviewers
-    pending_assignment = Document.status_DS_SUBMITTED
-    ManagerMailer.assignment_reminder(pending_assignment).deliver_now unless pending_assignment.empty?
+    all_pending = Document.status_DS_SUBMITTED
+    User.active.select(&:manages_documents?).each do |manager|
+      docs = FetchManagedDocuments.new(all_pending, manager).call
+      ManagerMailer.assignment_reminder(manager, docs).deliver_now unless docs.empty?
+    end
   end
 end
 

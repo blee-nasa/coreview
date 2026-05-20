@@ -8,6 +8,7 @@ class ManagerMailerPreview < ActionMailer::Preview
   end
   FakeSubject = Struct.new(:name)
   FakeUser = Struct.new(:name)
+  FakeManager = Struct.new(:email)
 
   PREVIEW_DOCS = [
     FakeDoc.new('Mako Reactor Structural Integrity Under Sustained Load', FakeSubject.new('Composites'),       FakeUser.new('Barret Wallace'), 1),
@@ -17,8 +18,10 @@ class ManagerMailerPreview < ActionMailer::Preview
     FakeDoc.new('Highwind Airframe Vibration at Cruise Altitude',         FakeSubject.new('Composites'),       FakeUser.new('Cid Highwind'), 5),
   ].freeze
 
+  PREVIEW_MANAGER = FakeManager.new('branch.manager@example.com')
+
   def assignment_reminder
-    ManagerMailer.assignment_reminder(PREVIEW_DOCS)
+    ManagerMailer.assignment_reminder(PREVIEW_MANAGER, PREVIEW_DOCS)
   end
 
 end
