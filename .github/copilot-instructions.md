@@ -103,6 +103,11 @@ describe('<TitleCard />', () => {
 
 **General:** Conventions are being established fresh. Do not assume patterns based on existing legacy code.
 
+## Tooling
+
+- **Issue tracker:** GitLab (`https://gitlab.larc.nasa.gov/blee31/coreview`). The repo remote is GitLab, not GitHub — GitHub MCP tools will not work for this repo.
+- **GitLab CLI:** Use `glab` to read issues, MRs, and other GitLab resources (e.g., `glab issue view 62`). `glab` is available in the shell.
+
 ## Workflow
 
 - `main` — production code
