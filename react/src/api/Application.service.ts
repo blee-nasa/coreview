@@ -39,7 +39,7 @@ export class ApplicationService {
 
   static IMAGES = {
     FALLBACK: 'fallback.svg',
-    NASA_LOGO: 'nasa_foot_nasa1.gif',
+    NASA_LOGO: 'nasa-logo.svg',
   }
 
   static getImage = (image: string) => {

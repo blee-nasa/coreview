@@ -1,6 +1,12 @@
 import { ApplicationService } from './Application.service';
 
 describe('ApplicationService', () => {
+  describe('IMAGES', () => {
+    it('identifies nasa-logo.svg as the NASA logo asset', () => {
+      expect(ApplicationService.IMAGES.NASA_LOGO).toBe('nasa-logo.svg');
+    });
+  });
+
   describe('setTitle', () => {
     it('sets document.title to the provided title', () => {
       ApplicationService.setTitle({ title: 'Assign Reviewers' });
