@@ -74,19 +74,17 @@ gem 'hexapdf'
 gem 'combine_pdf'
 gem 'translate_enum'
 
-=begin
 group :development, :test do
   gem 'factory_bot_rails'
   gem 'faker'
-  gem 'rspec-rails'
+  gem 'rspec-rails', '~> 6.1'
   gem 'rubocop-rspec'
   gem "binding_of_caller"
-  gem 'letter_opener'
 end
 group :test do
   gem 'capybara'
   gem 'database_cleaner'
   gem 'launchy'
+  gem 'pundit-matchers'
   gem 'selenium-webdriver'
 end
-=end

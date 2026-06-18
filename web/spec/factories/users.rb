@@ -1,11 +1,11 @@
 FactoryBot.define do
   factory :user do
-    name "Test User"
-    email "test@example.com"
-    password "please123"
+    name { "Test User" }
+    sequence(:email) { |n| "test#{n}@example.com" }
+    password { "please123" }
 
     trait :admin do
-      role 'admin'
+      admin { true }
     end
 
   end
