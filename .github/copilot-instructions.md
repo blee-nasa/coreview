@@ -108,25 +108,17 @@ describe('<TitleCard />', () => {
 - **Issue tracker:** GitLab (`https://gitlab.larc.nasa.gov/blee31/coreview`). The repo remote is GitLab, not GitHub — GitHub MCP tools will not work for this repo.
 - **GitLab CLI:** Use `glab` to read issues, MRs, and other GitLab resources (e.g., `glab issue view 62`). `glab` is available in the shell.
 
-## Workflow
+## Versioning
 
-- `main` — production code
-- `staging` — staging server code
-- Feature branches are cut from `staging` and merged back via MR
-- The wiki lives at `wiki/` as a local-only, gitignored working copy of the GitLab wiki repo (`coreview.wiki.git`). It is not tracked by this repo. Push wiki changes from inside `wiki/` directly to its own remote.
-
-**Release process:**
-1. Cut a `release/x.y.z` branch from `staging`
-2. Test and gather approvals against that branch
-3. Merge into `main` and tag `vx.y.z`
-
-**Versioning:** Semantic versioning. Version is the single source of truth in `package.json`. Increment rules:
+Semantic versioning. Version is the single source of truth in `package.json`. Increment rules:
 - `MAJOR` — breaking change to an existing user workflow
 - `MINOR` — new feature, backward-compatible
 - `PATCH` — bug fix, no new features
 
-**Changelog:** `CHANGELOG.md` at the repo root is the active log. It is user-facing — only user-visible changes (features, behavior-affecting bug fixes, UI changes) go here. Skip entries for infrastructure, tooling, Docker, CI, and internal refactors.
-- PRs to `staging` that include user-visible changes must add at least one item under `[Unreleased]`
+## Changelog
+
+`CHANGELOG.md` at the repo root is the active log. It is user-facing — only user-visible changes (features, behavior-affecting bug fixes, UI changes) go here. Skip entries for infrastructure, tooling, Docker, CI, and internal refactors.
+- When changes are made, add at least one item under `[Unreleased]`
 - When a release is cut, rename `[Unreleased]` to `[x.y.z] — YYYY-MM-DD`
 - `CHANGELOG-ARCHIVE.md` is read-only legacy history (pre-v1.0.0) — do not modify it
 - The app footer links to `/changelog`, which renders `ChangelogView`
