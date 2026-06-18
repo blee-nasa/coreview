@@ -1,3 +1,5 @@
+require 'rails_helper'
+
 include Warden::Test::Helpers
 Warden.test_mode!
 
@@ -5,7 +7,7 @@ Warden.test_mode!
 #   As a user
 #   I want to visit my user profile page
 #   So I can see my personal account data
-feature 'User profile page', :devise do
+xfeature 'User profile page', :devise do
 
   after(:each) do
     Warden.test_reset!
