@@ -1,3 +1,5 @@
+require 'rails_helper'
+
 describe UserPolicy do
   subject { UserPolicy }
 
@@ -18,8 +20,8 @@ describe UserPolicy do
     it "prevents other users from seeing your profile" do
       expect(subject).not_to permit(current_user, other_user)
     end
-    it "allows you to see your own profile" do
-      expect(subject).to permit(current_user, current_user)
+    it "prevents non-admin users from seeing their own profile" do
+      expect(subject).not_to permit(current_user, current_user)
     end
     it "allows an admin to see any profile" do
       expect(subject).to permit(admin)

@@ -47,6 +47,17 @@ The Rails app can be accessed at [localhost:3000](http://localhost:3000).
 
 Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `/web/` directory.
 
+## Testing convention
+
+- New tests should be written with RSpec under `web/spec/`.
+- Existing Minitest tests under `web/test/` remain in place and should continue to pass.
+- Run both suites before opening a merge request:
+
+```
+docker compose exec rails bundle exec rspec
+docker compose exec rails bundle exec rails test
+```
+
 ## Support/Contributing
 
 Feel free to submit change requests, bug reports, etc. to **[open issues](https://gitlab.larc.nasa.gov/blee31/coreview/-/issues)** on gitlab. You can also submit merge requests, but it might be some time before they're considered for incorporation into the `main` branch.

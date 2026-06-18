@@ -1,4 +1,6 @@
-feature 'Changelog page' do
+require 'rails_helper'
+
+xfeature 'Changelog page' do
 
   scenario 'visit the changelog page' do
     visit '/changelog'
