@@ -1,5 +1,5 @@
 <%# Rails flash messages styled for Bootstrap 5.2  %>
-<div class="container">
+<div class="container flash-messages-container">
 <% flash.each do |key, msg| %>
   <% if msg.is_a?(String) %>
     <div class="alert alert-dismissible fade show alert-<%= key.to_s == 'notice' ? 'success' : 'danger' %>"  role="alert">

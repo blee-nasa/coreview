@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ###### Fixed
+- Small UI tweaks
 - **Document submission** no longer fails when titles exceed 255 characters or contain non-printable characters from PDF copy/paste.
 - **Sign-in page** no longer shows a spurious "You need to sign in" message when navigating directly to the root URL.
 
