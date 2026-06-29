@@ -82,4 +82,42 @@ if Rails.env.development?
     reviewer.add_role(:branch_final, preview_doc)
     manager.add_role(:chair_reviewer, preview_doc)
   end
+
+  # Completed documents with revision tags to exercise version-tag badge states.
+  tagged_docs = [
+    { title: 'Tagged Revision Demo - Branch Approved', tag: :branch_approved },
+    { title: 'Tagged Revision Demo - STRIVES Approved', tag: :strives_approved },
+    { title: 'Tagged Revision Demo - Submitted to Journal', tag: :submitted_to_journal },
+    { title: 'Tagged Revision Demo - Accepted by Journal', tag: :accepted_by_journal }
+  ]
+
+  tagged_docs.each do |entry|
+    doc = Document.find_or_initialize_by(title: entry[:title])
+    doc.assign_attributes(
+      subject: composites,
+      category: :Journal_article,
+      status: :completed,
+      user: author,
+      date_due: 1.year.from_now
+    )
+
+    if doc.new_record?
+      doc.authors.build(name: author.name, affiliation: author.affiliation, email: author.email)
+      doc.attached_files.build(
+        label: 'Original submission',
+        submitted_by_author: true,
+        version_tag: entry[:tag]
+      )
+      doc.save!(validate: false)
+    elsif doc.attached_files.where(version_tag: AttachedFile.version_tags[entry[:tag].to_s]).none?
+      tagged_revision = doc.attached_files.build(
+        label: "Tagged revision #{entry[:tag]}",
+        submitted_by_author: true,
+        version_tag: entry[:tag]
+      )
+      tagged_revision.save!(validate: false)
+    end
+
+    author.add_role(:corr_author, doc) unless author.has_role?(:corr_author, doc)
+  end
 end

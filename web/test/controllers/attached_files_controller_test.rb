@@ -92,4 +92,33 @@ class AttachedFilesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to document_attached_files_path(document)
     assert_equal 'submitted_to_journal', revision.reload.version_tag
   end
+
+  test 'GET index shows read-only version tag badge for unauthorized users' do
+    sign_in users(:member2)
+    document = documents(:completed_by_author)
+
+    get document_attached_files_path(document)
+
+    assert_response :success
+    assert_select 'table.revisions-table', count: 1
+    assert_select '.version-tag-pill.version-tag-pill--branch_approved', text: 'Branch Approved'
+    assert_select 'details.version-tag-picker', count: 0
+    assert_select 'select[name="version_tag"]', count: 0
+    assert_select 'input[type="submit"][value="Set"]', count: 0
+  end
+
+  test 'GET index shows interactive version tag picker for authorized users' do
+    sign_in users(:author)
+    document = documents(:completed_by_author)
+
+    get document_attached_files_path(document)
+
+    assert_response :success
+    assert_select 'table.revisions-table', count: 1
+    assert_select 'details.version-tag-picker', minimum: 1
+    assert_select 'details.version-tag-picker summary .version-tag-pill.version-tag-pill--branch_approved', text: 'Branch Approved'
+    assert_select 'details.version-tag-picker button.version-tag-option[name="version_tag"]', minimum: 5
+    assert_select 'select[name="version_tag"]', count: 0
+    assert_select 'input[type="submit"][value="Set"]', count: 0
+  end
 end

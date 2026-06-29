@@ -9,24 +9,49 @@
   </td>
 
   <td>
-    <% if revision.version_tag.present? %>
-      <span class="badge badge-secondary"><%= revision.version_tag.humanize.gsub('Strives', 'STRIVES') %></span>
-    <% end %>
+    <% tag_options = [['Branch Approved', 'branch_approved'],
+                      ['STRIVES Approved', 'strives_approved'],
+                      ['Submitted to Journal', 'submitted_to_journal'],
+                      ['Accepted by Journal', 'accepted_by_journal']] %>
+    <% tag_labels = tag_options.to_h { |label, value| [value, label] } %>
+    <% tag_classes = {
+      'branch_approved' => 'version-tag-pill--branch_approved',
+      'strives_approved' => 'version-tag-pill--strives_approved',
+      'submitted_to_journal' => 'version-tag-pill--submitted_to_journal',
+      'accepted_by_journal' => 'version-tag-pill--accepted_by_journal'
+    } %>
+    <% current_tag = revision.version_tag.to_s.presence %>
+    <% current_label = current_tag.present? ? tag_labels.fetch(current_tag) : 'Set Version Tag' %>
+    <% current_class = current_tag.present? ? tag_classes.fetch(current_tag) : 'version-tag-pill--none' %>
+
     <% if policy(revision).tag? %>
-      <%= form_with url: tag_document_attached_file_path(document, revision), method: :patch, local: true, style: 'display:inline-block; margin-left: 4px;' do |f| %>
-        <%= f.select :version_tag,
-              options_for_select(
-                [['(none)', ''],
-                 ['Branch Approved', 'branch_approved'],
-                 ['STRIVES Approved', 'strives_approved'],
-                 ['Submitted to Journal', 'submitted_to_journal'],
-                 ['Accepted by Journal', 'accepted_by_journal']],
-                revision.version_tag.to_s
-              ),
-              {},
-              class: 'form-control form-control-sm d-inline-block', style: 'width: auto;' %>
-        <%= f.submit 'Set', class: 'btn btn-sm btn-outline-secondary' %>
-      <% end %>
+      <details class="version-tag-picker">
+        <summary class="version-tag-picker__summary">
+          <span class="version-tag-pill <%= current_class %>"><%= current_label %></span>
+        </summary>
+        <div class="version-tag-picker__menu" role="group" aria-label="Version tag options">
+          <% tag_options.each do |label, value| %>
+            <%= form_with url: tag_document_attached_file_path(document, revision), method: :patch, local: true, class: 'version-tag-picker__form' do %>
+              <button type="submit"
+                      name="version_tag"
+                      value="<%= value %>"
+                      class="version-tag-option <%= tag_classes.fetch(value) %> <%= 'version-tag-option--active' if current_tag == value %>">
+                <%= label %>
+              </button>
+            <% end %>
+          <% end %>
+          <%= form_with url: tag_document_attached_file_path(document, revision), method: :patch, local: true, class: 'version-tag-picker__form' do %>
+            <button type="submit"
+                    name="version_tag"
+                    value=""
+                    class="version-tag-option version-tag-option--clear <%= 'version-tag-option--active' if current_tag.blank? %>">
+              (none)
+            </button>
+          <% end %>
+        </div>
+      </details>
+    <% elsif current_tag.present? %>
+      <span class="version-tag-pill <%= current_class %>"><%= current_label %></span>
     <% end %>
   </td>
 
