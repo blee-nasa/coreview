@@ -67,6 +67,19 @@ section {
   @extend .btn;
   @extend .btn-primary;
 }
+
+.auth-signin-actions {
+  margin-top: 16px;
+}
+
+.flash-messages-container {
+  margin-top: 10px;
+}
+
+.new-revision-page {
+  margin-bottom: 24px;
+}
+
 .authform fieldset {
   @extend .well;
 }
