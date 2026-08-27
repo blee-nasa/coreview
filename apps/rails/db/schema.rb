@@ -175,6 +175,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_05_19_010000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "authors", "users"
   add_foreign_key "managers", "groups"
   add_foreign_key "managers", "users"
 end
