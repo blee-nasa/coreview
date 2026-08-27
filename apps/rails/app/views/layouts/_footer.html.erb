@@ -1,0 +1,18 @@
+<%=
+  react_component(
+    "Footer",
+    {
+      responsibleOfficial: {
+        name: ENV['RESPONSIBLE_OFFICIAL_NAME'],
+        email: ENV['RESPONSIBLE_OFFICIAL_EMAIL']
+      },
+      responsibleDeveloper: {
+        name: ENV['RESPONSIBLE_DEVELOPER_NAME'],
+        email: ENV['RESPONSIBLE_DEVELOPER_EMAIL']
+      }
+    },
+    {
+      class: "py-3 border-top border-secondary"
+    }
+  )
+%>

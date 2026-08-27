@@ -26,14 +26,14 @@ bump-patch-version:
       # Update package.json at root
       sed -i "s/\"version\": \"${CURRENT_VERSION}\"/\"version\": \"${NEW_VERSION}\"/" package.json
 
-      # Update react/package.json if it has a version field
-      if grep -q '"version"' react/package.json 2>/dev/null; then
-        sed -i "s/\"version\": \"${CURRENT_VERSION}\"/\"version\": \"${NEW_VERSION}\"/" react/package.json
+      # Update apps/react/package.json if it has a version field
+      if grep -q '"version"' apps/react/package.json 2>/dev/null; then
+        sed -i "s/\"version\": \"${CURRENT_VERSION}\"/\"version\": \"${NEW_VERSION}\"/" apps/react/package.json
       fi
 
       # Commit and push
       git config user.email "ci@coreview.larc.nasa.gov"
       git config user.name "CoReview CI"
-      git add package.json react/package.json
+      git add package.json apps/react/package.json
       git commit -m "chore: bump version to ${NEW_VERSION} [skip ci]"
       git push "https://project-token:${PROJECT_ACCESS_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:${CI_COMMIT_REF_NAME}
