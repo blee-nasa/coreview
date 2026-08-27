@@ -9,11 +9,11 @@ services:
     container_name: rails
     build:
       context: .
-      dockerfile: web/Dockerfile
+      dockerfile: apps/rails/Dockerfile
     ports:
       - ${RAILS_PORT-3000}:3000
     volumes:
-      - ./web/:/web/
+      - ./apps/rails/:/apps/rails/
       - rails_gem_cache:/usr/local/bundle
       - mysql_socket:/run/mysqld
     depends_on:
@@ -31,8 +31,8 @@ services:
       - ${DB_PORT-3306}:3306
     volumes:
       - mariadb_data:/var/lib/mysql
-      - ./db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
-      - ./db/dumps/:/dumps
+      - ./apps/rails/db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
+      - ./apps/rails/db/dumps/:/dumps
       - mysql_socket:/run/mysqld
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]

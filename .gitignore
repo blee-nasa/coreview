@@ -1,25 +1,13 @@
-
-# Generated Rails files
-*/tmp/
-*/log/
-*/log
-*/storage/
-*/storage
-*/public/assets/
-*/vendor/bundle
-*/.bundle/
-
-# Generated JS files
 node_modules/
 coverage/
 react-bundle.js
 
-# kept locally, not tracked
 .wiki/*
-.agents/*
-.temp/*
+.secrets/*
 
-# Instance-specific secrets — never commit; see config/application.yml.example
+.agents/*
+!roster.json
+
 application.yml
 master.key
 .env

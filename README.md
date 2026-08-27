@@ -45,12 +45,12 @@ Docker will then download the images, install dependencies, and start up the con
 
 The Rails app can be accessed at [localhost:3000](http://localhost:3000).
 
-Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `/web/` directory.
+Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `apps/rails/` directory.
 
 ## Testing convention
 
-- New tests should be written with RSpec under `web/spec/`.
-- Existing Minitest tests under `web/test/` remain in place and should continue to pass.
+- New tests should be written with RSpec under `apps/rails/spec/`.
+- Existing Minitest tests under `apps/rails/test/` remain in place and should continue to pass.
 - Run both suites before opening a merge request:
 
 ```

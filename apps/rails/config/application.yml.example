@@ -1,0 +1,43 @@
+# Figaro configuration — loaded into ENV at Rails boot.
+# Copy this file to application.yml and fill in the values for this instance.
+# application.yml is gitignored — do not commit it.
+
+# Responsible individuals
+RESPONSIBLE_OFFICIAL_NAME: ""
+RESPONSIBLE_OFFICIAL_EMAIL: ""
+RESPONSIBLE_DEVELOPER_NAME: ""
+RESPONSIBLE_DEVELOPER_EMAIL: ""
+RESPONSIBLE_DESIGNER_NAME: ""
+RESPONSIBLE_DESIGNER_EMAIL: ""
+
+# Branch/instance identity
+BRANCH_NAME: ""
+BRANCH_NAME_SHORT: ""
+
+# Email recipients for notification mailers
+RADIATION_RECIPIENT_NAME: ""
+RADIATION_RECIPIENT_EMAIL: ""
+
+# URL configuration
+MY_RELATIVE_URL_ROOT: ""
+RAILS_RELATIVE_URL_ROOT: ""
+
+# Email provider credentials (Gmail SMTP)
+GMAIL_USERNAME: ""
+GMAIL_PASSWORD: ""
+
+# ActionMailer configuration
+MAILER_FROM_ADDRESS: ""
+MAILER_DELIVERIES_ENABLED: ""
+SHOW_MAILER_PREVIEWS: ""
+MAILER_BUG_REPORT_URL: ""
+MAILER_CONTRIBUTE_URL: ""
+
+# Production database connection
+DB_PROD: ""
+DB_USER: ""
+DB_PASS: ""
+
+# Rails secrets
+DOMAIN_NAME: ""
+SECRET_KEY_BASE: ""
