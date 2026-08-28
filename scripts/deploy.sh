@@ -7,6 +7,7 @@ APP_ROOT="$(cd ../.. && pwd)"
 SHARED_PATH="${APP_ROOT}/shared"
 SHARED_STORAGE_PATH="${SHARED_PATH}/storage"
 SHARED_CONFIG_PATH="${SHARED_PATH}/config"
+SHARED_LOG_PATH="${SHARED_PATH}/log"
 CURRENT_SYMLINK="${APP_ROOT}/current"
 RELEASE_RAILS_PATH="$(pwd)/${RAILS_DIR}"
 
@@ -75,6 +76,11 @@ fi
 echo ""
 echo "==> Checking storage symlink..."
 link_shared "${RAILS_DIR}/storage" "${SHARED_STORAGE_PATH}"
+
+echo ""
+echo "==> Checking log symlink..."
+mkdir -p "${SHARED_LOG_PATH}"
+link_shared "${RAILS_DIR}/log" "${SHARED_LOG_PATH}"
 
 echo ""
 echo "==> Installing Ruby gems..."
