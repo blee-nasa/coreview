@@ -3,9 +3,12 @@ set -euo pipefail
 
 RAILS_DIR="apps/rails"
 REACT_DIR="apps/react"
-SHARED_PATH="$(cd ../.. && pwd)/shared"
+APP_ROOT="$(cd ../.. && pwd)"
+SHARED_PATH="${APP_ROOT}/shared"
 SHARED_STORAGE_PATH="${SHARED_PATH}/storage"
 SHARED_CONFIG_PATH="${SHARED_PATH}/config"
+CURRENT_SYMLINK="${APP_ROOT}/current"
+RELEASE_RAILS_PATH="$(pwd)/${RAILS_DIR}"
 
 if [[ ! -d "${SHARED_STORAGE_PATH}" ]]; then
   echo "Error: shared/storage not found at ${SHARED_STORAGE_PATH}." >&2
@@ -33,24 +36,28 @@ if [[ -n "${YML_URL_ROOT}" ]]; then
   exit 1
 fi
 
-CURRENT_SYMLINK="$(cd ../.. && pwd)/current"
+if [[ -e "${CURRENT_SYMLINK}" && ! -L "${CURRENT_SYMLINK}" ]]; then
+  echo "Error: ${CURRENT_SYMLINK} exists but is not a symlink." >&2
+  exit 1
+fi
 
-if [[ -L "${CURRENT_SYMLINK}" ]]; then
-  CURRENT_TARGET="$(readlink -f "${CURRENT_SYMLINK}")"
-  EXPECTED_TARGET="$(readlink -f "$(pwd)/${RAILS_DIR}")"
-  if [[ "${CURRENT_TARGET}" != "${EXPECTED_TARGET}" ]]; then
-    echo "Error: The 'current' symlink does not point to this release." >&2
-    echo "  current -> ${CURRENT_TARGET}" >&2
-    echo "  expected: ${EXPECTED_TARGET}" >&2
-    echo "Run this script from the correct release directory, or update the 'current' symlink first." >&2
+link_shared() {
+  local link="$1" target="$2"
+  if [[ -L "${link}" ]]; then
+    echo "    Already a symlink, skipping."
+  elif [[ ! -e "${link}" ]]; then
+    ln -s "${target}" "${link}"
+    echo "    Created symlink ${link} -> ${target}."
+  elif [[ -d "${link}" && -z "$(ls -A "${link}" | grep -v '^\.keep$')" ]]; then
+    rm -rf "${link}"
+    ln -s "${target}" "${link}"
+    echo "    Replaced empty ${link} with symlink -> ${target}."
+  else
+    echo "Error: ${link} exists, is not a symlink, and is not empty." >&2
+    echo "Remove or convert it manually before deploying." >&2
     exit 1
   fi
-elif [[ ! -e "${CURRENT_SYMLINK}" ]]; then
-  echo "Warning: No 'current' symlink found at ${CURRENT_SYMLINK}." >&2
-  echo "         This may be the first deploy. Continuing..." >&2
-else
-  echo "Warning: ${CURRENT_SYMLINK} exists but is not a symlink. Continuing..." >&2
-fi
+}
 
 echo ""
 echo "==> Checking config symlink..."
@@ -67,16 +74,7 @@ fi
 
 echo ""
 echo "==> Checking storage symlink..."
-if [[ -L "${RAILS_DIR}/storage" ]]; then
-  echo "    Already a symlink, skipping."
-elif [[ ! -e "${RAILS_DIR}/storage" ]]; then
-  ln -s "${SHARED_STORAGE_PATH}" "${RAILS_DIR}/storage"
-  echo "    Created symlink ${RAILS_DIR}/storage -> ${SHARED_STORAGE_PATH}."
-else
-  echo "Error: ${RAILS_DIR}/storage exists and is not a symlink." >&2
-  echo "Remove or convert it manually before deploying." >&2
-  exit 1
-fi
+link_shared "${RAILS_DIR}/storage" "${SHARED_STORAGE_PATH}"
 
 echo ""
 echo "==> Installing Ruby gems..."
@@ -112,8 +110,18 @@ echo "    Done."
 echo ""
 echo "==> Precompiling assets..."
 RAILS_ENV=production RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" rails assets:precompile
+echo "    Done."
+
+echo ""
+echo "==> Running database migrations..."
+RAILS_ENV=production rails db:migrate
 cd - >/dev/null
 echo "    Done."
+
+echo ""
+echo "==> Pointing current at this release..."
+ln -sfn "${RELEASE_RAILS_PATH}" "${CURRENT_SYMLINK}"
+echo "    ${CURRENT_SYMLINK} -> ${RELEASE_RAILS_PATH}"
 
 echo ""
 echo "==> Restarting application..."
