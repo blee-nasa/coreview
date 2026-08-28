@@ -8,6 +8,8 @@ Rails.application.routes.draw do
     put 'user/confirmation', to: 'confirmations#update'
   end
 
+  get 'health', to: 'health#show'
+
   resources :users
 
   resources :groups
