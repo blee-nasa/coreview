@@ -135,4 +135,21 @@ touch "${RAILS_DIR}/tmp/restart.txt"
 echo "    Done."
 
 echo ""
-echo "Deployment complete."
+echo "==> Checking application health..."
+HEALTH_URL="${HEALTH_CHECK_HOST:-http://127.0.0.1}${RAILS_RELATIVE_URL_ROOT%/}/health"
+HEALTH_TIMEOUT="${HEALTH_CHECK_TIMEOUT:-60}"
+for ((i = 0; i < HEALTH_TIMEOUT; i++)); do
+  HEALTH_STATUS=$(curl -s -o /tmp/deploy-health-body -w '%{http_code}' "${HEALTH_URL}" || true)
+  if [[ "${HEALTH_STATUS}" == "200" ]]; then
+    echo "    ${HEALTH_URL} -> 200"
+    echo ""
+    echo "Deployment complete."
+    exit 0
+  fi
+  sleep 1
+done
+
+echo "Error: ${HEALTH_URL} did not return 200 within ${HEALTH_TIMEOUT}s (last status: ${HEALTH_STATUS:-none})." >&2
+cat /tmp/deploy-health-body 2>/dev/null >&2
+echo "" >&2
+exit 1
