@@ -1,8 +1,8 @@
 import React from 'react';
-import { IconsService } from '@api';
+import { ICONS } from '@api';
 
 export const Icon = ({
-  name = IconsService.ICONS.DEFAULT,
+  name = ICONS.DEFAULT,
   className = "",
   ...props
 }) => {

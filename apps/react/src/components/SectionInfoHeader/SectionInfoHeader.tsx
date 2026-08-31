@@ -1,11 +1,9 @@
 import React from 'react';
 
-import { ApplicationService, IconsService } from '@api';
+import { getEnv, ICONS } from '@api';
 
 import { Icon } from '@components';
 
-const { getEnv } = ApplicationService;
-const { ICONS } = IconsService;
 
 export const SectionInfoHeader = ({
   title = "Section Header",

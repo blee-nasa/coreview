@@ -1,24 +1,18 @@
 import React from "react";
 
-import { Img } from "./Img";
-import { ApplicationService } from "../api/Application.service";
-import { Bullet } from "./Bullet";
-import { Mailto } from "./Mailto";
-import { Link } from "./Link";
+import { Img } from "../Img";
+import { IMAGES, ROUTES, getAppName, getEnv, getBuildDate, getVersion } from "../../api/applicationService";
+import { Bullet } from "../Bullet";
+import { Mailto } from "../Mailto";
+import { Link } from "../Link";
 
 interface FooterProps {
   responsibleOfficial?: Person;
   responsibleDeveloper?: Person;
 }
 
-const {
-  IMAGES: { NASA_LOGO },
-  getAppName,
-  getEnv,
-  getBuildDate,
-  getVersion,
-  ROUTES: { CHANGELOG },
-} = ApplicationService;
+const { NASA_LOGO } = IMAGES;
+const { CHANGELOG } = ROUTES;
 
 const Footer = ({
   responsibleOfficial,

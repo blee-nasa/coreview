@@ -1,4 +1,4 @@
-import { ApplicationService } from '@api';
+import { getImage, IMAGES } from '@api';
 import React, { useState, useEffect } from 'react';
 
 const DEFAULT_ALT_TEXT = "No Image Description Provided";
@@ -8,11 +8,6 @@ const IMG_DEFAULT = {
   WIDTH: 64,
   HEIGHT: 64,
 }
-
-const {
-  getImage,
-  IMAGES,
-} = ApplicationService;
 
 interface ImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src?: string;

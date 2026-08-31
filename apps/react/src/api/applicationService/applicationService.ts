@@ -9,50 +9,65 @@ const ENV_DEFAULTS = {
   images: {} as Record<string, string>,
 }
 
-export class ApplicationService {
+export const getEnv = () => JSON.parse(document.body?.dataset?.app || JSON.stringify(ENV_DEFAULTS));
+export const getAppName = (): string => pkg.displayName || pkg.name;
+export const getVersion = (): string => pkg.version;
 
-  static getEnv = () => JSON.parse(document.body?.dataset?.app || JSON.stringify(ENV_DEFAULTS));
-  static getAppName = (): string => pkg.displayName || pkg.name;
-  static getVersion = (): string => pkg.version;
+export const getBuildDate = (): string =>
+  new Date(__BUILD_DATE__).toLocaleDateString(
+    'en-GB',
+    {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }
+  );
 
-  static getBuildDate = (): string =>
-    new Date(__BUILD_DATE__).toLocaleDateString(
-      'en-GB',
-      {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-      }
-    );
-
-  static ROUTES = {
-    ROOT: {
-      PATH: "/",
-    },
-    ASSIGNMENTS: {
-      PATH: "/assignments",
-    },
-    CHANGELOG: {
-      PATH: "/changelog",
-    },
-  }
-
-  static IMAGES = {
-    FALLBACK: 'fallback.svg',
-    NASA_LOGO: 'nasa-logo.svg',
-  }
-
-  static getImage = (image: string) => {
-    const env = this.getEnv();
-    return env.images?.[image] ?? `${env.relativeUrl}/assets/${image}`;
-  };
-
-  static setTitle = ({
-    title = "",
-  }) => document.title = title.length ? title : this.getAppName();
-
-  static navigateTo = (path: string | { PATH: string }) => {
-    const resolved = typeof path === 'string' ? path : path.PATH;
-    window.location.assign(`${this.getEnv().relativeUrl}${resolved.startsWith('/') ? '' : '/'}${resolved}`);
-  };
+export const ROUTES = {
+  ROOT: {
+    PATH: "/",
+  },
+  ASSIGNMENTS: {
+    PATH: "/assignments",
+  },
+  CHANGELOG: {
+    PATH: "/changelog",
+  },
 }
+
+export const IMAGES = {
+  FALLBACK: 'fallback.svg',
+  NASA_LOGO: 'nasa-logo.svg',
+}
+
+export const getImage = (image: string) => {
+  const env = getEnv();
+  return env.images?.[image] ?? `${env.relativeUrl}/assets/${image}`;
+};
+
+export const setTitle = ({
+  title = "",
+}) => document.title = title.length ? title : getAppName();
+
+export const navigateTo = (path: string | { PATH: string }) => {
+  const resolved = typeof path === 'string' ? path : path.PATH;
+  window.location.assign(`${getEnv().relativeUrl}${resolved.startsWith('/') ? '' : '/'}${resolved}`);
+};
+
+export const fetchRails = (url, data, options = {}) => fetch(`${getEnv().relativeUrl}${url}`, {
+  method: "POST",
+  headers: {
+    'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+  },
+  ...options,
+  ...(data ? { body: JSON.stringify(data) } : null),
+})
+  .then(async response => {
+    const data = response.headers.get('content-type').includes('application/json')
+      ? await response.json()
+      : { error: `Unexpected response: ${response.status}` };
+
+    return response.ok ? Promise.resolve(data) : Promise.reject(data.error)
+  })

@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Header } from './Header';
-import { ApplicationService } from '../api/Application.service';
+import { getAppName } from '../../api/applicationService';
 
 describe('<Header />', () => {
   it('renders without props', () => {
@@ -11,7 +11,7 @@ describe('<Header />', () => {
 
   it('displays the application display name', () => {
     render(<Header />);
-    expect(screen.getByText(new RegExp(ApplicationService.getAppName()))).toBeTruthy();
+    expect(screen.getByText(new RegExp(getAppName()))).toBeTruthy();
   });
 
   describe('branch name', () => {
@@ -45,14 +45,14 @@ describe('<Header />', () => {
     it('navigates to the dashboard root when the name is clicked', () => {
       document.body.dataset.app = JSON.stringify({ relativeUrl: '', branchNameShort: 'NO_BRANCH' });
       render(<Header />);
-      fireEvent.click(screen.getByText(new RegExp(ApplicationService.getAppName())));
+      fireEvent.click(screen.getByText(new RegExp(getAppName())));
       expect(assignMock).toHaveBeenCalledWith('/');
     });
 
     it('prepends the relative URL when navigating to the dashboard', () => {
       document.body.dataset.app = JSON.stringify({ relativeUrl: '/ddtr_review', branchNameShort: 'NO_BRANCH' });
       render(<Header />);
-      fireEvent.click(screen.getByText(new RegExp(ApplicationService.getAppName())));
+      fireEvent.click(screen.getByText(new RegExp(getAppName())));
       expect(assignMock).toHaveBeenCalledWith('/ddtr_review/');
     });
   });

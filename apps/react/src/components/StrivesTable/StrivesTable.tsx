@@ -1,8 +1,8 @@
 import React from 'react';
-import { StrivesService } from '@api';
+import { getStrivesTypes } from '@api';
 
 export const StrivesTable = () => {
-  const strivesTypes = StrivesService.getStrivesTypes();
+  const strivesTypes = getStrivesTypes();
 
   const TableHeader = () => (
     <thead>

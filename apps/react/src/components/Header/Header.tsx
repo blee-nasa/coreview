@@ -1,9 +1,8 @@
 import React from 'react';
-import { Button } from './Button';
-import { ApplicationService } from '@api';
-import { Bullet } from './Bullet';
+import { Button } from '../Button';
+import { getAppName, getEnv, navigateTo, ROUTES } from '@api';
+import { Bullet } from '../Bullet';
 
-const { getAppName, getEnv, navigateTo, ROUTES } = ApplicationService;
 
 export const Header = () => {
   const appName = getAppName();

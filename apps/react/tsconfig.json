@@ -27,9 +27,6 @@
       "@hooks": [
         "./src/hooks/index.ts"
       ],
-      "@utils": [
-        "./src/utils/index.ts"
-      ],
       "@changelog": [
         "../../CHANGELOG.md"
       ],

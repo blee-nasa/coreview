@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ApplicationService } from '../api/Application.service';
+import { ROUTES, getEnv } from '../../api/applicationService';
 
 type Path = string | { PATH: string };
 
@@ -23,8 +23,6 @@ const normalizeUrl = (url: string) => {
   }
   return `/${url}`;
 };
-
-const { ROUTES, getEnv } = ApplicationService;
 
 export const Link = ({
   to, href, src, url,
@@ -59,7 +57,7 @@ export const Link = ({
 
   useEffect(() => {
     if (isValidUrl && !isExternal && !isValidInternal) {
-      console.warn(`Warning: <Link /> url not found in ApplicationService.ROUTES — ${linkUrl}`);
+      console.warn(`Warning: <Link /> url not found in ROUTES — ${linkUrl}`);
     }
   }, [isValidUrl, isExternal, isValidInternal, linkUrl])
 

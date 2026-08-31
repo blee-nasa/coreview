@@ -13,7 +13,6 @@ export default defineConfig({
       '@api': resolve(__dirname, 'src/api/index.ts'),
       '@views': resolve(__dirname, 'src/views/index.ts'),
       '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
-      '@utils': resolve(__dirname, 'src/utils/index.ts'),
       '@changelog': resolve(__dirname, '../../CHANGELOG.md'),
       '@packageJson': resolve(__dirname, '../../package.json'),
     },

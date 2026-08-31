@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Footer } from './Footer';
-import { ApplicationService } from '../api/Application.service';
+import { getAppName, getVersion, getBuildDate } from '../../api/applicationService';
 
 describe('<Footer />', () => {
   it('renders without props', () => {
@@ -18,17 +18,17 @@ describe('<Footer />', () => {
 
   it('displays the app name', () => {
     render(<Footer />);
-    expect(screen.getByText(new RegExp(ApplicationService.getAppName()))).toBeTruthy();
+    expect(screen.getByText(new RegExp(getAppName()))).toBeTruthy();
   });
 
   it('displays the version number', () => {
     render(<Footer />);
-    expect(screen.getByText(new RegExp(ApplicationService.getVersion()))).toBeTruthy();
+    expect(screen.getByText(new RegExp(getVersion()))).toBeTruthy();
   });
 
   it('displays the build date', () => {
     render(<Footer />);
-    expect(screen.getByText(new RegExp(ApplicationService.getBuildDate()))).toBeTruthy();
+    expect(screen.getByText(new RegExp(getBuildDate()))).toBeTruthy();
   });
 
   // --- Responsible Official mailto ---

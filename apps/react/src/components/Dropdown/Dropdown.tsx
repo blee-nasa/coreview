@@ -1,6 +1,6 @@
 import React from 'react';
-import { IconsService } from '@api';
-import { Button } from './Button';
+import { ICONS } from '@api';
+import { Button } from '../Button';
 
 export const Dropdown = ({
   label,
@@ -71,7 +71,7 @@ export const Dropdown = ({
       <Button
         className={`btn-s btn-outline-${hasValue ? "danger" : "secondary"} p-2 border-0`}
         style={{ marginBottom: 1 }}
-        icon={IconsService.ICONS.REMOVE}
+        icon={ICONS.REMOVE}
         title=""
         onClick={handleClearValue}
         disabled={!hasValue}

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Author } from './Author';
-import type { AuthorProps } from './Author';
-import { Bullet } from './Bullet';
-import { Icon } from './Icon';
-import { IconsService } from '@api';
+import { Author } from '../Author';
+import type { AuthorProps } from '../Author';
+import { Bullet } from '../Bullet';
+import { Icon } from '../Icon';
+import { ICONS } from '@api';
 
 interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
@@ -59,7 +59,7 @@ export const DocumentInformation = ({
 
   const Title = () => (
     <h4 className="mt-2 mb-1">
-      <Icon name={IconsService.ICONS.DOCUMENT} className="me-2" />
+      <Icon name={ICONS.DOCUMENT} className="me-2" />
       <strong>{normalizedTitle}</strong>
     </h4>
   );

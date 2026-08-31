@@ -1,1 +1,1 @@
-export * from './Documents.service';
+export * from './documentsService';

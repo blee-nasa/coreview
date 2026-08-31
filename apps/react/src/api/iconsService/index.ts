@@ -1,1 +1,1 @@
-export * from './Icons.service';
+export * from './iconsService';
