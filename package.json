@@ -7,6 +7,8 @@
     "restart": "rm -f apps/rails/tmp/pids/server.pid && touch apps/rails/tmp/restart.txt",
     "rails": "docker compose exec rails rails",
     "deploy": "bash scripts/deploy.sh",
+    "release": "bash scripts/release.sh",
+    "rollback": "bash scripts/rollback.sh",
     "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
     "test:rails": "docker compose exec rails rails test",
     "test:rails:watch": "bunx nodemon --watch apps/rails/test --watch apps/rails/app --ext rb,erb --exec \"docker compose exec -T rails rails test\"",

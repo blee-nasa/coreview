@@ -1,8 +1,9 @@
 import { defineConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
@@ -13,7 +14,6 @@ export default defineConfig({
       '@api': resolve(__dirname, 'src/api/index.ts'),
       '@views': resolve(__dirname, 'src/views/index.ts'),
       '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
-      '@utils': resolve(__dirname, 'src/utils/index.ts'),
       '@changelog': resolve(__dirname, '../../CHANGELOG.md'),
       '@packageJson': resolve(__dirname, '../../package.json'),
     },
@@ -22,6 +22,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
+    env: loadEnv(mode, __dirname, ''),
     setupFiles: ['./scripts/vitest.setup.js'],
     include: ['src/**/*.test.{ts,tsx}'],
     coverage: {
@@ -33,5 +34,5 @@ export default defineConfig({
       exclude: ['src/**/*.test.{ts,tsx}'],
     },
   },
-});
+}));
 

@@ -1,8 +1,10 @@
 import * as esbuild from 'esbuild';
 import { spawnSync } from 'child_process';
 import { createRequire } from 'module';
+import { loadEnv } from 'vite';
 
 const watch = process.argv.includes('--watch');
+const env = loadEnv('production', '.', '');
 const _require = createRequire(import.meta.url);
 const esbuildBin = _require.resolve('esbuild/bin/esbuild');
 
@@ -18,7 +20,10 @@ const config = {
   },
   loader: { '.md': 'text' },
   alias: { '@changelog': '../../CHANGELOG.md', '@packageJson': '../../package.json' },
-  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString()) },
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+    'process.env.REACT_DEBUG': JSON.stringify(env.REACT_DEBUG ?? ''),
+  },
   outfile: '../rails/app/assets/javascripts/react-bundle.js',
 };
 

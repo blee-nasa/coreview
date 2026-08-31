@@ -5,9 +5,6 @@ react-bundle.js
 .wiki/*
 .secrets/*
 
-.agents/*
-!roster.json
-
 application.yml
 master.key
 .env
