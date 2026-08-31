@@ -1,6 +1,8 @@
 <% provide(:title, 'Submit document') %>
 <div class="container">
 
+  <%= react_component 'SubmitDocumentView' %>
+
   <%= render 'title', { object: @document } %>
 
   <%= simple_form_for @document, :html => { :multipart => true } do |f| %>
