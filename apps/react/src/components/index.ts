@@ -15,5 +15,6 @@ export { InlineErrorMessage } from "./InlineErrorMessage";
 export { Search } from "./Search";
 export { SectionInfoHeader } from "./SectionInfoHeader";
 export { StrivesTable } from "./StrivesTable";
+export { Toast, ToastProvider, useToasts } from "./Toast";
 export { TestComponent } from "./TestComponent";
 export { ReactComponent } from "./ReactComponent";
