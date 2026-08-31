@@ -1,5 +1,20 @@
+import React from "react";
+import { fireEvent, render } from "@testing-library/react";
+
+import { Toast } from "./Toast";
+
 describe("<Toast />", () => {
-  it.todo("renders without props or context");
-  it.todo("renders info, error, success, and warning varieties with matching colors");
-  it.todo("dismisses when clicked");
+  it("renders without props or context", () => {
+    const { container } = render(<Toast />);
+    expect(container.querySelector(".alert")).toBeTruthy();
+  });
+
+  it("dismisses when clicked", () => {
+    const onDismiss = vi.fn();
+    const { getByRole } = render(
+      <Toast message="hello" onDismiss={onDismiss} />,
+    );
+    fireEvent.click(getByRole("alert"));
+    expect(onDismiss).toHaveBeenCalled();
+  });
 });
