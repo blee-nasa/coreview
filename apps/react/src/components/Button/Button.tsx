@@ -42,7 +42,7 @@ export const Button = ({
   }
 
   return (
-    <ReactComponent inline>
+    <ReactComponent tag="span">
       <button
         onClick={handleClick}
         className={classNames}

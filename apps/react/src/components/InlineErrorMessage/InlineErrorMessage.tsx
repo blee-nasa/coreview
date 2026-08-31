@@ -1,7 +1,13 @@
 import React from 'react';
+
 import { ReactComponent } from '../ReactComponent';
 
-export const InlineErrorMessage = ({ errors, className }) => {
+interface InlineErrorMessageProps {
+  errors: string[];
+  className?: string;
+}
+
+export const InlineErrorMessage = ({ errors, className }: InlineErrorMessageProps) => {
   const errorCount = errors.length;
   const errorWord = errorCount === 1 ? "An error" : `${errorCount} errors`;
 
@@ -21,4 +27,3 @@ export const InlineErrorMessage = ({ errors, className }) => {
     </ReactComponent>
   );
 };
-

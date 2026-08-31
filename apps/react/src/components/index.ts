@@ -8,6 +8,7 @@ export { Bullet } from './Bullet';
 export { Button } from './Button';
 export { DocumentInformation } from './DocumentInformation';
 export { Dropdown } from './Dropdown';
+export type { DropdownProps, DropdownOption } from './Dropdown';
 export { Icon } from './Icon';
 export { InfoMessage } from './InfoMessage';
 export { InlineErrorMessage } from './InlineErrorMessage';

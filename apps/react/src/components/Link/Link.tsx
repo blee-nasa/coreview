@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
-import { ROUTES, getEnv } from '../../api/applicationService';
+
+import { ROUTES, getEnv } from '@api';
+
 import { ReactComponent } from '../ReactComponent';
 
 type Path = string | { PATH: string };
@@ -64,27 +66,23 @@ export const Link = ({
     }
   }, [isValidUrl, isExternal, isValidInternal, linkUrl])
 
-  const InvalidLink = () => (
-    <span className={className}>
-      {linkText ? linkText : "[ Invalid Link ]"}
-    </span>
-  )
-
-  const ValidLink = () => (
-    <a
-      href={resolvedHref}
-      className={className}
-      aria-label={ariaLabel}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
-    >
-      {linkText}
-    </a>
-  )
-
   return (
-    <ReactComponent inline>
-      {isValidUrl ? <ValidLink /> : <InvalidLink />}
+    <ReactComponent tag="span">
+      {isValidUrl ? (
+        <a
+          href={resolvedHref}
+          className={className}
+          aria-label={ariaLabel}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+        >
+          {linkText}
+        </a>
+      ) : (
+        <span className={className}>
+          {linkText ? linkText : "[ Invalid Link ]"}
+        </span>
+      )}
     </ReactComponent>
   );
 }

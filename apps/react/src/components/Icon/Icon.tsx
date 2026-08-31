@@ -14,7 +14,7 @@ export const Icon = ({
   ].join(" ")
 
   return !name ? null : (
-    <ReactComponent inline>
+    <ReactComponent tag="span">
       <i className={classNames} {...props} />
     </ReactComponent>
   )

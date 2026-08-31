@@ -1,7 +1,7 @@
 import { fetchRails } from "../applicationService";
 
 interface UpdateAssignmentsParams {
-  documentId: number;
+  documentId?: number;
   assignments: {
     [key: string]: string;
   };

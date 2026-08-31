@@ -1,4 +1,5 @@
 import React from 'react';
+
 import { ReactComponent } from '../ReactComponent';
 
 interface MailtoProps {
@@ -25,25 +26,21 @@ export const Mailto = ({
   className,
 }: MailtoProps) => {
 
-  const personIsValid = person && person.name?.length && validEmail(person.email);
-
-  const ValidMailto = () => (
-    <a
-      className={className}
-      href={`mailto:${person.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}>
-      {label ? label : person.name}
-    </a>
-  )
-
-  const InvalidMailto = () => (
-    <span className={className}>
-      {person.name?.length ? person.name : "Not provided"}
-    </span>
-  );
+  const personIsValid = !!person.name?.length && validEmail(person.email);
 
   return (
-    <ReactComponent inline>
-      {personIsValid ? <ValidMailto /> : <InvalidMailto />}
+    <ReactComponent tag="span">
+      {personIsValid ? (
+        <a
+          className={className}
+          href={`mailto:${person.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}>
+          {label ? label : person.name}
+        </a>
+      ) : (
+        <span className={className}>
+          {person.name?.length ? person.name : "Not provided"}
+        </span>
+      )}
     </ReactComponent>
   );
 }

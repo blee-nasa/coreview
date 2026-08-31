@@ -1,4 +1,14 @@
-export const SUBMISSION_TYPES = {
+interface SubmissionType {
+  NAME: string;
+  MINIMUM_COMMITTEE_MEMBERS: number;
+  EXCEPTION?: boolean;
+}
+
+export interface StrivesType extends SubmissionType {
+  SHORT_NAME: string;
+}
+
+export const SUBMISSION_TYPES: Record<string, SubmissionType> = {
   ABSTRACTS: {
     NAME: "Abstracts",
     MINIMUM_COMMITTEE_MEMBERS: 1,
@@ -46,7 +56,7 @@ export const SUBMISSION_TYPES = {
   }
 }
 
-export const getStrivesTypes = () =>
+export const getStrivesTypes = (): StrivesType[] =>
   Object.entries(SUBMISSION_TYPES).map(([key, value]) => ({
     ...value,
     SHORT_NAME: key

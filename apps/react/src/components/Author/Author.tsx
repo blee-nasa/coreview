@@ -16,7 +16,7 @@ export const Author = ({
   email,
   className,
 }: AuthorProps) => (
-  <ReactComponent inline>
+  <ReactComponent tag="span">
     <span className={className}>
       <span>{name}</span>
       {affiliation && <span className="small text-muted"> ({affiliation})</span>}

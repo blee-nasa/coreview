@@ -1,5 +1,7 @@
-import { getImage, IMAGES } from '@api';
 import React, { useState, useEffect } from 'react';
+
+import { getImage, IMAGES } from '@api';
+
 import { ReactComponent } from '../ReactComponent';
 
 const DEFAULT_ALT_TEXT = "No Image Description Provided";
@@ -43,37 +45,31 @@ export const Img = ({
     image.src = getImage(src);
   }, [src]);
 
-  const ValidImage = () => (
-    <img
-      src={getImage(src)}
-      alt={alt}
-      {...props}
-    />
-  )
-
-  const FallbackImage = () => (
-    <img
-      src={getImage(IMAGES.FALLBACK)}
-      alt="Image not available"
-      width={props.width ? props.width : IMG_DEFAULT.WIDTH}
-      height={props.height ? props.height : IMG_DEFAULT.HEIGHT}
-      {...props}
-    />
-  );
-
-  const LoadingImage = () => (
-    <div
-      className={props.className}
-      style={{
-        width: props.width || IMG_DEFAULT.WIDTH,
-        height: props.height || IMG_DEFAULT.HEIGHT,
-      }}
-    />
-  );
-
   return (
-    <ReactComponent inline>
-      {loading ? <LoadingImage /> : valid ? <ValidImage /> : <FallbackImage />}
+    <ReactComponent tag="span">
+      {loading ? (
+        <div
+          className={props.className}
+          style={{
+            width: props.width || IMG_DEFAULT.WIDTH,
+            height: props.height || IMG_DEFAULT.HEIGHT,
+          }}
+        />
+      ) : valid ? (
+        <img
+          src={getImage(src)}
+          alt={alt}
+          {...props}
+        />
+      ) : (
+        <img
+          src={getImage(IMAGES.FALLBACK)}
+          alt="Image not available"
+          width={props.width ? props.width : IMG_DEFAULT.WIDTH}
+          height={props.height ? props.height : IMG_DEFAULT.HEIGHT}
+          {...props}
+        />
+      )}
     </ReactComponent>
   );
 }

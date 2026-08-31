@@ -2,14 +2,14 @@ import React from 'react';
 
 interface ReactComponentProps {
   children: React.ReactNode;
-  inline?: boolean;
+  tag?: keyof React.JSX.IntrinsicElements;
   className?: string;
 }
 
 const OUTLINE_STYLE = { outline: '1px solid rgb(var(--bs-info-rgb))' };
 
-export const ReactComponent = ({ children, inline = false, className }: ReactComponentProps) => {
-  const Tag = inline ? 'span' : 'div';
+export const ReactComponent = ({ children, tag = 'div', className }: ReactComponentProps) => {
+  const Tag = tag;
 
   if (!process.env.REACT_DEBUG) {
     return children;
