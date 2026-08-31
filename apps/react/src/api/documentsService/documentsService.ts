@@ -1,3 +1,17 @@
+export const AVAILABILITY_TYPES = [
+  "Publicly Available",
+  "ITAR",
+  "EAR",
+  "SBIR / STTR",
+  "Limited Rights Data",
+  "Trade Secret",
+  "Space Act Agreement",
+  "Copyrighted",
+  "Subject to NASA Internet publishing guidelines",
+  "Document disclosing an invention",
+  "SBU",
+].map((label) => ({ label, value: label }));
+
 export const REVIEWER_TITLES = {
   INITIAL: {
     DEFAULT: "Branch first reviewer",

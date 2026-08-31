@@ -10,6 +10,13 @@ Rails.application.routes.draw do
 
   get 'health', to: 'health#show'
 
+  namespace :api do
+    resources :authors, only: [:index]
+    resources :document_types, only: [:index]
+    resources :subjects, only: [:index]
+    resource :session, only: [:show]
+  end
+
   resources :users
 
   resources :groups

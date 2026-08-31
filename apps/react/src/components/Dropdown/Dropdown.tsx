@@ -49,7 +49,7 @@ export const Dropdown = ({
   isValid = undefined,
   onChange = () => {},
   value = "",
-  showClearButton = true,
+  showClearButton = false,
   ...props
 }: DropdownProps) => {
   const hasValue = value !== "";
