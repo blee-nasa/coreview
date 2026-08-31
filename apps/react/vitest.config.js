@@ -1,7 +1,10 @@
-import { defineConfig } from 'vitest/config';
-import { loadEnv } from 'vite';
-import react from '@vitejs/plugin-react';
-import { resolve } from 'path';
+import { defineConfig } from "vitest/config";
+import { loadEnv } from "vite";
+import react from "@vitejs/plugin-react";
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+
+const rootDir = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
@@ -10,29 +13,28 @@ export default defineConfig(({ mode }) => ({
   },
   resolve: {
     alias: {
-      '@components': resolve(__dirname, 'src/components/index.ts'),
-      '@api': resolve(__dirname, 'src/api/index.ts'),
-      '@views': resolve(__dirname, 'src/views/index.ts'),
-      '@hooks': resolve(__dirname, 'src/hooks/index.ts'),
-      '@changelog': resolve(__dirname, '../../CHANGELOG.md'),
-      '@packageJson': resolve(__dirname, '../../package.json'),
+      "@components": resolve(rootDir, "src/components/index.ts"),
+      "@api": resolve(rootDir, "src/api/index.ts"),
+      "@views": resolve(rootDir, "src/views/index.ts"),
+      "@hooks": resolve(rootDir, "src/hooks/index.ts"),
+      "@changelog": resolve(rootDir, "../../CHANGELOG.md"),
+      "@packageJson": resolve(rootDir, "../../package.json"),
     },
   },
-  assetsInclude: ['**/*.md'],
+  assetsInclude: ["**/*.md"],
   test: {
-    environment: 'jsdom',
+    environment: "jsdom",
     globals: true,
-    env: loadEnv(mode, __dirname, ''),
-    setupFiles: ['./scripts/vitest.setup.js'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    env: loadEnv(mode, rootDir, ""),
+    setupFiles: ["./scripts/vitest.setup.js"],
+    include: ["src/**/*.test.{ts,tsx}"],
     coverage: {
-      provider: 'istanbul',
-      reporter: ['html'],
-      reportsDirectory: './coverage',
+      provider: "istanbul",
+      reporter: ["html"],
+      reportsDirectory: "./coverage",
       reportOnFailure: true,
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.test.{ts,tsx}'],
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}"],
     },
   },
 }));
-

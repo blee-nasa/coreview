@@ -1,6 +1,13 @@
 import React from "react";
 
-import { IMAGES, ROUTES, getAppName, getEnv, getBuildDate, getVersion } from "@api";
+import {
+  IMAGES,
+  ROUTES,
+  getAppName,
+  getEnv,
+  getBuildDate,
+  getVersion,
+} from "@api";
 
 import { Img } from "../Img";
 import { Bullet } from "../Bullet";
@@ -22,23 +29,19 @@ const Footer = ({
   responsibleDeveloper,
   className,
 }: FooterProps) => {
-
   const validDeveloper =
     !!responsibleDeveloper?.name?.length &&
     !!responsibleDeveloper?.email?.length;
 
   return (
     <ReactComponent>
-      <div className={["container", "d-flex", className].filter(Boolean).join(" ")}>
-        <Img
-          src={NASA_LOGO}
-          alt="NASA Logo"
-          width={51}
-        />
+      <div
+        className={["container", "d-flex", className].filter(Boolean).join(" ")}
+      >
+        <Img src={NASA_LOGO} alt="NASA Logo" width={51} />
         <div className="d-flex flex-column flex-grow-1 ms-3">
           <span>
-            NASA Responsible Official:
-            {" "}
+            NASA Responsible Official:{" "}
             <strong>
               <Mailto person={responsibleOfficial} />
             </strong>
@@ -75,6 +78,6 @@ const Footer = ({
       </div>
     </ReactComponent>
   );
-}
+};
 
-export { Footer }
+export { Footer };

@@ -1,7 +1,7 @@
-import React from 'react';
-import { render, screen, act } from '@testing-library/react';
-import { vi } from 'vitest';
-import { Img } from './Img';
+import React from "react";
+import { render, screen, act } from "@testing-library/react";
+import { vi } from "vitest";
+import { Img } from "./Img";
 
 class MockImage {
   onload: (() => void) | null = null;
@@ -11,14 +11,14 @@ class MockImage {
   }
 }
 
-describe('<Img />', () => {
-  it('renders without props', () => {
-    // @ts-ignore
+describe("<Img />", () => {
+  it("renders without props", () => {
+    // @ts-expect-error -- exercising missing required props
     const { container } = render(<Img />);
     expect(container).toBeTruthy();
   });
 
-  it('renders the fallback when given an invalid src', async () => {
+  it("renders the fallback when given an invalid src", async () => {
     const OriginalImage = globalThis.Image;
     globalThis.Image = MockImage as unknown as typeof Image;
 
@@ -26,16 +26,18 @@ describe('<Img />', () => {
       render(<Img src="invalid-url.png" alt="" />);
     });
 
-    expect(screen.getByRole('img').getAttribute('alt')).toBe('Image not available');
+    expect(screen.getByRole("img").getAttribute("alt")).toBe(
+      "Image not available",
+    );
 
     globalThis.Image = OriginalImage;
   });
 
-  it('warns when a valid src is provided without alt text', async () => {
-    const spy = vi.spyOn(console, 'warn');
+  it("warns when a valid src is provided without alt text", async () => {
+    const spy = vi.spyOn(console, "warn");
 
     await act(async () => {
-      // @ts-ignore
+      // @ts-expect-error -- exercising missing required props
       render(<Img src="some.png" />);
     });
 
@@ -46,8 +48,10 @@ describe('<Img />', () => {
     spy.mockRestore();
   });
 
-  it('combines a provided className with its own', () => {
-    const { container } = render(<Img src="some.png" alt="Some image" className="custom" />);
-    expect(container.querySelector('.custom')).toBeTruthy();
+  it("combines a provided className with its own", () => {
+    const { container } = render(
+      <Img src="some.png" alt="Some image" className="custom" />,
+    );
+    expect(container.querySelector(".custom")).toBeTruthy();
   });
 });

@@ -3,12 +3,16 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:watch": "node scripts/build.mjs --watch",
+    "postinstall": "git config core.hooksPath scripts/git-hooks",
+    "lint": "eslint .",
+    "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage && node scripts/serve-coverage.js",
     "test:coverage:watch": "node scripts/coverage-watch.js"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^26.4.0",
     "@types/react": "^19.2.14",
@@ -16,10 +20,15 @@
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/coverage-istanbul": "^4.1.2",
     "esbuild": "^0.28.0",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^29.0.1",
+    "prettier": "^3.9.6",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "typescript": "^6.0.2",
+    "typescript-eslint": "^8.69.0",
     "vitest": "^4.1.2"
   },
   "dependencies": {

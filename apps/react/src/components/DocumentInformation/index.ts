@@ -1,1 +1,1 @@
-export * from './DocumentInformation';
+export * from "./DocumentInformation";

@@ -1,1 +1,1 @@
-export * from './strivesService';
+export * from "./strivesService";

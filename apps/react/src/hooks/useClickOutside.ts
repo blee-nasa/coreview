@@ -1,7 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-export const useClickOutside = callback => {
-
+export const useClickOutside = (callback) => {
   const ref = useRef();
 
   useEffect(() => {
@@ -9,14 +8,14 @@ export const useClickOutside = callback => {
       if (ref.current && !ref.current.contains(target)) {
         callback();
       }
-    }
+    };
 
-    document.addEventListener('click', handleClick);
+    document.addEventListener("click", handleClick);
 
     return () => {
-      document.removeEventListener('click', handleClick);
-    }
-  }, [callback])
+      document.removeEventListener("click", handleClick);
+    };
+  }, [callback]);
 
   return ref;
-}
+};

@@ -1,1 +1,1 @@
-export * from './StrivesTable';
+export * from "./StrivesTable";

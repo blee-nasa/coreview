@@ -1,5 +1,20 @@
-import { TestComponent, Button, Dropdown, Footer, Header, Icon, Img, InfoMessage, InlineErrorMessage, Link, Mailto, SectionInfoHeader, Search, StrivesTable } from '@components';
-import { AssignmentsView, ChangelogView } from '@views';
+import {
+  TestComponent,
+  Button,
+  Dropdown,
+  Footer,
+  Header,
+  Icon,
+  Img,
+  InfoMessage,
+  InlineErrorMessage,
+  Link,
+  Mailto,
+  SectionInfoHeader,
+  Search,
+  StrivesTable,
+} from "@components";
+import { AssignmentsView, ChangelogView } from "@views";
 
 Object.assign(globalThis, {
   TestComponent,

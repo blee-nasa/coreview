@@ -7,4 +7,4 @@ export const ICONS = {
   REMOVE: "fa fa-circle-minus",
   SAVE: "fa fa-floppy-disk",
   UNDO: "fa fa-rotate-left",
-}
+};

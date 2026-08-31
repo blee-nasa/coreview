@@ -1,1 +1,1 @@
-export { ReactComponent } from './ReactComponent';
+export { ReactComponent } from "./ReactComponent";

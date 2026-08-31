@@ -1,1 +1,1 @@
-export * from './SectionInfoHeader';
+export * from "./SectionInfoHeader";

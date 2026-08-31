@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 
-import { ReactComponent } from '../ReactComponent';
+import { ReactComponent } from "../ReactComponent";
 
 interface MailtoProps {
   person?: Person;
@@ -12,12 +12,12 @@ interface MailtoProps {
 const validEmail = (email: string) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
-}
+};
 
 const DEFAULT_PERSON: Person = {
-  name: '',
-  email: '',
-}
+  name: "",
+  email: "",
+};
 
 export const Mailto = ({
   person = DEFAULT_PERSON,
@@ -25,7 +25,6 @@ export const Mailto = ({
   subject,
   className,
 }: MailtoProps) => {
-
   const personIsValid = !!person.name?.length && validEmail(person.email);
 
   return (
@@ -33,7 +32,8 @@ export const Mailto = ({
       {personIsValid ? (
         <a
           className={className}
-          href={`mailto:${person.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`}>
+          href={`mailto:${person.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`}
+        >
           {label ? label : person.name}
         </a>
       ) : (
@@ -43,4 +43,4 @@ export const Mailto = ({
       )}
     </ReactComponent>
   );
-}
+};

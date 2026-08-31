@@ -1,9 +1,9 @@
-import React from 'react';
+import React from "react";
 
-import { getEnv, ICONS } from '@api';
+import { getEnv, ICONS } from "@api";
 
-import { Icon } from '../Icon';
-import { ReactComponent } from '../ReactComponent';
+import { Icon } from "../Icon";
+import { ReactComponent } from "../ReactComponent";
 
 const POPUP_SETTINGS = [
   "width=600",
@@ -25,22 +25,17 @@ export const SectionInfoHeader = ({
   helpLink = "",
   className,
 }: SectionInfoHeaderProps) => {
-
   const url = `${getEnv().relativeUrl}/help_files/${helpLink}`;
 
   const handleClick = (event: React.MouseEvent) => {
     event.preventDefault();
-    window.open(
-      url,
-      'Help',
-      POPUP_SETTINGS
-    );
-  }
+    window.open(url, "Help", POPUP_SETTINGS);
+  };
 
   return (
     <ReactComponent>
       <h5 className={className}>
-        {!!helpLink ? (
+        {helpLink ? (
           <a href={url} className="btn btn-link btn-lg" onClick={handleClick}>
             <Icon name={ICONS.HELP} />
           </a>
@@ -49,12 +44,11 @@ export const SectionInfoHeader = ({
             <Icon name={ICONS.DOCUMENT} />
           </span>
         )}
-        {title}
-        {" "}
+        {title}{" "}
         <span className="fst-italic" style={{ fontSize: "smaller" }}>
           {subtitle}
         </span>
       </h5>
     </ReactComponent>
-  )
-}
+  );
+};

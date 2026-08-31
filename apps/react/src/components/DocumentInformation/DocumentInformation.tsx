@@ -1,14 +1,14 @@
-import React from 'react';
+import React from "react";
 
-import { ICONS } from '@api';
+import { ICONS } from "@api";
 
-import { Author } from '../Author';
-import { Bullet } from '../Bullet';
-import { Icon } from '../Icon';
-import { ReactComponent } from '../ReactComponent';
-import { LabeledField } from './components';
+import { Author } from "../Author";
+import { Bullet } from "../Bullet";
+import { Icon } from "../Icon";
+import { ReactComponent } from "../ReactComponent";
+import { LabeledField } from "./components";
 
-import type { AuthorProps } from '../Author';
+import type { AuthorProps } from "../Author";
 
 interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
@@ -19,17 +19,17 @@ interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> 
   dueDate?: string | null;
 }
 
-const DEFAULT_TITLE = 'No Title Provided';
-const DEFAULT_AUTHOR_LIST: AuthorProps[] = [{ name: 'No Authors Provided' }];
-const DEFAULT_DOCUMENT_TYPE = 'No Document Type Provided';
-const DEFAULT_SUBJECT_CATEGORY = 'No Subject Category Provided';
-const DEFAULT_NOTES = 'No Notes Provided';
-const DEFAULT_DUE_DATE = 'No Due Date Provided';
+const DEFAULT_TITLE = "No Title Provided";
+const DEFAULT_AUTHOR_LIST: AuthorProps[] = [{ name: "No Authors Provided" }];
+const DEFAULT_DOCUMENT_TYPE = "No Document Type Provided";
+const DEFAULT_SUBJECT_CATEGORY = "No Subject Category Provided";
+const DEFAULT_NOTES = "No Notes Provided";
+const DEFAULT_DUE_DATE = "No Due Date Provided";
 
 const normalizeText = (value: string | null | undefined, fallback: string) => {
   if (value === null || value === undefined) return fallback;
-  return value.trim() === '' ? fallback : value;
-}
+  return value.trim() === "" ? fallback : value;
+};
 
 export const DocumentInformation = ({
   title = DEFAULT_TITLE,
@@ -40,13 +40,19 @@ export const DocumentInformation = ({
   dueDate = DEFAULT_DUE_DATE,
   ...props
 }: DocumentInformationProps) => {
-
   const normalizedTitle = normalizeText(title, DEFAULT_TITLE);
-  const normalizedDocumentType = normalizeText(documentType, DEFAULT_DOCUMENT_TYPE);
-  const normalizedSubjectCategory = normalizeText(subjectCategory, DEFAULT_SUBJECT_CATEGORY);
+  const normalizedDocumentType = normalizeText(
+    documentType,
+    DEFAULT_DOCUMENT_TYPE,
+  );
+  const normalizedSubjectCategory = normalizeText(
+    subjectCategory,
+    DEFAULT_SUBJECT_CATEGORY,
+  );
   const normalizedNotes = normalizeText(notes, DEFAULT_NOTES);
   const normalizedDueDate = normalizeText(dueDate, DEFAULT_DUE_DATE);
-  const normalizedAuthorList = authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
+  const normalizedAuthorList =
+    authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
 
   const hasNotes = normalizedNotes !== DEFAULT_NOTES;
   const hasDueDate = normalizedDueDate !== DEFAULT_DUE_DATE;
@@ -67,25 +73,45 @@ export const DocumentInformation = ({
           <strong>{normalizedTitle}</strong>
         </h4>
         <div className="mt-2 mb-3">
-          <span className={`d-flex flex-wrap ${!hasAuthors ? "fst-italic opacity-75" : ""}`}>
+          <span
+            className={`d-flex flex-wrap ${!hasAuthors ? "fst-italic opacity-75" : ""}`}
+          >
             {normalizedAuthorList.map((author, index) => {
               const isLast = index === normalizedAuthorList.length - 1;
               const hasMultiple = normalizedAuthorList.length > 1;
 
-              const prefix = isLast && hasMultiple ? 'and ' : '';
-              const separator = isLast ? '' : normalizedAuthorList.length === 2 ? '' : ',';
+              const prefix = isLast && hasMultiple ? "and " : "";
+              const separator = isLast
+                ? ""
+                : normalizedAuthorList.length === 2
+                  ? ""
+                  : ",";
 
               return (
-                <span key={`${author?.name ?? 'author'}-${index}`} style={{ whiteSpace: 'nowrap' }}>
-                  {prefix}<Author {...author} />{separator}&nbsp;
+                <span
+                  key={`${author?.name ?? "author"}-${index}`}
+                  style={{ whiteSpace: "nowrap" }}
+                >
+                  {prefix}
+                  <Author {...author} />
+                  {separator}&nbsp;
                 </span>
-              )
+              );
             })}
           </span>
         </div>
-        <LabeledField className="mb-1" label="Due Date" value={normalizedDueDate} hasValue={hasDueDate} />
-        <LabeledField label="Notes" value={normalizedNotes} hasValue={hasNotes} />
+        <LabeledField
+          className="mb-1"
+          label="Due Date"
+          value={normalizedDueDate}
+          hasValue={hasDueDate}
+        />
+        <LabeledField
+          label="Notes"
+          value={normalizedNotes}
+          hasValue={hasNotes}
+        />
       </div>
     </ReactComponent>
-  )
-}
+  );
+};
