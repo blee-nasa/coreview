@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 
-import { Dropdown, InfoMessage } from '@components';
+import { Dropdown, InfoMessage } from "@components";
 
-import type { DropdownProps } from '@components';
+import type { DropdownProps } from "@components";
 
 interface ReviewerSectionProps {
   dropdowns: DropdownProps[];
@@ -16,7 +16,7 @@ export const ReviewerSection = ({
   message = "",
 }: ReviewerSectionProps) => (
   <div className="col">
-    {dropdowns.map(dropdown => (
+    {dropdowns.map((dropdown) => (
       <Dropdown key={dropdown.name} {...dropdown} />
     ))}
     <InfoMessage emoji={emoji} message={message} className="my-2 mx-3" />

@@ -1,7 +1,6 @@
-
-import React, { useEffect } from 'react';
-import { Icon } from '../Icon';
-import { ReactComponent } from '../ReactComponent';
+import React, { useEffect } from "react";
+import { Icon } from "../Icon";
+import { ReactComponent } from "../ReactComponent";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   title?: string;
@@ -10,23 +9,20 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-const TITLE_CHILDREN_WARNING = 'Warning: <Button /> was given a title prop and children; title will be ignored.';
+const TITLE_CHILDREN_WARNING =
+  "Warning: <Button /> was given a title prop and children; title will be ignored.";
 
 export const Button = ({
   title,
   children,
   className = "btn-primary",
   icon = false,
-  onClick = () => { },
+  onClick = () => {},
   ...props
 }: ButtonProps) => {
-  const classNames = [
-    "btn",
-    "pull-left",
-    ...className.split(" ")
-  ].join(" ");
+  const classNames = ["btn", "pull-left", ...className.split(" ")].join(" ");
 
-  const innerText = (children ? children : title) || (!!icon ? '' : 'OK');
+  const innerText = (children ? children : title) || (icon ? "" : "OK");
 
   const hasInnerText = !!innerText;
 
@@ -39,18 +35,16 @@ export const Button = ({
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
     onClick(event);
-  }
+  };
 
   return (
     <ReactComponent tag="span">
-      <button
-        onClick={handleClick}
-        className={classNames}
-        {...props}
-      >
-        {!icon ? null : (<Icon name={icon} className={hasInnerText ? "me-2" : undefined} />)}
+      <button onClick={handleClick} className={classNames} {...props}>
+        {!icon ? null : (
+          <Icon name={icon} className={hasInnerText ? "me-2" : undefined} />
+        )}
         {innerText}
       </button>
     </ReactComponent>
-  )
-}
+  );
+};

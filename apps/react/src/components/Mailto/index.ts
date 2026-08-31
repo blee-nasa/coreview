@@ -1,1 +1,1 @@
-export * from './Mailto';
+export * from "./Mailto";

@@ -12,10 +12,18 @@ export const REVIEWER_TITLES = {
     MEMBER: "Committee member",
     CHAIR: "Committee chair",
   },
-}
+};
 
-export const getInitialReviewerTitle = ({ subject: { name } } = { subject: {} }) =>
-  name ? REVIEWER_TITLES.INITIAL[name.toUpperCase()] : REVIEWER_TITLES.INITIAL.DEFAULT;
+export const getInitialReviewerTitle = (
+  { subject: { name } } = { subject: {} },
+) =>
+  name
+    ? REVIEWER_TITLES.INITIAL[name.toUpperCase()]
+    : REVIEWER_TITLES.INITIAL.DEFAULT;
 
-export const getFinalReviewerTitle = ({ subject: { name } } = { subject: {} }) =>
-  name ? REVIEWER_TITLES.FINAL[name.toUpperCase()] : REVIEWER_TITLES.FINAL.DEFAULT;
+export const getFinalReviewerTitle = (
+  { subject: { name } } = { subject: {} },
+) =>
+  name
+    ? REVIEWER_TITLES.FINAL[name.toUpperCase()]
+    : REVIEWER_TITLES.FINAL.DEFAULT;

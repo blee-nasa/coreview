@@ -53,11 +53,11 @@ export const SUBMISSION_TYPES: Record<string, SubmissionType> = {
   NASA_TECHNICAL_MEMORANDUMS: {
     NAME: "NASA Technical Memorandums (TM)",
     MINIMUM_COMMITTEE_MEMBERS: 2,
-  }
-}
+  },
+};
 
 export const getStrivesTypes = (): StrivesType[] =>
   Object.entries(SUBMISSION_TYPES).map(([key, value]) => ({
     ...value,
-    SHORT_NAME: key
+    SHORT_NAME: key,
   }));

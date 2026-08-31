@@ -1,9 +1,9 @@
-import React from 'react';
+import React from "react";
 
-import { ICONS } from '@api';
+import { ICONS } from "@api";
 
-import { Button } from '../Button';
-import { ReactComponent } from '../ReactComponent';
+import { Button } from "../Button";
+import { ReactComponent } from "../ReactComponent";
 
 export interface DropdownOption {
   label: string;
@@ -24,7 +24,7 @@ export interface DropdownProps {
   onChange?: (event: { target: { name?: string; value: string } }) => void;
   value?: string;
   showClearButton?: boolean;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 const DEFAULT_OPTIONS: DropdownOption[] = [
@@ -47,63 +47,66 @@ export const Dropdown = ({
   disabled = false,
   required = false,
   isValid = undefined,
-  onChange = () => { },
+  onChange = () => {},
   value = "",
   showClearButton = true,
   ...props
 }: DropdownProps) => {
   const hasValue = value !== "";
 
-  const groups = [...new Set(options.filter(option => !!option.group).map(option => option.group))];
+  const groups = [
+    ...new Set(
+      options.filter((option) => !!option.group).map((option) => option.group),
+    ),
+  ];
 
-  const renderOptions = (list: DropdownOption[]) => list.map(option => (
-    <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>
-  ));
+  const renderOptions = (list: DropdownOption[]) =>
+    list.map((option) => (
+      <option
+        key={option.value}
+        value={option.value}
+        disabled={option.disabled}
+      >
+        {option.label}
+      </option>
+    ));
 
   const labelClassNames = [
-    ...[
-      "form-control-label",
-      "select",
-    ],
+    ...["form-control-label", "select"],
     ...toClassList(labelProps.className),
     disabled ? "disabled" : null,
     !required ? "optional" : "required",
-  ].filter(cn => !!cn).join(" ");
+  ]
+    .filter((cn) => !!cn)
+    .join(" ");
 
   const selectClassNames = [
-    ...[
-      "form-control",
-      "select",
-      "form-select",
-      "form-select-sm",
-    ],
+    ...["form-control", "select", "form-select", "form-select-sm"],
     ...toClassList(className),
     disabled ? "disabled" : null,
     !required ? "optional" : "required",
     isValid === true ? "is-valid" : isValid === false ? "is-invalid" : null,
-  ].filter(cn => !!cn).join(" ");
+  ]
+    .filter((cn) => !!cn)
+    .join(" ");
 
-  const handleClearValue = () => onChange({
-    target: {
-      name: props.name,
-      value: "",
-    }
-  });
+  const handleClearValue = () =>
+    onChange({
+      target: {
+        name: props.name,
+        value: "",
+      },
+    });
 
   return (
     <ReactComponent>
       <div className="d-flex col">
         <div className="flex-grow-1">
-          {
-            !label ? null : (
-              <label
-                className={labelClassNames}
-              >
-                {label}{" "}
-                {!required ? null : <abbr title="Required">*</abbr>}
-              </label>
-            )
-          }
+          {!label ? null : (
+            <label className={labelClassNames}>
+              {label} {!required ? null : <abbr title="Required">*</abbr>}
+            </label>
+          )}
           <div className="d-flex col">
             <select
               className={selectClassNames}
@@ -112,14 +115,18 @@ export const Dropdown = ({
               disabled={disabled}
               {...props}
             >
-              <option disabled hidden value="">{placeholder}</option>
-              {
-                !!groups.length ? groups.map(group => (
-                  <optgroup key={group} label={group}>
-                    {renderOptions(options.filter(option => option.group === group))}
-                  </optgroup>
-                )) : renderOptions(options)
-              }
+              <option disabled hidden value="">
+                {placeholder}
+              </option>
+              {groups.length
+                ? groups.map((group) => (
+                    <optgroup key={group} label={group}>
+                      {renderOptions(
+                        options.filter((option) => option.group === group),
+                      )}
+                    </optgroup>
+                  ))
+                : renderOptions(options)}
             </select>
             {!showClearButton ? null : (
               <div className="d-flex align-items-center justify-content-center">
@@ -137,5 +144,5 @@ export const Dropdown = ({
         </div>
       </div>
     </ReactComponent>
-  )
-}
+  );
+};

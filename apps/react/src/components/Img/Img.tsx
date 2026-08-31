@@ -1,16 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
-import { getImage, IMAGES } from '@api';
+import { getImage, IMAGES } from "@api";
 
-import { ReactComponent } from '../ReactComponent';
+import { ReactComponent } from "../ReactComponent";
 
 const DEFAULT_ALT_TEXT = "No Image Description Provided";
-const ACCESSIBILITY_WARNING = "Warning: <Img /> requires alt text for accessibility. Please provide a descriptive alt prop."
+const ACCESSIBILITY_WARNING =
+  "Warning: <Img /> requires alt text for accessibility. Please provide a descriptive alt prop.";
 
 const IMG_DEFAULT = {
   WIDTH: 64,
   HEIGHT: 64,
-}
+};
 
 interface ImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src?: string;
@@ -18,7 +19,7 @@ interface ImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 }
 
 export const Img = ({
-  src = '',
+  src = "",
   alt = DEFAULT_ALT_TEXT,
   ...props
 }: ImgProps) => {
@@ -29,13 +30,13 @@ export const Img = ({
   const handleSetValid = (isValid: boolean) => {
     setValid(isValid);
     setLoading(false);
-  }
+  };
 
   useEffect(() => {
     if (alt === DEFAULT_ALT_TEXT) {
       console.warn(ACCESSIBILITY_WARNING);
     }
-  }, [])
+  }, [alt]);
 
   useEffect(() => {
     if (!src) return;
@@ -56,11 +57,7 @@ export const Img = ({
           }}
         />
       ) : valid ? (
-        <img
-          src={getImage(src)}
-          alt={alt}
-          {...props}
-        />
+        <img src={getImage(src)} alt={alt} {...props} />
       ) : (
         <img
           src={getImage(IMAGES.FALLBACK)}
@@ -72,4 +69,4 @@ export const Img = ({
       )}
     </ReactComponent>
   );
-}
+};

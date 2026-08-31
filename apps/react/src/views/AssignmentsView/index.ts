@@ -1,1 +1,1 @@
-export { AssignmentsView } from './AssignmentsView';
+export { AssignmentsView } from "./AssignmentsView";

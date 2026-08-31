@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface LabeledFieldProps {
   label: string;
@@ -14,7 +14,9 @@ export const LabeledField = ({
   className,
 }: LabeledFieldProps) => (
   <div className={className}>
-    <small className="text-muted text-uppercase fw-semibold me-1">{label}</small>
+    <small className="text-muted text-uppercase fw-semibold me-1">
+      {label}
+    </small>
     <span className={!hasValue ? "fst-italic opacity-75" : undefined}>
       {value}
     </span>

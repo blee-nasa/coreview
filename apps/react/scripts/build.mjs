@@ -1,30 +1,33 @@
-import * as esbuild from 'esbuild';
-import { spawnSync } from 'child_process';
-import { createRequire } from 'module';
-import { loadEnv } from 'vite';
+import * as esbuild from "esbuild";
+import { spawnSync } from "child_process";
+import { createRequire } from "module";
+import { loadEnv } from "vite";
 
-const watch = process.argv.includes('--watch');
-const env = loadEnv('production', '.', '');
+const watch = process.argv.includes("--watch");
+const env = loadEnv("production", ".", "");
 const _require = createRequire(import.meta.url);
-const esbuildBin = _require.resolve('esbuild/bin/esbuild');
+const esbuildBin = _require.resolve("esbuild/bin/esbuild");
 
 const config = {
-  entryPoints: ['src/index.ts'],
+  entryPoints: ["src/index.ts"],
   bundle: true,
-  format: 'iife',
-  external: ['react', 'react/jsx-runtime'],
-  jsx: 'transform',
-  tsconfig: 'tsconfig.json',
+  format: "iife",
+  external: ["react", "react/jsx-runtime"],
+  jsx: "transform",
+  tsconfig: "tsconfig.json",
   banner: {
     js: 'var require=function(m){function jsx(t,p,k){if(k!==void 0){p=Object.assign({},p,{key:k});}return React.createElement(t,p);}return{react:React,"react/jsx-runtime":{jsx:jsx,jsxs:jsx,Fragment:React.Fragment}}[m];};',
   },
-  loader: { '.md': 'text' },
-  alias: { '@changelog': '../../CHANGELOG.md', '@packageJson': '../../package.json' },
+  loader: { ".md": "text" },
+  alias: {
+    "@changelog": "../../CHANGELOG.md",
+    "@packageJson": "../../package.json",
+  },
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
-    'process.env.REACT_DEBUG': JSON.stringify(env.REACT_DEBUG ?? ''),
+    "process.env.REACT_DEBUG": JSON.stringify(env.REACT_DEBUG ?? ""),
   },
-  outfile: '../rails/app/assets/javascripts/react-bundle.js',
+  outfile: "../rails/app/assets/javascripts/react-bundle.js",
 };
 
 if (watch) {
@@ -32,7 +35,7 @@ if (watch) {
     cfg.entryPoints[0],
     `--bundle`,
     `--format=${cfg.format}`,
-    ...cfg.external.map(e => `--external:${e}`),
+    ...cfg.external.map((e) => `--external:${e}`),
     `--jsx=${cfg.jsx}`,
     `--tsconfig=${cfg.tsconfig}`,
     `--banner:js=${cfg.banner.js}`,
@@ -40,10 +43,12 @@ if (watch) {
     ...Object.entries(cfg.alias).map(([k, v]) => `--alias:${k}=${v}`),
     ...Object.entries(cfg.define).map(([k, v]) => `--define:${k}=${v}`),
     `--outfile=${cfg.outfile}`,
-    '--watch',
+    "--watch",
   ];
 
-  spawnSync(process.execPath, [esbuildBin, ...toArgs(config)], { stdio: 'inherit' });
+  spawnSync(process.execPath, [esbuildBin, ...toArgs(config)], {
+    stdio: "inherit",
+  });
 } else {
   await esbuild.build(config);
 }

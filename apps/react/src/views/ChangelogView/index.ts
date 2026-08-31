@@ -1,1 +1,1 @@
-export { ChangelogView } from './ChangelogView';
+export { ChangelogView } from "./ChangelogView";

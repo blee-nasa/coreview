@@ -1,9 +1,8 @@
-import React from 'react';
-import { Button } from '../Button';
-import { getAppName, getEnv, navigateTo, ROUTES } from '@api';
-import { Bullet } from '../Bullet';
-import { ReactComponent } from '../ReactComponent';
-
+import React from "react";
+import { Button } from "../Button";
+import { getAppName, getEnv, navigateTo, ROUTES } from "@api";
+import { Bullet } from "../Bullet";
+import { ReactComponent } from "../ReactComponent";
 
 export const Header = ({ className }: { className?: string }) => {
   const appName = getAppName();
@@ -24,5 +23,5 @@ export const Header = ({ className }: { className?: string }) => {
         </span>
       </Button>
     </ReactComponent>
-  )
-}
+  );
+};

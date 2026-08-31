@@ -1,9 +1,9 @@
-declare module '*.md' {
+declare module "*.md" {
   const content: string;
   export default content;
 }
 
-declare module '@changelog' {
+declare module "@changelog" {
   const content: string;
   export default content;
 }
