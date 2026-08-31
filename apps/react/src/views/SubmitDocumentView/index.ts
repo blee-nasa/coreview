@@ -1,0 +1,1 @@
+export { SubmitDocumentView } from "./SubmitDocumentView";

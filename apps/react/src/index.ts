@@ -14,7 +14,7 @@ import {
   Search,
   StrivesTable,
 } from "@components";
-import { AssignmentsView, ChangelogView } from "@views";
+import { AssignmentsView, ChangelogView, SubmitDocumentView } from "@views";
 
 Object.assign(globalThis, {
   TestComponent,
@@ -33,4 +33,5 @@ Object.assign(globalThis, {
   Mailto,
   AssignmentsView,
   ChangelogView,
+  SubmitDocumentView,
 });
