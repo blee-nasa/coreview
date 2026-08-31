@@ -2,18 +2,19 @@ import React from 'react';
 import { Button } from '../Button';
 import { getAppName, getEnv, navigateTo, ROUTES } from '@api';
 import { Bullet } from '../Bullet';
+import { ReactComponent } from '../ReactComponent';
 
 
-export const Header = () => {
+export const Header = ({ className }: { className?: string }) => {
   const appName = getAppName();
   const branchNameShort = getEnv().branchNameShort;
 
-  const AppLogo = () => {
-    const handleClick = () => navigateTo(ROUTES.ROOT);
+  const handleClick = () => navigateTo(ROUTES.ROOT);
 
-    return (
+  return (
+    <ReactComponent>
       <Button
-        className="btn"
+        className={["btn", className].filter(Boolean).join(" ")}
         onClick={handleClick}
       >
         <span className="fw-bold fst-italic">
@@ -22,10 +23,6 @@ export const Header = () => {
           {branchNameShort}
         </span>
       </Button>
-    )
-  }
-
-  return (
-    <AppLogo />
-  );
+    </ReactComponent>
+  )
 }

@@ -56,4 +56,11 @@ describe('<Header />', () => {
       expect(assignMock).toHaveBeenCalledWith('/ddtr_review/');
     });
   });
+
+  it('combines a provided className with its own', () => {
+    render(<Header className="custom" />);
+    const button = screen.getByRole('button');
+    expect(button.classList).toContain('custom');
+    expect(button.classList).toContain('btn');
+  });
 });

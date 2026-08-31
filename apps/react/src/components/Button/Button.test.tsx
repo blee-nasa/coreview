@@ -16,7 +16,12 @@ describe('<Button />', () => {
     expect(container).toBeTruthy();
   });
 
-  // --- Label source ---
+  it('combines a provided className with its own', () => {
+    render(<Button className="custom" title="Go" />);
+    const button = screen.getByRole('button');
+    expect(button.classList).toContain('custom');
+    expect(button.classList).toContain('btn');
+  });
 
   it('renders "OK" when neither title, children, nor icon are provided', () => {
     render(<Button />);

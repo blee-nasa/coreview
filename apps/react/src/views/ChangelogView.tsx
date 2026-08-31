@@ -2,9 +2,11 @@ import React from 'react';
 
 import ChangeLog from '@changelog';
 import ReactMarkdown from 'react-markdown';
+import { ReactComponent } from '@components';
 
 export const ChangelogView = () => (
-  <div className="container my-2">
+  <ReactComponent>
+    <div className="container my-2">
     <ReactMarkdown
       components={{
         h1: ({ children }) => <><h1>{children}</h1><hr /></>,
@@ -15,5 +17,6 @@ export const ChangelogView = () => (
     >
       {ChangeLog}
     </ReactMarkdown>
-  </div>
+    </div>
+  </ReactComponent>
 );

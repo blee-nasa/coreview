@@ -1,5 +1,6 @@
 import { getImage, IMAGES } from '@api';
 import React, { useState, useEffect } from 'react';
+import { ReactComponent } from '../ReactComponent';
 
 const DEFAULT_ALT_TEXT = "No Image Description Provided";
 const ACCESSIBILITY_WARNING = "Warning: <Img /> requires alt text for accessibility. Please provide a descriptive alt prop."
@@ -62,6 +63,7 @@ export const Img = ({
 
   const LoadingImage = () => (
     <div
+      className={props.className}
       style={{
         width: props.width || IMG_DEFAULT.WIDTH,
         height: props.height || IMG_DEFAULT.HEIGHT,
@@ -69,7 +71,9 @@ export const Img = ({
     />
   );
 
-  if (loading) return <LoadingImage />;
-
-  return valid ? <ValidImage /> : <FallbackImage />;
+  return (
+    <ReactComponent inline>
+      {loading ? <LoadingImage /> : valid ? <ValidImage /> : <FallbackImage />}
+    </ReactComponent>
+  );
 }

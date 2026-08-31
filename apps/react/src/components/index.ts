@@ -15,3 +15,4 @@ export { Search } from './Search';
 export { SectionInfoHeader } from './SectionInfoHeader';
 export { StrivesTable } from './StrivesTable';
 export { TestComponent } from './TestComponent';
+export { ReactComponent } from './ReactComponent';

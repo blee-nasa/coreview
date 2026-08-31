@@ -1,5 +1,5 @@
 import { ELEMENT_NAMES, REVIEW_PHASE, MESSAGES, REVIEWER_TITLES, ROUTES, ICONS, getCanReassignCommittee, getCanReassignFinal, getFinalReviewerTitle, mapUsersToDropdownOptions, updateAssignments, setTitle, navigateTo } from '@api';
-import { Button, DocumentInformation, Dropdown, InfoMessage, InlineErrorMessage, SectionInfoHeader, StrivesTable } from '@components';
+import { Button, DocumentInformation, Dropdown, InfoMessage, InlineErrorMessage, ReactComponent, SectionInfoHeader, StrivesTable } from '@components';
 import type { AuthorProps } from '@components';
 
 import React from 'react';
@@ -322,18 +322,20 @@ export const AssignmentsView = ({
   }
 
   return (
-    <div className="container">
-      <InlineErrorMessage errors={errors} />
-      <DocInfo />
-      <AssignReviewersHeader />
-      <ButtonControls />
-      <div className="row">
-        <InitialReviewer />
-        <CommitteeReviewers />
-        <FinalReviewer />
+    <ReactComponent>
+      <div className="container">
+        <InlineErrorMessage errors={errors} />
+        <DocInfo />
+        <AssignReviewersHeader />
+        <ButtonControls />
+        <div className="row">
+          <InitialReviewer />
+          <CommitteeReviewers />
+          <FinalReviewer />
+        </div>
+        <StrivesTable />
       </div>
-      <StrivesTable />
-    </div>
+    </ReactComponent>
   )
 }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ICONS } from '@api';
+import { ReactComponent } from '../ReactComponent';
 
 export const Icon = ({
   name = ICONS.DEFAULT,
@@ -13,6 +14,8 @@ export const Icon = ({
   ].join(" ")
 
   return !name ? null : (
-    <i className={classNames} {...props} />
+    <ReactComponent inline>
+      <i className={classNames} {...props} />
+    </ReactComponent>
   )
 }

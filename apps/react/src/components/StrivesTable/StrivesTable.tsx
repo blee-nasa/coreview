@@ -1,7 +1,8 @@
 import React from 'react';
 import { getStrivesTypes } from '@api';
+import { ReactComponent } from '../ReactComponent';
 
-export const StrivesTable = () => {
+export const StrivesTable = ({ className }: { className?: string }) => {
   const strivesTypes = getStrivesTypes();
 
   const TableHeader = () => (
@@ -40,10 +41,12 @@ export const StrivesTable = () => {
   )
 
   return (
-    <div>
-      <Table />
-      <span>* exceptions for external first author</span>
-    </div>
+    <ReactComponent>
+      <div className={className}>
+        <Table />
+        <span>* exceptions for external first author</span>
+      </div>
+    </ReactComponent>
   )
 }
 

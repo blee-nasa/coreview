@@ -1,11 +1,13 @@
 import React from 'react';
+import { ReactComponent } from '../ReactComponent';
 
-export const InlineErrorMessage = ({ errors }) => {
+export const InlineErrorMessage = ({ errors, className }) => {
   const errorCount = errors.length;
   const errorWord = errorCount === 1 ? "An error" : `${errorCount} errors`;
 
   return errorCount < 1 ? null : (
-    <div id="error_explanation">
+    <ReactComponent>
+    <div id="error_explanation" className={className}>
       <div className="alert alert-error alert-block">
         <button type="button" className="close" data-dismiss="alert">&#215;</button>
         {errorWord} prohibited this record from being saved:
@@ -16,6 +18,7 @@ export const InlineErrorMessage = ({ errors }) => {
         </ul>
       </div>
     </div>
+    </ReactComponent>
   );
 };
 

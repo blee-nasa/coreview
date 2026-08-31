@@ -47,4 +47,9 @@ describe('<Mailto />', () => {
     const href = screen.getByRole('link').getAttribute('href');
     expect(href).toBe('mailto:tifa@example.com');
   });
+
+  it('combines a provided className with its own', () => {
+    render(<Mailto person={{ name: 'Tifa Lockheart', email: 'tifa@example.com' }} className="custom" />);
+    expect(screen.getByRole('link').classList).toContain('custom');
+  });
 });

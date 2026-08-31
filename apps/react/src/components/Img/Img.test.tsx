@@ -45,4 +45,9 @@ describe('<Img />', () => {
 
     spy.mockRestore();
   });
+
+  it('combines a provided className with its own', () => {
+    const { container } = render(<Img src="some.png" alt="Some image" className="custom" />);
+    expect(container.querySelector('.custom')).toBeTruthy();
+  });
 });

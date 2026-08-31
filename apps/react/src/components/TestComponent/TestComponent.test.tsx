@@ -7,4 +7,9 @@ describe('<TestComponent />', () => {
     const { container } = render(<TestComponent />);
     expect(container).toBeTruthy();
   });
+
+  it('combines a provided className with its own', () => {
+    const { container } = render(<TestComponent className="custom" />);
+    expect(container.querySelector('div.custom')).toBeTruthy();
+  });
 });

@@ -147,12 +147,15 @@ describe('<Link />', () => {
     expect(spy).toHaveBeenCalledWith(expect.stringContaining('<Link /> was provided both a text prop and children'));
   });
 
-  // --- Relative URL prefix ---
-
   it('prepends the relativeUrl to internal link hrefs', () => {
     document.body.dataset.app = JSON.stringify({ relativeUrl: '/ddtr_review' });
     render(<Link url="/changelog" text="Change Log" />);
     expect(screen.getByRole('link').getAttribute('href')).toBe('/ddtr_review/changelog');
     delete document.body.dataset.app;
+  });
+
+  it('combines a provided className with its own', () => {
+    render(<Link url="/changelog" text="Change Log" className="custom" />);
+    expect(screen.getByRole('link').classList).toContain('custom');
   });
 });

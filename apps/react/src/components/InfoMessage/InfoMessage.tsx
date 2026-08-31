@@ -1,7 +1,8 @@
 import React from 'react';
+import { ReactComponent } from '../ReactComponent';
 
 export const InfoMessage = ({
-  emoji = ℹ️,
+  emoji = "ℹ️",
   message = "",
   style = {},
   ...props
@@ -9,13 +10,15 @@ export const InfoMessage = ({
   const hasMessage = !!("" + message).length;
 
   return (
-    <div style={{ opacity: hasMessage ? null : 0, ...style }} {...props}>
-      <span>
-        {emoji}
-        {" "}
-        <em><small>{message || " "}</small></em>
-      </span>
-    </div>
+    <ReactComponent>
+      <div style={{ opacity: hasMessage ? null : 0, ...style }} {...props}>
+        <span>
+          {emoji}
+          {" "}
+          <em><small>{message || " "}</small></em>
+        </span>
+      </div>
+    </ReactComponent>
   )
 }
 

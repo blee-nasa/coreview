@@ -4,6 +4,7 @@ import type { AuthorProps } from '../Author';
 import { Bullet } from '../Bullet';
 import { Icon } from '../Icon';
 import { ICONS } from '@api';
+import { ReactComponent } from '../ReactComponent';
 
 interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;
@@ -105,12 +106,14 @@ export const DocumentInformation = ({
   )
 
   return (
-    <div {...props}>
-      <TypeAndCategory />
-      <Title />
-      <Authors />
-      <DueDate />
-      <Notes />
-    </div >
+    <ReactComponent>
+      <div {...props}>
+        <TypeAndCategory />
+        <Title />
+        <Authors />
+        <DueDate />
+        <Notes />
+      </div>
+    </ReactComponent>
   )
 }

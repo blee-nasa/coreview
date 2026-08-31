@@ -72,4 +72,9 @@ describe('<DocumentInformation />', () => {
     expect(screen.getByText(/no notes provided/i)).toBeTruthy();
     expect(screen.queryByText(/^\s*null\s*$/i)).toBeNull();
   });
+
+  it('combines a provided className with its own', () => {
+    const { container } = render(<DocumentInformation className="custom" />);
+    expect(container.querySelector('div.custom')).toBeTruthy();
+  });
 });

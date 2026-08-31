@@ -7,4 +7,9 @@ describe('<Bullet />', () => {
     render(<Bullet />);
     expect(screen.getByText('·')).toBeTruthy();
   });
+
+  it('combines a provided className with its own', () => {
+    const { container } = render(<Bullet className="custom" />);
+    expect(container.querySelector('span.custom')).toBeTruthy();
+  });
 });

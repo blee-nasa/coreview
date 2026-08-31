@@ -33,4 +33,8 @@ describe('<SectionInfoHeader />', () => {
     expect(icon).toBeTruthy();
   })
 
+  it('combines a provided className with its own', () => {
+    const { container } = render(<SectionInfoHeader className="custom" />);
+    expect(container.querySelector('h5.custom')).toBeTruthy();
+  });
 });

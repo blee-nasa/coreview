@@ -93,4 +93,10 @@ describe('<Footer />', () => {
     expect(screen.queryByText(/request a feature/i)).toBeNull();
     expect(screen.queryByText(/submit bug report/i)).toBeNull();
   });
+
+  it('combines a provided className with its own', () => {
+    const { container } = render(<Footer className="custom" />);
+    const root = container.querySelector('.custom');
+    expect(root?.classList).toContain('container');
+  });
 });

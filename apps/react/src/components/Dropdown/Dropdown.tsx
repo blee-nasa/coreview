@@ -1,9 +1,10 @@
 import React from 'react';
 import { ICONS } from '@api';
 import { Button } from '../Button';
+import { ReactComponent } from '../ReactComponent';
 
 export const Dropdown = ({
-  label,
+  label = "",
   labelProps = {
     className: [],
   },
@@ -13,10 +14,10 @@ export const Dropdown = ({
     { label: "Option 2", value: "2", group: "Group 2", disabled: true },
     { label: "Option 3", value: "3", group: "Group 2" },
   ],
-  className = [],
-  disabled,
-  required,
-  isValid,
+  className = "",
+  disabled = false,
+  required = false,
+  isValid = undefined,
   onChange = () => { },
   value = "",
   showClearButton = true,
@@ -80,6 +81,7 @@ export const Dropdown = ({
   )
 
   return (
+    <ReactComponent>
     <div className="d-flex col">
       <div className="flex-grow-1">
         {
@@ -111,6 +113,7 @@ export const Dropdown = ({
         </div>
       </div>
     </div>
+    </ReactComponent>
   )
 }
 

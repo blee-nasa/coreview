@@ -5,10 +5,12 @@ import { IMAGES, ROUTES, getAppName, getEnv, getBuildDate, getVersion } from "..
 import { Bullet } from "../Bullet";
 import { Mailto } from "../Mailto";
 import { Link } from "../Link";
+import { ReactComponent } from "../ReactComponent";
 
 interface FooterProps {
   responsibleOfficial?: Person;
   responsibleDeveloper?: Person;
+  className?: string;
 }
 
 const { NASA_LOGO } = IMAGES;
@@ -17,6 +19,7 @@ const { CHANGELOG } = ROUTES;
 const Footer = ({
   responsibleOfficial,
   responsibleDeveloper,
+  className,
 }: FooterProps) => {
 
   const NasaLogo = () => (
@@ -75,11 +78,13 @@ const Footer = ({
   }
 
   return (
-    <div className="container d-flex">
-      <NasaLogo />
-      <ResponsibleOfficialAndVersion />
-      <FooterLinks />
-    </div>
+    <ReactComponent>
+      <div className={["container", "d-flex", className].filter(Boolean).join(" ")}>
+        <NasaLogo />
+        <ResponsibleOfficialAndVersion />
+        <FooterLinks />
+      </div>
+    </ReactComponent>
   );
 }
 

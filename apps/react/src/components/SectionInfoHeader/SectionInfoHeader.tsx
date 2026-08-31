@@ -3,12 +3,14 @@ import React from 'react';
 import { getEnv, ICONS } from '@api';
 
 import { Icon } from '@components';
+import { ReactComponent } from '../ReactComponent';
 
 
 export const SectionInfoHeader = ({
   title = "Section Header",
   subtitle = "",
   helpLink = "",
+  className,
 }) => {
 
   const url = `${getEnv().relativeUrl}/help_files/${helpLink}`;
@@ -48,12 +50,14 @@ export const SectionInfoHeader = ({
   )
 
   return (
-    <h5>
-      {!!helpLink ? <InfoIcon /> : <StandardIcon />}
-      {title}
-      {" "}
-      <Subtitle />
-    </h5>
+    <ReactComponent>
+      <h5 className={className}>
+        {!!helpLink ? <InfoIcon /> : <StandardIcon />}
+        {title}
+        {" "}
+        <Subtitle />
+      </h5>
+    </ReactComponent>
   )
 }
 

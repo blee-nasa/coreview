@@ -1,6 +1,7 @@
 
 import React, { useEffect } from 'react';
 import { Icon } from '../Icon';
+import { ReactComponent } from '../ReactComponent';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   title?: string;
@@ -41,13 +42,15 @@ export const Button = ({
   }
 
   return (
-    <button
-      onClick={handleClick}
-      className={classNames}
-      {...props}
-    >
-      {!icon ? null : (<Icon name={icon} className={hasInnerText ? "me-2" : undefined} />)}
-      {innerText}
-    </button>
+    <ReactComponent inline>
+      <button
+        onClick={handleClick}
+        className={classNames}
+        {...props}
+      >
+        {!icon ? null : (<Icon name={icon} className={hasInnerText ? "me-2" : undefined} />)}
+        {innerText}
+      </button>
+    </ReactComponent>
   )
 }

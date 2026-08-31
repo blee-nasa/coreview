@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ROUTES, getEnv } from '../../api/applicationService';
+import { ReactComponent } from '../ReactComponent';
 
 type Path = string | { PATH: string };
 
@@ -11,6 +12,7 @@ interface LinkProps {
   text?: string;
   children?: React.ReactNode;
   ariaLabel?: string;
+  className?: string;
 }
 
 const ARIA_WARNING = 'Warning: <Link /> has non-string children and no ariaLabel, which may cause accessibility issues. Please provide an ariaLabel prop describing the link destination.';
@@ -29,6 +31,7 @@ export const Link = ({
   text,
   children,
   ariaLabel,
+  className,
 }: LinkProps) => {
   const combinedUrl = (to || href || src || url || '');
   const linkUrl = typeof combinedUrl === 'string' ? combinedUrl : combinedUrl.PATH;
@@ -62,7 +65,7 @@ export const Link = ({
   }, [isValidUrl, isExternal, isValidInternal, linkUrl])
 
   const InvalidLink = () => (
-    <span>
+    <span className={className}>
       {linkText ? linkText : "[ Invalid Link ]"}
     </span>
   )
@@ -70,6 +73,7 @@ export const Link = ({
   const ValidLink = () => (
     <a
       href={resolvedHref}
+      className={className}
       aria-label={ariaLabel}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -78,5 +82,9 @@ export const Link = ({
     </a>
   )
 
-  return isValidUrl ? <ValidLink /> : <InvalidLink />;
+  return (
+    <ReactComponent inline>
+      {isValidUrl ? <ValidLink /> : <InvalidLink />}
+    </ReactComponent>
+  );
 }

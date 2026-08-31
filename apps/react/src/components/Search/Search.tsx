@@ -2,8 +2,9 @@
 import React from 'react';
 import { useState } from 'react';
 import { useClickOutside } from '@hooks';
+import { ReactComponent } from '../ReactComponent';
 
-export const Search = () => {
+export const Search = ({ className }: { className?: string }) => {
 
   const [resultsOpen, setResultsOpen] = useState(false);
 
@@ -13,7 +14,8 @@ export const Search = () => {
   const ref = useClickOutside(handleBlurSearch);
 
   return (
-    <div ref={ref} style={{ position: 'relative' }}>
+    <ReactComponent>
+    <div ref={ref} className={className} style={{ position: 'relative' }}>
       {!resultsOpen ? null : (
         <div className="form-control" style={{ ...SearchStyle.resultsContainer, width: ref.current.getBoundingClientRect().width }}>
           <div>Result</div>
@@ -30,6 +32,7 @@ export const Search = () => {
         <i className="fas fa-search" style={SearchStyle.icon} />
       </div>
     </div>
+    </ReactComponent>
   )
 }
 

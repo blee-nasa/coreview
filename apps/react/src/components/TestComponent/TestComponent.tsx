@@ -1,14 +1,14 @@
 import React from 'react';
+import { ReactComponent } from '../ReactComponent';
 
 export const TestComponent = ({
   message = "Message from Rails",
+  className,
   ...props
 }) => {
-  return <div>Hello from React! "{message}"</div>
+  return (
+    <ReactComponent>
+      <div className={className}>Hello from React! "{message}"</div>
+    </ReactComponent>
+  )
 }
-
-
-/** React component usage in Rails:
- *  
- *  <%= react_component( 'TestComponent', { message: "Message from Rails" } ) %>
- */
