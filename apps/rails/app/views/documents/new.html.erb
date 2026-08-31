@@ -3,7 +3,11 @@
 
   <%= react_component 'SubmitDocumentView' %>
 
-  <%= render 'title', { object: @document } %>
+  <div class="row">
+    <div class="col-sm-9 offset-sm-2">
+      <%= render "shared/error_messages", object: @document %>
+    </div>
+  </div>
 
   <%= simple_form_for @document, :html => { :multipart => true } do |f| %>
 

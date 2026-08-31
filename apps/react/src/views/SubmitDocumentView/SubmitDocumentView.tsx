@@ -1,5 +1,11 @@
 import React from "react";
 
-import { ReactComponent } from "@components";
+import { SectionInfoHeader } from "@components";
 
-export const SubmitDocumentView = () => <ReactComponent>{null}</ReactComponent>;
+export const SubmitDocumentView = () => (
+  <SectionInfoHeader
+    title="Submit new document"
+    subtitle="Asterisk (*) next to label indicates required input"
+    helpLink="create_document.html"
+  />
+);
