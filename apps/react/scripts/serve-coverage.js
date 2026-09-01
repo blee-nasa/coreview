@@ -1,7 +1,7 @@
 import { resolve } from "path";
 
 const PORT = 8081;
-const coverageDir = resolve(import.meta.dir, "../coverage");
+const coverageDir = resolve(import.meta.dir, "../../../.coverage/react");
 
 const MIME_TYPES = {
   ".html": "text/html",
