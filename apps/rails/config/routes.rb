@@ -12,6 +12,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     resources :authors, only: [:index]
+    resources :documents, only: [:create]
     resources :document_types, only: [:index]
     resources :subjects, only: [:index]
     resource :session, only: [:show]

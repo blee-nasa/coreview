@@ -7,6 +7,7 @@ export interface FileDropProps {
   label?: string;
   required?: boolean;
   file?: File | null;
+  disabled?: boolean;
   isValid?: boolean;
   onChange?: (file: File | null) => void;
   onClick?: () => void;
@@ -18,6 +19,7 @@ export const FileDrop = ({
   label = "",
   required = false,
   file = null,
+  disabled = false,
   isValid = undefined,
   onChange = () => {},
   onClick = () => {},
@@ -29,11 +31,13 @@ export const FileDrop = ({
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setDragging(false);
+    if (disabled) return;
     onChange(event.dataTransfer.files?.[0] ?? null);
   };
 
   const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
+    if (disabled) return;
     setDragging(true);
   };
 
@@ -58,6 +62,7 @@ export const FileDrop = ({
           }`}
           style={{ borderStyle: "dashed" }}
           onClick={() => {
+            if (disabled) return;
             onClick();
             inputRef.current?.click();
           }}

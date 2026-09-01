@@ -11,6 +11,7 @@ export interface EditableCellProps {
   onSave?: (value: string) => void;
   onClick?: () => void;
   loading?: boolean;
+  disabled?: boolean;
   isValid?: boolean;
 }
 
@@ -21,13 +22,14 @@ export const EditableCell = ({
   onSave = () => {},
   onClick = () => {},
   loading = false,
+  disabled = false,
   isValid = undefined,
 }: EditableCellProps) => {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
 
   const handleClick = () => {
-    if (loading) return;
+    if (loading || disabled) return;
     onClick();
     setDraft(value);
     setEditing(true);

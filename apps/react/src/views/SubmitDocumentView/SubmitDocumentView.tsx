@@ -50,6 +50,14 @@ const saveDraft = (draft: Draft) => {
   }
 };
 
+const clearDraft = () => {
+  try {
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+  } catch {
+    return;
+  }
+};
+
 const SubmitDocumentComponent = () => {
   const [draft] = useState(loadDraft);
   const [authors, setAuthors] = useState<Author[]>(draft?.authors ?? []);
@@ -144,6 +152,7 @@ const SubmitDocumentComponent = () => {
       <SubmitDocumentForm
         currentUser={currentUser}
         hasDraft={!!draft}
+        clearDraft={clearDraft}
         titleHook={[title, setTitle]}
         authorsHook={[authors, setAuthors]}
         documentTypeHook={[documentType, setDocumentType]}
