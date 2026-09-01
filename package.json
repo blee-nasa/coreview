@@ -12,7 +12,7 @@
     "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
     "test:rails": "docker compose exec rails rails test",
     "test:rails:watch": "bunx nodemon --watch apps/rails/test --watch apps/rails/app --ext rb,erb --exec \"docker compose exec -T rails rails test\"",
-    "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 apps/rails/coverage",
+    "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 .coverage/rails",
     "test:react": "cd apps/react && bun run test",
     "test:react:coverage": "cd apps/react && bun run test:coverage",
     "build": "cd apps/react && bun run build",
