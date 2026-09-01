@@ -139,11 +139,11 @@ const SubmitDocumentComponent = () => {
     <ReactComponent>
       <SectionInfoHeader
         title="Submit new document"
-        subtitle="Asterisk (*) next to label indicates required input"
         helpLink="create_document.html"
       />
       <SubmitDocumentForm
         currentUser={currentUser}
+        hasDraft={!!draft}
         titleHook={[title, setTitle]}
         authorsHook={[authors, setAuthors]}
         documentTypeHook={[documentType, setDocumentType]}

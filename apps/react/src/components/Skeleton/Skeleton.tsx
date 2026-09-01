@@ -14,7 +14,12 @@ export const Skeleton = ({ className = "", ...props }: SkeletonProps) => (
   <ReactComponent tag="span" className="d-block">
     <span className="placeholder-glow d-block" {...props}>
       <span
-        className={["placeholder", "col-12", "rounded-1", ...toClassList(className)]
+        className={[
+          "placeholder",
+          "col-12",
+          "rounded-1",
+          ...toClassList(className),
+        ]
           .filter((cn) => !!cn)
           .join(" ")}
         style={{ opacity: 0.35 }}

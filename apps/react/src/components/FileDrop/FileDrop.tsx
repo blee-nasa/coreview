@@ -3,18 +3,24 @@ import React, { useRef, useState } from "react";
 import { ReactComponent } from "../ReactComponent";
 
 export interface FileDropProps {
+  id?: string;
   label?: string;
   required?: boolean;
   file?: File | null;
+  isValid?: boolean;
   onChange?: (file: File | null) => void;
+  onClick?: () => void;
   prompt?: string;
 }
 
 export const FileDrop = ({
+  id = undefined,
   label = "",
   required = false,
   file = null,
+  isValid = undefined,
   onChange = () => {},
+  onClick = () => {},
   prompt = "Drag & drop a file here, or click to browse ...",
 }: FileDropProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,12 +46,21 @@ export const FileDrop = ({
           </label>
         )}
         <div
+          id={id}
           role="button"
+          tabIndex={0}
           className={`border border-2 rounded p-3 text-center ${
-            dragging ? "border-primary bg-light" : "border-secondary-subtle"
+            dragging
+              ? "border-primary bg-light"
+              : isValid === false
+                ? "border-danger"
+                : "border-secondary-subtle"
           }`}
           style={{ borderStyle: "dashed" }}
-          onClick={() => inputRef.current?.click()}
+          onClick={() => {
+            onClick();
+            inputRef.current?.click();
+          }}
           onDragOver={handleDragOver}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}

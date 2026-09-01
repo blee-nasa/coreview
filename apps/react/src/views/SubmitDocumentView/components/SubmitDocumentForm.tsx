@@ -12,13 +12,39 @@ import {
   mapUsersToDropdownOptions,
   Subject,
 } from "@api";
-import { Button, Dropdown, FileDrop, TextArea, TextInput } from "@components";
+import {
+  Button,
+  Dropdown,
+  FileDrop,
+  TextArea,
+  TextInput,
+  useToasts,
+} from "@components";
 
+import {
+  sanitizeTitle,
+  SubmissionErrors,
+  validateSubmission,
+} from "../modules";
 import { EditableCell } from "./EditableCell";
 
 const AUTHOR_FIELDS = ["name", "affiliation", "phone", "email"] as const;
 
 const BLANK_AUTHOR_VALUE = "blank";
+
+const FIELD_IDS: Record<keyof SubmissionErrors, string> = {
+  title: "submit-doc-title",
+  authors: "submit-doc-authors",
+  documentType: "submit-doc-type",
+  otherDocType: "submit-doc-other-type",
+  subject: "submit-doc-subject",
+  otherSubject: "submit-doc-other-subject",
+  file: "submit-doc-file",
+  dueDate: "submit-doc-due-date",
+  conferenceDate: "submit-doc-conference-date",
+};
+
+const authorNameId = (id: number) => `submit-doc-author-name-${id}`;
 
 export interface SubmitDocumentFormProps {
   titleHook: [string, React.Dispatch<React.SetStateAction<string>>];
@@ -46,21 +72,9 @@ export interface SubmitDocumentFormProps {
   presenterHook: [string, React.Dispatch<React.SetStateAction<string>>];
   notesHook: [string, React.Dispatch<React.SetStateAction<string>>];
   currentUser?: Author | null;
+  hasDraft?: boolean;
   children?: React.ReactNode;
 }
-
-// const validateSubmission = () => {
-// TODO: Require Subject
-// TODO: Require Title
-// TODO: Require at least one author
-// TODO: Require a file
-// TODO: Require a document type
-// TODO: Title max 500 chars; sanitize (strip non-printables, squeeze spaces)
-// TODO: Require otherDocType when documentType is "Other"
-// TODO: Require otherSubject when subject is "Other"
-// TODO: Due date, if set, cannot be in the past (optional otherwise)
-// TODO: Conference date, if set, cannot be in the past
-// };
 
 export const SubmitDocumentForm = ({
   titleHook,
@@ -79,6 +93,7 @@ export const SubmitDocumentForm = ({
   presenterHook,
   notesHook,
   currentUser = null,
+  hasDraft = false,
   children,
 }: SubmitDocumentFormProps) => {
   const [title, setTitle] = titleHook;
@@ -92,6 +107,11 @@ export const SubmitDocumentForm = ({
   const [documentTypes, setDocumentTypes] = useState<DocumentType[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errors, setErrors] = useState<SubmissionErrors>({});
+  const { addToast, clearToasts } = useToasts();
+
+  const clearError = (field: keyof SubmissionErrors) =>
+    setErrors((current) => ({ ...current, [field]: undefined }));
 
   const [file, setFile] = fileHook;
   const [dueDate, setDueDate] = dueDateHook;
@@ -152,7 +172,68 @@ export const SubmitDocumentForm = ({
     target: { value: string };
   }) => setTitle(value);
 
+  const focusField = (field: keyof SubmissionErrors) => {
+    const blankAuthor =
+      field === "authors" ? authors.find(({ name }) => !name.trim()) : null;
+    const element = document.getElementById(
+      blankAuthor ? authorNameId(blankAuthor.id) : FIELD_IDS[field],
+    );
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (field === "file" || blankAuthor) element?.click();
+  };
+
+  const handleSubmit = () => {
+    clearToasts();
+    const sanitizedTitle = sanitizeTitle(title);
+    if (sanitizedTitle !== title) setTitle(sanitizedTitle);
+    const submissionErrors = validateSubmission({
+      title: sanitizedTitle,
+      authors,
+      documentType,
+      otherDocType,
+      subject,
+      otherSubject,
+      file,
+      dueDate,
+      conferenceDate,
+    });
+    setErrors(submissionErrors);
+    const invalidFields = Object.keys(
+      submissionErrors,
+    ) as (keyof SubmissionErrors)[];
+    if (invalidFields.length) {
+      return addToast(
+        "error",
+        <>
+          The following issues need to be resolved before submitting the
+          document:
+          <ul className="mb-0">
+            {invalidFields.map((field) => (
+              <li key={field}>
+                <a
+                  href={`#${FIELD_IDS[field]}`}
+                  className="alert-link"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    clearToasts();
+                    focusField(field);
+                  }}
+                >
+                  {submissionErrors[field]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>,
+      );
+    }
+    console.log("submit");
+  };
+
   const handleClear = () => {
+    clearToasts();
+    setErrors({});
     setTitle("");
     setAuthors(currentUser ? [currentUser] : []);
     setDocumentType(null);
@@ -199,90 +280,119 @@ export const SubmitDocumentForm = ({
   return (
     <form className="mb-2">
       <TextInput
+        id={FIELD_IDS.title}
         label="Title"
         required
+        isValid={errors.title ? false : undefined}
         value={title}
         onChange={handleChangeTitle}
+        onFocus={() => clearError("title")}
       />
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Affiliation</th>
-            <th>Phone</th>
-            <th>Email</th>
-            <th style={{ width: "1%" }} />
-          </tr>
-        </thead>
-        <tbody>
-          {loading ? (
+      <label className="form-control-label required mt-3">
+        Authors <abbr title="Required">*</abbr>
+      </label>
+      <div
+        className="rounded overflow-hidden"
+        style={{
+          border: "2px solid",
+          borderColor: errors.authors ? "var(--bs-danger)" : "transparent",
+        }}
+      >
+        <table className="table mb-0">
+          <thead>
             <tr>
-              {AUTHOR_FIELDS.map((field) => (
-                <EditableCell key={field} loading />
-              ))}
-              <td />
+              <th>Name</th>
+              <th>Affiliation</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th style={{ width: "1%" }} />
             </tr>
-          ) : (
-            authors.map((author, index) => (
-              <tr key={author.id}>
+          </thead>
+          <tbody>
+            {loading && !hasDraft && !authors.length ? (
+              <tr>
                 {AUTHOR_FIELDS.map((field) => (
-                  <EditableCell
-                    key={field}
-                    value={author[field]}
-                    placeholder={field === "name" ? "<Click To Edit>" : ""}
-                    onSave={(value) => updateAuthor(author.id, field, value)}
-                  />
+                  <EditableCell key={field} loading />
                 ))}
-                <td
-                  className="p-0 align-middle text-center"
-                  style={{ whiteSpace: "nowrap" }}
-                >
-                  <Button
-                    className="btn-sm btn-outline-secondary border-0"
-                    icon={ICONS.UP}
-                    title=""
-                    disabled={index === 0}
-                    onClick={() => moveAuthor(index, -1)}
-                  />
-                  <Button
-                    className="btn-sm btn-outline-secondary border-0"
-                    icon={ICONS.DOWN}
-                    title=""
-                    disabled={index === authors.length - 1}
-                    onClick={() => moveAuthor(index, 1)}
-                  />
-                  <Button
-                    className="btn-sm btn-outline-danger border-0"
-                    icon={ICONS.TRASH}
-                    title=""
-                    onClick={() => removeAuthor(author.id)}
-                  />
-                </td>
+                <td />
               </tr>
-            ))
-          )}
-          <tr>
-            <td colSpan={5} className="p-0">
-              <Dropdown
-                disabled={loading}
-                placeholder={
-                  loading
-                    ? ""
-                    : `Add ${authors.length ? "another" : "an"} author ...`
-                }
-                options={[
-                  ...mapUsersToDropdownOptions(availableAuthors),
-                  {
-                    label: "Blank author (not in the system) ...",
-                    value: BLANK_AUTHOR_VALUE,
-                  },
-                ]}
-                onChange={handleChangeAuthors}
-              />
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            ) : (
+              authors.map((author, index) => (
+                <tr key={author.id}>
+                  {AUTHOR_FIELDS.map((field) => (
+                    <EditableCell
+                      key={field}
+                      id={
+                        field === "name" ? authorNameId(author.id) : undefined
+                      }
+                      value={author[field]}
+                      placeholder={field === "name" ? "<Click To Edit>" : ""}
+                      isValid={
+                        field === "name" &&
+                        errors.authors &&
+                        !author.name.trim()
+                          ? false
+                          : undefined
+                      }
+                      onClick={() => clearError("authors")}
+                      onSave={(value) => updateAuthor(author.id, field, value)}
+                    />
+                  ))}
+                  <td
+                    className="p-0 align-middle text-center"
+                    style={{ whiteSpace: "nowrap" }}
+                  >
+                    <Button
+                      className="btn-sm btn-outline-secondary border-0"
+                      icon={ICONS.UP}
+                      title=""
+                      disabled={index === 0}
+                      onClick={() => moveAuthor(index, -1)}
+                    />
+                    <Button
+                      className="btn-sm btn-outline-secondary border-0"
+                      icon={ICONS.DOWN}
+                      title=""
+                      disabled={index === authors.length - 1}
+                      onClick={() => moveAuthor(index, 1)}
+                    />
+                    <Button
+                      className="btn-sm btn-outline-danger border-0"
+                      icon={ICONS.TRASH}
+                      title=""
+                      onClick={() => removeAuthor(author.id)}
+                    />
+                  </td>
+                </tr>
+              ))
+            )}
+            <tr>
+              <td colSpan={5} className="p-0">
+                <Dropdown
+                  id={FIELD_IDS.authors}
+                  loading={loading}
+                  placeholder={`Add ${authors.length ? "another" : "an"} author ...`}
+                  options={[
+                    ...mapUsersToDropdownOptions(availableAuthors),
+                    {
+                      label: "Blank author (not in the system) ...",
+                      value: BLANK_AUTHOR_VALUE,
+                    },
+                  ]}
+                  onChange={handleChangeAuthors}
+                  onFocus={() => clearError("authors")}
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        className={`text-danger small mb-3 ${errors.authors ? "" : "invisible"}`}
+        style={{ minHeight: "1.5em" }}
+      >
+        {errors.authors || " "}
+      </div>
       <div className="container-fluid px-0">
         <div className="row">
           <div className="col-md-6 d-flex">
@@ -293,10 +403,13 @@ export const SubmitDocumentForm = ({
               <div className="row">
                 <div className="col-md-6">
                   <Dropdown
-                    disabled={loading}
+                    id={FIELD_IDS.documentType}
+                    loading={loading}
                     label="Document Type"
                     required
-                    placeholder={loading ? "" : "Select document type ..."}
+                    isValid={errors.documentType ? false : undefined}
+                    onFocus={() => clearError("documentType")}
+                    placeholder="Select document type ..."
                     options={documentTypes}
                     value={documentType?.value ?? ""}
                     onChange={({ target: { value } }) =>
@@ -309,8 +422,11 @@ export const SubmitDocumentForm = ({
                 </div>
                 <div className="col-md-6">
                   <TextInput
+                    id={FIELD_IDS.otherDocType}
                     label=" "
                     disabled={!isOtherType}
+                    isValid={errors.otherDocType ? false : undefined}
+                    onFocus={() => clearError("otherDocType")}
                     placeholder={isOtherType ? "Specify document type" : ""}
                     value={otherDocType}
                     onChange={({ target: { value } }) => setOtherDocType(value)}
@@ -320,10 +436,13 @@ export const SubmitDocumentForm = ({
               <div className="row">
                 <div className="col-md-6">
                   <Dropdown
-                    disabled={loading}
+                    id={FIELD_IDS.subject}
+                    loading={loading}
                     label="Subject Category"
                     required
-                    placeholder={loading ? "" : "Select subject ..."}
+                    isValid={errors.subject ? false : undefined}
+                    onFocus={() => clearError("subject")}
+                    placeholder="Select subject ..."
                     options={mapSubjectsToDropdownOptions(subjects)}
                     value={subject ? "" + subject.id : ""}
                     onChange={({ target: { value } }) =>
@@ -335,8 +454,11 @@ export const SubmitDocumentForm = ({
                 </div>
                 <div className="col-md-6">
                   <TextInput
+                    id={FIELD_IDS.otherSubject}
                     label=" "
                     disabled={!isOtherSubject}
+                    isValid={errors.otherSubject ? false : undefined}
+                    onFocus={() => clearError("otherSubject")}
                     placeholder={
                       isOtherSubject ? "Specify subject category" : ""
                     }
@@ -364,8 +486,11 @@ export const SubmitDocumentForm = ({
                 </div>
                 <div className="col-md-6">
                   <TextInput
+                    id={FIELD_IDS.conferenceDate}
                     label="Conference Date"
                     type="date"
+                    isValid={errors.conferenceDate ? false : undefined}
+                    onFocus={() => clearError("conferenceDate")}
                     value={conferenceDate}
                     onChange={({ target: { value } }) =>
                       setConferenceDate(value)
@@ -413,14 +538,17 @@ export const SubmitDocumentForm = ({
           </div>
           <div className="col-md-4">
             <TextInput
+              id={FIELD_IDS.dueDate}
               label="Due Date"
               type="date"
+              isValid={errors.dueDate ? false : undefined}
+              onFocus={() => clearError("dueDate")}
               value={dueDate}
               onChange={({ target: { value } }) => setDueDate(value)}
             />
           </div>
         </div>
-        <div className="row">
+        <div className="row mt-3">
           <div className="col-12">
             <TextArea
               label="Notes"
@@ -429,9 +557,17 @@ export const SubmitDocumentForm = ({
             />
           </div>
         </div>
-        <div className="row mt-2">
+        <div className="row mt-3">
           <div className="col-12">
-            <FileDrop label="File" required file={file} onChange={setFile} />
+            <FileDrop
+              id={FIELD_IDS.file}
+              label="File"
+              required
+              isValid={errors.file ? false : undefined}
+              file={file}
+              onChange={setFile}
+              onClick={() => clearError("file")}
+            />
           </div>
         </div>
       </div>
@@ -441,12 +577,14 @@ export const SubmitDocumentForm = ({
           title="Submit"
           className="btn-primary"
           style={{ width: "20%" }}
-          onClick={() => console.log("submit")}
+          disabled={loading}
+          onClick={handleSubmit}
         />
         <Button
           title="Clear"
           className="btn-secondary"
           style={{ width: "20%" }}
+          disabled={loading}
           onClick={handleClear}
         />
       </div>

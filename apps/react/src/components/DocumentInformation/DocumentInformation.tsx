@@ -74,8 +74,9 @@ export const DocumentInformation = ({
   );
   const normalizedNotes = normalizeText(notes, DEFAULT_NOTES);
   const normalizedDueDate = normalizeText(dueDate, DEFAULT_DUE_DATE);
+  const namedAuthors = authorList.filter(({ name }) => name?.trim());
   const normalizedAuthorList =
-    authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
+    namedAuthors.length > 0 ? namedAuthors : DEFAULT_AUTHOR_LIST;
 
   const hasNotes = normalizedNotes !== DEFAULT_NOTES;
   const hasDueDate = normalizedDueDate !== DEFAULT_DUE_DATE;
