@@ -13,6 +13,7 @@
     "test:rails": "docker compose exec rails rails test",
     "test:rails:watch": "bunx nodemon --watch apps/rails/test --watch apps/rails/app --ext rb,erb --exec \"docker compose exec -T rails rails test\"",
     "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 apps/rails/coverage",
+    "lint": "cd apps/react && bun run lint --fix && bun run format",
     "build": "cd apps/react && bun run build",
     "build:watch": "cd apps/react && bun run build:watch"
   }

@@ -9,8 +9,12 @@ interface TriggerProps {
   requireDismissal?: boolean;
 }
 
-const Trigger = ({ variant = "info", message, requireDismissal }: TriggerProps) => {
-  const addToast = useToasts();
+const Trigger = ({
+  variant = "info",
+  message,
+  requireDismissal,
+}: TriggerProps) => {
+  const { addToast } = useToasts();
 
   return (
     <button

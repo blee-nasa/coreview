@@ -18,17 +18,25 @@ interface ToastOptions {
 interface ToastItem {
   id: number;
   variant: ToastVariant;
-  message: string;
+  message: React.ReactNode;
   nodeRef: React.RefObject<HTMLDivElement | null>;
 }
 
 type AddToast = (
   variant: ToastVariant,
-  message: string,
+  message: React.ReactNode,
   options?: ToastOptions,
 ) => void;
 
-const ToastContext = createContext<AddToast>(() => {});
+interface ToastApi {
+  addToast: AddToast;
+  clearToasts: () => void;
+}
+
+const ToastContext = createContext<ToastApi>({
+  addToast: () => {},
+  clearToasts: () => {},
+});
 
 const AUTO_DISMISS_MS = 5000;
 const TRANSITION_MS = 300;
@@ -55,11 +63,7 @@ const TOAST_STATE_STYLES: Partial<
   entered: { opacity: 1, transform: "translateY(0)" },
 };
 
-export const ToastProvider = ({
-  children,
-}: {
-  children?: React.ReactNode;
-}) => {
+export const ToastProvider = ({ children }: { children?: React.ReactNode }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);
 
@@ -80,8 +84,10 @@ export const ToastProvider = ({
     [],
   );
 
+  const clearToasts = useCallback(() => setToasts([]), []);
+
   return (
-    <ToastContext.Provider value={addToast}>
+    <ToastContext.Provider value={{ addToast, clearToasts }}>
       {children}
       <TransitionGroup style={STACK_STYLE}>
         {toasts.map(({ id, variant, message, nodeRef }) => (

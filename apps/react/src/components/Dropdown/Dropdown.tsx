@@ -4,7 +4,6 @@ import { ICONS } from "@api";
 
 import { Button } from "../Button";
 import { ReactComponent } from "../ReactComponent";
-
 export interface DropdownOption {
   label: string;
   value: string;
@@ -19,6 +18,7 @@ export interface DropdownProps {
   options?: DropdownOption[];
   className?: string | string[];
   disabled?: boolean;
+  loading?: boolean;
   required?: boolean;
   isValid?: boolean;
   onChange?: (event: { target: { name?: string; value: string } }) => void;
@@ -45,11 +45,12 @@ export const Dropdown = ({
   options = DEFAULT_OPTIONS,
   className = "",
   disabled = false,
+  loading = false,
   required = false,
   isValid = undefined,
   onChange = () => {},
   value = "",
-  showClearButton = true,
+  showClearButton = false,
   ...props
 }: DropdownProps) => {
   const hasValue = value !== "";
@@ -108,26 +109,38 @@ export const Dropdown = ({
             </label>
           )}
           <div className="d-flex col">
-            <select
-              className={selectClassNames}
-              value={value}
-              onChange={onChange}
-              disabled={disabled}
-              {...props}
-            >
-              <option disabled hidden value="">
-                {placeholder}
-              </option>
-              {groups.length
-                ? groups.map((group) => (
-                    <optgroup key={group} label={group}>
-                      {renderOptions(
-                        options.filter((option) => option.group === group),
-                      )}
-                    </optgroup>
-                  ))
-                : renderOptions(options)}
-            </select>
+            {loading ? (
+              <div
+                className={`${selectClassNames} placeholder-glow`}
+                aria-hidden="true"
+              >
+                <span
+                  className="placeholder col-12 rounded-1"
+                  style={{ opacity: 0.35 }}
+                />
+              </div>
+            ) : (
+              <select
+                className={selectClassNames}
+                value={value}
+                onChange={onChange}
+                disabled={disabled}
+                {...props}
+              >
+                <option disabled hidden value="">
+                  {placeholder}
+                </option>
+                {groups.length
+                  ? groups.map((group) => (
+                      <optgroup key={group} label={group}>
+                        {renderOptions(
+                          options.filter((option) => option.group === group),
+                        )}
+                      </optgroup>
+                    ))
+                  : renderOptions(options)}
+              </select>
+            )}
             {!showClearButton ? null : (
               <div className="d-flex align-items-center justify-content-center">
                 <Button

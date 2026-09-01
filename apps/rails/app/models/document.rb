@@ -1,27 +1,20 @@
 # frozen_string_literal: true
 
-# Ths Document Class represents a document (abstract, presentation, TM/TP,
-# journal article, video, etc.)
 class Document < ApplicationRecord
-  # module defined by the translate_enum gem
   include TranslateEnum
 
   belongs_to :user
   belongs_to :subject
-  resourcify # configures document as model that roles are applied to (see documentation for rolify gem)
+  resourcify
 
   scope :submitted_by_user, ->(user) { where('user_id = ?', user.id) }
   scope :by_subject, ->(subject) { where('subject_id = ?', subject.id) }
 
   attr_accessor :my_select
 
-  # AUTHORS_COUNT_MIN = 1
-  # AF_COUNT_MIN = 1
-
   before_validation :sanitize_title
   before_destroy :delete_attached_files
 
-  # authors and co-authors of document
   has_many :authors, inverse_of: :document, dependent: :destroy
   has_many :events, -> { order(time_stamp: :asc) }, inverse_of: :document, dependent: :destroy
 
@@ -29,7 +22,6 @@ class Document < ApplicationRecord
                                 allow_destroy: true,
                                 reject_if: ->(attrs) { attrs['name'].blank? }
 
-  # attached files
   has_many :attached_files, inverse_of: :document, dependent: :destroy
   accepts_nested_attributes_for :attached_files,
                                 allow_destroy: true,
@@ -44,20 +36,16 @@ class Document < ApplicationRecord
        prefix: true, scopes: false
   translate_enum :category
 
-=begin
-  enum :subject, { Composite_Materials: 1, Metallic_Materials: 2, Nonmetallic_Materials: 3,
-                   Structural_Mechanics: 4, Space_Radiation: 5, General_Engineering: 6,
-                   Computer_Programming_and_Software: 7, Numerical_Analysis: 8, Other: 9 },
-       suffix: true, scopes: false
-=end
-
-  # VALIDATIONS
   validates :title, presence: true, length: { maximum: 500, message: "is too long (maximum is 500 characters)" }
   validates :category, :authors, :attached_files, presence: true
 
   validates :other_doc_type, presence: true, if: proc { |u| u.category.eql? 'Other' }
 
   validate :date_due_cannot_be_in_the_past, on: :create
+  validate :date_conference_cannot_be_in_the_past, on: :create
+
+  validates :other, presence: { message: 'subject category must be specified' },
+                    if: proc { |d| d.subject&.name == 'Other' }, on: :create
 
   def self.ransackable_attributes(auth_object = nil)
     super + %w[title subject_id user_id created_at updated_at category status]
@@ -75,8 +63,6 @@ class Document < ApplicationRecord
     events.find_by(e_type: :final_review_ends)&.time_stamp
   end
 
-  # In some cases, the final review end date is not available,
-  # so we use the date the document was submitted instead.
   def review_ended_or_created_date
     final_review_end_date || created_at
   end
@@ -104,7 +90,6 @@ class Document < ApplicationRecord
     %w[sent_to_branch_1st branch_1st_returned_to_author].include?(events.last.e_type)
   end
 
-  # Returns true if and only if document is currently in editorial committee review
   def editorial_review?
     return false if events.empty?
 
@@ -161,8 +146,7 @@ class Document < ApplicationRecord
 
   def sanitize_title
     return if title.blank?
-    # Strip non-printable characters (common when copy/pasting from PDFs)
-    # but preserve standard whitespace
+
     self.title = title.gsub(/[^[:print:]\s]/, '').strip.squeeze(' ')
   end
 
@@ -189,5 +173,11 @@ class Document < ApplicationRecord
     return unless date_due.present? && date_due < Date.today
 
     errors.add(:due_date, "can't be in the past")
+  end
+
+  def date_conference_cannot_be_in_the_past
+    return unless date_conference.present? && date_conference < Date.today
+
+    errors.add(:conference_date, "can't be in the past")
   end
 end
