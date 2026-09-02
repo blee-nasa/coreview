@@ -8,7 +8,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage && node scripts/serve-coverage.js",
+    "test:coverage": "vitest run --coverage && bun scripts/serve-coverage.js",
     "test:coverage:watch": "node scripts/coverage-watch.js"
   },
   "devDependencies": {

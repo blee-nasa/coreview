@@ -31,7 +31,7 @@ export default defineConfig(({ mode }) => ({
     coverage: {
       provider: "istanbul",
       reporter: ["html"],
-      reportsDirectory: "./coverage",
+      reportsDirectory: resolve(rootDir, "../../.coverage/react"),
       reportOnFailure: true,
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.test.{ts,tsx}"],
