@@ -2,13 +2,25 @@
 
 This project is **CoReview** - a document review collaboration tool used by researchers and their managers at NASA Langley, to facilitate the review process in a way that adheres to STRIVES standards.
 
-## Rails with expanding React Islands
+## Rails, React islands, and the SPA
 
-While the main app in `apps/rails/` is a **Ruby on Rails** application, this project is in the process of being converted to a modern, single-page **React** application.  React code lives in `apps/react/`. If some amount of conversion from Rails to React can be done in the process of servicing an issue/ticket, it should be considered. The end-state of the application is intended to be a React SPA, served by the Rails backend, which has been fully converted to a REST API.
+The main app in `apps/rails/` is a **Ruby on Rails** application being converted into a single-page **React** app served by Rails, with Rails itself becoming a REST API under `api/`. React lives in two places:
+
+- `apps/react/` holds **islands**: components mounted into existing Rails views with `react_component`, built by esbuild into the Sprockets pipeline. This is how React gets into pages that are still server-rendered.
+- `apps/spa/` is the **SPA** itself: Vite, React Router, and path aliases (`@app`, `@pages`, `@contexts`, `@services`, `@components/*`). Rails serves its shell at `/_/` and every path beneath it, so deep links survive a refresh; the client router owns navigation from there. It reads the session and data from the `api/` namespace using the same Devise cookie as the Rails pages. Login still happens through the Rails frontend.
+
+When servicing an issue touches a Rails page, consider converting it. Whole pages belong in the SPA; islands are for React inside pages that stay server-rendered for now. The end state is the SPA absorbing every page and `apps/react/` going away.
 
 ## Running the app
 
 - `bun run start` brings up Rails, MariaDB, and phpMyAdmin with Docker Compose. Rails serves at http://localhost:3000, phpMyAdmin at http://localhost:8080.
 - `bun run build` (or `bun run build:watch`) compiles `apps/react/` into the bundle Rails serves. Rebuild after any React change; a page that renders empty where an island belongs means the bundle is stale.
+- `bun run build:spa` (or `bun run build:spa:watch`) compiles `apps/spa/` into the Rails public dir, served at http://localhost:3000/_/. Rebuild after any SPA change.
 - Seeded dev accounts, all with password `testpass`: `admin@test.dev` (admin), `test@test.dev` (author), `manager@test.dev` (manager), `reviewer@test.dev` (reviewer).
 - `REACT_DEBUG` in `apps/react/.env` outlines every React island in blue after a rebuild. The `react-debug` skill toggles it.
+
+## React conventions
+
+- Write components as function declarations (`export function NavBar() {}`), not arrow functions assigned to consts. Declarations read as components at a glance, take generics without the `<T,>` workaround, and match the React docs. The arrow components in `apps/react/` are legacy; don't imitate them, and don't convert them to match new code unless you're already editing that component.
+- A component or module gets its own folder with a barrel (`index.ts`) as soon as it has a test. Implementation, test, and barrel sit side by side.
+- File and folder names in `apps/spa/` are kebab-case (`nav-bar/nav-bar.tsx`), even for components. The PascalCase files in `apps/react/` are legacy; don't imitate them.

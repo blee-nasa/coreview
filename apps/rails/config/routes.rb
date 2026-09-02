@@ -57,6 +57,9 @@ Rails.application.routes.draw do
 
   get "/changelog", to: "changelog#index"
 
+  get '_', to: 'spa#index'
+  get '_/*path', to: 'spa#index', format: false
+
   root to: 'documents#index'
 
   mount PdfjsViewer::Rails::Engine => '/pdfjs', as: 'pdfjs'

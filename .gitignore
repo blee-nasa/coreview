@@ -9,3 +9,4 @@ react-bundle.js
 application.yml
 master.key
 .env
+apps/rails/public/spa/
