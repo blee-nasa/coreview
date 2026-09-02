@@ -17,6 +17,13 @@ interface DocumentInformationProps extends React.HTMLAttributes<HTMLDivElement> 
   subjectCategory?: string | null;
   notes?: string | null;
   dueDate?: string | null;
+  fileName?: string | null;
+  wbs?: string | null;
+  availability?: string | null;
+  conferenceName?: string | null;
+  conferenceLocation?: string | null;
+  conferenceDate?: string | null;
+  presenter?: string | null;
 }
 
 const DEFAULT_TITLE = "No Title Provided";
@@ -38,8 +45,24 @@ export const DocumentInformation = ({
   subjectCategory = DEFAULT_SUBJECT_CATEGORY,
   notes = DEFAULT_NOTES,
   dueDate = DEFAULT_DUE_DATE,
+  fileName = null,
+  wbs = null,
+  availability = null,
+  conferenceName = null,
+  conferenceLocation = null,
+  conferenceDate = null,
+  presenter = null,
   ...props
 }: DocumentInformationProps) => {
+  const optionalFields = [
+    { label: "File", value: fileName },
+    { label: "WBS", value: wbs },
+    { label: "Availability", value: availability },
+    { label: "Conference Name", value: conferenceName },
+    { label: "Conference Location", value: conferenceLocation },
+    { label: "Conference Date", value: conferenceDate },
+    { label: "Presenter", value: presenter },
+  ].filter(({ value }) => !!value && value.trim() !== "");
   const normalizedTitle = normalizeText(title, DEFAULT_TITLE);
   const normalizedDocumentType = normalizeText(
     documentType,
@@ -51,8 +74,9 @@ export const DocumentInformation = ({
   );
   const normalizedNotes = normalizeText(notes, DEFAULT_NOTES);
   const normalizedDueDate = normalizeText(dueDate, DEFAULT_DUE_DATE);
+  const namedAuthors = authorList.filter(({ name }) => name?.trim());
   const normalizedAuthorList =
-    authorList.length > 0 ? authorList : DEFAULT_AUTHOR_LIST;
+    namedAuthors.length > 0 ? namedAuthors : DEFAULT_AUTHOR_LIST;
 
   const hasNotes = normalizedNotes !== DEFAULT_NOTES;
   const hasDueDate = normalizedDueDate !== DEFAULT_DUE_DATE;
@@ -100,17 +124,28 @@ export const DocumentInformation = ({
             })}
           </span>
         </div>
-        <LabeledField
-          className="mb-1"
-          label="Due Date"
-          value={normalizedDueDate}
-          hasValue={hasDueDate}
-        />
-        <LabeledField
-          label="Notes"
-          value={normalizedNotes}
-          hasValue={hasNotes}
-        />
+        <div className="row">
+          <LabeledField
+            className="col-md-4 mb-1"
+            label="Due Date"
+            value={normalizedDueDate}
+            hasValue={hasDueDate}
+          />
+          {optionalFields.map(({ label, value }) => (
+            <LabeledField
+              key={label}
+              className="col-md-4 mb-1"
+              label={label}
+              value={value as string}
+            />
+          ))}
+          <LabeledField
+            className="col-12 mb-1"
+            label="Notes"
+            value={normalizedNotes}
+            hasValue={hasNotes}
+          />
+        </div>
       </div>
     </ReactComponent>
   );

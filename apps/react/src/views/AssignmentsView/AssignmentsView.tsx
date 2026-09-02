@@ -248,6 +248,7 @@ export const AssignmentsView = ({
     value: reviewers[name],
     onChange: handleChange,
     disabled: !canReassignCommittee,
+    showClearButton: true,
     isValid: !hasChanges && !!reviewers[name] ? true : undefined,
   }));
 
@@ -304,6 +305,7 @@ export const AssignmentsView = ({
                 value: reviewers[ELEMENT_NAMES.INITIAL],
                 onChange: handleChange,
                 disabled: firstReviewEnded,
+                showClearButton: true,
                 isValid:
                   !hasChanges && !!reviewers[ELEMENT_NAMES.INITIAL]
                     ? true
@@ -328,6 +330,7 @@ export const AssignmentsView = ({
                 onChange: handleChange,
                 disabled: !canReassignFinal,
                 required: true,
+                showClearButton: true,
                 isValid: showInvalidFinal
                   ? false
                   : savedFinal

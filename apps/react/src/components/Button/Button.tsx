@@ -39,7 +39,12 @@ export const Button = ({
 
   return (
     <ReactComponent tag="span">
-      <button onClick={handleClick} className={classNames} {...props}>
+      <button
+        type="button"
+        onClick={handleClick}
+        className={classNames}
+        {...props}
+      >
         {!icon ? null : (
           <Icon name={icon} className={hasInnerText ? "me-2" : undefined} />
         )}

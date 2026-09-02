@@ -12,7 +12,7 @@ const VARIANT_CLASSES: Record<ToastVariant, string> = {
 
 interface ToastProps {
   variant?: ToastVariant;
-  message?: string;
+  message?: React.ReactNode;
   onDismiss?: () => void;
 }
 

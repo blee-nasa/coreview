@@ -10,4 +10,10 @@ describe("<Dropdown />", () => {
     expect(select?.classList).toContain("custom");
     expect(select?.classList).toContain("form-select");
   });
+
+  it("shows a skeleton instead of the select while loading", () => {
+    const { container } = render(<Dropdown loading />);
+    expect(container.querySelector("select")).toBeNull();
+    expect(container.querySelector(".placeholder")).toBeTruthy();
+  });
 });

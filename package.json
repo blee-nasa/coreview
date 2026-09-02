@@ -15,6 +15,7 @@
     "test:rails:coverage": "docker compose exec rails rails test && npx serve -l tcp://127.0.0.1:17394 .coverage/rails",
     "test:react": "cd apps/react && bun run test",
     "test:react:coverage": "cd apps/react && bun run test:coverage",
+    "lint": "cd apps/react && bun run lint --fix && bun run format",
     "build": "cd apps/react && bun run build",
     "build:watch": "cd apps/react && bun run build:watch"
   }
