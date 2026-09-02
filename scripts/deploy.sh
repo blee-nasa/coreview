@@ -136,10 +136,10 @@ echo "    Done."
 
 echo ""
 echo "==> Checking application health..."
-HEALTH_URL="${HEALTH_CHECK_HOST:-http://127.0.0.1}${RAILS_RELATIVE_URL_ROOT%/}/health"
+HEALTH_URL="${HEALTH_CHECK_HOST:-https://localhost}${RAILS_RELATIVE_URL_ROOT%/}/health"
 HEALTH_TIMEOUT="${HEALTH_CHECK_TIMEOUT:-60}"
 for ((i = 0; i < HEALTH_TIMEOUT; i++)); do
-  HEALTH_STATUS=$(curl -s -o /tmp/deploy-health-body -w '%{http_code}' "${HEALTH_URL}" || true)
+  HEALTH_STATUS=$(curl -sk -o /tmp/deploy-health-body -w '%{http_code}' "${HEALTH_URL}" || true)
   if [[ "${HEALTH_STATUS}" == "200" ]]; then
     echo "    ${HEALTH_URL} -> 200"
     echo ""
