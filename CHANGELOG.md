@@ -5,6 +5,11 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+###### Fixed
+- **Sign-in** no longer fails with "The change you wanted was rejected" after using another CoReview instance on the same host. Each instance now sets its own session cookie, so everyone is signed out once after this update.
+
 ##### **1.1.21** - 2026-08-27
 
 ###### Fixed
