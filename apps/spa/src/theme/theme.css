@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource/dm-mono";
+
+@theme {
+  --font-sans: "Public Sans Variable", sans-serif;
+  --font-heading: "Inter Variable", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  --color-nasa-blue: #0b3d91;
+  --color-nasa-red: #fc3d21;
+
+  --color-primary: #105bd8;
+  --color-primary-darker: #0b3d91;
+  --color-primary-darkest: #061f4a;
+  --color-primary-alt: #02bfe7;
+  --color-primary-alt-dark: #00a6d2;
+  --color-primary-alt-darkest: #046b99;
+  --color-primary-alt-light: #9bdaf1;
+  --color-primary-alt-lightest: #e1f3f8;
+
+  --color-secondary: #dd361c;
+  --color-secondary-dark: #c62d1f;
+  --color-secondary-darkest: #99231b;
+  --color-secondary-light: #e59892;
+  --color-secondary-lightest: #f9e0de;
+
+  --color-gold: #ff9d1e;
+  --color-gold-light: #f9aa43;
+  --color-gold-lighter: #ffc375;
+  --color-gold-lightest: #ffebd1;
+
+  --color-green: #2e8540;
+  --color-green-light: #4aa564;
+  --color-green-lighter: #94bfa2;
+  --color-green-lightest: #e7f4e4;
+
+  --color-base: #212121;
+  --color-gray-dark: #323a45;
+  --color-gray: #5b616b;
+  --color-gray-light: #aeb0b5;
+  --color-gray-lighter: #d6d7d9;
+  --color-gray-lightest: #f1f1f1;
+
+  --color-error: var(--color-secondary);
+  --color-warning: var(--color-gold);
+  --color-info: var(--color-primary);
+  --color-success: var(--color-green);
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline dashed color-mix(in srgb, currentColor 70%, transparent);
+    text-decoration-thickness: 0.8px;
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    text-decoration-style: solid;
+  }
+}

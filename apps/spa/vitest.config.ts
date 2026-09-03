@@ -7,6 +7,7 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: "jsdom",
+      css: true,
       setupFiles: ["./scripts/vitest.setup.ts"],
       include: ["src/**/*.test.{ts,tsx}"],
       coverage: {
