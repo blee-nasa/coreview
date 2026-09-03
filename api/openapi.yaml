@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: CoReview API
+  version: 1.0.0
+paths:
+  /api/metadata:
+    get:
+      operationId: getMetadata
+      summary: Public deployment metadata
+      responses:
+        "200":
+          description: Deployment metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Metadata"
+components:
+  schemas:
+    Metadata:
+      type: object
+      required: [branchName, branchNameShort, responsibleOfficial]
+      additionalProperties: false
+      properties:
+        branchName:
+          type: string
+        branchNameShort:
+          type: string
+        responsibleOfficial:
+          type: string

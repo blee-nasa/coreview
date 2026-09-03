@@ -8,12 +8,14 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "resolveJsonModule": true,
     "paths": {
       "@app": ["./src/app"],
       "@pages": ["./src/pages"],
       "@contexts": ["./src/contexts"],
       "@services": ["./src/services"],
-      "@components/*": ["./src/components/*"]
+      "@components/*": ["./src/components/*"],
+      "@packageJson": ["../../package.json"]
     }
   },
   "include": ["src"]

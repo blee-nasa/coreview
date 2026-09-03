@@ -14,6 +14,9 @@ Rails.application.routes.draw do
     resources :authors, only: [:index]
     resources :documents, only: [:create]
     resources :document_types, only: [:index]
+    resource :metadata, only: [:show]
+    get 'docs', to: 'docs#show'
+    get 'openapi.yaml', to: 'docs#spec', as: :openapi
     resources :subjects, only: [:index]
     resource :session, only: [:show]
   end
