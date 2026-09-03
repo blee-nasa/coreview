@@ -1,0 +1,29 @@
+name: Bump patch version
+
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - "develop/**"
+      - "release/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-patch-version-${{ github.event.pull_request.base.ref }}
+
+jobs:
+  bump:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+      - run: npm version patch --no-git-tag-version
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: bump version to $(node -p "require('./package.json').version") [skip ci]"
+          git push
