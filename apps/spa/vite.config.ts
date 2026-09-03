@@ -4,6 +4,9 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
   resolve: {
     alias: {
       "@app": path.resolve(import.meta.dirname, "src/app"),
@@ -11,6 +14,7 @@ export default defineConfig({
       "@contexts": path.resolve(import.meta.dirname, "src/contexts"),
       "@services": path.resolve(import.meta.dirname, "src/services"),
       "@components": path.resolve(import.meta.dirname, "src/components"),
+      "@packageJson": path.resolve(import.meta.dirname, "../../package.json"),
     },
   },
   build: {

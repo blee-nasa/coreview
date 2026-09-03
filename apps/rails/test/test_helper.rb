@@ -4,13 +4,30 @@ SimpleCov.start 'rails'
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require "committee"
 
 class ActiveSupport::TestCase
-  # Run tests in parallel with specified workers
   parallelize(workers: 1)
 
-  # Setup all fixtures in test/fixtures/*.yml for all tests in alphabetical order.
   fixtures :all
+end
 
-  # Add more helper methods to be used by all tests here...
+class ActionDispatch::IntegrationTest
+  include Committee::Test::Methods
+
+  def committee_options
+    @committee_options ||= {
+      schema_path: Rails.root.join('../../api/openapi.yaml').to_s,
+      prefix: '',
+      strict_reference_validation: true
+    }
+  end
+
+  def request_object
+    @request
+  end
+
+  def response_data
+    [@response.status, @response.headers, @response.body]
+  end
 end

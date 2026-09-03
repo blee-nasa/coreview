@@ -21,6 +21,7 @@
     "build": "cd apps/react && bun run build",
     "build:watch": "cd apps/react && bun run build:watch",
     "build:spa": "cd apps/spa && bun run build",
-    "build:spa:watch": "cd apps/spa && bun run build:watch"
+    "build:spa:watch": "cd apps/spa && bun run build:watch",
+    "generate:api": "cd apps/spa && bun run generate:api"
   }
 }
