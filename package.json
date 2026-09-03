@@ -1,7 +1,7 @@
 {
   "name": "coreview",
   "displayName": "CoReview",
-  "version": "1.1.22",
+  "version": "1.2.0",
   "scripts": {
     "start": "docker compose up -d",
     "restart": "rm -f apps/rails/tmp/pids/server.pid && touch apps/rails/tmp/restart.txt",

@@ -5,7 +5,17 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+##### **1.2.0** - 2026-09-03
+
+###### Added
+- **Submit new document** has been rebuilt from the ground up:
+  - Drag and drop your file onto the page, or click to browse for it.
+  - Authors are managed in a table. Pick from the list of known users or add someone who isn't in the system, click any cell to edit their name, affiliation, phone, or email, and reorder them with the arrows.
+  - Document type and subject category are now dropdowns, with a box to fill in when "Other" is chosen.
+  - A preview shows how the document information will appear as you fill in the form.
+  - Problems are flagged before anything is sent. The message lists what needs fixing, and clicking an item jumps to that field. Due dates and conference dates can no longer be set in the past.
+  - What you've typed is kept for two hours, so an accidental refresh or navigating away doesn't lose your work. The file needs to be selected again.
+  - After submitting, a confirmation appears and you're returned to the homepage.
 
 ###### Fixed
 - **Sign-in** no longer fails with "The change you wanted was rejected" after using another CoReview instance on the same host. Each instance now sets its own session cookie, so everyone is signed out once after this update.
