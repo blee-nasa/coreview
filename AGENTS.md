@@ -31,4 +31,6 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 
 - Write components as function declarations (`export function NavBar() {}`), not arrow functions assigned to consts. Declarations read as components at a glance, take generics without the `<T,>` workaround, and match the React docs. The arrow components in `apps/react/` are legacy; don't imitate them, and don't convert them to match new code unless you're already editing that component.
 - A component or module gets its own folder with a barrel (`index.ts`) as soon as it has a test. Implementation, test, and barrel sit side by side.
+- Styling in `apps/spa/` is Tailwind, with tokens from `src/theme/theme.css` (NASA palette, `error`/`warning`/`info`/`success`, Public Sans body, Inter headings, DM Mono). Never hard-code a color; add a token if one is missing.
+- Up to three Tailwind classes go inline in `className`. More than three move to a `classes` object at the bottom of the component file, one key per element, each an array of classes joined with a space. Components accept an optional `className` and append it after their own classes so callers can override. See `components/nav-bar/nav-bar.tsx`.
 - File and folder names in `apps/spa/` are kebab-case (`nav-bar/nav-bar.tsx`), even for components. The PascalCase files in `apps/react/` are legacy; don't imitate them.

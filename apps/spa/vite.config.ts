@@ -1,9 +1,11 @@
 import path from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [react()],
+  base: "./",
+  plugins: [react(), tailwindcss()],
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
   },
@@ -25,7 +27,7 @@ export default defineConfig({
       output: {
         entryFileNames: "spa.js",
         chunkFileNames: "[name].js",
-        assetFileNames: "spa.[ext]",
+        assetFileNames: ({ names }) => (names[0]?.endsWith(".css") ? "spa.[ext]" : "fonts/[name][extname]"),
       },
     },
   },
