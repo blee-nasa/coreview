@@ -15,7 +15,7 @@ This repo is a containerized version of the [CoReview](https://datalab.larc.nasa
 
 ## Requirements
 
-- [Git](https://git-scm.com/install/) (Optional; just [download a zip](https://gitlab.larc.nasa.gov/blee31/coreview/-/archive/main/coreview-main.zip) otherwise)
+- [Git](https://git-scm.com/install/) (Optional; just [download a zip](https://github.com/blee-nasa/coreview/archive/HEAD.zip) otherwise)
 - [Docker](https://www.docker.com/get-started/)
 - [Bun](https://bun.sh) and [Node](https://nodejs.org) for the React builds
 
@@ -27,7 +27,7 @@ This repo is a containerized version of the [CoReview](https://datalab.larc.nasa
 To get started, clone the repo and compose the environment (or unzip the downloaded archive):
 
 ```
-git clone https://gitlab.larc.nasa.gov/blee31/coreview.git
+git clone https://github.com/blee-nasa/coreview.git
 ```
 
 ```
@@ -137,4 +137,4 @@ A Docker replica of the production host lives outside this repo in `../coreview-
 
 ## Support/Contributing
 
-Feel free to submit change requests, bug reports, etc. to **[open issues](https://gitlab.larc.nasa.gov/blee31/coreview/-/issues)** on gitlab. You can also submit merge requests, but it might be some time before they're considered for incorporation into the `main` branch.
+Feel free to submit change requests, bug reports, etc. to **[open issues](https://github.com/blee-nasa/coreview/issues)** on GitHub. You can also submit pull requests, but it might be some time before they're considered.
