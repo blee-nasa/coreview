@@ -21,6 +21,7 @@ export function AppBar() {
 const classes = {
   header: [
     "p-5",
+    "mb-4",
     "bg-gray-lightest",
     "font-heading",
     "tracking-wide",

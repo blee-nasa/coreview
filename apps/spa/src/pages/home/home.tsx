@@ -1,8 +1,9 @@
 import { useSession } from "@contexts";
 
+import { Login } from "./login/login";
+
 export function Home() {
   const user = useSession();
 
-  if (user === undefined) return null;
-  return <p>{user ? `Welcome, ${user.name}` : "Not logged in"}</p>;
+  return <div>{!user ? <Login /> : <>Welcome, {user.name}</>}</div>;
 }

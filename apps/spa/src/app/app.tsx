@@ -13,15 +13,21 @@ export function App() {
       <MetadataProvider>
         <BrowserRouter basename={`${rootPath()}_`}>
           <AppBar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/changelog" element={<Changelog />} />
-            <Route path="/ui" element={<Ui />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <main className={classes.main}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/changelog" element={<Changelog />} />
+              <Route path="/ui" element={<Ui />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
           <Footer />
         </BrowserRouter>
       </MetadataProvider>
     </SessionProvider>
   );
 }
+
+const classes = {
+  main: ["flex", "flex-col", "items-center", "w-full", "max-w-5xl", "mx-auto"].join(" "),
+};
