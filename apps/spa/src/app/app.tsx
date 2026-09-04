@@ -4,15 +4,15 @@ import { MetadataProvider, SessionProvider } from "@contexts";
 import { Changelog, Home, Ui } from "@pages";
 import { rootPath } from "@services";
 
-import { NavBar } from "@components/nav-bar";
 import { Footer } from "@components/footer";
+import { AppBar } from "@components/app-bar";
 
 export function App() {
   return (
     <SessionProvider>
       <MetadataProvider>
         <BrowserRouter basename={`${rootPath()}_`}>
-          <NavBar />
+          <AppBar />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/changelog" element={<Changelog />} />

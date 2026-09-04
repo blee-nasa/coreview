@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { fetchSession, getMetadata } from "@services";
+import { metadataFixture } from "@fixtures";
 import { App } from "./app";
 
 vi.mock("@services", async (importOriginal) => ({
@@ -18,11 +19,7 @@ function visit(path: string, rootPath = "/") {
 describe("<App />", () => {
   beforeEach(() => {
     vi.mocked(fetchSession).mockReset().mockResolvedValue(null);
-    vi.mocked(getMetadata).mockResolvedValue({
-      branchName: "Shinra Space Program",
-      branchNameShort: "SSP",
-      responsibleOfficial: "Cid Highwind",
-    });
+    vi.mocked(getMetadata).mockResolvedValue(metadataFixture);
   });
 
   afterEach(() => {
@@ -33,8 +30,7 @@ describe("<App />", () => {
     visit("/ddtr_review/_/changelog", "/ddtr_review/");
 
     expect(await screen.findByText("changelog page.")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/ddtr_review/_");
-    expect(screen.getByRole("link", { name: "Changelog" }).getAttribute("href")).toBe("/ddtr_review/_/changelog");
+    expect(screen.getByRole("link", { name: "Change Log" }).getAttribute("href")).toBe("/ddtr_review/_/changelog");
   });
 
   it("redirects unknown paths to home", async () => {
@@ -48,10 +44,10 @@ describe("<App />", () => {
     visit("/_/");
     await screen.findByText("Not logged in");
 
-    fireEvent.click(screen.getByRole("link", { name: "Changelog" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Change Log" }));
     expect(await screen.findByText("changelog page.")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("link", { name: "Home" }));
+    act(() => window.history.back());
     expect(await screen.findByText("Not logged in")).toBeTruthy();
     expect(fetchSession).toHaveBeenCalledTimes(1);
   });

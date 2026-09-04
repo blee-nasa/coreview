@@ -12,7 +12,7 @@ const primitives = Object.keys(import.meta.glob("@components/*/index.ts"))
         .split("/")
         .pop() ?? "",
   )
-  .filter((name) => !["nav-bar", "footer"].includes(name));
+  .filter((name) => !["app-bar", "nav-bar", "footer"].includes(name));
 
 function pascalCase(name: string) {
   return name.replace(/(^|-)(\w)/g, (_: string, __: string, c: string) =>
