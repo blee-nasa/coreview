@@ -1,8 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+
+import { BrowserRouter } from "react-router";
+
 import { MetadataProvider } from "@contexts";
 import { getMetadata } from "@services";
 import { metadataFixture } from "@fixtures";
+
 import { AppBar } from "./app-bar";
 
 vi.mock("@services", () => ({
@@ -13,13 +17,15 @@ function renderAppBar() {
   vi.mocked(getMetadata).mockResolvedValue(metadataFixture);
   return render(
     <MetadataProvider>
-      <AppBar />
+      <BrowserRouter>
+        <AppBar />
+      </BrowserRouter>
     </MetadataProvider>,
   );
 }
 
 describe("<AppBar />", () => {
-  it("renders 'CoReview · {branchNameShort}' using branchNameShort from /api/metadata", async () => {
+  it("renders 'CoReview · {branchNameShort}'", async () => {
     renderAppBar();
     expect(await screen.findByText("CoReview · SSP")).toBeTruthy();
   });
