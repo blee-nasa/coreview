@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { fetchSession } from "@services";
+import { fetchSession, getMetadata } from "@services";
 import { App } from "./app";
 
 vi.mock("@services", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@services")>()),
   fetchSession: vi.fn(),
+  getMetadata: vi.fn(),
 }));
 
 function visit(path: string, rootPath = "/") {
@@ -17,6 +18,11 @@ function visit(path: string, rootPath = "/") {
 describe("<App />", () => {
   beforeEach(() => {
     vi.mocked(fetchSession).mockReset().mockResolvedValue(null);
+    vi.mocked(getMetadata).mockResolvedValue({
+      branchName: "Shinra Space Program",
+      branchNameShort: "SSP",
+      responsibleOfficial: "Cid Highwind",
+    });
   });
 
   afterEach(() => {

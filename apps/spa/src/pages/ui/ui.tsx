@@ -1,6 +1,7 @@
 import { Button } from "@components/button";
 import { Checkbox } from "@components/checkbox";
 import { Link } from "@components/link";
+import { NasaMeatball } from "@components/nasa-meatball";
 
 export function Ui() {
   return (
@@ -25,6 +26,10 @@ export function Ui() {
           <Checkbox>Checkbox</Checkbox>
           <Checkbox disabled>Disabled</Checkbox>
         </div>
+      </div>
+      <div className={classes.item}>
+        <h3>&lt;NasaMeatball /&gt;</h3>
+        <NasaMeatball />
       </div>
     </main>
   );
