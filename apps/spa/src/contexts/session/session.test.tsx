@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { fetchSession } from "@services";
+import { userFixture } from "@fixtures";
 import { SessionProvider, useSession } from "./session";
 
 vi.mock("@services", () => ({ fetchSession: vi.fn() }));
@@ -17,7 +18,7 @@ describe("<SessionProvider />", () => {
   });
 
   it("exposes undefined while loading, then the fetched user", async () => {
-    vi.mocked(fetchSession).mockResolvedValue({ id: 1, name: "Administrator" });
+    vi.mocked(fetchSession).mockResolvedValue(userFixture);
     render(
       <SessionProvider>
         <Consumer />

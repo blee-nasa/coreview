@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { getMetadata } from "@services";
+import { metadataFixture } from "@fixtures";
 import { MetadataProvider, useMetadata } from "./metadata";
 
 vi.mock("@services", () => ({ getMetadata: vi.fn() }));
@@ -15,11 +16,7 @@ describe("<MetadataProvider />", () => {
   });
 
   it("renders nothing until metadata is fetched, then exposes it", async () => {
-    vi.mocked(getMetadata).mockResolvedValue({
-      branchName: "Shinra Space Program",
-      branchNameShort: "SSP",
-      responsibleOfficial: "Cid Highwind",
-    });
+    vi.mocked(getMetadata).mockResolvedValue(metadataFixture);
     render(
       <MetadataProvider>
         <Consumer />

@@ -15,6 +15,7 @@
       "@pages": ["./src/pages"],
       "@contexts": ["./src/contexts"],
       "@services": ["./src/services"],
+      "@fixtures": ["./src/fixtures"],
       "@components/*": ["./src/components/*"],
       "@packageJson": ["../../package.json"]
     }
