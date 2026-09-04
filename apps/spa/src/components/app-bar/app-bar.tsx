@@ -1,10 +1,20 @@
+import { useNavigate } from "react-router";
+
 import { useMetadata } from "@contexts";
 
 export function AppBar() {
   const { branchNameShort } = useMetadata();
 
+  const navigate = useNavigate();
+
+  const handleClickHome = () => navigate("/");
+
   return (
-    <header className={classes.header}>CoReview · {branchNameShort}</header>
+    <header className={classes.header}>
+      <button className={classes.button} onClick={handleClickHome}>
+        CoReview · {branchNameShort}
+      </button>
+    </header>
   );
 }
 
@@ -18,4 +28,5 @@ const classes = {
     "font-bold",
     "italic",
   ].join(" "),
+  button: ["cursor-pointer"].join(" "),
 };
