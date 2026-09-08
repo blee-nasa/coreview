@@ -1,6 +1,4 @@
 {
-  // Long-running dev watchers. Run "dev" (Terminal > Run Task) to start them all,
-  // each in its own terminal panel. The startup skill points here.
   "version": "2.0.0",
   "tasks": [
     {
