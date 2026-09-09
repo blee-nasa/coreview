@@ -10,3 +10,5 @@ application.yml
 master.key
 .env
 apps/rails/public/spa/
+
+.claude/*
