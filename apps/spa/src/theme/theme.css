@@ -67,3 +67,12 @@
     text-decoration-style: solid;
   }
 }
+
+/* Feedback icons for form fields, after Bootstrap's .is-valid / .is-invalid. */
+@utility feedback-icon-valid {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232e8540' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2.3 6.7l2.3 2.3 5-5.3'/%3e%3c/svg%3e");
+}
+
+@utility feedback-icon-invalid {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23dd361c' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='M6 3.5v3'/%3e%3cpath d='M6 8.5v.01'/%3e%3c/svg%3e");
+}

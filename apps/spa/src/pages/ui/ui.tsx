@@ -2,10 +2,17 @@ import { Button } from "@components/button";
 import { Checkbox } from "@components/checkbox";
 import { Link } from "@components/link";
 import { NasaMeatball } from "@components/nasa-meatball";
+import { TextField } from "@components/text-field";
 import { useToasts } from "@contexts";
+import { useState } from "react";
 
 export function Ui() {
   const { addToast } = useToasts();
+  const [isValid, setIsValid] = useState<boolean | undefined>(undefined);
+  const validityLabel =
+    isValid === undefined ? "Neutral" : isValid ? "Valid" : "Invalid";
+  const cycleValidity = () =>
+    setIsValid((v) => (v === undefined ? true : v ? false : undefined));
 
   return (
     <div className={classes.container}>
@@ -28,6 +35,27 @@ export function Ui() {
         <div className={classes.row}>
           <Checkbox>Checkbox</Checkbox>
           <Checkbox disabled>Disabled</Checkbox>
+        </div>
+      </div>
+      <div className={classes.item}>
+        <h3 className={classes.h3}>&lt;TextField /&gt;</h3>
+        <div className={classes.column}>
+          <TextField
+            label="Email"
+            type="email"
+            labelEnd={<Link to="/ui">Sign up</Link>}
+          />
+          <TextField
+            label="Password"
+            type="password"
+            labelEnd={<Link to="/ui">Forgot password?</Link>}
+          />
+          <div className={classes.rowEnd}>
+            <TextField label={validityLabel} isValid={isValid} />
+            <Button variant="secondary" onClick={cycleValidity}>
+              Toggle
+            </Button>
+          </div>
         </div>
       </div>
       <div className={classes.item}>
@@ -69,6 +97,8 @@ const classes = {
     "w-full",
   ].join(" "),
   row: ["flex", "flex-row", "gap-2"].join(" "),
+  rowEnd: ["flex", "flex-row", "gap-2", "items-end"].join(" "),
+  column: ["flex", "flex-col", "gap-2", "w-full", "max-w-lg"].join(" "),
   h3: ["text-lg", "font-bold", "mb-2"].join(" "),
   h1: ["text-2xl", "font-bold"].join(" "),
 };
