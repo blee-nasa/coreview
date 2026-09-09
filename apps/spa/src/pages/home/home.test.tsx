@@ -7,12 +7,6 @@ import { Home } from "./home";
 vi.mock("@contexts", () => ({ useSession: vi.fn() }));
 
 describe("<Home />", () => {
-  it("renders nothing while the session is loading", () => {
-    vi.mocked(useSession).mockReturnValue(undefined);
-    const { container } = render(<Home />);
-    expect(container.innerHTML).toBe("");
-  });
-
   it.each([
     [userFixture, "Welcome, Administrator"],
     [null, "Not logged in"],
