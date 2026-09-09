@@ -4,6 +4,7 @@ import { MetadataProvider } from "@contexts";
 import { getMetadata } from "@services";
 import { metadataFixture } from "@fixtures";
 import { AppBar } from "./app-bar";
+import { BrowserRouter } from "react-router";
 
 vi.mock("@services", () => ({
   getMetadata: vi.fn(),
@@ -12,9 +13,11 @@ vi.mock("@services", () => ({
 function renderAppBar() {
   vi.mocked(getMetadata).mockResolvedValue(metadataFixture);
   return render(
-    <MetadataProvider>
-      <AppBar />
-    </MetadataProvider>,
+    <BrowserRouter>
+      <MetadataProvider>
+        <AppBar />
+      </MetadataProvider>
+    </BrowserRouter>,
   );
 }
 
