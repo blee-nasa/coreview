@@ -14,6 +14,42 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Metadata"
+  /api/session:
+    post:
+      operationId: createSession
+      summary: Sign in with email and password
+      description: Sets the same Devise session cookie the Rails sign-in page sets, so later `api/` calls are authenticated.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Credentials"
+      responses:
+        "200":
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionUser"
+        "400":
+          description: Missing or malformed body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Wrong email or password
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        default:
+          description: Unexpected failure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
     Metadata:
@@ -26,4 +62,39 @@ components:
         branchNameShort:
           type: string
         responsibleOfficial:
+          type: string
+    Credentials:
+      type: object
+      required: [email, password]
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        rememberMe:
+          type: boolean
+          default: false
+          description: true keeps the user signed in across browser restarts; false signs them out when the browser closes.
+    SessionUser:
+      type: object
+      required: [id, name, affiliation, phone, email]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        affiliation:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+    Error:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error:
           type: string
