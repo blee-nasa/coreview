@@ -10,6 +10,9 @@ describe("theme", () => {
       expect(theme).toMatch(new RegExp(`--color-${variant}:`));
     }
   });
+  it("defines a z-index token for floating toasts", () => {
+    expect(theme).toMatch(/--z-toast:\s*\d+/);
+  });
   it("defines the NASA brand colors", () => {
     expect(theme).toContain("--color-nasa-blue: #0b3d91");
     expect(theme).toContain("--color-nasa-red: #fc3d21");

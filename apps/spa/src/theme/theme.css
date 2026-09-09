@@ -47,6 +47,8 @@
   --color-warning: var(--color-gold);
   --color-info: var(--color-primary);
   --color-success: var(--color-green);
+
+  --z-toast: 50;
 }
 
 @layer base {

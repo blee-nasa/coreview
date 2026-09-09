@@ -2,8 +2,11 @@ import { Button } from "@components/button";
 import { Checkbox } from "@components/checkbox";
 import { Link } from "@components/link";
 import { NasaMeatball } from "@components/nasa-meatball";
+import { useToasts } from "@contexts";
 
 export function Ui() {
+  const { addToast } = useToasts();
+
   return (
     <div className={classes.container}>
       <h1 className={classes.h1}>UI Primitives</h1>
@@ -30,6 +33,23 @@ export function Ui() {
       <div className={classes.item}>
         <h3 className={classes.h3}>&lt;NasaMeatball /&gt;</h3>
         <NasaMeatball />
+      </div>
+      <div className={classes.item}>
+        <h3 className={classes.h3}>&lt;Toast /&gt;</h3>
+        <div className={classes.row}>
+          <Button onClick={() => addToast("info", "Info toast")}>
+            Info Toast
+          </Button>
+          <Button onClick={() => addToast("success", "Success toast")}>
+            Success Toast
+          </Button>
+          <Button onClick={() => addToast("warning", "Warning toast")}>
+            Warning Toast
+          </Button>
+          <Button onClick={() => addToast("error", "Error toast")}>
+            Error Toast
+          </Button>
+        </div>
       </div>
     </div>
   );
