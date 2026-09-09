@@ -1,9 +1,10 @@
 import { useSession } from "@contexts";
 
-import { Login } from "./login/login";
+import { Dashboard } from "../dashboard";
+import { Login } from "./login";
 
 export function Home() {
   const user = useSession();
 
-  return <div>{!user ? <Login /> : <>Welcome, {user.name}</>}</div>;
+  return <div className="w-full flex justify-center">{!user ? <Login /> : <Dashboard />}</div>;
 }

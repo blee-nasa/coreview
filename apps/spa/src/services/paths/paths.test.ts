@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { apiUrl, rootPath } from "./paths";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { apiUrl, redirectToRails, rootPath } from "./paths";
 
 afterEach(() => {
   delete document.body.dataset.rootPath;
@@ -24,5 +24,17 @@ describe("apiUrl", () => {
   it("builds URLs under the sub-URI prefix Rails provides", () => {
     document.body.dataset.rootPath = "/ddtr_review/";
     expect(apiUrl("session")).toBe("/ddtr_review/api/session");
+  });
+});
+
+describe("redirectToRails", () => {
+  it("performs a full-page load of the Rails root under the current prefix", () => {
+    document.body.dataset.rootPath = "/ddtr_review/";
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+
+    redirectToRails();
+    expect(assign).toHaveBeenCalledWith("/ddtr_review/");
+    vi.unstubAllGlobals();
   });
 });

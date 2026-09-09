@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { TextField } from "./text-field";
 
 describe("<TextField />", () => {
@@ -27,5 +27,19 @@ describe("<TextField />", () => {
     expect(screen.getByLabelText("Email").getAttribute("aria-invalid")).toBe(
       "true",
     );
+  });
+
+  it("calls onBlur when the input loses focus", () => {
+    const onBlur = vi.fn();
+    render(<TextField label="Email" onBlur={onBlur} />);
+    fireEvent.blur(screen.getByLabelText("Email"));
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  it("calls onFocus when the input gains focus", () => {
+    const onFocus = vi.fn();
+    render(<TextField label="Email" onFocus={onFocus} />);
+    fireEvent.focus(screen.getByLabelText("Email"));
+    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 });

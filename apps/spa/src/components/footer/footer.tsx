@@ -11,7 +11,7 @@ export function Footer() {
 
   return (
     <footer className={classes.footer}>
-      <div>
+      <div className="shrink-0">
         <NasaMeatball className="size-16" />
       </div>
       <div className={classes.metadata}>
@@ -23,7 +23,7 @@ export function Footer() {
           CoReview · Version: {version} · {buildDate}
         </span>
       </div>
-      <div className="min-w-24">
+      <div className="shrink-0 whitespace-nowrap">
         <Link to="/changelog">Change Log</Link>
       </div>
     </footer>
@@ -44,5 +44,5 @@ const classes = {
     "gap-6",
     "font-medium",
   ].join(" "),
-  metadata: ["flex", "flex-col", "min-w-2xl"].join(" "),
+  metadata: ["flex", "flex-col", "grow", "min-w-0", "max-w-2xl"].join(" "),
 };

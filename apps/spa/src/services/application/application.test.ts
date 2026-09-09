@@ -19,10 +19,15 @@ describe("application service", () => {
     it("requests /api/metadata", async () => {
       const fetchMock = vi
         .spyOn(globalThis, "fetch")
-        .mockResolvedValue({ json: async () => ({}) } as Response);
+        .mockResolvedValue({ ok: true, json: async () => ({}) } as Response);
 
       await getMetadata();
       expect(fetchMock).toHaveBeenCalledWith("/api/metadata");
+    });
+    it("rejects when /api/metadata responds with an error status", async () => {
+      vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: false, status: 500 } as Response);
+
+      await expect(getMetadata()).rejects.toThrow("500");
     });
   });
 });

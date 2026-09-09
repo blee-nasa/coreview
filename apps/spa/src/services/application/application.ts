@@ -19,5 +19,8 @@ export function getBuildDate(): string {
 }
 
 export function getMetadata(): Promise<Metadata> {
-  return fetch(apiUrl("metadata")).then((response) => response.json());
+  return fetch(apiUrl("metadata")).then((response) => {
+    if (!response.ok) throw new Error(`GET /api/metadata responded ${response.status}`);
+    return response.json();
+  });
 }

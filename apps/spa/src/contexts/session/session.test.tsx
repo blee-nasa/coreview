@@ -1,15 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { fetchSession } from "@services";
 import { userFixture } from "@fixtures";
-import { SessionProvider, useSession } from "./session";
+import { SessionProvider, useSession, useSetSession } from "./session";
 
 vi.mock("@services", () => ({ fetchSession: vi.fn() }));
 
 function Consumer() {
   const user = useSession();
+  const setUser = useSetSession();
   if (user === undefined) return <p>loading</p>;
-  return <p>{user ? user.name : "anonymous"}</p>;
+  return (
+    <>
+      <p>{user ? user.name : "anonymous"}</p>
+      <button onClick={() => setUser(userFixture)}>sign in</button>
+    </>
+  );
 }
 
 describe("<SessionProvider />", () => {
@@ -38,5 +44,18 @@ describe("<SessionProvider />", () => {
     );
 
     expect(await screen.findByText("anonymous")).toBeTruthy();
+  });
+
+  it("lets a consumer replace the session user", async () => {
+    vi.mocked(fetchSession).mockResolvedValue(null);
+    render(
+      <SessionProvider>
+        <Consumer />
+      </SessionProvider>,
+    );
+    await screen.findByText("anonymous");
+
+    fireEvent.click(screen.getByRole("button", { name: "sign in" }));
+    expect(await screen.findByText("Administrator")).toBeTruthy();
   });
 });
