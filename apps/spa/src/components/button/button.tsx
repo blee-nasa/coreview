@@ -35,9 +35,9 @@ export function Button({
 
 const classes = {
   button: [
-    "px-4",
-    "py-2",
-    "rounded",
+    "px-3",
+    "py-1.5",
+    "rounded-md",
     "border",
     "enabled:cursor-pointer",
     "disabled:opacity-50",
