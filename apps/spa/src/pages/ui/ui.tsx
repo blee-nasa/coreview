@@ -1,4 +1,5 @@
 import { Button } from "@components/button";
+import { Card } from "@components/card";
 import { Checkbox } from "@components/checkbox";
 import { Link } from "@components/link";
 import { NasaMeatball } from "@components/nasa-meatball";
@@ -31,6 +32,10 @@ export function Ui() {
         <Link to="/ui">Sample Link</Link>
       </div>
       <div className={classes.item}>
+        <h3 className={classes.h3}>&lt;Card /&gt;</h3>
+        <Card>A card with a rounded border, white background, and drop shadow.</Card>
+      </div>
+      <div className={classes.item}>
         <h3 className={classes.h3}>&lt;Checkbox /&gt;</h3>
         <div className={classes.row}>
           <Checkbox>Checkbox</Checkbox>
@@ -56,6 +61,7 @@ export function Ui() {
               Toggle
             </Button>
           </div>
+          <TextField label="Disabled" value="Read only while submitting" disabled />
         </div>
       </div>
       <div className={classes.item}>

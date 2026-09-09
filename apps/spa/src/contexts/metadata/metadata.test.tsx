@@ -26,4 +26,16 @@ describe("<MetadataProvider />", () => {
     expect(screen.queryByText("Shinra Space Program")).toBeNull();
     expect(await screen.findByText("Shinra Space Program")).toBeTruthy();
   });
+
+  it("renders an error message instead of its children when metadata fails to load", async () => {
+    vi.mocked(getMetadata).mockRejectedValue(new Error("boom"));
+    render(
+      <MetadataProvider>
+        <Consumer />
+      </MetadataProvider>,
+    );
+
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.queryByText("Shinra Space Program")).toBeNull();
+  });
 });

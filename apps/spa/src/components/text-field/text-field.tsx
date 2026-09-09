@@ -8,7 +8,10 @@ interface TextFieldProps {
   type?: "text" | "email" | "password";
   name?: string;
   value?: string;
+  disabled?: boolean;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
+  onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
   /** true shows the valid state, false the invalid state, undefined neither. */
   isValid?: boolean;
 }
@@ -20,7 +23,10 @@ export function TextField({
   type = "text",
   name,
   value,
+  disabled,
   onChange,
+  onBlur,
+  onFocus,
   isValid,
 }: TextFieldProps) {
   const id = useId();
@@ -45,7 +51,10 @@ export function TextField({
         type={type}
         name={name}
         value={value}
+        disabled={disabled}
         onChange={onChange}
+        onBlur={onBlur}
+        onFocus={onFocus}
         aria-invalid={isValid === false || undefined}
       />
     </div>
@@ -76,6 +85,9 @@ const classes = {
     "duration-150",
     "focus:outline-none",
     "focus:ring-2",
+    "disabled:bg-gray-lightest",
+    "disabled:text-gray",
+    "disabled:cursor-not-allowed",
   ].join(" "),
   neutral: [
     "border-gray-lighter",

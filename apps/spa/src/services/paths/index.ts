@@ -1,1 +1,1 @@
-export { apiUrl, rootPath } from "./paths";
+export { apiUrl, redirectToRails, rootPath } from "./paths";

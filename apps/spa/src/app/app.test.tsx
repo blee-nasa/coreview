@@ -36,19 +36,19 @@ describe("<App />", () => {
   it("redirects unknown paths to home", async () => {
     visit("/_/nonsense/deep/path");
 
-    expect(await screen.findByText("Not logged in")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Sign in" })).toBeTruthy();
     expect(window.location.pathname).toBe("/_");
   });
 
   it("navigates between pages without refetching the session", async () => {
     visit("/_/");
-    await screen.findByText("Not logged in");
+    await screen.findByRole("heading", { name: "Sign in" });
 
     fireEvent.click(await screen.findByRole("link", { name: "Change Log" }));
     expect(await screen.findByText("changelog page.")).toBeTruthy();
 
     act(() => window.history.back());
-    expect(await screen.findByText("Not logged in")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Sign in" })).toBeTruthy();
     expect(fetchSession).toHaveBeenCalledTimes(1);
   });
 });
