@@ -218,7 +218,9 @@ class StrivesForm
     canvas.text('Comments', at: [10, y])
     canvas.text('Enter comments to record additional information.', at: [10, y - 10])
 
-    filename = "tmp/pdfs/#{doc.id}.pdf"
+    pdf_directory = Rails.root.join('tmp', 'pdfs')
+    FileUtils.mkdir_p(pdf_directory)
+    filename = pdf_directory.join("#{doc.id}.pdf").to_s
     my_pdf.write(filename, optimize: true)
     filename
   end
