@@ -3,7 +3,7 @@ FROM oven/bun AS bun
 WORKDIR /apps/react
 
 COPY apps/react/package.json apps/react/bun.lock ./
-RUN bun install
+RUN bun install --ignore-scripts
 
 COPY apps/react/ .
 COPY CHANGELOG.md package.json /
@@ -11,7 +11,7 @@ RUN bun run build
 
 FROM ruby:3.1.1
 
-RUN apt update && apt install -y nodejs
+RUN apt update && apt install -y --no-install-recommends nodejs
 
 WORKDIR /apps/rails
 
