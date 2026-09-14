@@ -18,6 +18,7 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 - `bun run build:spa` (or `bun run build:spa:watch`) compiles `apps/spa/` into the Rails public dir, served at http://localhost:3000/_/. Rebuild after any SPA change.
 - Seeded dev accounts, all with password `testpass`: `admin@test.dev` (admin), `test@test.dev` (author), `manager@test.dev` (manager), `reviewer@test.dev` (reviewer).
 - `REACT_DEBUG` in `apps/react/.env` outlines every React island in blue after a rebuild. The `react-debug` skill toggles it.
+- Docker is dev only. Production runs under Phusion Passenger/Apache from `~/Rails/<app>/current`, a symlink to `releases/<version>/apps/rails` inside a full clone of the release branch. Files at the repo root (`api/openapi.yaml`, `CHANGELOG.md`) are reached by Compose mounts in dev and by symlinks the deploy script creates in production. See the Deployment section of `README.md`.
 
 ## API contract
 
@@ -35,3 +36,8 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 - Styling in `apps/spa/` is Tailwind, with tokens from `src/theme/theme.css` (NASA palette, `error`/`warning`/`info`/`success`, Public Sans body, Inter headings, DM Mono). Never hard-code a color; add a token if one is missing.
 - Up to three Tailwind classes go inline in `className`. More than three move to a `classes` object at the bottom of the component file, one key per element, each an array of classes joined with a space. Components accept an optional `className` and append it after their own classes so callers can override. See `components/nav-bar/nav-bar.tsx`.
 - File and folder names in `apps/spa/` are kebab-case (`nav-bar/nav-bar.tsx`), even for components. The PascalCase files in `apps/react/` are legacy; don't imitate them.
+
+## Committing
+
+- Changes to `AGENTS.md` go on a branch named `agents/<topic>` cut from the default branch. Commit them and open a PR as the `coreview-bot` identity (see the `bot-identity` skill). If the bot identity is not set up, stop and ask the user to provide the app's `.pem` key in `.secrets/` before committing.
+- For any other change, stop before committing and let the user decide.
