@@ -1,7 +1,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { fetchSession, type User } from "@services";
 
+type SetUser = (user: User | null) => void;
+
 const SessionContext = createContext<User | null | undefined>(undefined);
+const SetSessionContext = createContext<SetUser>(() => {});
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>();
@@ -10,9 +13,17 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     fetchSession().then(setUser);
   }, []);
 
-  return <SessionContext value={user}>{children}</SessionContext>;
+  return (
+    <SessionContext value={user}>
+      <SetSessionContext value={setUser}>{children}</SetSessionContext>
+    </SessionContext>
+  );
 }
 
 export function useSession() {
   return useContext(SessionContext);
+}
+
+export function useSetSession() {
+  return useContext(SetSessionContext);
 }

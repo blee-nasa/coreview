@@ -1,9 +1,24 @@
-import { Link } from "react-router";
+import { Link } from "@components/link";
 
-export function NavBar() {
+interface NavBarProps {
+  className?: string;
+}
+
+export function NavBar({ className }: NavBarProps) {
+  const navBarClasses = [classes.navBar, className].filter(Boolean).join(" ");
+
   return (
-    <nav>
+    <nav className={navBarClasses}>
       <Link to="/">Home</Link> <Link to="/changelog">Changelog</Link>
     </nav>
   );
 }
+
+const classes = {
+  navBar: [
+    "flex",
+    "placeholder-class",
+    "placeholder-class-two",
+    "placeholder-class-three",
+  ].join(" "),
+};

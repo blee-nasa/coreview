@@ -1,1 +1,1 @@
-export { fetchSession, type User } from "./session";
+export { createSession, fetchSession, SessionError, type Credentials, type User } from "./session";

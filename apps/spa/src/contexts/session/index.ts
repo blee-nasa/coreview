@@ -1,1 +1,1 @@
-export { SessionProvider, useSession } from "./session";
+export { SessionProvider, useSession, useSetSession } from "./session";

@@ -19,8 +19,19 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 - Seeded dev accounts, all with password `testpass`: `admin@test.dev` (admin), `test@test.dev` (author), `manager@test.dev` (manager), `reviewer@test.dev` (reviewer).
 - `REACT_DEBUG` in `apps/react/.env` outlines every React island in blue after a rebuild. The `react-debug` skill toggles it.
 
+## API contract
+
+- `api/openapi.yaml` at the repo root is the single source of truth for every endpoint under `api/`. Adding or changing an endpoint starts there.
+- Rails request tests call `assert_response_schema_confirm(<status>)` (the `committee` gem, wired in `test_helper.rb`) so a response that drifts from the schema fails the suite. Rails reads the file from `/api`, which Compose mounts from the repo root.
+- The SPA's types come from the schema: `bun run generate:api` writes `apps/spa/src/services/api.ts`, and the SPA `build` and `test` scripts run it first. Never edit `api.ts` by hand; import types from it (`components["schemas"]["Metadata"]`).
+- Swagger UI for the spec is served at http://localhost:3000/api/docs, no login needed. Use "Try it out" to hit the running app.
+- Rails tests run in the container: `bun run test:rails`. There is no local Ruby. A `docker compose restart rails` takes about 90 seconds before the server answers.
+
 ## React conventions
 
 - Write components as function declarations (`export function NavBar() {}`), not arrow functions assigned to consts. Declarations read as components at a glance, take generics without the `<T,>` workaround, and match the React docs. The arrow components in `apps/react/` are legacy; don't imitate them, and don't convert them to match new code unless you're already editing that component.
 - A component or module gets its own folder with a barrel (`index.ts`) as soon as it has a test. Implementation, test, and barrel sit side by side.
+- Test titles read as sentences: the `describe` names the unit (`<Footer />`, `getVersion`) and each `it` starts with a verb. A module exporting several functions gets a nested `describe` per function, so a test reads `getVersion > returns the version from the root package.json`, never `it("getVersion returns ...")`.
+- Styling in `apps/spa/` is Tailwind, with tokens from `src/theme/theme.css` (NASA palette, `error`/`warning`/`info`/`success`, Public Sans body, Inter headings, DM Mono). Never hard-code a color; add a token if one is missing.
+- Up to three Tailwind classes go inline in `className`. More than three move to a `classes` object at the bottom of the component file, one key per element, each an array of classes joined with a space. Components accept an optional `className` and append it after their own classes so callers can override. See `components/nav-bar/nav-bar.tsx`.
 - File and folder names in `apps/spa/` are kebab-case (`nav-bar/nav-bar.tsx`), even for components. The PascalCase files in `apps/react/` are legacy; don't imitate them.
