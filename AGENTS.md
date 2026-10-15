@@ -13,9 +13,9 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 
 ## Running the app
 
-- `bun run start` brings up Rails, MariaDB, and phpMyAdmin with Docker Compose. Rails serves at http://localhost:3000, phpMyAdmin at http://localhost:8080.
+- `bun run start` brings up Rails, MariaDB, Keycloak, and nginx with Docker Compose in dev mode. nginx is the only published port and serves Rails at http://localhost:8473 and Keycloak at http://localhost:8473/kc. Plain `docker compose up -d` runs production mode unless the gitignored `.env` (copied from `.env.example`) sets dev mode.
 - `bun run build` (or `bun run build:watch`) compiles `apps/react/` into the bundle Rails serves. Rebuild after any React change; a page that renders empty where an island belongs means the bundle is stale.
-- `bun run build:spa` (or `bun run build:spa:watch`) compiles `apps/spa/` into the Rails public dir, served at http://localhost:3000/_/. Rebuild after any SPA change.
+- `bun run build:spa` (or `bun run build:spa:watch`) compiles `apps/spa/` into the Rails public dir, served at http://localhost:8473/_/. Rebuild after any SPA change.
 - Seeded dev accounts, all with password `testpass`: `admin@test.dev` (admin), `test@test.dev` (author), `manager@test.dev` (manager), `reviewer@test.dev` (reviewer).
 - `REACT_DEBUG` in `apps/react/.env` outlines every React island in blue after a rebuild. The `react-debug` skill toggles it.
 - Docker is dev only. Production runs under Phusion Passenger/Apache from `~/Rails/<app>/current`, a symlink to `releases/<version>/apps/rails` inside a full clone of the release branch. Files at the repo root (`api/openapi.yaml`, `CHANGELOG.md`) are reached by Compose mounts in dev and by symlinks the deploy script creates in production. See the Deployment section of `README.md`.
@@ -25,7 +25,7 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 - `api/openapi.yaml` at the repo root is the single source of truth for every endpoint under `api/`. Adding or changing an endpoint starts there.
 - Rails request tests call `assert_response_schema_confirm(<status>)` (the `committee` gem, wired in `test_helper.rb`) so a response that drifts from the schema fails the suite. Rails reads the file from `/api`, which Compose mounts from the repo root.
 - The SPA's types come from the schema: `bun run generate:api` writes `apps/spa/src/services/api.ts`, and the SPA `build` and `test` scripts run it first. Never edit `api.ts` by hand; import types from it (`components["schemas"]["Metadata"]`).
-- Swagger UI for the spec is served at http://localhost:3000/api/docs, no login needed. Use "Try it out" to hit the running app.
+- Swagger UI for the spec is served at http://localhost:8473/api/docs, no login needed. Use "Try it out" to hit the running app.
 - Rails tests run in the container: `bun run test:rails`. There is no local Ruby. A `docker compose restart rails` takes about 90 seconds before the server answers.
 
 ## React conventions
