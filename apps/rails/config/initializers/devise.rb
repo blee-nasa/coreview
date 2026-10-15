@@ -294,9 +294,23 @@ Devise.setup do |config|
   config.sign_out_via = :delete
 
   # ==> OmniAuth
-  # Add a new OmniAuth provider. Check the wiki for more information on setting
-  # up on your models and hooks.
-  # config.omniauth :github, 'APP_ID', 'APP_SECRET', scope: 'user,public_repo'
+  # Card login: the IdP redirects back to <relative_url_root>/auth.
+  config.omniauth :openid_connect,
+                  name: :openid_connect,
+                  issuer: ENV['OIDC_ISSUER'],
+                  discovery: false,
+                  scope: %i[openid email profile],
+                  response_type: :code,
+                  callback_path: "#{Rails.application.config.relative_url_root}/auth",
+                  client_options: {
+                    identifier: ENV['OIDC_CLIENT_ID'],
+                    secret: ENV['OIDC_CLIENT_SECRET'],
+                    redirect_uri: ENV['OIDC_REDIRECT_URI'],
+                    authorization_endpoint: ENV['OIDC_AUTHORIZATION_ENDPOINT'],
+                    token_endpoint: ENV['OIDC_TOKEN_ENDPOINT'],
+                    userinfo_endpoint: ENV['OIDC_USERINFO_ENDPOINT'],
+                    jwks_uri: ENV['OIDC_JWKS_URI']
+                  }
 
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or
@@ -319,4 +333,10 @@ Devise.setup do |config|
   # When using OmniAuth, Devise cannot automatically set OmniAuth path,
   # so you need to do it manually. For the users scope, it would be:
   # config.omniauth_path_prefix = '/my_engine/users/auth'
+end
+
+# Devise's default finds the mapping from the path, which /auth doesn't contain.
+OmniAuth.config.on_failure = lambda do |env|
+  env['devise.mapping'] = Devise.mappings[:user]
+  Users::OmniauthCallbacksController.action(:failure).call(env)
 end

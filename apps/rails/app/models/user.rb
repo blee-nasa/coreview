@@ -17,9 +17,17 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :trackable, :validatable
+         :recoverable, :rememberable, :trackable, :validatable,
+         :omniauthable, omniauth_providers: [:openid_connect]
 
   attr_reader :raw_invitation_token
+
+  def self.from_omniauth(auth)
+    email = auth.info&.email.to_s.strip.downcase
+    return if email.empty?
+
+    find_by(email: email)
+  end
 
   validates :name,
             presence: true,

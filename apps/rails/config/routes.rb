@@ -2,10 +2,12 @@
 
 Rails.application.routes.draw do
   devise_for :user,
-             controllers: { confirmations: 'confirmations', invitations: 'invitations', registrations: 'registrations' }
+             controllers: { confirmations: 'confirmations', invitations: 'invitations', registrations: 'registrations',
+                            sessions: 'users/sessions', omniauth_callbacks: 'users/omniauth_callbacks' }
 
   devise_scope :user do
     put 'user/confirmation', to: 'confirmations#update'
+    get 'auth', to: 'users/omniauth_callbacks#openid_connect'
   end
 
   get 'health', to: 'health#show'
