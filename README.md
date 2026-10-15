@@ -38,16 +38,15 @@ cd coreview
 docker compose up
 ```
 
-Docker will then download the images, install dependencies, and start up the container. In this project, there are three containers specified:
+Docker will then download the images, install dependencies, and start up the container. This starts `rails` (Puma), `mariadb`, `keycloak`, and `nginx`. Only `nginx` is published to the host; it proxies Rails at `/` and Keycloak at `/kc`.
 
-- `rails`, a Ruby on Rails puma server in development mode
-- `mariadb`, a MariaDB server
-- `phpmyadmin`, a web interface for viewing the database
-- `keycloak`, a stand-in identity provider for card login
+By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`). It refuses to start and names each missing secret: `SECRET_KEY_BASE`, `DB_PASS`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`. Production does not seed test accounts.
 
-The Rails app can be accessed at [localhost:3000](http://localhost:3000).
+For dev mode, copy `.env.example` to `.env` (gitignored). Then `docker compose up -d` and `bun run start` both serve dev mode on the same port. `bun run start` falls back to `.env.example` when `.env` is absent.
 
-"Sign in with card" on the login page goes through Keycloak at [localhost:8180](http://localhost:8180) (admin console: `admin` / `admin`), which redirects back to `/auth`. The `coreview` realm is imported from `keycloak/coreview-realm.json` and has the seeded accounts (password `testpass`) plus `stranger@test.dev`, who has no CoReview account and is turned away. In production the redirect URI is `<domain>/<instance_name>/auth`, configured with the `OIDC_*` keys in `application.yml`.
+The Rails app can be accessed at [localhost:8473](http://localhost:8473).
+
+"Sign in with card" on the login page goes through Keycloak, proxied by nginx at [localhost:8473/kc](http://localhost:8473/kc/admin) (admin console: `admin` / `admin`; its port is not published), which redirects back to `/auth`. The `coreview` realm is imported from `keycloak/coreview-realm.json`. In dev, `KEYCLOAK_USERS=./keycloak/users/dev.json` also imports the seeded accounts (password `testpass`) plus `stranger@test.dev`, who has no CoReview account and is turned away; production imports no users. In production the redirect URI is `<domain>/<instance_name>/auth`, configured with the `OIDC_*` keys in `application.yml`.
 
 Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `apps/rails/` directory.
 
@@ -56,7 +55,7 @@ Assuming you have the right local copy of Ruby, you can also run the rails serve
 The Rails views are being replaced by React, which lives in two places:
 
 - `apps/react/` holds **islands**: components mounted into existing Rails views. `bun run build` (or `bun run build:watch`) compiles them into the bundle Rails serves.
-- `apps/spa/` is the **single-page app** that will eventually replace the Rails views entirely. `bun run build:spa` (or `bun run build:spa:watch`) compiles it into `apps/rails/public/spa/`, and Rails serves it at [localhost:3000/_/](http://localhost:3000/_/). It shares the login session with the Rails pages, so sign in through Rails first.
+- `apps/spa/` is the **single-page app** that will eventually replace the Rails views entirely. `bun run build:spa` (or `bun run build:spa:watch`) compiles it into `apps/rails/public/spa/`, and Rails serves it at [localhost:8473/_/](http://localhost:8473/_/). It shares the login session with the Rails pages, so sign in through Rails first.
 
 Run `bun install` in `apps/react/` and `apps/spa/` once before building.
 

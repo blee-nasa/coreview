@@ -6,7 +6,7 @@ default: &default
 
 production:
   <<: *default
-  host: 127.0.0.1
+  host: <%= ENV.fetch( "DB_HOST", "127.0.0.1" ) %>
   database: <%= ENV[ "DB_PROD" ] %>
   username: <%= ENV[ "DB_USER" ] %>
   password: <%= ENV[ "DB_PASS" ] %>

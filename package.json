@@ -3,7 +3,7 @@
   "displayName": "CoReview",
   "version": "1.2.18",
   "scripts": {
-    "start": "docker compose up -d",
+    "start": "bun scripts/start.ts",
     "restart": "rm -f apps/rails/tmp/pids/server.pid && touch apps/rails/tmp/restart.txt",
     "rails": "docker compose exec rails rails",
     "deploy": "bash scripts/deploy.sh",
