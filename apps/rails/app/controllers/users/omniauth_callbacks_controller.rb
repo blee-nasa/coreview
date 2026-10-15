@@ -10,12 +10,12 @@ module Users
         session[:oidc_id_token] = auth.credentials&.id_token
         sign_in_and_redirect user, event: :authentication
       else
-        redirect_to new_user_session_path, alert: 'No CoReview account matches that card. Contact an administrator.'
+        redirect_to spa_login_path, alert: 'No CoReview account matches that card. Contact an administrator.'
       end
     end
 
     def failure
-      redirect_to new_user_session_path, alert: 'Card sign-in failed. Please try again.'
+      redirect_to spa_login_path, alert: 'Card sign-in failed. Please try again.'
     end
   end
 end

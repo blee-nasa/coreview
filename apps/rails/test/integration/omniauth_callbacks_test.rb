@@ -60,23 +60,34 @@ class OmniauthCallbacksTest < ActionDispatch::IntegrationTest
     mock_card('stranger@test.dev')
     get '/auth'
 
-    assert_redirected_to new_user_session_path
+    assert_redirected_to "#{root_path}_"
     assert_match(/No CoReview account/, flash[:alert])
     get '/api/session'
     assert_nil response.parsed_body
   end
 
-  test 'a failed card login redirects to sign in' do
+  test 'a failed card login redirects to the SPA sign in' do
     OmniAuth.config.mock_auth[:openid_connect] = :invalid_credentials
     get '/auth'
 
-    assert_redirected_to new_user_session_path
+    assert_redirected_to "#{root_path}_"
     assert_match(/Card sign-in failed/, flash[:alert])
   end
 
-  test 'the sign-in page offers card login' do
-    get new_user_session_path
+  test 'the sign-in path hands off to the IdP login when OIDC login is enabled' do
+    with_oidc_login('true') do
+      get new_user_session_path
+    end
 
-    assert_select "form[action='#{user_openid_connect_omniauth_authorize_path}'] [type=submit][value='Sign in with card']"
+    assert_select "form#oidc-start[action='#{user_openid_connect_omniauth_authorize_path}']"
+    assert_select 'script', /oidc-start/
+  end
+
+  test 'the sign-in path goes to the SPA login when OIDC login is not set' do
+    with_oidc_login(nil) do
+      get new_user_session_path
+    end
+
+    assert_redirected_to "#{root_path}_"
   end
 end

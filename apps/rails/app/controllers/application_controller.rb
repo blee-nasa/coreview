@@ -12,6 +12,15 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  # Keycloak login is opt-in; without OIDC_LOGIN_ENABLED the SPA login is the sign-in page.
+  def oidc_login_enabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('OIDC_LOGIN_ENABLED', nil)) == true
+  end
+
+  def spa_login_path
+    "#{root_path}_"
+  end
+
   def pundishing_user
     flash[:error] = 'Access denied.'
     redirect_to root_url

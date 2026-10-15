@@ -1,0 +1,237 @@
+/* Mirrors the SPA sign-in page. Values follow the Tailwind classes in apps/spa/src
+   (app-bar, login, text-field, checkbox, button, footer) and tokens in theme.css. */
+
+@font-face {
+  font-family: "Public Sans Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --font-sans: "Public Sans Variable", sans-serif;
+  --font-heading: "Inter Variable", sans-serif;
+  --color-nasa-blue: #0b3d91;
+  --color-primary-alt: #02bfe7;
+  --color-primary-alt-light: #9bdaf1;
+  --color-error: #dd361c;
+  --color-secondary-lightest: #f9e0de;
+  --color-secondary-darkest: #99231b;
+  --color-primary: #105bd8;
+  --color-primary-darker: #0b3d91;
+  --color-primary-alt-lightest: #e1f3f8;
+  --color-green: #2e8540;
+  --color-green-lightest: #e7f4e4;
+  --color-gold: #ff9d1e;
+  --color-gold-lightest: #ffebd1;
+  --color-gray-dark: #323a45;
+  --color-gray: #5b616b;
+  --color-gray-lighter: #d6d7d9;
+  --color-gray-lightest: #f1f1f1;
+}
+
+*, *::before, *::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline dashed color-mix(in srgb, currentColor 70%, transparent);
+  text-decoration-thickness: 0.8px;
+  text-underline-offset: 4px;
+}
+
+a:hover { text-decoration-style: solid; }
+
+/* AppBar: p-5 mb-4 bg-gray-lightest font-heading tracking-wide text-lg font-bold italic */
+.app-bar {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: var(--color-gray-lightest);
+  font-family: var(--font-heading);
+  letter-spacing: 0.025em;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* main: flex flex-col items-center w-full max-w-5xl mx-auto */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+/* Login form: flex flex-col gap-2 w-full max-w-lg mt-8 font-heading */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 512px;
+  margin-top: 32px;
+  font-family: var(--font-heading);
+}
+
+/* text-2xl font-normal */
+.heading {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+/* TextField */
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-heading);
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  line-height: 1.2rem;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  line-height: 24px;
+  font-size: 16px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--color-gray-lighter);
+  border-radius: 6px;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary-alt);
+  box-shadow: 0 0 0 2px var(--color-primary-alt-light);
+}
+
+/* Actions row: Legacy Sign In link left, Sign in button right, vertically centered */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Same type as the footer's Change Log link: text-sm font-medium */
+.actions a {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+/* Button: px-3 py-1.5 rounded-md border bg-nasa-blue border-nasa-blue text-white */
+.button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--color-nasa-blue);
+  border-radius: 6px;
+  background: var(--color-nasa-blue);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Toast stack: fixed top-20 left-1/2 -translate-x-1/2 flex flex-col gap-2 w-[min(90vw,45rem)] */
+.toast-stack {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(90vw, 45rem);
+}
+
+/* Toast: flex items-center gap-3 px-4 py-3 rounded border shadow-sm text-base */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  font-size: 16px;
+}
+
+.toast-body { flex-grow: 1; }
+
+.toast-close {
+  flex-shrink: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.toast-close:hover { opacity: 1; }
+
+.toast-error { background: var(--color-secondary-lightest); border-color: var(--color-error); color: var(--color-secondary-darkest); }
+.toast-warning { background: var(--color-gold-lightest); border-color: var(--color-gold); color: var(--color-gray-dark); }
+.toast-info { background: var(--color-primary-alt-lightest); border-color: var(--color-primary); color: var(--color-primary-darker); }
+.toast-success { background: var(--color-green-lightest); border-color: var(--color-green); color: var(--color-green); }
+
+/* Footer: border-t p-4 mt-4 text-sm flex items-center justify-center gap-6 font-medium */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 16px;
+  border-top: 1px solid currentColor;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.meatball { width: 64px; height: 64px; flex-shrink: 0; }
+
+/* flex flex-col grow min-w-0 max-w-2xl */
+.metadata {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+  max-width: 672px;
+}
+
+.changelog { flex-shrink: 0; white-space: nowrap; }
