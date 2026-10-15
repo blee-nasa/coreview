@@ -16,18 +16,11 @@ class UiPolishIssue81Test < ActionDispatch::IntegrationTest
     assert_select 'div', text: /paticipate/, count: 0
   end
 
-  test 'GET /users/sign_in renders sign-in action spacing wrapper' do
-    get new_user_session_path
-
-    assert_response :success
-    assert_select '.auth-signin-actions', count: 1
-    assert_select '.auth-signin-actions .button.right', count: 1
-    assert_select '.auth-signin-actions .checkbox', count: 1
-  end
-
   test 'GET /users/sign_in includes flash container spacing class when alert is present' do
-    get documents_path
-    follow_redirect!
+    with_oidc_login('true') do
+      get documents_path
+      follow_redirect!
+    end
 
     assert_response :success
     assert_select '.flash-messages-container', count: 1

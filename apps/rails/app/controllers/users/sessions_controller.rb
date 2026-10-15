@@ -2,6 +2,20 @@
 
 module Users
   class SessionsController < Devise::SessionsController
+    # No sign-in form of its own: hand off to the IdP (Keycloak) login page when enabled, else the SPA login.
+    def new
+      return redirect_to spa_login_path unless oidc_login_enabled?
+
+      @hide_navigation = true
+      link = helpers.button_to('click here', user_openid_connect_omniauth_authorize_path,
+                               method: :post, class: 'btn btn-link',
+                               style: 'display:inline;padding:0;border:0;font:inherit;vertical-align:baseline',
+                               form: { id: 'oidc-start', style: 'display:inline;margin:0' })
+      script = helpers.javascript_tag("document.getElementById('oidc-start').submit()")
+      message = helpers.safe_join(['You are being redirected. Please wait, or ', link, ' to continue.'])
+      render html: helpers.tag.div(helpers.safe_join([message, script]), class: 'text-center my-5'), layout: true
+    end
+
     def destroy
       @id_token = session[:oidc_id_token]
       super

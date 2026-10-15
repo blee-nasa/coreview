@@ -28,9 +28,11 @@
   %>"
   style="font-size: 0.8em; font-family: verdana, arial, helvetica, sans-serif"
 >
+<% unless @hide_navigation %>
 <header>
   <%= render 'layouts/navigation' %>
 </header>
+<% end %>
 
 <%= render 'layouts/messages' %>
 <%= yield %>

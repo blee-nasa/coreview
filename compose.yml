@@ -7,6 +7,7 @@ services:
       DB_DEV: ${DB_DEV-coreview_dev}
       RAILS_SERVE_STATIC_FILES: 1
       OIDC_ISSUER: ${OIDC_ISSUER-http://localhost:8180/realms/coreview}
+      OIDC_LOGIN_ENABLED: ${OIDC_LOGIN_ENABLED-}
       OIDC_CLIENT_ID: ${OIDC_CLIENT_ID-coreview}
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET-coreview-dev-secret}
       OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI-http://localhost:3000/auth}
@@ -16,6 +17,9 @@ services:
       OIDC_USERINFO_ENDPOINT: ${OIDC_USERINFO_ENDPOINT-http://keycloak:8080/realms/coreview/protocol/openid-connect/userinfo}
       OIDC_JWKS_URI: ${OIDC_JWKS_URI-http://keycloak:8080/realms/coreview/protocol/openid-connect/certs}
       OIDC_END_SESSION_ENDPOINT: ${OIDC_END_SESSION_ENDPOINT-http://localhost:8180/realms/coreview/protocol/openid-connect/logout}
+      BRANCH_NAME: ${BRANCH_NAME-No Branch Name Provided}
+      BRANCH_NAME_SHORT: ${BRANCH_NAME_SHORT-NO_BRANCH}
+      RESPONSIBLE_OFFICIAL_NAME: ${RESPONSIBLE_OFFICIAL_NAME-Not provided}
     container_name: rails
     build:
       context: .
@@ -72,10 +76,21 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD-admin}
       KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT-8180}
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_SPI_THEME_CACHE_THEMES: "false"
+      KC_SPI_THEME_CACHE_TEMPLATES: "false"
+      KC_SPI_THEME_STATIC_MAX_AGE: "-1"
+      # Footer values for the coreview login theme; same env as rails
+      BRANCH_NAME: ${BRANCH_NAME-No Branch Name Provided}
+      BRANCH_NAME_SHORT: ${BRANCH_NAME_SHORT-NO_BRANCH}
+      RESPONSIBLE_OFFICIAL_NAME: ${RESPONSIBLE_OFFICIAL_NAME-Not provided}
+      COREVIEW_SPA_URL: ${COREVIEW_SPA_URL-http://localhost:${RAILS_PORT-3000}/_}
+      COREVIEW_VERSION: ${COREVIEW_VERSION-dev}
+      COREVIEW_BUILD_DATE: ${COREVIEW_BUILD_DATE-unreleased}
     ports:
       - ${KEYCLOAK_PORT-8180}:8080
     volumes:
       - ./keycloak/:/opt/keycloak/data/import:ro
+      - ./keycloak/themes/:/opt/keycloak/themes:ro
 
 volumes:
   mariadb_data:

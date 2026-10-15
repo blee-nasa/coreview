@@ -1,10 +1,17 @@
-import { useSession } from "@contexts";
+import { useEffect } from "react";
 
-import { Dashboard } from "../dashboard";
+import { useSession } from "@contexts";
+import { redirectToRails } from "@services";
+
 import { Login } from "./login";
 
 export function Home() {
   const user = useSession();
 
-  return <div className="w-full flex justify-center">{!user ? <Login /> : <Dashboard />}</div>;
+  // Temporary: the SPA dashboard isn't ready, so a signed-in visitor (e.g. a resumed remember-me session) goes to the Rails one.
+  useEffect(() => {
+    if (user) redirectToRails();
+  }, [user]);
+
+  return <div className="w-full flex justify-center">{user === null ? <Login /> : null}</div>;
 }

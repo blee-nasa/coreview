@@ -10,6 +10,14 @@ class ActiveSupport::TestCase
   parallelize(workers: 1)
 
   fixtures :all
+
+  def with_oidc_login(value)
+    original = ENV.fetch('OIDC_LOGIN_ENABLED', nil)
+    ENV['OIDC_LOGIN_ENABLED'] = value
+    yield
+  ensure
+    ENV['OIDC_LOGIN_ENABLED'] = original
+  end
 end
 
 class ActionDispatch::IntegrationTest
