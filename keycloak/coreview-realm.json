@@ -1,0 +1,72 @@
+{
+  "realm": "coreview",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "clients": [
+    {
+      "clientId": "coreview",
+      "name": "CoReview (dev)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "coreview-dev-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/auth"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:3000/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@test.dev",
+      "email": "admin@test.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Administrator",
+      "lastName": "Admin",
+      "credentials": [{ "type": "password", "value": "testpass", "temporary": false }]
+    },
+    {
+      "username": "test@test.dev",
+      "email": "test@test.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Cloud",
+      "lastName": "Strife",
+      "credentials": [{ "type": "password", "value": "testpass", "temporary": false }]
+    },
+    {
+      "username": "manager@test.dev",
+      "email": "manager@test.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Barret",
+      "lastName": "Wallace",
+      "credentials": [{ "type": "password", "value": "testpass", "temporary": false }]
+    },
+    {
+      "username": "reviewer@test.dev",
+      "email": "reviewer@test.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Tifa",
+      "lastName": "Lockhart",
+      "credentials": [{ "type": "password", "value": "testpass", "temporary": false }]
+    },
+    {
+      "username": "stranger@test.dev",
+      "email": "stranger@test.dev",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Sephiroth",
+      "lastName": "Stranger",
+      "credentials": [{ "type": "password", "value": "testpass", "temporary": false }]
+    }
+  ]
+}

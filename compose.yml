@@ -6,6 +6,16 @@ services:
       DB_PASS: ${DB_PASS-pass}
       DB_DEV: ${DB_DEV-coreview_dev}
       RAILS_SERVE_STATIC_FILES: 1
+      OIDC_ISSUER: ${OIDC_ISSUER-http://localhost:8180/realms/coreview}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID-coreview}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET-coreview-dev-secret}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI-http://localhost:3000/auth}
+      # The browser reaches Keycloak on localhost; the rails container reaches it as keycloak
+      OIDC_AUTHORIZATION_ENDPOINT: ${OIDC_AUTHORIZATION_ENDPOINT-http://localhost:8180/realms/coreview/protocol/openid-connect/auth}
+      OIDC_TOKEN_ENDPOINT: ${OIDC_TOKEN_ENDPOINT-http://keycloak:8080/realms/coreview/protocol/openid-connect/token}
+      OIDC_USERINFO_ENDPOINT: ${OIDC_USERINFO_ENDPOINT-http://keycloak:8080/realms/coreview/protocol/openid-connect/userinfo}
+      OIDC_JWKS_URI: ${OIDC_JWKS_URI-http://keycloak:8080/realms/coreview/protocol/openid-connect/certs}
+      OIDC_END_SESSION_ENDPOINT: ${OIDC_END_SESSION_ENDPOINT-http://localhost:8180/realms/coreview/protocol/openid-connect/logout}
     container_name: rails
     build:
       context: .
@@ -53,6 +63,19 @@ services:
       - ${PMA_PORT-8080}:80
     depends_on:
       - mariadb
+  keycloak:
+    container_name: keycloak
+    image: quay.io/keycloak/keycloak:26.0
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD-admin}
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    ports:
+      - ${KEYCLOAK_PORT-8180}:8080
+    volumes:
+      - ./keycloak/:/opt/keycloak/data/import:ro
 
 volumes:
   mariadb_data:

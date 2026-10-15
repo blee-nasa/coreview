@@ -43,8 +43,11 @@ Docker will then download the images, install dependencies, and start up the con
 - `rails`, a Ruby on Rails puma server in development mode
 - `mariadb`, a MariaDB server
 - `phpmyadmin`, a web interface for viewing the database
+- `keycloak`, a stand-in identity provider for card login
 
 The Rails app can be accessed at [localhost:3000](http://localhost:3000).
+
+"Sign in with card" on the login page goes through Keycloak at [localhost:8180](http://localhost:8180) (admin console: `admin` / `admin`), which redirects back to `/auth`. The `coreview` realm is imported from `keycloak/coreview-realm.json` and has the seeded accounts (password `testpass`) plus `stranger@test.dev`, who has no CoReview account and is turned away. In production the redirect URI is `<domain>/<instance_name>/auth`, configured with the `OIDC_*` keys in `application.yml`.
 
 Assuming you have the right local copy of Ruby, you can also run the rails server yourself without the Docker container by running `rails s` in the `apps/rails/` directory.
 

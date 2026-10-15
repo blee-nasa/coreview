@@ -27,4 +27,7 @@
       <% end -%>
     </div>
   <% end %>
+  <div class="auth-card-signin">
+    <%= button_to 'Sign in with card', user_openid_connect_omniauth_authorize_path, method: :post, class: 'button' %>
+  </div>
 </div>
