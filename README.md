@@ -40,9 +40,24 @@ docker compose up
 
 Docker will then download the images, install dependencies, and start up the container. This starts `rails` (Puma), `mariadb`, `keycloak`, and `nginx`. Only `nginx` is published to the host; it proxies Rails at `/` and Keycloak at `/kc`.
 
-By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`). It refuses to start and names each missing secret: `SECRET_KEY_BASE`, `DB_PASS`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`. Production does not seed test accounts.
+By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`) from the built image, with uploads in the `rails_storage` volume. Compose refuses to start without `DB_PASS`, and Rails refuses to start without `SECRET_KEY_BASE` (plus `OIDC_CLIENT_SECRET` when `OIDC_LOGIN_ENABLED` is set). Production does not seed test accounts; set `RESPONSIBLE_DEVELOPER_EMAIL` and `RESPONSIBLE_DEVELOPER_NAME` to create the first admin, whose temporary password is printed once to `docker logs rails`.
 
-For dev mode, copy `.env.example` to `.env` (gitignored). Then `docker compose up -d` and `bun run start` both serve dev mode on the same port. `bun run start` falls back to `.env.example` when `.env` is absent.
+For dev mode, copy `.env.example` to `.env` (gitignored). Then `docker compose up -d` and `bun run start` both serve dev mode on the same port. `bun run start` falls back to `.env.example` when `.env` is absent. Dev mode adds `compose.dev.yml` through `COMPOSE_FILE`, which bind-mounts the source tree into the container.
+
+### Behind a reverse proxy
+
+Set `PUBLIC_ORIGIN` and `URL_PREFIX` to the public address (for example `https://datalab.larc.nasa.gov` and `/mrl_app`) and forward to `RAILS_PORT`. The proxy may keep or strip the prefix; nginx adds it back when it is missing. Keycloak redirect URIs, OIDC endpoints and links derive from these two values. Apache's `mod_proxy` already sends `X-Forwarded-Host`; nginx passes it and `X-Forwarded-Proto` through.
+
+```apache
+RedirectMatch 301 ^/mrl_app$ /mrl_app/
+<Location "/mrl_app/">
+    ProxyPass        "http://127.0.0.1:3040/"
+    ProxyPassReverse "http://127.0.0.1:3040/"
+    RequestHeader set X-Forwarded-Proto "https"
+</Location>
+```
+
+Keycloak reads the realm's redirect URIs and client secret only when it first imports the realm. After changing `PUBLIC_ORIGIN`, `URL_PREFIX` or `OIDC_CLIENT_SECRET` on an existing database, update the `coreview` client in the Keycloak admin console.
 
 The Rails app can be accessed at [localhost:8473](http://localhost:8473).
 
@@ -107,7 +122,7 @@ RAILS_RELATIVE_URL_ROOT=/<app path> npm run deploy
 
 `release` clones `release/<new version>` into `releases/<new version>` and pins that directory to its branch: `git checkout` of any other branch is reverted with a message (override deliberately with `git config release.branch <branch>`).
 
-`deploy` installs gems and JS dependencies, builds the React bundle, precompiles assets, runs database migrations, and only then points `current` at the new release and restarts Passenger. It finishes by polling `/health` and fails if the app does not return 200 within 60 seconds. If any step fails, `current` is left on the previous release.
+`deploy` installs gems and JS dependencies, builds the React bundle and the SPA, precompiles assets, runs database migrations, and only then points `current` at the new release and restarts Passenger. It finishes by polling `/health` and fails if the app does not return 200 within 60 seconds. If any step fails, `current` is left on the previous release.
 
 `RAILS_RELATIVE_URL_ROOT` must be passed on the command line (see #19); the script refuses to run without it.
 

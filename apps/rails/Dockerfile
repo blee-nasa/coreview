@@ -33,13 +33,18 @@ COPY apps/rails/Gemfile* .
 RUN bundle install
 
 COPY apps/rails/ .
+RUN chmod +x bin/*
+
+COPY api/ /api/
 
 COPY --from=bun /apps/rails/app/assets/javascripts/react-bundle.js \
   /react-bundle/react-bundle.js
 
 COPY --from=spa /apps/rails/public/spa /spa-bundle
 
-RUN cp /react-bundle/react-bundle.js app/assets/javascripts/react-bundle.js
+RUN cp /react-bundle/react-bundle.js app/assets/javascripts/react-bundle.js \
+  && rm -rf public/spa public/assets \
+  && cp -r /spa-bundle public/spa
 
 COPY apps/rails/docker.entrypoint.sh /usr/bin/entrypoint.sh
 RUN chmod +x /usr/bin/entrypoint.sh
