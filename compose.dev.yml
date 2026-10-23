@@ -1,0 +1,13 @@
+# Dev-only additions, enabled by COMPOSE_FILE in .env (see .env.example).
+# Rails runs from the host's source tree so edits and host-built bundles show up live.
+services:
+  rails:
+    volumes:
+      - ./apps/rails/:/apps/rails/
+      - ./apps/rails/storage/:/apps/rails/storage/
+      - ./api/:/api/
+      - ./.coverage/rails/:/apps/rails/coverage/
+      - rails_gem_cache:/usr/local/bundle
+
+volumes:
+  rails_gem_cache:

@@ -1,0 +1,12 @@
+**/node_modules
+.git
+.env
+.secrets
+.coverage
+apps/rails/config/application.yml
+apps/rails/coverage
+apps/rails/log/*
+apps/rails/tmp/*
+apps/rails/storage/*
+apps/rails/public/assets
+apps/rails/public/spa

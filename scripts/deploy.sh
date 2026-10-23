@@ -3,6 +3,7 @@ set -euo pipefail
 
 RAILS_DIR="apps/rails"
 REACT_DIR="apps/react"
+SPA_DIR="apps/spa"
 APP_ROOT="$(cd ../.. && pwd)"
 SHARED_PATH="${APP_ROOT}/shared"
 SHARED_STORAGE_PATH="${SHARED_PATH}/storage"
@@ -103,6 +104,16 @@ echo ""
 echo "==> Building React bundle..."
 cd "${REACT_DIR}"
 RAILS_RELATIVE_URL_ROOT="$RAILS_RELATIVE_URL_ROOT" node scripts/build.mjs
+cd - >/dev/null
+echo "    Done."
+
+echo ""
+echo "==> Building SPA..."
+cd "${SPA_DIR}"
+# No package-lock.json here (bun.lock only), so npm resolves from package.json
+npm install --no-audit --no-fund
+npm run generate:api
+npx vite build
 cd - >/dev/null
 echo "    Done."
 

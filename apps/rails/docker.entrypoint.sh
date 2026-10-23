@@ -2,8 +2,12 @@
 set -e
 
 if [ "$RAILS_ENV" = "production" ]; then
+  required="SECRET_KEY_BASE DB_PASS"
+  if [ -n "$OIDC_LOGIN_ENABLED" ]; then
+    required="$required OIDC_ISSUER OIDC_CLIENT_ID OIDC_CLIENT_SECRET"
+  fi
   missing=""
-  for var in SECRET_KEY_BASE DB_PASS OIDC_ISSUER OIDC_CLIENT_ID OIDC_CLIENT_SECRET; do
+  for var in $required; do
     if [ -z "${!var}" ]; then missing="$missing $var"; fi
   done
   if [ -n "$missing" ]; then
@@ -44,11 +48,18 @@ if [ "$VERSION" = "0" ] && [ "$RAILS_ENV" != "production" ]; then
   rails db:seed
 fi
 
-RAILS_ENV=test rails db:create 2>/dev/null || true
-TEST_VERSION=$(RAILS_ENV=test rails db:version 2>&1 | grep -oE '[0-9]+$' || echo "0")
-if [ "$TEST_VERSION" = "0" ]; then
-  RAILS_ENV=test rails db:schema:load
+# First admin on a fresh production database; prints a temporary password to the log once
+if [ "$RAILS_ENV" = "production" ] && [ -n "$RESPONSIBLE_DEVELOPER_EMAIL" ]; then
+  rails admin:bootstrap
 fi
-RAILS_ENV=test rails db:migrate
+
+if [ "$RAILS_ENV" != "production" ]; then
+  RAILS_ENV=test rails db:create 2>/dev/null || true
+  TEST_VERSION=$(RAILS_ENV=test rails db:version 2>&1 | grep -oE '[0-9]+$' || echo "0")
+  if [ "$TEST_VERSION" = "0" ]; then
+    RAILS_ENV=test rails db:schema:load
+  fi
+  RAILS_ENV=test rails db:migrate
+fi
 
 exec "$@"
