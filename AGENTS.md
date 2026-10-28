@@ -28,6 +28,12 @@ When servicing an issue touches a Rails page, consider converting it. Whole page
 - Swagger UI for the spec is served at http://localhost:8473/api/docs, no login needed. Use "Try it out" to hit the running app.
 - Rails tests run in the container: `bun run test:rails`. There is no local Ruby. A `docker compose restart rails` takes about 90 seconds before the server answers.
 
+## Changelog
+
+- Mark changelog entries for changes intended to be merged into `develop/*` branches as `UNRELEASED`.
+- Set the changelog date when a `develop/*` branch is merged into a `release/*` branch.
+- Treat individual pushes or merges to a `release/*` branch as hotfixes, each with its own version number and date.
+
 ## React conventions
 
 - Write components as function declarations (`export function NavBar() {}`), not arrow functions assigned to consts. Declarations read as components at a glance, take generics without the `<T,>` workaround, and match the React docs. The arrow components in `apps/react/` are legacy; don't imitate them, and don't convert them to match new code unless you're already editing that component.
