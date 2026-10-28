@@ -56,16 +56,16 @@
   </td>
 
   <td style="color: gray">
-    <% if revision.my_content.attached? %>
+    <% if availability[:content] %>
       <%=link_to("Download content", rails_blob_path(revision.my_content, disposition: "attachment")) %>
     <% else %>
-      <%=link_to_if(false, "Download content", "#") %>
+      <span aria-disabled="true" title="This file has been redacted">Download content</span>
     <% end %>
     &nbsp;|&nbsp;
-    <% if revision.my_notes.attached? %>
+    <% if availability[:notes] %>
       <%=link_to("Download notes", rails_blob_path(revision.my_notes, disposition: "attachment")) %>
     <% else %>
-      <%=link_to_if(false, "Download notes", "#") %>
+      <span aria-disabled="true" title="This file has been redacted">Download notes</span>
     <% end %>
   </td>
 

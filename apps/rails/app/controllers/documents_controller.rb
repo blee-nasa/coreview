@@ -3,7 +3,7 @@
 # Controller for documents that are either in-review or newly submitted
 class DocumentsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_document, only: %i[edit update show destroy approve]
+  before_action :set_document, only: %i[edit update show destroy approve redact]
 
   # Called when "List in-review" is selected from the main menu
   def index
@@ -74,6 +74,13 @@ class DocumentsController < ApplicationController
   def approve
     flash[:notice] = ApproveDocument.new(@document).call
     redirect_to @document.status_completed? ? approved_docs_path : documents_path
+  end
+
+  def redact
+    authorize @document, :redact?
+    @document.redact_files
+    redirect_to document_attached_files_path(@document),
+                notice: 'The document files were redacted and are no longer available to download.'
   end
 
   private

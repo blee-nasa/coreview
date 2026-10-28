@@ -25,6 +25,14 @@ class AttachedFile < ApplicationRecord
     my_notes.purge if my_notes.attached?
   end
 
+  def content_file_available?
+    stored_file_available?(my_content)
+  end
+
+  def notes_file_available?
+    stored_file_available?(my_notes)
+  end
+
   def create_label(user)
     update_attribute(:submitted_by_author, document.user_id.eql?(user.id))
     pending_review = document.events.empty?
@@ -47,6 +55,10 @@ class AttachedFile < ApplicationRecord
   end
 
   private
+
+  def stored_file_available?(attachment)
+    attachment.attached? && attachment.blob.service.exist?(attachment.blob.key)
+  end
 
   def at_least_one_attachment
     return if my_content.attached? || my_notes.attached?
