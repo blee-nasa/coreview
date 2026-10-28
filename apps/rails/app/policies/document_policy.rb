@@ -79,6 +79,10 @@ class DocumentPolicy
     end
   end
 
+  def redact?
+    @user.branch_mgmt? || @model.user_id == @user.id
+  end
+
   def approve?
     @model.first_review? && @user.has_role?(:branch_first, @model) ||
       @model.editorial_review? && @user.has_role?(:chair_reviewer, @model) ||

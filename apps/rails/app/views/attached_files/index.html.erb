@@ -7,6 +7,12 @@
     <span style="font-size: smaller"><%= @document.title.truncate(70) %> </span>
   </h5>
 
+  <% if @revisions.any? && @download_availability.values.all? { |files| files.values.none? } %>
+    <p class="alert alert-warning" role="status">
+      The files for this document have been redacted and are no longer available for download.
+    </p>
+  <% end %>
+
   <table class="table revisions-table">
     <tr>
       <th>Uploaded by</th>
@@ -18,7 +24,8 @@
       <tbody>
       <% @revisions.each do |revision| %>
         <tr>
-          <%= render 'attached_file', document: @document, revision: revision %>
+          <%= render 'attached_file', document: @document, revision: revision,
+                                      availability: @download_availability.fetch(revision.id) %>
         </tr>
       <% end %>
       </tbody>
@@ -28,6 +35,25 @@
   <% unless @revisions %>
     <p>No documents.</p>
   <% end %>
+
+  <% can_redact = policy(@document).redact? %>
+  <% has_files_to_redact = @download_availability.values.any? { |files| files.values.any? } %>
+  <div class="text-center my-3">
+    <% if can_redact && has_files_to_redact %>
+      <%= button_to 'Redact document files', redact_document_path(@document), method: :patch,
+                    class: 'btn btn-danger btn-sm',
+                    data: { confirm: 'This permanently deletes every file for this document. Continue?' } %>
+    <% else %>
+      <% reason = if !can_redact
+                    'Redactions can only be performed by the uploader or branch admin'
+                  else
+                    'Document has already been redacted'
+                  end %>
+      <span class="d-inline-block" tabindex="0" data-toggle="tooltip" title="<%= reason %>">
+        <button type="button" class="btn btn-danger btn-sm" disabled>Redact document files</button>
+      </span>
+    <% end %>
+  </div>
 
   <p>
     <%= render "shared/back_button",

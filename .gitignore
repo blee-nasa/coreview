@@ -12,3 +12,5 @@ master.key
 apps/rails/public/spa/
 
 .claude/*
+
+.secrets/
