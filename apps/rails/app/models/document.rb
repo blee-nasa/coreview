@@ -138,6 +138,10 @@ class Document < ApplicationRecord
     Event.create(document_id: id, time_stamp: Time.now, e_type: etype)
   end
 
+  def redact_files
+    attached_files.each(&:delete_uploads)
+  end
+
   def sent_to_branch_final?
     events.pluck(:e_type).include?('sent_to_branch_final')
   end

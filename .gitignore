@@ -12,5 +12,8 @@ master.key
 apps/rails/public/spa/
 
 .claude/*
+
 apps/rails/db/dumps/*
 !apps/rails/db/dumps/.gitkeep
+
+.secrets/

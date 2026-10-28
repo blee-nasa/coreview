@@ -21,4 +21,25 @@ RSpec.describe AttachedFile, type: :model do
       expect(af.tag_branch_approved?).to be true
     end
   end
+
+  describe 'download availability' do
+    let(:attached_file) { described_class.new }
+    let(:service) { double('storage service') }
+    let(:blob) { double('blob', key: 'sensitive-file', service: service) }
+    let(:attachment) { double('attachment', attached?: true, blob: blob) }
+
+    it 'enables downloads only when the storage service confirms the file exists' do
+      allow(attached_file).to receive(:my_content).and_return(attachment)
+      allow(service).to receive(:exist?).with('sensitive-file').and_return(true)
+      expect(attached_file.content_file_available?).to be(true)
+
+      allow(service).to receive(:exist?).with('sensitive-file').and_return(false)
+      expect(attached_file.content_file_available?).to be(false)
+    end
+
+    it 'disables downloads when no attachment exists' do
+      allow(attached_file).to receive(:my_content).and_return(double('attachment', attached?: false))
+      expect(attached_file.content_file_available?).to be(false)
+    end
+  end
 end

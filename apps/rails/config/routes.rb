@@ -43,6 +43,7 @@ Rails.application.routes.draw do
     member do
       get 'approve'
       get 'bypass'
+      patch :redact
     end
   end
 

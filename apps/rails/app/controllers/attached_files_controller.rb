@@ -9,6 +9,9 @@ class AttachedFilesController < ApplicationController
   def index
     @document = Document.find(params[:document_id])
     @revisions = @document.attached_files.order(created_at: :desc)
+    @download_availability = @revisions.to_h do |revision|
+      [revision.id, { content: revision.content_file_available?, notes: revision.notes_file_available? }]
+    end
   end
 
   # New revision for document

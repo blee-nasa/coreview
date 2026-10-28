@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ###### Fixed
 - **Revision notification emails** now avoid claiming approval before final branch review is complete, while retaining the "After Approval" wording for completed documents.
 
+##### **1.2.18** - 2026-10-28
+
+###### Added
+- Authorized users can redact sensitive documents by permanently deleting their stored files; unavailable downloads are disabled with a redaction notice.
+
 ##### **1.2.16** - 2026-09-14
 
 ###### Fixed
