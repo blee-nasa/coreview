@@ -6,9 +6,32 @@ import svgr from "vite-plugin-svgr";
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), tailwindcss(), svgr()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    svgr(),
+    {
+      name: "spa-dev-root-redirect",
+      apply: "serve",
+      configureServer(server) {
+        server.middlewares.use((request, response, next) => {
+          if (request.url === "/" || request.url?.startsWith("/?")) {
+            response.writeHead(302, { Location: "/_/" });
+            response.end();
+            return;
+          }
+          next();
+        });
+      },
+    },
+  ],
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
+  },
+  server: {
+    proxy: {
+      "/api": "http://localhost:8473",
+    },
   },
   resolve: {
     alias: {

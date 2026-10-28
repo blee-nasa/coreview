@@ -1,8 +1,8 @@
 // Layout reference: the Rails sign-in page at /users/sign_in.
 import { useState } from "react";
 
-import { useToasts } from "@contexts";
-import { createSession, isValidEmail, redirectToRails, SessionError } from "@services";
+import { useSetSession, useToasts } from "@contexts";
+import { createSession, isValidEmail, SessionError } from "@services";
 
 import { Button } from "@components/button";
 import { Checkbox } from "@components/checkbox";
@@ -12,6 +12,7 @@ import { TextField } from "@components/text-field";
 const NETWORK_ERROR_MESSAGE = "Could not reach the server. Check your connection and try again.";
 
 export function Login() {
+  const setSession = useSetSession();
   const { addToast, clearToasts } = useToasts();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,8 +31,8 @@ export function Login() {
     clearToasts();
     setSubmitting(true);
     try {
-      await createSession({ email, password, rememberMe });
-      redirectToRails();
+      const user = await createSession({ email, password, rememberMe });
+      setSession(user);
     } catch (error) {
       const message = error instanceof SessionError ? `${error.status}: ${error.message}` : NETWORK_ERROR_MESSAGE;
       addToast("error", message);

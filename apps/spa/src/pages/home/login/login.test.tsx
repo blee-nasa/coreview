@@ -1,20 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { useToasts } from "@contexts";
-import { createSession, redirectToRails, SessionError } from "@services";
+import { useSetSession, useToasts } from "@contexts";
+import { createSession, SessionError } from "@services";
 import { userFixture } from "@fixtures";
 import { Login } from "./login";
 
-vi.mock("@contexts", () => ({ useToasts: vi.fn() }));
+vi.mock("@contexts", () => ({ useSetSession: vi.fn(), useToasts: vi.fn() }));
 vi.mock("@services", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@services")>()),
   createSession: vi.fn(),
-  redirectToRails: vi.fn(),
 }));
 
 const addToast = vi.fn();
 const clearToasts = vi.fn();
+const setSession = vi.fn();
 
 function renderLogin() {
   render(
@@ -40,8 +40,9 @@ describe("<Login />", () => {
   beforeEach(() => {
     addToast.mockReset();
     clearToasts.mockReset();
+    setSession.mockReset();
     vi.mocked(createSession).mockReset();
-    vi.mocked(redirectToRails).mockReset();
+    vi.mocked(useSetSession).mockReturnValue(setSession);
     vi.mocked(useToasts).mockReturnValue({ addToast, clearToasts });
   });
 
@@ -143,7 +144,7 @@ describe("<Login />", () => {
     expect(addToast).toHaveBeenCalledWith("error", "401: Invalid email or password.");
     expect(fields.email.disabled).toBe(false);
     expect(fields.submit.disabled).toBe(false);
-    expect(redirectToRails).not.toHaveBeenCalled();
+    expect(setSession).not.toHaveBeenCalled();
   });
 
   it("shows an error toast and re-enables the form when the request never reaches the server", async () => {
@@ -156,10 +157,10 @@ describe("<Login />", () => {
     });
     expect(addToast).toHaveBeenCalledWith("error", "Could not reach the server. Check your connection and try again.");
     expect(fields.email.disabled).toBe(false);
-    expect(redirectToRails).not.toHaveBeenCalled();
+    expect(setSession).not.toHaveBeenCalled();
   });
 
-  it("redirects to the Rails dashboard on a successful sign-in without a toast", async () => {
+  it("sets the session on a successful sign-in without a toast", async () => {
     vi.mocked(createSession).mockResolvedValue(userFixture);
     const fields = renderLogin();
     fillValidForm(fields);
@@ -167,7 +168,7 @@ describe("<Login />", () => {
     await act(async () => {
       fireEvent.click(fields.submit);
     });
-    expect(redirectToRails).toHaveBeenCalledTimes(1);
+    expect(setSession).toHaveBeenCalledWith(userFixture);
     expect(addToast).not.toHaveBeenCalled();
   });
 
