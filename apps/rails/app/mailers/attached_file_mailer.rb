@@ -23,7 +23,12 @@ class AttachedFileMailer < ApplicationMailer
   # Sent when author uploads a new revision after final branch approval
   def revision_after_approval
     to_list = submission_to_list
-    mail(to: to_list, subject: branded_subject('New Revision Submitted After Approval'))
+    @revision_notice = if @document.status_completed?
+                         'New Revision Submitted After Approval'
+                       else
+                         'New Revision Submitted for Final Branch Review'
+                       end
+    mail(to: to_list, subject: branded_subject(@revision_notice))
   end
 
   # Sends revisions to a reviewer

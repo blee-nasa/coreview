@@ -185,6 +185,28 @@ class AttachedFileMailerTest < ActionMailer::TestCase
     assert_match 'Final Branch Review Assignment', mail.subject
   end
 
+  test 'revision_after_approval omits approval wording during final branch review' do
+    doc = documents(:new_submission)
+    doc.status_DS_REVIEWERS_APPROVED!
+
+    mail = AttachedFileMailer.with(document: doc).revision_after_approval
+
+    assert_match 'New Revision Submitted for Final Branch Review', mail.subject
+    assert_no_match(/After Approval/i, mail.subject)
+    assert_match 'New Revision Submitted for Final Branch Review', mail.body.encoded
+    assert_no_match(/After Approval/i, mail.body.encoded)
+  end
+
+  test 'revision_after_approval retains approval wording after final approval' do
+    doc = documents(:new_submission)
+    doc.status_completed!
+
+    mail = AttachedFileMailer.with(document: doc).revision_after_approval
+
+    assert_match 'New Revision Submitted After Approval', mail.subject
+    assert_match 'New Revision Submitted After Approval', mail.body.encoded
+  end
+
   test 'approval_notice sends to author when document is approved by final reviewer' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id, branch_final_id: users(:branch_final).id)
