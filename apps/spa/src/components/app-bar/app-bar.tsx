@@ -1,20 +1,31 @@
-import { useNavigate } from "react-router";
+import { useState } from "react";
+import { Menu } from "lucide-react";
 
 import { useMetadata } from "@contexts";
+import { AppDrawer } from "@components/app-drawer";
 
 export function AppBar() {
   const { branchNameShort } = useMetadata();
-
-  const navigate = useNavigate();
-
-  const handleClickHome = () => navigate("/");
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <header className={classes.header}>
-      <button className={classes.button} onClick={handleClickHome}>
-        CoReview · {branchNameShort}
-      </button>
-    </header>
+    <>
+      <header className={classes.header}>
+        <button
+          type="button"
+          className={classes.button}
+          aria-expanded={drawerOpen}
+          aria-controls="app-drawer"
+          aria-haspopup="dialog"
+          title="Open navigation"
+          onClick={() => setDrawerOpen(!drawerOpen)}
+        >
+          <Menu className="size-5" aria-hidden="true" />
+          CoReview · {branchNameShort}
+        </button>
+      </header>
+      <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+    </>
   );
 }
 
@@ -29,5 +40,5 @@ const classes = {
     "font-bold",
     "italic",
   ].join(" "),
-  button: ["cursor-pointer"].join(" "),
+  button: ["flex", "items-center", "gap-3", "cursor-pointer"].join(" "),
 };

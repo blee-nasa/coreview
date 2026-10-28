@@ -40,6 +40,26 @@ describe("<App />", () => {
     expect(window.location.pathname).toBe("/_");
   });
 
+  it.each(["new", "in-review", "complete", "archive", "invite", "assign", "users/", "subjects", "groups", "app-settings", "request"])("renders the %s placeholder", async (path) => {
+    visit(`/_/${path}`);
+    expect(await screen.findByText(`[${path.replace(/\/$/, "")} page]`)).toBeTruthy();
+  });
+
+  it("opens the drawer and closes it after navigating", async () => {
+    visit("/_/");
+    const toggle = await screen.findByRole("button", { name: "CoReview · SSP" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    toggle.focus();
+    fireEvent.click(toggle);
+    expect(screen.getByRole("dialog", { name: "App navigation" })).toBeTruthy();
+    expect(screen.getAllByRole("link").filter((link) => link.closest("#app-drawer"))).toHaveLength(13);
+    fireEvent.click(screen.getByRole("link", { name: "Manage Groups" }));
+    expect(await screen.findByText("[groups page]")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(toggle);
+  });
+
   it("navigates between pages without refetching the session", async () => {
     visit("/_/");
     await screen.findByRole("heading", { name: "Sign in" });
