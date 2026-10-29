@@ -29,7 +29,6 @@ services:
       BRANCH_NAME: ${BRANCH_NAME-No Branch Name Provided}
       BRANCH_NAME_SHORT: ${BRANCH_NAME_SHORT-NO_BRANCH}
       RESPONSIBLE_OFFICIAL_NAME: ${RESPONSIBLE_OFFICIAL_NAME-Not provided}
-    container_name: rails
     restart: unless-stopped
     build:
       context: .
@@ -42,7 +41,6 @@ services:
       mariadb:
         condition: service_healthy
   mariadb:
-    container_name: mariadb
     restart: unless-stopped
     image: mariadb:10.11
     environment:
@@ -62,7 +60,6 @@ services:
       retries: 10
       start_period: 15s
   nginx:
-    container_name: nginx
     restart: unless-stopped
     image: nginx:1.27
     ports:
@@ -75,7 +72,6 @@ services:
       - rails
       - keycloak
   keycloak:
-    container_name: keycloak
     restart: unless-stopped
     image: quay.io/keycloak/keycloak:26.0
     command: ${KEYCLOAK_COMMAND-start --import-realm}

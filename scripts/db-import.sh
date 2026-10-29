@@ -16,7 +16,7 @@ DB_USER="${DB_USER:-user}"
 [[ "$DB_NAME" =~ ^[A-Za-z0-9_]+$ && "$DB_USER" =~ ^[A-Za-z0-9_]+$ ]] || { echo "Bad DB_NAME/DB_USER" >&2; exit 1; }
 
 docker compose up -d mariadb
-until [[ "$(docker inspect -f '{{.State.Health.Status}}' mariadb)" == healthy ]]; do sleep 2; done
+until [[ "$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q mariadb)")" == healthy ]]; do sleep 2; done
 
 SQL() { docker compose exec -T -e MYSQL_PWD="$DB_PASS" mariadb mariadb -uroot "$@"; }
 

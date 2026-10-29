@@ -40,9 +40,25 @@ docker compose up
 
 Docker will then download the images, install dependencies, and start up the container. This starts `rails` (Puma), `mariadb`, `keycloak`, and `nginx`. Only `nginx` is published to the host; it proxies Rails at `/` and Keycloak at `/kc`.
 
-By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`) from the built image, with uploads in the `rails_storage` volume. Compose refuses to start without `DB_PASS`, and Rails refuses to start without `SECRET_KEY_BASE` (plus `OIDC_CLIENT_SECRET` when `OIDC_LOGIN_ENABLED` is set). Production does not seed test accounts; set `RESPONSIBLE_DEVELOPER_EMAIL` and `RESPONSIBLE_DEVELOPER_NAME` to create the first admin, whose temporary password is printed once to `docker logs rails`.
+By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`) from the built image, with uploads in the `rails_storage` volume. Compose refuses to start without `DB_PASS`, and Rails refuses to start without `SECRET_KEY_BASE` (plus `OIDC_CLIENT_SECRET` when `OIDC_LOGIN_ENABLED` is set). Production does not seed test accounts; set `RESPONSIBLE_DEVELOPER_EMAIL` and `RESPONSIBLE_DEVELOPER_NAME` to create the first admin, whose temporary password is printed once to `docker compose logs rails`.
 
 For dev mode, copy `.env.example` to `.env` (gitignored). Then `docker compose up -d` and `bun run start` both serve dev mode on the same port. `bun run start` falls back to `.env.example` when `.env` is absent. Dev mode adds `compose.dev.yml` through `COMPOSE_FILE`, which bind-mounts the source tree into the container.
+
+### Multiple Docker instances
+
+Use a separate checkout and `.env` for each instance. Set a unique, stable `COMPOSE_PROJECT_NAME` and an unused `RAILS_PORT` in each `.env`, for example:
+
+| Instance | COMPOSE_PROJECT_NAME | RAILS_PORT | URL_PREFIX |
+|---|---|---|---|
+| Production | ddtrb | 8473 | /ddtr_review |
+| Staging | coreview-staging | 8474 | /coreview_staging |
+| SMCB | smcb-review | 8475 | /smcb_review |
+
+Set `PUBLIC_ORIGIN=https://datalab.larc.nasa.gov` for these examples and forward each public path to its instance's port as described below. Each production `.env` must supply its own secrets (`DB_PASS`, `SECRET_KEY_BASE`, and `OIDC_CLIENT_SECRET` when OIDC login is enabled). Do not retain the development settings from `.env.example`: use `COMPOSE_FILE=compose.yml` and `RAILS_ENV=production`, and omit `KEYCLOAK_COMMAND`, `KEYCLOAK_USERS`, and the localhost `OIDC_ISSUER` override to use production defaults.
+
+Run `docker compose up -d --build` from each checkout. Compose scopes containers, networks, database storage, uploads, and socket volumes to the project; service names such as `mariadb` still resolve within that project's network. Use `docker compose exec rails ...` and `docker compose logs rails` from the relevant checkout instead of fixed container names.
+
+For an existing deployment, preserve its current project name (for example, `ddtrb` for volumes named `ddtrb_mariadb_data` and `ddtrb_rails_storage`). Changing it selects new, empty volumes, not the existing data. Stop the old deployment with `docker compose down` from its checkout before recreating it with automatic container names; do not use `down -v`, which deletes its data volumes. Do not remove another instance's containers to resolve a name conflict.
 
 ### Behind a reverse proxy
 
