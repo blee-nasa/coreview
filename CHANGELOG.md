@@ -5,6 +5,11 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+##### **1.2.19** - 2026-10-29
+
+###### Fixed
+- Revisions uploaded during **final review** of a document that went through the editorial committee now email the author (or the final reviewer, when the author uploads) instead of branch management.
+
 ##### **1.2.18** - 2026-10-28
 
 ###### Added

@@ -39,8 +39,8 @@ class SendRevisionTest < ActiveSupport::TestCase
     ApproveDocument.new(doc).call # chair reviewer approves document -> DS_REVIEWERS_APPROVED
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
-                 'Your revision was saved.',
-                 'Author unable to upload revision after final branch approval.'
+                 'Your revision was sent to the final branch reviewer: final_reviewer',
+                 'Author unable to send revision to final reviewer.'
     ApproveDocument.new(doc).call # final reviewer approves document -> completed
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
@@ -67,9 +67,9 @@ class SendRevisionTest < ActiveSupport::TestCase
                  'Chair unable to send revision to author.'
     ApproveDocument.new(doc).call # chair reviewer approves document -> DS_REVIEWERS_APPROVED
     new_af(doc)
-    assert_equal SendRevision.new(doc.attached_files.last, doc, users(:chair)).call,
-                 'Your revision was saved.',
-                 'Reviewer unable to upload revision after final branch approval.'
+    assert_equal SendRevision.new(doc.attached_files.last, doc, users(:branch_final)).call,
+                 'Your revision was sent to the corresponding author (author)',
+                 'Final reviewer unable to send revision to author.'
     ApproveDocument.new(doc).call # final reviewer approves document -> completed
     new_af(doc)
     assert_equal SendRevision.new(doc.attached_files.last, doc, doc.user).call,
@@ -77,11 +77,7 @@ class SendRevisionTest < ActiveSupport::TestCase
                  'Author able to upload revision after review is completed.'
   end
 
-  # --- Issue #2: uploads after final branch approval ---
-  # The two existing tests above assert the OLD blocking behavior and will need
-  # to be updated when this feature lands.
-
-  test 'corresponding author can upload a new revision after final branch approval' do
+  test 'final reviewer revision after committee approval emails the author' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,
@@ -93,15 +89,39 @@ class SendRevisionTest < ActiveSupport::TestCase
     ApproveDocument.new(doc).call # first reviewer approves -> editorial review
     ApproveDocument.new(doc).call # chair approves -> sets DS_REVIEWERS_APPROVED, sends to final
 
-    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be at final branch approval status'
+    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be in final review'
+
+    new_af(doc)
+    ActionMailer::Base.deliveries.clear
+    SendRevision.new(doc.attached_files.last, doc, users(:branch_final)).call
+    mail = ActionMailer::Base.deliveries.last
+    assert_match 'New Comment on Your Submission', mail.subject
+    assert_equal [doc.user.email], mail.to
+    assert_equal [users(:branch_final).email], mail.cc
+    assert_equal 'branch_final_returned_to_author', doc.events.last.e_type
+  end
+
+  test 'corresponding author can upload a new revision during final review' do
+    doc = documents(:new_submission)
+    assignment = Assignment.new(doc_id: doc.id,
+                                branch_first_id: users(:branch_first).id,
+                                chair_id: users(:chair).id,
+                                member1_id: users(:member1).id,
+                                branch_final_id: users(:branch_final).id)
+    AssignReviewersToDocument.new(assignment).call
+    NotifyAssignees.new(doc).call
+    ApproveDocument.new(doc).call # first reviewer approves -> editorial review
+    ApproveDocument.new(doc).call # chair approves -> sets DS_REVIEWERS_APPROVED, sends to final
+
+    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be in final review'
 
     new_af(doc)
     result = SendRevision.new(doc.attached_files.last, doc, doc.user).call
-    assert_equal 'Your revision was saved.', result,
-                 'Corresponding author should be able to upload after final branch approval'
+    assert_equal 'Your revision was sent to the final branch reviewer: final_reviewer', result,
+                 'Corresponding author revision during final review should go to the final reviewer'
   end
 
-  test 'non-author still cannot upload a revision after final branch approval' do
+  test 'non-author can upload a revision during final review' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,
                                 branch_first_id: users(:branch_first).id,
@@ -113,12 +133,12 @@ class SendRevisionTest < ActiveSupport::TestCase
     ApproveDocument.new(doc).call # first reviewer approves -> editorial review
     ApproveDocument.new(doc).call # chair approves -> sets DS_REVIEWERS_APPROVED, sends to final
 
-    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be at final branch approval status'
+    assert doc.status_DS_REVIEWERS_APPROVED?, 'Expected document to be in final review'
 
     new_af(doc)
     result = SendRevision.new(doc.attached_files.last, doc, users(:branch_first)).call
-    assert_equal 'Your revision was saved.', result,
-                 'Non-author should receive the same confirmation after uploading post-approval'
+    assert_equal 'Your revision was sent to the corresponding author (author)', result,
+                 'Non-author revision during final review should go to the author'
   end
 
   test 'corresponding author can upload a new revision after review is completed' do

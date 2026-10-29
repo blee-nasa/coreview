@@ -17,7 +17,7 @@ class AttachedFilesControllerTest < ActionDispatch::IntegrationTest
 
   test 'POST /documents/:doc_id/attached_files creates a new version for corresponding author after final approval' do
     sign_in users(:author)
-    document = documents(:final_approved)
+    document = documents(:completed_by_author)
 
     assert_difference('AttachedFile.count', 1) do
       post document_attached_files_path(document), params: {
