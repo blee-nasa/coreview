@@ -9,9 +9,12 @@ COPY apps/react/ .
 COPY CHANGELOG.md package.json /
 RUN bun run build
 
+FROM node:20-bullseye-slim AS node
+
 FROM ruby:3.1.1
 
-RUN apt update && apt install -y --no-install-recommends nodejs
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+RUN node --version
 
 WORKDIR /apps/rails
 
