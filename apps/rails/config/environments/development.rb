@@ -31,6 +31,9 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+  # rspec-rails otherwise points previews at spec/mailers/previews.
+  config.action_mailer.preview_path = Rails.root.join("test/mailers/previews").to_s
+
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log
 

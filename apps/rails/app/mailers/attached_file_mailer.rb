@@ -41,7 +41,7 @@ class AttachedFileMailer < ApplicationMailer
   def notice_to_final
     @fast_track = params[:fasttrack]
     @reviewers = ReviewerNames.new(@document).call
-    recipient = ReviewerAttrFinder.new(@document, :branch_final, :email).call
+    recipient = reviewer_email(:branch_final)
     my_cc = [@document.user.email]
     if @fast_track && @document.subject.name?('Space_Radiation') && !recipient.eql?(ENV['RADIATION_RECIPIENT_EMAIL'])
       my_cc.append(ENV['RADIATION_RECIPIENT_EMAIL'])
@@ -64,7 +64,7 @@ class AttachedFileMailer < ApplicationMailer
   # Notification is sent to first reviewer
   def notice_to_first
     @reviewers = ReviewerNames.new(@document).call
-    mail(to: ReviewerAttrFinder.new(@document, :branch_first, :email).call,
+    mail(to: reviewer_email(:branch_first),
          cc: @document.user.email,
          subject: branded_subject(@document.subject.name?('Space_Radiation') ? 'SRG Management Review Assignment' : 'First Branch Review Assignment'))
   end
@@ -107,6 +107,10 @@ class AttachedFileMailer < ApplicationMailer
 
   def assigned_to_doc
     @document.roles.map { |r| r.users.pluck(:email) }.flatten
+  end
+
+  def reviewer_email(role)
+    ReviewerAttrFinder.new(@document, role, :email).call
   end
 
   # Send notification to branch mgmt or to the appropriate group leaders
