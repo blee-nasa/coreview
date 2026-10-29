@@ -21,10 +21,12 @@ COPY api/ /api/
 COPY package.json /
 RUN bun run build
 
+FROM node:20-bullseye-slim AS node
+
 FROM ruby:3.1.1
 
-RUN curl -fsSL https://nodejs.org/dist/v18.20.4/node-v18.20.4-linux-x64.tar.xz \
-  | tar -xJ -C /usr/local --strip-components=1
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+RUN node --version
 
 WORKDIR /apps/rails
 

@@ -1,0 +1,22 @@
+<table cellpadding="4">
+<% @previews.each do |preview| %>
+  <tr>
+    <th colspan="3" style="text-align: left; font-size: 16px;"><%= link_to preview.preview_name.titleize, url_for(controller: "rails/mailers", action: "preview", path: preview.preview_name) %></th>
+  </tr>
+  <% preview.emails.each do |email| %>
+    <%
+      subject = begin
+        preview.call(email).subject
+      rescue StandardError => e
+        "(could not render: #{e.class})"
+      end
+    %>
+    <tr>
+    <td style="padding-left: 1rem;">•</td>
+      <td style="padding-right: 3rem;"><%= link_to email, url_for(controller: "rails/mailers", action: "preview", path: "#{preview.preview_name}/#{email}") %></td>
+      <td><%= subject %></td>
+    </tr>
+  <% end %>
+  <tr><td colspan="3">&nbsp;</td></tr>
+<% end %>
+</table>
