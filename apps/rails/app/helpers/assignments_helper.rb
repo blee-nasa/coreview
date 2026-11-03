@@ -18,11 +18,12 @@ module AssignmentsHelper
     author_user_ids = doc.authors.pluck(:user_id).compact
     group = doc.subject&.group
     if group
-      collection = group.users.active.to_a.reject { |user| author_user_ids.include?(user.id) }
+      collection = group.users.active.to_a
     else
-      collection = User.active.where(mgmt: 1).to_a.reject { |user| author_user_ids.include?(user.id) }
+      collection = User.active.where(mgmt: 1).to_a
     end
-    collection.empty? ? User.active.where(mgmt: 1) : collection
+    collection = User.active.where(mgmt: 1).to_a if collection.empty?
+    collection.reject { |user| author_user_ids.include?(user.id) }
   end
 
   def my_committee_member(i)
