@@ -93,6 +93,17 @@ class AttachedFilesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 'submitted_to_journal', revision.reload.version_tag
   end
 
+  test 'PATCH tag is rejected before final review is complete' do
+    sign_in users(:author)
+    document = documents(:new_submission)
+    revision = attached_files(:original_submission)
+
+    patch tag_document_attached_file_path(document, revision), params: { version_tag: 'strives_approved' }
+
+    assert_redirected_to root_url
+    assert_nil revision.reload.version_tag
+  end
+
   test 'GET index shows read-only version tag badge for unauthorized users' do
     sign_in users(:member2)
     document = documents(:completed_by_author)
@@ -119,6 +130,19 @@ class AttachedFilesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'details.version-tag-picker summary .version-tag-pill.version-tag-pill--branch_approved', text: 'Branch Approved'
     assert_select 'details.version-tag-picker button.version-tag-option[name="version_tag"]', minimum: 5
     assert_select 'select[name="version_tag"]', count: 0
+    assert_select 'input[type="submit"][value="Set"]', count: 0
+  end
+
+  test 'GET index hides version tag picker before final review is complete' do
+    sign_in users(:author)
+    document = documents(:new_submission)
+
+    get document_attached_files_path(document)
+
+    assert_response :success
+    assert_select 'table.revisions-table', count: 1
+    assert_select 'details.version-tag-picker', count: 0
+    assert_select 'button.version-tag-option', count: 0
     assert_select 'input[type="submit"][value="Set"]', count: 0
   end
 end
