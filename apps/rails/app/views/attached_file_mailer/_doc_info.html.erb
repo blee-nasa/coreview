@@ -15,7 +15,7 @@ Download Link(s):
 <br><br>
 Title:  <%= object.title %><br>
 Point of Contact: <%= object.user.name %><br>
-Document type:  <%= object.category %><br>
+Document type:  <%= category_label(object.category) %><br>
 Subject: <%= object.subject.name %><br>
 Due date: <%= object.date_due %><br>
 
