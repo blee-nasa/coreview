@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ###### Fixed
 - Version tags can only be set after a document's final review is complete.
 - Document type labels now display consistently across document lists, assignments, and notifications.
+- First-reviewer choices continue to exclude document authors when falling back to management reviewers.
 
 ##### **1.2.19** - 2026-10-29
 
