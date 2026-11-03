@@ -45,7 +45,7 @@
         <% @pending_assignment.each do |document| %>
           <tr>
             <td><%= link_to document.title, document_path(document) %></td>
-            <td><%= document.category %></td>
+            <td><%= category_label(document.category) %></td>
             <td><%= document.user.name %></td>
             <td><%= document.created_at.strftime('%Y-%m-%d') %></td>
             <td><%= link_to "assign", edit_assignment_path(document) %></td>

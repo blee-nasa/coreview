@@ -77,4 +77,15 @@ class DocumentsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'input[name="document[authors_attributes][0][name]"][value=?]', user.name
     assert_select 'input[name="document[authors_attributes][0][email]"][value=?]', user.email
   end
+
+  test 'GET /documents displays translated category labels' do
+    sign_in users(:author)
+    document = documents(:new_submission)
+    document.update!(category: :Video)
+
+    get documents_path
+
+    assert_response :success
+    assert_select 'td', text: 'Oral/Visual Presentation'
+  end
 end

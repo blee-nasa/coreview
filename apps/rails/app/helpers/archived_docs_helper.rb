@@ -8,10 +8,6 @@ module ArchivedDocsHelper
     rec.in_time_zone('Eastern Time (US & Canada)').strftime(format)
   end
 
-  def category_label(category)
-    I18n.t("activerecord.attributes.document.category_list.#{category}", default: category.to_s.humanize)
-  end
-
   def subject_label(subject)
     I18n.t("activerecord.attributes.document.subject_list.#{subject}", default: subject.to_s.humanize)
   end

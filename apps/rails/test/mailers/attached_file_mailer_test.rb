@@ -53,6 +53,15 @@ class AttachedFileMailerTest < ActionMailer::TestCase
     ENV['RADIATION_RECIPIENT_NAME'] = original
   end
 
+  test 'submission_notice displays the translated document type' do
+    document = documents(:new_submission)
+    document.update!(category: :Video)
+
+    mail = AttachedFileMailer.with(document: document).submission_notice
+
+    assert_match 'Oral/Visual Presentation', mail.body.encoded
+  end
+
   test 'revision_to_reviewer sends to current reviewer based on document stage' do
     doc = documents(:new_submission)
     assignment = Assignment.new(doc_id: doc.id,

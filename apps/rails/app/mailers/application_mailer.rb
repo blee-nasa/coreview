@@ -1,4 +1,6 @@
 class ApplicationMailer < ActionMailer::Base
+  helper ApplicationHelper
+
   default from: ENV.fetch('MAILER_FROM_ADDRESS', 'no-reply@coreview.datalab.larc.nasa.gov')
   layout 'mailer'
 

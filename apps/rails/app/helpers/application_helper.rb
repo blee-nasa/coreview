@@ -2,6 +2,10 @@
 
 # Helper methods can be accessed by any view
 module ApplicationHelper
+  def category_label(category)
+    I18n.t("activerecord.attributes.document.category_list.#{category}", default: category.to_s.humanize)
+  end
+
   def help_path(str)
     "#{'/ddtr_review' if Rails.env.production?}/help_files/#{str}.html"
   end

@@ -5,7 +5,7 @@
     isReassignment: !@doc.status_DS_SUBMITTED?,
     documentId: @doc.id,
     documentTitle: @doc.title,
-    documentType: @doc.category,
+    documentType: category_label(@doc.category),
     subjectCategory: @doc.document_subject,
     dueDate: @doc.date_due,
     notes: @doc.notes,
