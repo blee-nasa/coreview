@@ -90,17 +90,6 @@ The Rails views are being replaced by React, which lives in two places:
 
 Run `bun install` in `apps/react/` and `apps/spa/` once before building.
 
-## Testing convention
-
-- New tests should be written with RSpec under `apps/rails/spec/`.
-- Existing Minitest tests under `apps/rails/test/` remain in place and should continue to pass.
-- Run both suites before opening a merge request:
-
-```
-docker compose exec rails bundle exec rspec
-docker compose exec rails bundle exec rails test
-```
-
 ## Deployment
 
 Production runs under Phusion Passenger as the `rail_admin` user, with this layout:

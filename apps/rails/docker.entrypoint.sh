@@ -53,13 +53,4 @@ if [ "$RAILS_ENV" = "production" ] && [ -n "$RESPONSIBLE_DEVELOPER_EMAIL" ]; the
   rails admin:bootstrap
 fi
 
-if [ "$RAILS_ENV" != "production" ]; then
-  RAILS_ENV=test rails db:create 2>/dev/null || true
-  TEST_VERSION=$(RAILS_ENV=test rails db:version 2>&1 | grep -oE '[0-9]+$' || echo "0")
-  if [ "$TEST_VERSION" = "0" ]; then
-    RAILS_ENV=test rails db:schema:load
-  fi
-  RAILS_ENV=test rails db:migrate
-fi
-
 exec "$@"

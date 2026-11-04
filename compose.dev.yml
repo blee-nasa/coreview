@@ -6,7 +6,6 @@ services:
       - ./apps/rails/:/apps/rails/
       - ./apps/rails/storage/:/apps/rails/storage/
       - ./api/:/api/
-      - ./.coverage/rails/:/apps/rails/coverage/
       - rails_gem_cache:/usr/local/bundle
 
 volumes:

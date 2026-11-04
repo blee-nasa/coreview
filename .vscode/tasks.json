@@ -5,10 +5,7 @@
       "label": "dev",
       "dependsOn": [
         "watch: react islands",
-        "watch: spa build",
-        "test: rails",
-        "test: react",
-        "test: spa"
+        "watch: spa build"
       ],
       "problemMatcher": []
     },
@@ -24,32 +21,6 @@
       "label": "watch: spa build",
       "type": "shell",
       "command": "bun run build:spa:watch",
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "panel": "dedicated" }
-    },
-    {
-      "label": "test: rails",
-      "type": "shell",
-      "command": "bun run test:rails:watch",
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "panel": "dedicated" }
-    },
-    {
-      "label": "test: react",
-      "type": "shell",
-      "command": "bun run test:watch",
-      "options": { "cwd": "${workspaceFolder}/apps/react" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "panel": "dedicated" }
-    },
-    {
-      "label": "test: spa",
-      "type": "shell",
-      "command": "bun run test:watch",
-      "options": { "cwd": "${workspaceFolder}/apps/spa" },
       "isBackground": true,
       "problemMatcher": [],
       "presentation": { "panel": "dedicated" }

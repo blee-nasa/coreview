@@ -58,10 +58,8 @@ A successful navigate lands on `http://localhost:3000/user/sign_in` with title "
 
 ### 5. Hand off the watchers to the user's terminal
 
-The build watchers and test watchers are long-running and belong in the user's own terminal, not in a tool shell. They are defined in `.vscode/tasks.json`; the compound task `dev` starts all five, each in its own terminal panel:
+The build watchers are long-running and belong in the user's own terminal, not in a tool shell. They are defined in `.vscode/tasks.json`; the compound task `dev` starts both, each in its own terminal panel:
 
 - `watch: react islands` (`bun run build:watch`)
 - `watch: spa build` (`bun run build:spa:watch`; there is no Vite dev server, Rails serves the built SPA)
-- `test: rails`, `test: react`, `test: spa` (each app's test watcher)
-
 Do not start these yourself. Finish by telling the user to run **Terminal > Run Task > dev** (or Ctrl+Shift+P, "Tasks: Run Task", "dev"), and summarize the state of steps 1 to 4.

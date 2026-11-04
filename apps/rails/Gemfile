@@ -54,14 +54,10 @@ gem 'premailer-rails'
 ## whenever gem  provides a clear syntax for writing and deploying cron jobs
 gem 'whenever', require: false
 
-group :development, :test do
+group :development do
   gem 'rubocop-rails', require: false
   gem 'rubocop'
   gem 'byebug', platform: :mri
-end
-group :test do
-  gem 'simplecov', require: false
-  gem 'committee'
 end
 group :development do
   gem 'letter_opener'
@@ -71,23 +67,11 @@ group :development do
   gem 'spring-watcher-listen'
   gem 'better_errors'
   gem 'rails_layout'
-  gem 'spring-commands-rspec'
 end
 gem 'hexapdf'
 gem 'combine_pdf'
 gem 'translate_enum'
 
-group :development, :test do
-  gem 'factory_bot_rails'
-  gem 'faker'
-  gem 'rspec-rails', '~> 6.1'
-  gem 'rubocop-rspec'
+group :development do
   gem "binding_of_caller"
-end
-group :test do
-  gem 'capybara'
-  gem 'database_cleaner'
-  gem 'launchy'
-  gem 'pundit-matchers'
-  gem 'selenium-webdriver'
 end

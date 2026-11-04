@@ -17,10 +17,3 @@ development:
   database: <%= ENV.fetch( "DB_DEV", "coreview_dev" ) %>
   username: <%= ENV.fetch( "DB_USER", "root" ) %>
   password: <%= ENV.fetch( "DB_PASS", "pass" ) %>
-
-test:
-  <<: *default
-  socket: /var/run/mysqld/mysqld.sock
-  database: coreview_test
-  username: <%= ENV.fetch( "DB_USER", "root" ) %>
-  password: <%= ENV.fetch( "DB_PASS", "pass" ) %>

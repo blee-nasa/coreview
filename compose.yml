@@ -50,7 +50,6 @@ services:
       MARIADB_DATABASE: ${DB_NAME-coreview_dev}
     volumes:
       - mariadb_data:/var/lib/mysql
-      - ./apps/rails/db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d
       - ./apps/rails/db/dumps/:/dumps
       - mysql_socket:/run/mysqld
     healthcheck:
