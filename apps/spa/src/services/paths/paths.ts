@@ -6,7 +6,7 @@ export function apiUrl(endpoint: string) {
   return `${rootPath()}api/${endpoint}`;
 }
 
-/** Full-page load of the Rails app root, which shows the Rails dashboard to a signed-in user. */
-export function redirectToRails() {
-  window.location.assign(rootPath());
+/** Performs a full-page load of a Rails path under the current prefix. */
+export function redirectToRails(path = "") {
+  window.location.assign(`${rootPath()}${path}`);
 }

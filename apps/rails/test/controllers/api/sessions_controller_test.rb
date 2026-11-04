@@ -50,6 +50,28 @@ class Api::SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal @user.id, response.parsed_body['id']
   end
 
+  test 'DELETE /api/session clears the session and remembered login' do
+    post_session(email: @user.email, password: PASSWORD, rememberMe: true)
+
+    delete '/api/session'
+
+    assert_response :no_content
+    assert_response_schema_confirm(204)
+    assert_nil @user.reload.remember_created_at
+
+    get '/api/session'
+
+    assert_response :ok
+    assert_nil response.parsed_body
+  end
+
+  test 'DELETE /api/session succeeds when already signed out' do
+    delete '/api/session'
+
+    assert_response :no_content
+    assert_response_schema_confirm(204)
+  end
+
   test 'POST /api/session accepts an uppercase email with surrounding whitespace' do
     post_session(email: "  #{@user.email.upcase}  ", password: PASSWORD)
 

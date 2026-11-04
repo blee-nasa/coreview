@@ -19,6 +19,14 @@ export function fetchSession(): Promise<User | null> {
   return fetch(apiUrl("session")).then((response) => response.json());
 }
 
+export async function destroySession(): Promise<void> {
+  const response = await fetch(apiUrl("session"), { method: "DELETE" });
+  if (!response.ok) {
+    const body = await response.json();
+    throw new SessionError(response.status, body.error);
+  }
+}
+
 export async function createSession(credentials: Credentials): Promise<User> {
   const response = await fetch(apiUrl("session"), {
     method: "POST",

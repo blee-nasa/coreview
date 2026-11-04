@@ -35,7 +35,8 @@ export interface paths {
          * @description Sets the same Devise session cookie the Rails sign-in page sets, so later `api/` calls are authenticated.
          */
         post: operations["createSession"];
-        delete?: never;
+        /** Sign out and clear the remembered login */
+        delete: operations["destroySession"];
         options?: never;
         head?: never;
         patch?: never;
@@ -137,6 +138,33 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Error"];
                 };
+            };
+            /** @description Unexpected failure */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    destroySession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed out */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Unexpected failure */
             default: {

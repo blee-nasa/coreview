@@ -37,4 +37,14 @@ describe("redirectToRails", () => {
     expect(assign).toHaveBeenCalledWith("/ddtr_review/");
     vi.unstubAllGlobals();
   });
+
+  it("performs a full-page load of a Rails path under the current prefix", () => {
+    document.body.dataset.rootPath = "/ddtr_review/";
+    const assign = vi.fn();
+    vi.stubGlobal("location", { ...window.location, assign });
+
+    redirectToRails("documents/new/");
+    expect(assign).toHaveBeenCalledWith("/ddtr_review/documents/new/");
+    vi.unstubAllGlobals();
+  });
 });

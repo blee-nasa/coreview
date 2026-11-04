@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { userFixture } from "@fixtures";
-import { createSession, fetchSession, SessionError } from "./session";
+import { createSession, destroySession, fetchSession, SessionError } from "./session";
 
 describe("session service", () => {
   describe("fetchSession", () => {
@@ -9,6 +9,31 @@ describe("session service", () => {
 
       await expect(fetchSession()).resolves.toEqual(userFixture);
       expect(fetchMock).toHaveBeenCalledWith("/api/session");
+    });
+  });
+
+  describe("destroySession", () => {
+    it("deletes the session without parsing the empty response", async () => {
+      const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue({ ok: true, status: 204 } as Response);
+
+      await expect(destroySession()).resolves.toBeUndefined();
+      expect(fetchMock).toHaveBeenCalledWith("/api/session", { method: "DELETE" });
+    });
+
+    it("throws a SessionError when the server rejects logout", async () => {
+      vi.spyOn(globalThis, "fetch").mockResolvedValue({
+        ok: false,
+        status: 500,
+        json: async () => ({ error: "Something went wrong." }),
+      } as Response);
+
+      await expect(destroySession()).rejects.toMatchObject({ status: 500, message: "Something went wrong." });
+    });
+
+    it("propagates network failures", async () => {
+      vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
+
+      await expect(destroySession()).rejects.toThrow("Failed to fetch");
     });
   });
 

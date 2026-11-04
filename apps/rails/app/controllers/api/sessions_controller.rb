@@ -32,6 +32,11 @@ module Api
       render json: user.as_json(only: USER_FIELDS)
     end
 
+    def destroy
+      sign_out(:user)
+      head :no_content
+    end
+
     private
 
     def credentials

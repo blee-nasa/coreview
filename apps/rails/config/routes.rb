@@ -20,7 +20,7 @@ Rails.application.routes.draw do
     get 'docs', to: 'docs#show'
     get 'openapi.yaml', to: 'docs#spec', as: :openapi
     resources :subjects, only: [:index]
-    resource :session, only: %i[show create]
+    resource :session, only: %i[show create destroy]
   end
 
   resources :users

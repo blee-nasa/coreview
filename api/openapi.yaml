@@ -15,6 +15,18 @@ paths:
               schema:
                 $ref: "#/components/schemas/Metadata"
   /api/session:
+    delete:
+      operationId: destroySession
+      summary: Sign out and clear the remembered login
+      responses:
+        "204":
+          description: Signed out
+        default:
+          description: Unexpected failure
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
     post:
       operationId: createSession
       summary: Sign in with email and password
