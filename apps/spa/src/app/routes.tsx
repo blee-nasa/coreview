@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { useSession } from "@contexts";
 import { redirectToRails } from "@services";
-import { Changelog, ForgotPassword, Home, SignUp, Ui } from "@pages";
+import { Changelog, Home, Ui } from "@pages";
 
 const PUBLIC_PATHS = ["/", "/new", "/ui", "/forgot-password", "/sign-up", "/changelog"];
 

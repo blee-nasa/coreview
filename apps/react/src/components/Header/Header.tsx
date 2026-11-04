@@ -8,7 +8,7 @@ export const Header = ({ className }: { className?: string }) => {
   const appName = getAppName();
   const branchNameShort = getEnv().branchNameShort;
 
-  const handleClick = () => navigateTo(ROUTES.ROOT);
+  const handleClick = () => navigateTo(`${ROUTES.ROOT.PATH}_`);
 
   return (
     <ReactComponent>
