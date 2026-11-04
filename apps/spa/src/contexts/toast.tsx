@@ -46,7 +46,7 @@ const STATE_CLASSES: Partial<Record<TransitionStatus, string>> = {
   entered: "opacity-100 translate-y-0",
 };
 
-export function ToastProvider({ children }: { children?: React.ReactNode }) {
+export const ToastProvider = ({ children }: { children?: React.ReactNode }) => {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);
 
@@ -107,7 +107,7 @@ export function ToastProvider({ children }: { children?: React.ReactNode }) {
       </TransitionGroup>
     </ToastContext.Provider>
   );
-}
+};
 
 interface ToastEntryProps extends ToastOptions {
   id: number;
@@ -116,14 +116,14 @@ interface ToastEntryProps extends ToastOptions {
   children: React.ReactNode;
 }
 
-function ToastEntry({ id, onRemove, children, ...props }: ToastEntryProps) {
+const ToastEntry = ({ id, onRemove, children, ...props }: ToastEntryProps) => {
   const onDismiss = useCallback(() => onRemove(id), [id, onRemove]);
   return (
     <Toast {...props} onDismiss={onDismiss}>
       {children}
     </Toast>
   );
-}
+};
 
 export function useToasts() {
   return useContext(ToastContext);

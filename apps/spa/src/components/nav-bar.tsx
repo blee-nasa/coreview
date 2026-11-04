@@ -4,7 +4,7 @@ interface NavBarProps {
   className?: string;
 }
 
-export function NavBar({ className }: NavBarProps) {
+export const NavBar = ({ className }: NavBarProps) => {
   const navBarClasses = [classes.navBar, className].filter(Boolean).join(" ");
 
   return (
@@ -12,7 +12,7 @@ export function NavBar({ className }: NavBarProps) {
       <Link to="/">Home</Link> <Link to="/changelog">Changelog</Link>
     </nav>
   );
-}
+};
 
 const classes = {
   navBar: [

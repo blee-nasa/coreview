@@ -5,13 +5,11 @@ import { useSetSession, useToasts } from "@contexts";
 import { createSession, isValidEmail, SessionError } from "@services";
 
 import { Button } from "@components/button";
-import { Checkbox } from "@components/checkbox";
-import { Link } from "@components/link";
 import { TextField } from "@components/text-field";
 
 const NETWORK_ERROR_MESSAGE = "Could not reach the server. Check your connection and try again.";
 
-export function Login() {
+export const Login = () => {
   const setSession = useSetSession();
   const { addToast, clearToasts } = useToasts();
   const [email, setEmail] = useState("");
@@ -45,7 +43,6 @@ export function Login() {
       <h1 className={classes.heading}>Sign in</h1>
       <TextField
         label="Email"
-        labelEnd={<Link to="/sign-up">Sign up</Link>}
         type="email"
         name="email"
         value={email}
@@ -60,7 +57,6 @@ export function Login() {
       />
       <TextField
         label="Password"
-        labelEnd={<Link to="/forgot-password">Forgot password?</Link>}
         type="password"
         name="password"
         value={password}
@@ -75,13 +71,6 @@ export function Login() {
       />
       <div className={classes.actions}>
         <div className="text-sm">
-          <Checkbox
-            checked={rememberMe}
-            disabled={submitting}
-            onChange={(event) => setRememberMe(event.target.checked)}
-          >
-            Remember me
-          </Checkbox>
         </div>
         <Button type="submit" disabled={!canSubmit}>
           Sign in
@@ -89,10 +78,10 @@ export function Login() {
       </div>
     </form>
   );
-}
+};
 
 const classes = {
-  form: ["flex", "flex-col", "gap-2", "w-full", "max-w-lg", "mt-8", "font-heading"].join(" "),
-  heading: ["text-2xl", "font-normal"].join(" "),
+  form: ["flex", "flex-col", "gap-2", "w-full", "max-w-lg", "font-heading", "my-8"].join(" "),
+  heading: ["text-2xl", "font-normal", "text-center"].join(" "),
   actions: ["flex", "items-center", "justify-end", "gap-4"].join(" "),
 };

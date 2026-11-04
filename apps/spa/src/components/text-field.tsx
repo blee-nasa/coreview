@@ -16,7 +16,7 @@ interface TextFieldProps {
   isValid?: boolean;
 }
 
-export function TextField({
+export const TextField = ({
   className,
   label,
   labelEnd,
@@ -28,7 +28,7 @@ export function TextField({
   onBlur,
   onFocus,
   isValid,
-}: TextFieldProps) {
+}: TextFieldProps) => {
   const id = useId();
   const fieldClasses = [classes.field, className].filter(Boolean).join(" ");
   const validity =
@@ -59,7 +59,7 @@ export function TextField({
       />
     </div>
   );
-}
+};
 
 const classes = {
   field: ["flex", "flex-col", "w-full", "font-heading"].join(" "),

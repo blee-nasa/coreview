@@ -1,7 +1,7 @@
 import { DocumentCard } from "@components/document-card";
 
-export function Dashboard() {
+export const Dashboard = () => {
   return <p className="text-center">
     <DocumentCard />
   </p>;
-}
+};

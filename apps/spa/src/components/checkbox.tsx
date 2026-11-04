@@ -6,7 +6,7 @@ interface CheckboxProps {
   children: React.ReactNode;
 }
 
-export function Checkbox({ className, checked, onChange, disabled, children }: CheckboxProps) {
+export const Checkbox = ({ className, checked, onChange, disabled, children }: CheckboxProps) => {
   const checkboxClasses = [classes.checkbox, className].filter(Boolean).join(" ");
 
   return (
@@ -21,7 +21,7 @@ export function Checkbox({ className, checked, onChange, disabled, children }: C
       {children}
     </label>
   );
-}
+};
 
 const classes = {
   label: [

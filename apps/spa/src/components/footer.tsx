@@ -4,7 +4,7 @@ import { getVersion, getBuildDate } from "@services";
 import { Link } from "@components/link";
 import { NasaMeatball } from "@components/nasa-meatball";
 
-export function Footer() {
+export const Footer = () => {
   const { branchName, responsibleOfficial } = useMetadata();
   const version = getVersion();
   const buildDate = getBuildDate();
@@ -28,7 +28,7 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+};
 
 const classes = {
   footer: [

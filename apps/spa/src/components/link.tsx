@@ -9,7 +9,7 @@ interface LinkProps {
   children?: React.ReactNode;
 }
 
-export function Link({ to, className, target, rel, onClick, children }: LinkProps) {
+export const Link = ({ to, className, target, rel, onClick, children }: LinkProps) => {
   const linkClasses = [classes.link, className].filter(Boolean).join(" ");
 
   if (isExternal(to)) {
@@ -25,7 +25,7 @@ export function Link({ to, className, target, rel, onClick, children }: LinkProp
       {children}
     </RouterLink>
   );
-}
+};
 
 function isExternal(to: string) {
   return /^[a-z]+:/i.test(to);

@@ -6,7 +6,7 @@ import { useMetadata, useSession, useSetSession, useToasts } from "@contexts";
 import { destroySession, SessionError } from "@services";
 import { AppDrawer } from "@components/app-drawer";
 
-export function AppBar() {
+export const AppBar = () => {
   const { branchNameShort } = useMetadata();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -61,7 +61,7 @@ export function AppBar() {
       <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </>
   );
-}
+};
 
 const classes = {
   header: [

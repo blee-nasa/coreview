@@ -6,12 +6,16 @@ import { Changelog, ForgotPassword, Home, SignUp, Ui } from "@pages";
 
 const PUBLIC_PATHS = ["/", "/new", "/ui", "/forgot-password", "/sign-up", "/changelog"];
 
-function RedirectToNewDocument() {
-  useEffect(() => redirectToRails("documents/new/"), []);
-  return null;
+interface RedirectProps {
+  to: string;
 }
 
-export function AppRoutes() {
+const Redirect = ({ to }: RedirectProps) => {
+  useEffect(() => redirectToRails(to), []);
+  return null;
+};
+
+export const AppRoutes = () => {
   const user = useSession();
   const location = useLocation();
   const isPublic = PUBLIC_PATHS.includes(location.pathname);
@@ -30,10 +34,10 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/new" element={<RedirectToNewDocument />} />
-      <Route path="/in-review" element={<p>[in-review page]</p>} />
-      <Route path="/complete" element={<p>[complete page]</p>} />
-      <Route path="/archive" element={<p>[archive page]</p>} />
+      <Route path="/new" element={<Redirect to="documents/new/" />} />
+      <Route path="/in-review" element={<Redirect to="documents/" />} />
+      <Route path="/complete" element={<Redirect to="approved_docs/" />} />
+      <Route path="/archive" element={<Redirect to="archived_docs/" />} />
       <Route path="/invite" element={<p>[invite page]</p>} />
       <Route path="/assign" element={<p>[assign page]</p>} />
       <Route path="/users/" element={<p>[users page]</p>} />
@@ -42,10 +46,8 @@ export function AppRoutes() {
       <Route path="/app-settings" element={<p>[app-settings page]</p>} />
       <Route path="/request" element={<p>[request page]</p>} />
       <Route path="/changelog" element={<Changelog />} />
-      <Route path="/sign-up" element={<SignUp />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/ui" element={<Ui />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
-}
+};

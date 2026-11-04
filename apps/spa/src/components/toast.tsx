@@ -28,14 +28,14 @@ interface ToastProps {
   children: React.ReactNode;
 }
 
-export function Toast({
+export const Toast = ({
   variant = "info",
   persistent = PERSISTENT_BY_DEFAULT[variant],
   icon = DEFAULT_ICONS[variant],
   onDismiss,
   className,
   children,
-}: ToastProps) {
+}: ToastProps) => {
   useEffect(() => {
     if (persistent || !onDismiss) return;
     const timer = setTimeout(onDismiss, AUTO_DISMISS_MS);
@@ -60,7 +60,7 @@ export function Toast({
       </button>
     </div>
   );
-}
+};
 
 const classes = {
   toast: [

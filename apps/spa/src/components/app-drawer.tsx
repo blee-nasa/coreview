@@ -38,7 +38,7 @@ const bottomItems = [
   { label: "Request Features", to: "/request", icon: MessageSquarePlus },
 ];
 
-export function AppDrawer({ open, onClose, className }: AppDrawerProps) {
+export const AppDrawer = ({ open, onClose, className }: AppDrawerProps) => {
   const { branchNameShort } = useMetadata();
   const drawerRef = useRef<HTMLElement>(null);
 
@@ -125,7 +125,7 @@ export function AppDrawer({ open, onClose, className }: AppDrawerProps) {
       </aside>
     </>
   );
-}
+};
 
 const classes = {
   backdrop: ["fixed", "inset-0", "z-30", "bg-base/40", "transition-[opacity,visibility]", "duration-200", "ease-out", "motion-reduce:transition-none"].join(" "),

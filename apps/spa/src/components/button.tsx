@@ -9,14 +9,14 @@ interface ButtonProps {
   children: React.ReactNode;
 }
 
-export function Button({
+export const Button = ({
   className,
   type = "button",
   variant = "primary",
   onClick,
   disabled,
   children,
-}: ButtonProps) {
+}: ButtonProps) => {
   const classNames = [classes.button, classes[variant], className ?? ""]
     .filter(Boolean)
     .join(" ");
@@ -31,7 +31,7 @@ export function Button({
       {children}
     </button>
   );
-}
+};
 
 const classes = {
   button: [

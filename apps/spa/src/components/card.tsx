@@ -4,7 +4,7 @@ interface CardProps {
   children?: React.ReactNode;
 }
 
-export function Card({ className, role, children }: CardProps) {
+export const Card = ({ className, role, children }: CardProps) => {
   const cardClasses = [classes.card, className].filter(Boolean).join(" ");
 
   return (
@@ -12,7 +12,7 @@ export function Card({ className, role, children }: CardProps) {
       {children}
     </div>
   );
-}
+};
 
 const classes = {
   card: ["rounded-md", "border", "border-gray-lighter", "bg-white", "shadow-md", "p-6"].join(" "),

@@ -6,7 +6,7 @@ type SetUser = (user: User | null) => void;
 const SessionContext = createContext<User | null | undefined>(undefined);
 const SetSessionContext = createContext<SetUser>(() => {});
 
-export function SessionProvider({ children }: { children: ReactNode }) {
+export const SessionProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>();
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       <SetSessionContext value={setUser}>{children}</SetSessionContext>
     </SessionContext>
   );
-}
+};
 
 export function useSession() {
   return useContext(SessionContext);

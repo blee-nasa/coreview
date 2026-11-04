@@ -8,7 +8,7 @@ import { TextField } from "@components/text-field";
 import { useToasts } from "@contexts";
 import { useState } from "react";
 
-export function Ui() {
+export const Ui = () => {
   const { addToast } = useToasts();
   const [isValid, setIsValid] = useState<boolean | undefined>(undefined);
   const validityLabel =
@@ -92,7 +92,7 @@ export function Ui() {
       </div>
     </div>
   );
-}
+};
 
 const classes = {
   container: ["flex", "flex-col", "gap-4", "items-center", "w-full"].join(" "),

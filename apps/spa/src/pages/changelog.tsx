@@ -1,3 +1,3 @@
-export function Changelog() {
+export const Changelog = () => {
   return <p>changelog page.</p>;
-}
+};
