@@ -1,5 +1,5 @@
 import type { components } from "../api";
-import { apiUrl } from "../paths";
+import { apiUrl } from "./paths";
 
 export type User = { id: number; name: string };
 export type Credentials = components["schemas"]["Credentials"];

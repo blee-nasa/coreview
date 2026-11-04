@@ -1,6 +1,6 @@
 import { useSession } from "@contexts";
 
-import { Dashboard } from "../dashboard";
+import { Dashboard } from "./dashboard";
 import { Login } from "./login";
 
 export function Home() {
