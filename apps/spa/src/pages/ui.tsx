@@ -1,6 +1,7 @@
 import { Button } from "@components/button";
 import { Card } from "@components/card";
 import { Checkbox } from "@components/checkbox";
+import { DocumentCard } from "@components/document-card";
 import { Link } from "@components/link";
 import { NasaMeatball } from "@components/nasa-meatball";
 import { TextField } from "@components/text-field";
@@ -34,6 +35,10 @@ export function Ui() {
       <div className={classes.item}>
         <h3 className={classes.h3}>&lt;Card /&gt;</h3>
         <Card>A card with a rounded border, white background, and drop shadow.</Card>
+      </div>
+      <div className={classes.item}>
+        <h3 className={classes.h3}>&lt;DocumentCard /&gt;</h3>
+        <DocumentCard />
       </div>
       <div className={classes.item}>
         <h3 className={classes.h3}>&lt;Checkbox /&gt;</h3>
