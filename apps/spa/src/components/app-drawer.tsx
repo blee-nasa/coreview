@@ -1,36 +1,50 @@
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useNavigate } from "react-router";
 import { NavLink } from "react-router";
-import { useMetadata } from "@contexts";
+import { useMetadata, useSetSession, useToasts } from "@contexts";
+import { destroySession, SessionError } from "@services";
 import {
   Archive, ClipboardList, FileCheck, FilePlus, FolderTree, Home,
-  ListChecks, MessageSquarePlus, ScrollText, Settings, Tags,
-  UserPlus, Users, X, type LucideIcon,
+  ListChecks, LogOut, MessageSquarePlus, ScrollText, Settings, Tags,
+  User, UserPlus, Users, X, type LucideIcon,
 } from "lucide-react";
 
 interface AppDrawerProps {
   open: boolean;
   onClose: () => void;
+  onLoggingOutChange: (loggingOut: boolean) => void;
   className?: string;
 }
 
 const sections = [
-  { items: [{ label: "Home", to: "/", icon: Home }] },
-  { label: "Documents", items: [
-    { label: "Submit New Document", to: "/new", icon: FilePlus },
-    { label: "In Review", to: "/in-review", icon: ClipboardList },
-    { label: "Completed", to: "/complete", icon: FileCheck },
-    { label: "Archived", to: "/archive", icon: Archive },
-  ] },
-  { label: "Branch Manager", items: [
-    { label: "Invite Users", to: "/invite", icon: UserPlus },
-    { label: "Assign Reviewers", to: "/assign", icon: ListChecks },
-  ] },
-  { label: "Administrator", items: [
-    { label: "Manage Users", to: "/users/", icon: Users },
-    { label: "Manage Subjects", to: "/subjects", icon: Tags },
-    { label: "Manage Groups", to: "/groups", icon: FolderTree },
-    { label: "Application Settings", to: "/app-settings", icon: Settings },
-  ] },
+  {
+    items: [
+      { label: "Home", to: "/", icon: Home },
+      { label: "Profile", to: "/profile", icon: User },
+    ]
+  },
+  {
+    label: "Documents", items: [
+      { label: "Submit New Document", to: "/new", icon: FilePlus },
+      { label: "In Review", to: "/in-review", icon: ClipboardList },
+      { label: "Completed", to: "/complete", icon: FileCheck },
+      { label: "Archived", to: "/archive", icon: Archive },
+    ]
+  },
+  {
+    label: "Branch Manager", items: [
+      { label: "Invite Users", to: "/invite", icon: UserPlus },
+      { label: "Assign Reviewers", to: "/assign", icon: ListChecks },
+    ]
+  },
+  {
+    label: "Administrator", items: [
+      { label: "Manage Users", to: "/users/", icon: Users },
+      { label: "Manage Subjects", to: "/subjects", icon: Tags },
+      { label: "Manage Groups", to: "/groups", icon: FolderTree },
+      { label: "Application Settings", to: "/app-settings", icon: Settings },
+    ]
+  },
 ];
 
 const bottomItems = [
@@ -38,9 +52,31 @@ const bottomItems = [
   { label: "Request Features", to: "/request", icon: MessageSquarePlus },
 ];
 
-export const AppDrawer = ({ open, onClose, className }: AppDrawerProps) => {
+export const AppDrawer = ({ open, onClose, onLoggingOutChange, className }: AppDrawerProps) => {
   const { branchNameShort } = useMetadata();
+  const setSession = useSetSession();
+  const { addToast } = useToasts();
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
   const drawerRef = useRef<HTMLElement>(null);
+
+  async function logOut() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    onLoggingOutChange(true);
+    onClose();
+    try {
+      await destroySession();
+      setSession(null);
+      navigate("/", { replace: true });
+      addToast("success", "You have been logged out.");
+    } catch (error) {
+      addToast("error", error instanceof SessionError ? `${error.status}: ${error.message}` : "Could not log out. Check your connection and try again.");
+    } finally {
+      setLoggingOut(false);
+      onLoggingOutChange(false);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -120,7 +156,13 @@ export const AppDrawer = ({ open, onClose, className }: AppDrawerProps) => {
               {section.items.map(renderItem)}
             </div>
           ))}
-          <div className={classes.bottom}>{bottomItems.map(renderItem)}</div>
+          <div className={classes.bottom}>
+            <button type="button" className={classes.logout} disabled={loggingOut} onClick={logOut}>
+              <LogOut className="size-5 shrink-0" aria-hidden="true" />
+              <span>Log Out</span>
+            </button>
+            <div className={classes.bottomLinksSeparated}>{bottomItems.map(renderItem)}</div>
+          </div>
         </nav>
       </aside>
     </>
@@ -138,5 +180,7 @@ const classes = {
   link: ["flex", "items-center", "gap-3", "px-3", "py-2", "rounded", "text-sm", "font-medium", "no-underline", "focus-visible:outline-primary"].join(" "),
   activeLink: "bg-primary-alt-lightest text-primary-darker",
   idleLink: "text-base hover:bg-gray-lightest",
-  bottom: ["mt-auto", "border-t", "border-gray-lighter", "pt-3"].join(" "),
+  bottom: ["mt-auto"].join(" "),
+  logout: ["flex", "w-full", "items-center", "gap-3", "px-3", "py-2", "rounded", "text-sm", "font-semibold", "italic", "cursor-pointer", "hover:bg-gray-lightest", "focus-visible:outline-primary", "disabled:cursor-wait"].join(" "),
+  bottomLinksSeparated: ["mt-1", "border-t", "border-gray-lighter", "pt-3"].join(" "),
 };

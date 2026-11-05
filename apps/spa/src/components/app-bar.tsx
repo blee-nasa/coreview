@@ -1,34 +1,17 @@
 import { useState } from "react";
-import { LogOut, Menu } from "lucide-react";
-import { useNavigate } from "react-router";
+import { Menu } from "lucide-react";
 
-import { useMetadata, useSession, useSetSession, useToasts } from "@contexts";
-import { destroySession, SessionError } from "@services";
+import { useMetadata, useSession } from "@contexts";
 import { AppDrawer } from "@components/app-drawer";
 
-export const AppBar = () => {
+interface AppBarProps {
+  onLoggingOutChange: (loggingOut: boolean) => void;
+}
+
+export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
   const { branchNameShort } = useMetadata();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
   const user = useSession();
-  const setSession = useSetSession();
-  const { addToast } = useToasts();
-  const navigate = useNavigate();
-
-  async function logOut() {
-    if (loggingOut) return;
-    setLoggingOut(true);
-    try {
-      await destroySession();
-      setDrawerOpen(false);
-      setSession(null);
-      navigate("/", { replace: true });
-    } catch (error) {
-      addToast("error", error instanceof SessionError ? `${error.status}: ${error.message}` : "Could not log out. Check your connection and try again.");
-    } finally {
-      setLoggingOut(false);
-    }
-  }
 
   return (
     <>
@@ -38,27 +21,25 @@ export const AppBar = () => {
             type="button"
             className={classes.button}
             disabled={!user}
-            style={!user ? { opacity: 0.5 } : {}}
+            style={!user ? { cursor: "default" } : {}}
             aria-expanded={drawerOpen}
             aria-controls="app-drawer"
             aria-haspopup="dialog"
             title="Open navigation"
             onClick={() => setDrawerOpen(!drawerOpen)}
           >
-            <Menu className="size-5" aria-hidden="true" />
+            <Menu className="size-5" aria-hidden="true" style={!user ? { opacity: 0.3 } : {}} />
+            <span>
+              CoReview · {branchNameShort}
+            </span>
           </button>
-          <span>
-            CoReview · {branchNameShort}
-          </span>
         </div>
-        {user && (
-          <button type="button" className={classes.button} disabled={loggingOut} onClick={logOut}>
-            <LogOut className="size-5" aria-hidden="true" />
-            Log Out
-          </button>
-        )}
       </header>
-      <AppDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <AppDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        onLoggingOutChange={onLoggingOutChange}
+      />
     </>
   );
 };
