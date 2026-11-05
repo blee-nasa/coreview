@@ -1,7 +1,7 @@
-import { DocumentCard } from "@components/document-card";
+import { DocumentTable } from "@components/DocumentTable";
 
 export const Dashboard = () => {
   return <p className="text-center">
-    <DocumentCard />
+    <DocumentTable />
   </p>;
 };
