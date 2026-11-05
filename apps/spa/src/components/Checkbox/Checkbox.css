@@ -1,0 +1,18 @@
+.Checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:has(:enabled) {
+    cursor: pointer;
+  }
+
+  &:has(:disabled) {
+    color: var(--color-gray);
+    cursor: not-allowed;
+  }
+
+  .checkbox {
+    translate: 0 -1px;
+  }
+}

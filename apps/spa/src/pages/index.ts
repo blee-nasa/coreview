@@ -1,4 +1,4 @@
-export { Changelog } from "./changelog";
-export { Home } from "./home";
-export { Profile } from "./profile";
-export { Ui } from "./ui";
+export { ChangelogPage } from "./ChangelogPage";
+export { HomePage } from "./HomePage";
+export { ProfilePage } from "./ProfilePage";
+export { UiPage } from "./UiPage";

@@ -3,6 +3,25 @@ info:
   title: CoReview API
   version: 1.0.0
 paths:
+  /api/documents:
+    get:
+      operationId: getDocuments
+      summary: List all documents, newest first
+      responses:
+        "200":
+          description: Document summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DocumentSummary"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/metadata:
     get:
       operationId: getMetadata
@@ -64,6 +83,27 @@ paths:
                 $ref: "#/components/schemas/Error"
 components:
   schemas:
+    DocumentSummary:
+      type: object
+      required: [id, title, authors]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        authors:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+                nullable: true
     Metadata:
       type: object
       required: [branchName, branchNameShort, responsibleOfficial]

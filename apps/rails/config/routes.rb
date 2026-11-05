@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     resources :authors, only: [:index]
-    resources :documents, only: [:create]
+    resources :documents, only: %i[index create]
     resources :document_types, only: [:index]
     resource :metadata, only: [:show]
     get 'docs', to: 'docs#show'

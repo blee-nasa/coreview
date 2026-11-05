@@ -1,9 +1,8 @@
-@import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/public-sans";
 @import "@fontsource/dm-mono";
 
-@theme {
+:root {
   --font-sans: "Public Sans Variable", sans-serif;
   --font-heading: "Inter Variable", sans-serif;
   --font-mono: "DM Mono", monospace;
@@ -51,28 +50,105 @@
   --z-toast: 50;
 }
 
-@layer base {
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-  }
-
-  a {
-    color: inherit;
-    text-decoration: underline dashed color-mix(in srgb, currentColor 70%, transparent);
-    text-decoration-thickness: 0.8px;
-    text-underline-offset: 4px;
-  }
-
-  a:hover {
-    text-decoration-style: solid;
-  }
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
 }
 
-/* Feedback icons for form fields, after Bootstrap's .is-valid / .is-invalid. */
-@utility feedback-icon-valid {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232e8540' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2.3 6.7l2.3 2.3 5-5.3'/%3e%3c/svg%3e");
+html {
+  line-height: 1.5;
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
 }
 
-@utility feedback-icon-invalid {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23dd361c' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='M6 3.5v3'/%3e%3cpath d='M6 8.5v.01'/%3e%3c/svg%3e");
+body {
+  line-height: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+button,
+input:is([type="button"], [type="reset"], [type="submit"]) {
+  appearance: button;
+}
+
+button:disabled,
+input:disabled {
+  opacity: 1;
+}
+
+::placeholder {
+  opacity: 1;
+  color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+strong,
+b {
+  font-weight: bolder;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline dashed color-mix(in srgb, currentColor 70%, transparent);
+  text-decoration-thickness: 0.8px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-style: solid;
 }

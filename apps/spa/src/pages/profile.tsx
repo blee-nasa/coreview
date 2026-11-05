@@ -1,1 +1,0 @@
-export const Profile = () => <p>[profile page]</p>;

@@ -1,0 +1,21 @@
+.AppBar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: var(--color-gray-lightest);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.025em;
+
+  .button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+
+}

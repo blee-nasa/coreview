@@ -1,0 +1,67 @@
+.Toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  box-shadow:
+    0 1px 3px #0000001a,
+    0 1px 2px -1px #0000001a;
+  font-size: 1rem;
+  line-height: 1.5rem;
+
+  .icon,
+  .close {
+    flex-shrink: 0;
+  }
+
+  .icon > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .content {
+    flex-grow: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .close {
+    cursor: pointer;
+    opacity: 0.6;
+  }
+
+  .close:hover {
+    opacity: 1;
+  }
+
+  .close > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &.info {
+    background: var(--color-primary-alt-lightest);
+    border-color: var(--color-primary);
+    color: var(--color-primary-darker);
+  }
+
+  &.success {
+    background: var(--color-green-lightest);
+    border-color: var(--color-green);
+    color: var(--color-green);
+  }
+
+  &.warning {
+    background: var(--color-gold-lightest);
+    border-color: var(--color-gold);
+    color: var(--color-gray-dark);
+  }
+
+  &.error {
+    background: var(--color-secondary-lightest);
+    border-color: var(--color-secondary);
+    color: var(--color-secondary-darkest);
+  }
+}

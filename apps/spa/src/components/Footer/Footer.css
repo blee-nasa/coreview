@@ -1,0 +1,47 @@
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  border-top: 1px solid;
+  padding: 1rem;
+  margin-top: 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+
+  .logo,
+  .links {
+    flex-shrink: 0;
+  }
+
+  .meatball {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .links {
+    white-space: nowrap;
+  }
+
+  .metadata {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    min-width: 0;
+    max-width: 42rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 40rem) {
+    & {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .metadata {
+      flex-basis: calc(100% - 5rem);
+    }
+  }
+}

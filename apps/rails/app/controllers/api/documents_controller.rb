@@ -6,6 +6,14 @@ module Api
       render json: { error: error.message }, status: :unprocessable_entity
     end
 
+    def index
+      user = request.env['warden']&.user
+      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+
+      documents = Document.includes(:authors).order(created_at: :desc, id: :desc)
+      render json: documents.as_json(only: %i[id title], include: { authors: { only: %i[id name] } })
+    end
+
     def create
       user = request.env['warden']&.user
       return render json: { error: 'Not signed in' }, status: :unauthorized unless user
