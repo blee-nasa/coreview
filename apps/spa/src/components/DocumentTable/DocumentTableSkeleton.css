@@ -1,0 +1,63 @@
+.DocumentTableSkeleton {
+  table {
+    table-layout: fixed;
+  }
+
+  th.title {
+    width: 35%;
+  }
+
+  th.delete,
+  th.assignment {
+    width: 3.25rem;
+  }
+
+  .placeholder {
+    display: block;
+    width: 75%;
+    height: 1rem;
+    margin-block: 0.25rem;
+    border-radius: 3px;
+    background: var(--color-gray-lighter);
+    animation: document-table-pulse 1.5s ease-in-out infinite;
+  }
+
+  .stage .placeholder,
+  .category .placeholder,
+  .roles .placeholder {
+    height: 1.5rem;
+    margin-block: 0;
+    border-radius: 999px;
+  }
+
+  .delete .placeholder,
+  .assignment .placeholder {
+    width: 1rem;
+  }
+
+  tbody tr:nth-child(even) .title .placeholder {
+    width: 60%;
+  }
+
+  tbody tr:hover {
+    background: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .placeholder {
+      animation: none;
+    }
+  }
+}
+
+@keyframes document-table-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}

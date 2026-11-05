@@ -1,0 +1,40 @@
+.ConfirmDialog {
+  width: min(30rem, calc(100vw - 3rem));
+  max-height: calc(100vh - 3rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow: auto;
+  border: 1px solid var(--color-gray-lighter);
+  border-radius: 6px;
+  background: white;
+  color: var(--color-base);
+  box-shadow: 0 12px 32px #00000030;
+
+  &::backdrop {
+    background: #00000066;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .description {
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+  }
+
+  .error {
+    margin-top: 1rem;
+    color: var(--color-error);
+    font-size: 0.9375rem;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}

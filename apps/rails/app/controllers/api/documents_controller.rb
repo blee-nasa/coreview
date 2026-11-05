@@ -2,6 +2,11 @@
 
 module Api
   class DocumentsController < ActionController::API
+    include ActionController::RequestForgeryProtection
+    include DocumentsHelper
+
+    protect_from_forgery with: :exception, only: :destroy
+
     rescue_from ArgumentError do |error|
       render json: { error: error.message }, status: :unprocessable_entity
     end
@@ -12,6 +17,37 @@ module Api
 
       documents = Document.includes(:authors).order(created_at: :desc, id: :desc)
       render json: documents.as_json(only: %i[id title], include: { authors: { only: %i[id name] } })
+    end
+
+    def dashboard
+      user = request.env['warden']&.user
+      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+
+      groups = DocumentDashboard.new(user).call
+      render json: {
+        assigned: groups[:assigned].map { |document| dashboard_document(document, user) },
+        submitted: groups[:submitted].map { |document| dashboard_document(document, user) },
+        managed: groups[:managed].map { |document| dashboard_document(document, user) },
+        pendingAssignment: groups[:pending_assignment].map { |document| dashboard_document(document, user) },
+        canManage: groups[:can_manage],
+        groupLeader: groups[:group_leader],
+        csrfToken: form_authenticity_token
+      }
+    end
+
+    def destroy
+      user = request.env['warden']&.user
+      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+
+      document = Document.find_by(id: params[:id])
+      return render json: { error: 'Document not found' }, status: :not_found unless document
+      return render json: { error: 'Not allowed to delete this document' }, status: :forbidden unless DocumentPolicy.new(user, document).destroy?
+
+      unless document.status_DS_SUBMITTED? || document.status_completed?
+        AttachedFileMailer.with(document: document, user: user).withdrawal_notice.deliver_now
+      end
+      document.destroy!
+      head :no_content
     end
 
     def create
@@ -35,6 +71,36 @@ module Api
     end
 
     private
+
+    def dashboard_document(document, user)
+      policy = DocumentPolicy.new(user, document)
+      path = if policy.edit?
+               edit_document_path(document)
+             elsif policy.show?
+               document_path(document)
+             end
+      revision_date = document.attached_files.last&.created_at
+      formatted_date = if revision_date
+                         format = revision_date < Time.zone.local(2022, 3, 1) ? '%-m/%d/%y' : '%-m/%d/%y, %I:%M %p'
+                         revision_date.in_time_zone('Eastern Time (US & Canada)').strftime(format)
+                       end
+
+      {
+        id: document.id,
+        title: document.title,
+        authors: document.authors.as_json(only: %i[id name]),
+        stage: DocumentStatus.new(document, true).call,
+        category: document.category,
+        contact: document.user.name,
+        lastRevised: formatted_date,
+        dueDate: document.date_due&.iso8601,
+        submittedOn: document.created_at.to_date.iso8601,
+        roles: my_roles(document, user),
+        documentPath: path,
+        assignmentPath: AssignmentPolicy.new(user, document).edit? ? edit_assignment_path(document) : nil,
+        canDelete: !!policy.destroy?
+      }
+    end
 
     def parsed_authors
       JSON.parse(params[:authors].presence || '[]')

@@ -22,6 +22,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/documents/dashboard:
+    get:
+      operationId: getDocumentDashboard
+      summary: Current user's in-review dashboard
+      responses:
+        "200":
+          description: Dashboard groups and permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentDashboard"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/documents/{id}:
+    delete:
+      operationId: deleteDocument
+      summary: Delete a document when authorized by its policy
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Document deleted
+        "401":
+          description: Not signed in
+        "403":
+          description: Not allowed to delete this document
+        "404":
+          description: Document not found
+        "422":
+          description: Invalid CSRF token
   /api/metadata:
     get:
       operationId: getMetadata
@@ -83,6 +126,71 @@ paths:
                 $ref: "#/components/schemas/Error"
 components:
   schemas:
+    DocumentDashboard:
+      type: object
+      required: [assigned, submitted, managed, pendingAssignment, canManage, groupLeader, csrfToken]
+      additionalProperties: false
+      properties:
+        assigned:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardDocument"
+        submitted:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardDocument"
+        managed:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardDocument"
+        pendingAssignment:
+          type: array
+          items:
+            $ref: "#/components/schemas/DashboardDocument"
+        canManage:
+          type: boolean
+        groupLeader:
+          type: boolean
+        csrfToken:
+          type: string
+    DashboardDocument:
+      type: object
+      required: [id, title, authors, stage, category, contact, lastRevised, dueDate, submittedOn, roles, documentPath, assignmentPath, canDelete]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        authors:
+          $ref: "#/components/schemas/DocumentSummary/properties/authors"
+        stage:
+          type: string
+        category:
+          type: string
+          nullable: true
+        contact:
+          type: string
+        lastRevised:
+          type: string
+          nullable: true
+        dueDate:
+          type: string
+          format: date
+          nullable: true
+        submittedOn:
+          type: string
+          format: date
+        roles:
+          type: string
+        documentPath:
+          type: string
+          nullable: true
+        assignmentPath:
+          type: string
+          nullable: true
+        canDelete:
+          type: boolean
     DocumentSummary:
       type: object
       required: [id, title, authors]

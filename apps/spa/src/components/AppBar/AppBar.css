@@ -18,4 +18,55 @@
     cursor: pointer;
   }
 
+  .floatingButton {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-gray-lighter);
+    border-radius: 6px;
+    background: var(--color-gray-lightest);
+    box-shadow: 0 2px 6px #0000001a;
+    cursor: pointer;
+    translate: 0 calc(-100% - 1.25rem);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      translate 200ms ease-out,
+      opacity 200ms ease-out,
+      visibility 0s 200ms;
+
+    &.visible {
+      translate: 0 0;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    &:hover {
+      background: var(--color-gray-lighter);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .button:focus-visible,
+  .floatingButton:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
 }

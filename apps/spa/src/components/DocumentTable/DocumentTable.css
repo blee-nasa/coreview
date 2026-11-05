@@ -1,3 +1,120 @@
 .DocumentTable {
-  border: 1px solid black;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-inline: 1px solid var(--color-gray-lighter);
+    font-size: 0.875rem;
+  }
+
+  th {
+    background-color: var(--color-gray-lightest);
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    border-top: 1px solid var(--color-gray-lighter);
+  }
+
+  th,
+  td {
+    border-bottom: 1px solid var(--color-gray-lighter);
+    padding: 0.65rem 0.75rem;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--color-gray-lightest) 50%, white);
+  }
+
+  tbody tr:hover {
+    background-color: var(--color-primary-alt-lightest);
+  }
+
+  tbody tr.clickable {
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  td.delete,
+  td.assignment {
+    cursor: default;
+  }
+
+  .title {
+    min-width: 15rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .titleContent {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .DocumentIcon {
+      flex: 0 0 1.25rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-bottom: 0.125rem;
+    }
+
+    >span {
+      min-width: 0;
+      font-weight: 600;
+    }
+  }
+
+  .roleBadges {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    vertical-align: top;
+  }
+
+  a {
+    color: var(--color-primary-darker);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  button.delete {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--color-error);
+    border-radius: 4px;
+
+    &:hover {
+      background: var(--color-secondary-lightest);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+  }
+
+  &:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }

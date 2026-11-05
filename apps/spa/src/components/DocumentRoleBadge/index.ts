@@ -1,0 +1,1 @@
+export { DocumentRoleBadge, DOCUMENT_ROLE_BADGES } from "./DocumentRoleBadge";

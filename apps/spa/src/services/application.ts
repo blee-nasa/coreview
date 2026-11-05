@@ -1,5 +1,5 @@
 import pkg from "@packageJson";
-import type { components } from "../api";
+import type { components } from "./api";
 import { apiUrl } from "./paths";
 declare const __BUILD_DATE__: string;
 export type Metadata = components["schemas"]["Metadata"];

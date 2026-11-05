@@ -1,14 +1,20 @@
 ---
 name: react-conventions
-description: 'React conventions for CoReview. Use when creating, editing, renaming, or reviewing React components, pages, views, app components, context providers, TSX files, barrel exports, or component CSS. Covers PascalCase filenames, arrow functions, Page/View naming, sibling stylesheets, and native nested CSS without Tailwind.'
+description: 'React conventions for CoReview. Use when creating, editing, renaming, or reviewing React components, pages, views, app components, context providers, TSX files, barrel exports, or component CSS. Covers desktop-only design, two-space indentation, component file structure, page-owned widths, shared UI primitives, badge mappings, table loading states, and native nested CSS without Tailwind.'
 ---
 
 # React Conventions
 
 Apply these conventions to all React components, including pages, alternative views, app components, and context providers. Use `DocumentTable` as the reference for a styled component's file structure, stylesheet import, root class, and named export.
 
+## Target Platform
+
+- CoReview is a desktop-only application. Design and verify its UI for desktop browsers and desktop window sizes.
+- Do not add mobile-specific layouts or run mobile viewport checks unless explicitly requested. Preserve existing responsive behavior unless the task requires changing it.
+
 ## Names and Functions
 
+- Use two-space indentation in TSX, TypeScript, and CSS. Keep nested JSX consistently indented.
 - Match each component's filename to its actual exported name and case: `DocumentTable.tsx`, not `document-table.tsx` or `documentTable.tsx`.
 - Use PascalCase for component names, component folders, and matching TSX/CSS basenames.
 - Use arrow functions for components, providers, hooks, and component-local helpers and event handlers. Use `async` arrows for asynchronous handlers.
@@ -17,9 +23,9 @@ Apply these conventions to all React components, including pages, alternative vi
 
 ```tsx
 export const DocumentTable = () => (
-	<table className="DocumentTable">
-		<tbody />
-	</table>
+  <table className="DocumentTable">
+    <tbody />
+  </table>
 );
 ```
 
@@ -36,30 +42,54 @@ A component that needs CSS belongs in a same-named folder containing its TSX fil
 
 ```text
 components/
-	DocumentTable/
-		DocumentTable.tsx
-		DocumentTable.css
-		index.ts
+  DocumentTable/
+    DocumentTable.tsx
+    DocumentTable.css
+    index.ts
 pages/
-	HomePage/
-		HomePage.tsx
-		HomePage.css
-		index.ts
-		DashboardView/
-			DashboardView.tsx
-			DashboardView.css
-			index.ts
-		LoginView/
-			LoginView.tsx
-			LoginView.css
-			index.ts
+  HomePage/
+    HomePage.tsx
+    HomePage.css
+    index.ts
+    DashboardView/
+      DashboardView.tsx
+      DashboardView.css
+      index.ts
+    LoginView/
+      LoginView.tsx
+      LoginView.css
+      index.ts
 ```
 
 - Import the sibling stylesheet from the component with `import "./DocumentTable.css";`.
 - In the barrel, use `export { DocumentTable } from "./DocumentTable";`. Re-export associated public hooks, types, or constants when needed.
-- Consumers should import through the component folder/barrel, rather than reaching into the implementation file.
-- Components without styles can remain single PascalCase TSX files. Do not create empty CSS files or unnecessary folders for providers, contexts, or unstyled pages.
+- Consumers of folder-based components should import through the component folder/barrel, rather than reaching into the implementation file.
+- Default components without their own CSS to standalone PascalCase TSX files without a folder or barrel, such as `components/DocumentIcon.tsx`. Do not create empty CSS files or unnecessary folders for providers, contexts, or unstyled pages.
 - Providers that do render styled UI, such as metadata errors or a toast stack, follow the same styled-component folder convention.
+- Keep closely related table variants such as `DocumentTableSkeleton` colocated with `DocumentTable`, with their own sibling stylesheet when needed, and export them through the table's barrel.
+
+## Shared UI and Configuration
+
+- Add examples of new reusable components to `UiPage`. Interactive examples must be safe to try without deleting or modifying stored data.
+- Use Lucide icons for icon-only actions, with an accessible label and a tooltip. Reuse `DocumentIcon` for document-type icons; missing or unknown types default to Lucide's `FileText`. Forward standard Lucide props rather than inventing a separate icon API.
+- Use `ConfirmDialog` for destructive confirmations instead of `window.confirm`. Preserve Cancel/Escape handling, focus restoration, disabled controls while pending, and inline errors that allow retry.
+- Use `Badge` for pill UI. Domain wrappers such as `DocumentStatusBadge`, `DocumentTypeBadge`, and `DocumentRoleBadge` map backend strings to frontend labels and colors through editable configuration objects. Preserve a neutral fallback for unknown values.
+- Show multiple roles as separate inline badges rather than one combined badge. Keep their labels and colors configurable independently of backend strings.
+- Keep dashboard section titles and empty-state messages in `DASHBOARD_CONFIG` at the top of `DashboardView`, rather than embedding them in JSX.
+
+## Page Widths and Dashboard Layout
+
+- Keep the app shell uncapped. Apply width limits in the pages that need them rather than adding dashboard exceptions to the shell.
+- Existing `UiPage`, `ProfilePage`, and `ChangelogPage` use a `64rem` maximum width. `LoginView` keeps its narrower `32rem` maximum. Do not automatically impose these limits on new pages.
+- Dashboard table cards span the available desktop width. Align dashboard section headings and empty-state text within a centered `64rem` column without constraining the cards.
+- Give dashboard section headings the same CSS size, weight, and spacing, even when their semantic heading levels differ.
+- Render dashboard empty states in full-width `Card` components matching the table cards. Do not nest cards.
+
+## Document Tables
+
+- Allow only the document title column to wrap; keep other columns on one line. Match faint side borders to the between-row separators.
+- Render titles as plain text and make rows with a document destination clickable and keyboard navigable. Delete and assignment actions, including their cell padding, must not trigger row navigation.
+- Show `DocumentTableSkeleton` inside cards while dashboard documents load, matching the relevant table columns. Use non-interactive placeholders, an accessible loading status, and reduced-motion-aware animation. Replace skeletons with the loaded or error state when the request settles.
 
 ## Plain, Nested CSS
 
@@ -78,46 +108,46 @@ pages/
 import "./UiPage.css";
 
 export const UiPage = () => (
-	<div className="UiPage">
-		<h1>UI Primitives</h1>
-		<div className="item">
-			<h3>Buttons</h3>
-		</div>
-	</div>
+  <div className="UiPage">
+    <h1>UI Primitives</h1>
+    <div className="item">
+      <h3>Buttons</h3>
+    </div>
+  </div>
 );
 ```
 
 ```css
 .UiPage {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 
-	h1 {
-		font-size: 1.5rem;
-	}
+  h1 {
+    font-size: 1.5rem;
+  }
 
-	h3 {
-		font-size: 1.125rem;
-	}
+  h3 {
+    font-size: 1.125rem;
+  }
 
-	.item {
-		padding: 1rem;
-	}
+  .item {
+    padding: 1rem;
+  }
 }
 
 .Button {
-	&.primary {
-		background: var(--color-nasa-blue);
-	}
+  &.primary {
+    background: var(--color-nasa-blue);
+  }
 }
 
 .Footer {
-	@media (max-width: 40rem) {
-		& {
-			flex-wrap: wrap;
-		}
-	}
+  @media (max-width: 40rem) {
+    & {
+      flex-wrap: wrap;
+    }
+  }
 }
 ```
 
@@ -127,5 +157,5 @@ export const UiPage = () => (
 2. Rename related files, folders, stylesheet imports, exported symbols, barrel exports, consumer imports, route elements, root/child selectors, and JSX class expressions consistently. Do not leave duplicate old implementations or stale imports.
 3. Ensure casing is correct on disk as well as in imports. Windows can hide case mismatches that fail TypeScript checks or builds on case-sensitive systems.
 4. Run a focused build after changes. Use this machine's Bun runtime for JavaScript commands (`bun`, `bun run`, and `bunx`), not an assumed `node`, `npm`, or `npx` installation.
-5. For styling changes, check the affected UI in the browser at desktop and mobile sizes. Check responsive wrapping and overflow as well as relevant variants, disabled and validation states, drawer focus/keyboard behavior, toast transitions, and reduced-motion styles.
+5. For styling changes, check the affected UI in the browser at desktop window sizes. Check wrapping and overflow as well as relevant variants, disabled and validation states, drawer focus/keyboard behavior, toast transitions, and reduced-motion styles. Mobile checks are not required unless explicitly requested.
 6. Preserve the CSS property actually being animated. Drawer and toast movement use the individual `translate` property, so their transitions must include `translate`, not only `transform`.

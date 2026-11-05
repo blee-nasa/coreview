@@ -1,10 +1,10 @@
-import type { components } from "../api";
+import type { components } from "./api";
 import { apiUrl } from "./paths";
 export type User = {
     id: number;
     name: string;
 };
-export type Credentials = components["schemas"]["Credentials"];
+export type Credentials = Omit<components["schemas"]["Credentials"], "rememberMe"> & { rememberMe?: boolean };
 /** A non-2xx response from the session endpoint, carrying the HTTP status and the body's error message. */
 export class SessionError extends Error {
     status: number;
