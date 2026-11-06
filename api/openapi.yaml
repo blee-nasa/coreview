@@ -3,6 +3,27 @@ info:
   title: CoReview API
   version: 1.0.0
 paths:
+  /api/authors:
+    get:
+      operationId: getAuthors
+      summary: List users who can be added as document authors, by name
+      responses:
+        "200":
+          description: Users as potential authors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Author"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/documents:
     get:
       operationId: getDocuments
@@ -16,6 +37,64 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/DocumentSummary"
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      operationId: createDocument
+      summary: Submit a new document with its file and authors
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/DocumentSubmission"
+      responses:
+        "201":
+          description: Document submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                additionalProperties: false
+                properties:
+                  id:
+                    type: integer
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Invalid submission or CSRF token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/documents/new:
+    get:
+      operationId: getNewDocumentOptions
+      summary: Choices and CSRF token for the new-document form
+      responses:
+        "200":
+          description: Form options
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewDocumentOptions"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
         "401":
           description: Not signed in
           content:
@@ -197,6 +276,96 @@ paths:
                 $ref: "#/components/schemas/Error"
 components:
   schemas:
+    Author:
+      type: object
+      required: [id, name, affiliation, phone, email]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        affiliation:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        email:
+          type: string
+    NewDocumentOptions:
+      type: object
+      required: [documentTypes, subjects, availabilityTypes, csrfToken]
+      additionalProperties: false
+      properties:
+        documentTypes:
+          type: array
+          items:
+            type: object
+            required: [value, label]
+            additionalProperties: false
+            properties:
+              value:
+                type: string
+              label:
+                type: string
+        subjects:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+        availabilityTypes:
+          type: array
+          items:
+            type: string
+        csrfToken:
+          type: string
+    DocumentSubmission:
+      type: object
+      required: [title, category, subject_id, file, authors]
+      properties:
+        title:
+          type: string
+        category:
+          type: string
+          description: Document type value from NewDocumentOptions.documentTypes
+        other_doc_type:
+          type: string
+        subject_id:
+          type: integer
+        other:
+          type: string
+          description: Subject category when the subject is Other
+        file:
+          type: string
+          format: binary
+        authors:
+          type: string
+          description: JSON array of { name, affiliation, extension, email, user_id }; user_id is null for authors not in the system.
+        date_due:
+          type: string
+          format: date
+        wbs:
+          type: string
+        availability:
+          type: string
+        conference_name:
+          type: string
+        conference_location:
+          type: string
+        date_conference:
+          type: string
+          format: date
+        presenter:
+          type: string
+        notes:
+          type: string
     Profile:
       type: object
       required: [user, csrfToken]

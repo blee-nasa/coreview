@@ -5,7 +5,7 @@ interface TextFieldProps {
   className?: string;
   label?: string;
   labelEnd?: React.ReactNode;
-  type?: "text" | "email" | "password";
+  type?: "text" | "email" | "password" | "date";
   name?: string;
   value?: string;
   disabled?: boolean;

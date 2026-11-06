@@ -1,5 +1,6 @@
+export { getAuthors, type Author } from "./authors";
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
-export { deleteDocument, getDocumentDashboard, getDocuments, type DashboardDocument, type DocumentDashboard, type DocumentSummary } from "./documents";
+export { createDocument, deleteDocument, getDocumentDashboard, getDocuments, getNewDocumentOptions, type DashboardDocument, type DocumentDashboard, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions } from "./documents";
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
 export { createSession, destroySession, fetchSession, SessionError, type Credentials, type User } from "./session";
 export { isValidEmail } from "./validation";

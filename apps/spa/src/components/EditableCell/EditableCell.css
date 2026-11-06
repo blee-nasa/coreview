@@ -1,0 +1,95 @@
+.EditableCell {
+  padding: 0.25rem;
+
+  .display,
+  .input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    font: inherit;
+    text-align: left;
+  }
+
+  .display {
+    background: transparent;
+    color: inherit;
+    overflow-wrap: anywhere;
+
+    &:enabled {
+      cursor: text;
+    }
+
+    &:enabled:hover {
+      border-color: var(--color-gray-lighter);
+      background: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .unset {
+    color: var(--color-gray);
+    font-style: italic;
+  }
+
+  .input {
+    border-color: var(--color-primary-alt);
+    background: white;
+    box-shadow: 0 0 0 2px var(--color-primary-alt-light);
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &.invalid {
+
+    .display,
+    .input {
+      border-color: var(--color-error);
+    }
+
+    .input {
+      box-shadow: 0 0 0 2px var(--color-secondary-lightest);
+    }
+  }
+
+  .placeholder {
+    display: block;
+    width: 75%;
+    height: 1rem;
+    margin: 0.625rem 0.5rem;
+    border-radius: 3px;
+    background: var(--color-gray-lighter);
+    animation: EditableCellPulse 1.5s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes EditableCellPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}

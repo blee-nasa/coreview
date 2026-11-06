@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   namespace :api do
     resources :authors, only: [:index]
-    resources :documents, only: %i[index create destroy] do
+    resources :documents, only: %i[index new create destroy] do
       get :dashboard, on: :collection
     end
     resources :document_types, only: [:index]

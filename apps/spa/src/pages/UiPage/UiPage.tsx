@@ -12,9 +12,15 @@ import {
   DocumentTableExample,
   DocumentTableSkeletonExample,
   DocumentTypeBadgeExample,
+  EditableCellExample,
+  FieldsetExample,
+  FileDropExample,
+  IconButtonExample,
   LinkExample,
   NasaMeatballExample,
   NoticeExample,
+  SelectExample,
+  TextAreaExample,
   TextFieldExample,
   ToastExample,
   TooltipExample,
@@ -37,9 +43,15 @@ export const UiPage = () => (
     <DocumentTableExample />
     <DocumentTableSkeletonExample />
     <DocumentTypeBadgeExample />
+    <EditableCellExample />
+    <FieldsetExample />
+    <FileDropExample />
+    <IconButtonExample />
     <LinkExample />
     <NasaMeatballExample />
     <NoticeExample />
+    <SelectExample />
+    <TextAreaExample />
     <TextFieldExample />
     <ToastExample />
     <TooltipExample />

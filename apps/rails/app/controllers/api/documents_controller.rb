@@ -8,10 +8,14 @@ module Api
 
     DASHBOARD_MODELS = [Document, AttachedFile, Author, Role, User, Subject, Group, Manager].freeze
 
-    protect_from_forgery with: :exception, only: :destroy
+    protect_from_forgery with: :exception, only: %i[create destroy]
 
     rescue_from ArgumentError do |error|
       render json: { error: error.message }, status: :unprocessable_entity
+    end
+
+    rescue_from ActionController::InvalidAuthenticityToken do
+      render json: { error: 'Your session has expired. Reload the page and try again.' }, status: :unprocessable_entity
     end
 
     def index
@@ -35,6 +39,19 @@ module Api
         pendingAssignment: groups[:pending_assignment].map { |document| dashboard_document(document, user) },
         canManage: groups[:can_manage],
         groupLeader: groups[:group_leader],
+        csrfToken: form_authenticity_token
+      }
+    end
+
+    def new
+      user = request.env['warden']&.user
+      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+      return unless stale?(etag: [session_etag, Subject.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)'))])
+
+      render json: {
+        documentTypes: Document.translated_categories.map { |label, value| { value: value, label: label } },
+        subjects: Subject.order(:sort).map { |subject| { id: subject.id, name: subject.name.humanize } },
+        availabilityTypes: availability_types.map(&:strip),
         csrfToken: form_authenticity_token
       }
     end

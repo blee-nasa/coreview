@@ -42,6 +42,18 @@
     max-width: 32rem;
   }
 
+  .exampleTable {
+    width: 100%;
+    max-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    td {
+      width: 50%;
+      border: 1px solid var(--color-gray-lighter);
+    }
+  }
+
   h3 {
     font-size: 1.125rem;
     line-height: 1.75rem;

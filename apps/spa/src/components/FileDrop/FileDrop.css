@@ -1,0 +1,80 @@
+.FileDrop {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-heading);
+
+  .label {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+  }
+
+  .zone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 0.5rem;
+    border: 2px dashed var(--color-gray-light);
+    border-radius: 0.375rem;
+    background: white;
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+
+    &:focus-within:has(.input:focus-visible) {
+      border-color: var(--color-primary-alt);
+      box-shadow: 0 0 0 2px var(--color-primary-alt-light);
+    }
+
+    &.dragging {
+      border-color: var(--color-primary);
+      background: var(--color-primary-alt-lightest);
+    }
+
+    &.selected {
+      border-style: solid;
+      border-color: var(--color-gray-lighter);
+    }
+
+    &.invalid {
+      border-color: var(--color-error);
+    }
+
+    &:has(.input:disabled) {
+      background: var(--color-gray-lightest);
+      color: var(--color-gray);
+
+      .prompt {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .prompt {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1.25rem 0.75rem;
+    color: var(--color-gray);
+    cursor: pointer;
+  }
+
+  .fileName {
+    color: var(--color-base);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}

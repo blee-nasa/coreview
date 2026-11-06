@@ -1,0 +1,81 @@
+.AuthorsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .frame {
+    border: 1px solid var(--color-gray-lighter);
+    border-radius: 0.375rem;
+    background: white;
+  }
+
+  &.invalid .frame {
+    border-color: var(--color-error);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  caption {
+    padding: 0.5rem 0.75rem 0.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  th {
+    padding: 0.5rem 0.75rem;
+    border-block: 1px solid var(--color-gray-lighter);
+    background: var(--color-gray-lightest);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    border-bottom: 1px solid var(--color-gray-lighter);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .name,
+  .affiliation,
+  .email {
+    width: 25%;
+  }
+
+  .phone {
+    width: 15%;
+  }
+
+  td.rowActions {
+    width: 1%;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .emptyMessage {
+    padding: 0.75rem;
+    color: var(--color-gray);
+    font-style: italic;
+  }
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .add {
+    max-width: 24rem;
+  }
+}

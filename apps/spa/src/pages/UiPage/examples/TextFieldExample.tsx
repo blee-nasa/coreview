@@ -20,6 +20,7 @@ export const TextFieldExample = () => {
             Toggle
           </Button>
         </div>
+        <TextField label="Date" type="date" />
         <TextField label="Disabled" value="Read only while submitting" disabled />
         <TextField label="Loading" value="" loading />
       </div>

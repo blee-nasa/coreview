@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/authors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List users who can be added as document authors, by name */
+        get: operations["getAuthors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/documents": {
         parameters: {
             query?: never;
@@ -13,6 +30,24 @@ export interface paths {
         };
         /** List all documents, newest first */
         get: operations["getDocuments"];
+        put?: never;
+        /** Submit a new document with its file and authors */
+        post: operations["createDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/new": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Choices and CSRF token for the new-document form */
+        get: operations["getNewDocumentOptions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -116,6 +151,48 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Author: {
+            id: number;
+            name: string;
+            affiliation: string | null;
+            phone: string | null;
+            email: string;
+        };
+        NewDocumentOptions: {
+            documentTypes: {
+                value: string;
+                label: string;
+            }[];
+            subjects: {
+                id: number;
+                name: string;
+            }[];
+            availabilityTypes: string[];
+            csrfToken: string;
+        };
+        DocumentSubmission: {
+            title: string;
+            /** @description Document type value from NewDocumentOptions.documentTypes */
+            category: string;
+            other_doc_type?: string;
+            subject_id: number;
+            /** @description Subject category when the subject is Other */
+            other?: string;
+            /** Format: binary */
+            file: string;
+            /** @description JSON array of { name, affiliation, extension, email, user_id }; user_id is null for authors not in the system. */
+            authors: string;
+            /** Format: date */
+            date_due?: string;
+            wbs?: string;
+            availability?: string;
+            conference_name?: string;
+            conference_location?: string;
+            /** Format: date */
+            date_conference?: string;
+            presenter?: string;
+            notes?: string;
+        };
         Profile: {
             csrfToken: string;
             user: {
@@ -210,6 +287,42 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getAuthors: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Users as potential authors */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Author"][];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getDocuments: {
         parameters: {
             query?: never;
@@ -227,6 +340,88 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DocumentSummary"][];
                 };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createDocument: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["DocumentSubmission"];
+            };
+        };
+        responses: {
+            /** @description Document submitted */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: number;
+                    };
+                };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid submission or CSRF token */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getNewDocumentOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Form options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewDocumentOptions"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Not signed in */
             401: {

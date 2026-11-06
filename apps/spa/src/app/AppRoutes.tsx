@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router";
 import { useSession } from "@contexts";
 import { redirectToRails } from "@services";
 import { ChangelogPage, HomePage, NewDocumentPage, ProfilePage, UiPage } from "@pages";
-const PUBLIC_PATHS = ["/", "/new", "/ui", "/forgot-password", "/sign-up", "/changelog"];
+const PUBLIC_PATHS = ["/", "/ui", "/forgot-password", "/sign-up", "/changelog"];
 interface RedirectProps {
   to: string;
 }

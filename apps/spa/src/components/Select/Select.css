@@ -1,0 +1,96 @@
+.Select {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  font-family: var(--font-heading);
+
+  label {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    line-height: 1.2rem;
+  }
+
+  .input {
+    display: block;
+    width: 100%;
+    padding: 0.375rem 0.75rem;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    background-color: white;
+    border: 1px solid;
+    border-radius: 0.375rem;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+
+    &:enabled {
+      cursor: pointer;
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &.unselected {
+      color: var(--color-gray);
+    }
+
+    option {
+      color: var(--color-base);
+    }
+
+    &:disabled {
+      background-color: var(--color-gray-lightest);
+      color: var(--color-gray);
+      cursor: not-allowed;
+    }
+
+    &.loading:disabled {
+      animation: SelectPulse 1.4s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &.loading:disabled {
+        animation: none;
+      }
+    }
+
+    &.neutral {
+      border-color: var(--color-gray-lighter);
+
+      &:focus {
+        border-color: var(--color-primary-alt);
+        box-shadow: 0 0 0 2px var(--color-primary-alt-light);
+      }
+    }
+
+    &.valid {
+      border-color: var(--color-success);
+
+      &:focus {
+        box-shadow: 0 0 0 2px var(--color-green-lightest);
+      }
+    }
+
+    &.invalid {
+      border-color: var(--color-error);
+
+      &:focus {
+        box-shadow: 0 0 0 2px var(--color-secondary-lightest);
+      }
+    }
+  }
+}
+
+@keyframes SelectPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
