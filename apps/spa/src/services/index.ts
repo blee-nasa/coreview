@@ -3,3 +3,4 @@ export { deleteDocument, getDocumentDashboard, getDocuments, type DashboardDocum
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
 export { createSession, destroySession, fetchSession, SessionError, type Credentials, type User } from "./session";
 export { isValidEmail } from "./validation";
+export { cancelAccount, fetchProfile, updateProfile, type Profile, type ProfileUpdate } from "./profile";

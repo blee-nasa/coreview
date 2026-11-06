@@ -1,0 +1,30 @@
+.Tooltip {
+  position: relative;
+  display: inline-flex;
+
+  &:hover .tooltip,
+  &:focus-visible .tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    z-index: 1;
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background: var(--color-base);
+    color: white;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+  }
+}

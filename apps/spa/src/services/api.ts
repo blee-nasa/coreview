@@ -93,10 +93,51 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the signed-in user's profile and CSRF token */
+        get: operations["getProfile"];
+        put?: never;
+        post?: never;
+        /** Delete the signed-in user's account and sign out */
+        delete: operations["cancelAccount"];
+        options?: never;
+        head?: never;
+        /** Update profile details, or change password with current-password verification */
+        patch: operations["updateProfile"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Profile: {
+            csrfToken: string;
+            user: {
+                id: number;
+                name: string;
+                email: string;
+                phone: string;
+                affiliation: string;
+                org: string;
+            };
+        };
+        /** @description Profile fields do not require a password. Requests containing password or password_confirmation require current_password. */
+        ProfileUpdate: {
+            name?: string;
+            email?: string;
+            phone?: string;
+            affiliation?: string;
+            org?: string;
+            current_password?: string;
+            password?: string;
+            password_confirmation?: string;
+        };
         DocumentDashboard: {
             assigned: components["schemas"]["DashboardDocument"][];
             submitted: components["schemas"]["DashboardDocument"][];
@@ -360,6 +401,101 @@ export interface operations {
                 content?: never;
             };
             /** @description Unexpected failure */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+            /** @description Request failed */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    cancelAccount: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Account cancelled */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request failed */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateProfile: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    user: components["schemas"]["ProfileUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description Updated profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Profile"];
+                };
+            };
+            /** @description Request failed */
             default: {
                 headers: {
                     [name: string]: unknown;

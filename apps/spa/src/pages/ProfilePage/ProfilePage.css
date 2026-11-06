@@ -1,5 +1,62 @@
 .ProfilePage {
   width: 100%;
   max-width: 64rem;
-  text-align: center;
+  margin-inline: auto;
+
+  .content {
+    width: 100%;
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fieldStatus {
+    display: grid;
+    flex: 0 0 auto;
+    text-align: right;
+
+    >* {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .messagePlaceholder {
+    visibility: hidden;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .messages {
+    display: grid;
+
+    >div {
+      grid-area: 1 / 1;
+    }
+
+    .messageContent {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
 }

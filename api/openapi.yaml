@@ -124,8 +124,117 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/profile:
+    get:
+      operationId: getProfile
+      summary: Get the signed-in user's profile and CSRF token
+      responses:
+        "200":
+          description: Current profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      operationId: updateProfile
+      summary: Update profile details, or change password with current-password verification
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user]
+              properties:
+                user:
+                  $ref: "#/components/schemas/ProfileUpdate"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      operationId: cancelAccount
+      summary: Delete the signed-in user's account and sign out
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Account cancelled
+        default:
+          description: Request failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 components:
   schemas:
+    Profile:
+      type: object
+      required: [user, csrfToken]
+      properties:
+        csrfToken:
+          type: string
+        user:
+          type: object
+          required: [id, name, email, phone, affiliation, org]
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+            email:
+              type: string
+            phone:
+              type: string
+            affiliation:
+              type: string
+            org:
+              type: string
+    ProfileUpdate:
+      type: object
+      description: Profile fields do not require a password. Requests containing password or password_confirmation require current_password.
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        affiliation:
+          type: string
+        org:
+          type: string
+        current_password:
+          type: string
+        password:
+          type: string
+        password_confirmation:
+          type: string
     DocumentDashboard:
       type: object
       required: [assigned, submitted, managed, pendingAssignment, canManage, groupLeader, csrfToken]

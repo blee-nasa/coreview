@@ -1,6 +1,6 @@
 ---
 name: react-conventions
-description: 'React conventions for CoReview. Use when creating, editing, renaming, or reviewing React components, pages, views, app components, context providers, TSX files, barrel exports, or component CSS. Covers desktop-only design, two-space indentation, component file structure, page-owned widths, shared UI primitives, badge mappings, table loading states, and native nested CSS without Tailwind.'
+description: 'React conventions for CoReview. Use when creating, editing, renaming, or reviewing React components, pages, views, app components, context providers, TSX files, barrel exports, or component CSS. Covers desktop-only design, two-space indentation, component structure, page-owned widths, shared UI primitives, editable page copy, field autosave, loading states, accessible message reservations, badge mappings, and native nested CSS without Tailwind.'
 ---
 
 # React Conventions
@@ -16,7 +16,7 @@ Apply these conventions to all React components, including pages, alternative vi
 
 - Use two-space indentation in TSX, TypeScript, and CSS. Keep nested JSX consistently indented.
 - Match each component's filename to its actual exported name and case: `DocumentTable.tsx`, not `document-table.tsx` or `documentTable.tsx`.
-- Use PascalCase for component names, component folders, and matching TSX/CSS basenames.
+- Use PascalCase for component names, component folders, and matching TSX/CSS basenames. When referring to components in code or documentation, use their PascalCase names. Use SCREAMING_SNAKE_CASE for configuration constants and keys in JSON configuration files.
 - Use arrow functions for components, providers, hooks, and component-local helpers and event handlers. Use `async` arrows for asynchronous handlers.
 - Export components by name and expose folder-based components through `index.ts` barrels.
 - These rules also apply outside the `components` directory. For example, use `App.tsx`, `AppProviders.tsx`, `AppRoutes.tsx`, and `SessionProvider.tsx`, not lowercase generic filenames.
@@ -34,6 +34,7 @@ export const DocumentTable = () => (
 - Suffix page component names with `Page`, and match their filenames, CSS basenames, folders, and root classes: `HomePage`, `UiPage`, `ProfilePage`, and `ChangelogPage`.
 - Use `View` for alternative presentations of the same page. `DashboardView` and `LoginView` are alternatives rendered by `HomePage`, not separate pages.
 - Keep those views colocated beneath the owning page and give styled views their own component folders and barrels.
+- Give page-specific views and dialogs dedicated, PascalCase files colocated with their owning page so they are easy to locate. When a view or modal needs CSS, use a same-named directory with its TSX file, stylesheet, and barrel; keep unstyled ones as standalone TSX files.
 - Update route elements and page barrels to use the current names without changing route URLs or page behavior.
 
 ## Component Structure
@@ -67,15 +68,39 @@ pages/
 - Default components without their own CSS to standalone PascalCase TSX files without a folder or barrel, such as `components/DocumentIcon.tsx`. Do not create empty CSS files or unnecessary folders for providers, contexts, or unstyled pages.
 - Providers that do render styled UI, such as metadata errors or a toast stack, follow the same styled-component folder convention.
 - Keep closely related table variants such as `DocumentTableSkeleton` colocated with `DocumentTable`, with their own sibling stylesheet when needed, and export them through the table's barrel.
+- When UI work introduces a pattern that could be useful elsewhere, offer to extract it into a reusable component even if it has only one current use; do not wait for duplication before raising the option.
+
+## API Services
+
+- Keep API requests behind functions in the service layer. Pages and components should call a service rather than use `fetch` directly; add or extend a service function when the UI needs an endpoint.
 
 ## Shared UI and Configuration
 
-- Add examples of new reusable components to `UiPage`. Interactive examples must be safe to try without deleting or modifying stored data.
+- Add examples of new reusable components and new component features or states to `UiPage`. Interactive examples must be safe to try without deleting or modifying stored data.
 - Use Lucide icons for icon-only actions, with an accessible label and a tooltip. Reuse `DocumentIcon` for document-type icons; missing or unknown types default to Lucide's `FileText`. Forward standard Lucide props rather than inventing a separate icon API.
 - Use `ConfirmDialog` for destructive confirmations instead of `window.confirm`. Preserve Cancel/Escape handling, focus restoration, disabled controls while pending, and inline errors that allow retry.
 - Use `Badge` for pill UI. Domain wrappers such as `DocumentStatusBadge`, `DocumentTypeBadge`, and `DocumentRoleBadge` map backend strings to frontend labels and colors through editable configuration objects. Preserve a neutral fallback for unknown values.
 - Show multiple roles as separate inline badges rather than one combined badge. Keep their labels and colors configurable independently of backend strings.
 - Keep dashboard section titles and empty-state messages in `DASHBOARD_CONFIG` at the top of `DashboardView`, rather than embedding them in JSX.
+- Keep page-owned UI strings in a PascalCase-named JSON configuration file colocated with the owning page. Group strings by page and modal, use SCREAMING_SNAKE_CASE keys, and import the relevant sections where needed. Include field labels, hints, action labels, dialog copy, loading/saving/success messages, and client-side errors; derive placeholders from these strings rather than duplicating copy.
+
+## Forms, Loading, and Autosave
+
+- Use the shared `TextField` and `Button` components for forms instead of recreating their markup and styles.
+- Keep form fields mounted while their data loads. Render empty, disabled fields and disable unavailable actions rather than replacing the form with loading text alone. Keep fields visible and disabled on load failure, with an inline error and retry action.
+- Use `TextField`'s `loading` prop for loading inputs. It disables the input and pulses the input itself without changing its dimensions. Ordinary disabled inputs remain static, and `prefers-reduced-motion: reduce` disables the pulse.
+- For field-autosave forms such as `ProfilePage`, save on blur or Enter. Prevent Enter from submitting the whole form, respect IME composition, validate the field, send only changed fields, and avoid duplicate Enter/blur requests.
+- Serialize autosave requests and compare responses with the latest draft before applying them. Preserve newer typing, retain failed edits for retry, and apply server-normalized values only when the user has not changed that field again. Wait for queued saves before password changes or account cancellation.
+- Show saving/saved feedback and use `TextField`'s `isValid` state for successful saves or validation errors. Clear stale feedback when a field is edited. Announce status with `role="status"` and failures with `role="alert"`; do not claim the whole form is saved while any current draft remains unsaved or invalid.
+- `ProfilePage` saves ordinary profile details without a password. Keep new password, confirmation, and current-password verification inside the Change Password modal. Keep Change Password and Cancel My Account as the two main-form actions on one row, with account cancellation opening an in-app `ConfirmDialog` rather than a separate account section.
+- Reuse `ConfirmDialog` for both primary modal actions and destructive confirmations, configuring its role, button variant, and labels. Disabling a focused button while pending can move focus to the document body; restore focus inside the dialog when busy ends if focus was lost, so Escape and retry still work. Restore focus to the trigger on close.
+
+## Message Space Reservation
+
+- Reserve space for inline messages, field statuses, and modal errors using the longest configured string for that slot, not arbitrary fixed heights or widths. Include field-label prefixes when sizing validation messages.
+- Render the placeholder text in a non-selectable, invisible `div` with `aria-hidden="true"`, `visibility: hidden`, `user-select: none`, and `pointer-events: none`. Do not use `display: none` or the `hidden` attribute, which would remove its layout contribution.
+- Layer the placeholder and actual message in the same CSS grid cell (`grid-area: 1 / 1`) with matching typography and wrapping. Keep the placeholder invisible and excluded from the accessibility tree even when a real message is present; only real messages receive live status/alert roles.
+- Derive reservation strings from the editable configuration so copy changes update the reserved space. Allow unexpectedly long server errors or multiple errors to remain readable rather than clipping them to the placeholder's size.
 
 ## Page Widths and Dashboard Layout
 
@@ -159,3 +184,4 @@ export const UiPage = () => (
 4. Run a focused build after changes. Use this machine's Bun runtime for JavaScript commands (`bun`, `bun run`, and `bunx`), not an assumed `node`, `npm`, or `npx` installation.
 5. For styling changes, check the affected UI in the browser at desktop window sizes. Check wrapping and overflow as well as relevant variants, disabled and validation states, drawer focus/keyboard behavior, toast transitions, and reduced-motion styles. Mobile checks are not required unless explicitly requested.
 6. Preserve the CSS property actually being animated. Drawer and toast movement use the individual `translate` property, so their transitions must include `translate`, not only `transform`.
+7. For form feedback changes, compare field and button positions across loading, loaded, saving, saved, and configured error states. Verify placeholder text is absent from the accessibility tree and cannot be selected, loading inputs actually pulse, ordinary disabled inputs remain static, reduced motion is respected, and Escape still works after a pending request fails.

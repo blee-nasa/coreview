@@ -3,15 +3,19 @@ import "./TextField.css";
 import { useId } from "react";
 interface TextFieldProps {
   className?: string;
-  label: string;
+  label?: string;
   labelEnd?: React.ReactNode;
   type?: "text" | "email" | "password";
   name?: string;
   value?: string;
   disabled?: boolean;
+  loading?: boolean;
+  required?: boolean;
+  autoComplete?: string;
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
   onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
+  onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   /** true shows the valid state, false the invalid state, undefined neither. */
   isValid?: boolean;
 }
@@ -23,16 +27,20 @@ export const TextField = ({
   name,
   value,
   disabled,
+  loading = false,
+  required,
+  autoComplete,
   onChange,
   onBlur,
   onFocus,
+  onKeyDown,
   isValid,
 }: TextFieldProps) => {
   const id = useId();
   const fieldClasses = ["TextField", className].filter(Boolean).join(" ");
   const validity =
     isValid === true ? "valid" : isValid === false ? "invalid" : "neutral";
-  const inputClasses = ["input", validity].join(" ");
+  const inputClasses = ["input", validity, loading && "loading"].filter(Boolean).join(" ");
   return (
     <div className={fieldClasses}>
       <div className={"labelRow"}>
@@ -45,10 +53,14 @@ export const TextField = ({
         type={type}
         name={name}
         value={value}
-        disabled={disabled}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        required={required}
+        autoComplete={autoComplete}
         onChange={onChange}
         onBlur={onBlur}
         onFocus={onFocus}
+        onKeyDown={onKeyDown}
         aria-invalid={isValid === false || undefined}
       />
     </div>

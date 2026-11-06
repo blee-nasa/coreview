@@ -1,0 +1,41 @@
+{
+  "PAGE": {
+    "TITLE": "Your profile",
+    "FIELDS": {
+      "NAME": "Name",
+      "EMAIL": "Email",
+      "PHONE": "Phone or extension",
+      "AFFILIATION": "Affiliation",
+      "ORG": "Organization"
+    },
+    "SAVING": "Saving…",
+    "SAVED": "Saved",
+    "PROFILE_UPDATED": "Changes saved",
+    "INVALID_FIELD": "Check this value",
+    "LOADING": "Loading your profile…",
+    "LOAD_ERROR": "Unable to load profile",
+    "SAVE_ERROR": "Unable to save changes"
+  },
+  "COMMON": {
+    "CANCEL": "Cancel",
+    "UPDATING": "Updating…"
+  },
+  "CHANGE_PASSWORD": {
+    "TITLE": "Change password",
+    "CURRENT_PASSWORD": "Current password",
+    "PASSWORD": "New password",
+    "PASSWORD_CONFIRMATION": "Confirm new password",
+    "PASSWORD_MATCH": "Passwords match",
+    "PASSWORD_UPDATED": "Password updated",
+    "PASSWORD_MISMATCH": "Passwords do not match",
+    "CURRENT_PASSWORD_INVALID": "Current password is invalid"
+  },
+  "DELETE_ACCOUNT": {
+    "TITLE": "Delete account",
+    "CONFIRM_LABEL": "Delete account",
+    "DESCRIPTION": "Delete your account? This can't be undone.",
+    "UNAVAILABLE": "Account deletion is temporarily unavailable.",
+    "BUSY_LABEL": "Deleting…",
+    "ERROR": "Unable to delete account"
+  }
+}

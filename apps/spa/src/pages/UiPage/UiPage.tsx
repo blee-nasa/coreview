@@ -12,6 +12,7 @@ import { DocumentTypeBadge } from "@components/DocumentTypeBadge";
 import { Link } from "@components/Link";
 import { NasaMeatball } from "@components/NasaMeatball";
 import { TextField } from "@components/TextField";
+import { Tooltip } from "@components/Tooltip";
 import { useToasts } from "@contexts";
 import { useState } from "react";
 export const UiPage = () => {
@@ -81,6 +82,14 @@ export const UiPage = () => {
         </div>
       </div>
       <div className="item">
+        <h3>&lt;Tooltip /&gt;</h3>
+        <div className="row">
+          <Tooltip message="Account deletion is temporarily unavailable.">
+            <Button variant="destructive" disabled>Delete account</Button>
+          </Tooltip>
+        </div>
+      </div>
+      <div className="item">
         <h3>&lt;Link /&gt;</h3>
         <Link to="/ui">Sample Link</Link>
       </div>
@@ -129,6 +138,7 @@ export const UiPage = () => {
             </Button>
           </div>
           <TextField label="Disabled" value="Read only while submitting" disabled />
+          <TextField label="Loading" value="" loading />
         </div>
       </div>
       <div className="item">
