@@ -19,6 +19,7 @@ interface ToastProps {
   variant?: ToastVariant;
   persistent?: boolean;
   icon?: React.ReactNode;
+  actions?: React.ReactNode;
   onDismiss?: () => void;
   className?: string;
   children: React.ReactNode;
@@ -27,6 +28,7 @@ export const Toast = ({
   variant = "info",
   persistent = PERSISTENT_BY_DEFAULT[variant],
   icon = DEFAULT_ICONS[variant],
+  actions,
   onDismiss,
   className,
   children,
@@ -43,6 +45,7 @@ export const Toast = ({
     <div className={classNames} role="alert">
       <span className={"icon"}>{icon}</span>
       <div className="content">{children}</div>
+      {actions && <div className="actions">{actions}</div>}
       <button
         type="button"
         className={"close"}

@@ -16,6 +16,7 @@ const TRANSITION_MS = 300;
 interface ToastOptions {
   persistent?: boolean;
   icon?: React.ReactNode;
+  actions?: React.ReactNode;
 }
 interface ToastItem extends ToastOptions {
   id: number;
@@ -28,12 +29,12 @@ interface ToastApi {
     variant: ToastVariant,
     message: React.ReactNode,
     options?: ToastOptions,
-  ) => void;
+  ) => () => void;
   clearToasts: () => void;
 }
 const ToastContext = createContext<ToastApi>({
-  addToast: () => {},
-  clearToasts: () => {},
+  addToast: () => () => { },
+  clearToasts: () => { },
 });
 const STATE_CLASSES: Partial<Record<TransitionStatus, string>> = {
   entering: "visible",
@@ -60,8 +61,9 @@ export const ToastProvider = ({ children }: { children?: React.ReactNode }) => {
           ...options,
         },
       ]);
+      return () => removeToast(id);
     },
-    [],
+    [removeToast],
   );
   const clearToasts = useCallback(() => setToasts([]), []);
   const api = useMemo(

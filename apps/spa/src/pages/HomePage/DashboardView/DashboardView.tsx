@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { ClipboardCheck, Files, FolderKanban, Plus, UserPlus } from "lucide-react";
+import { useLocation } from "react-router";
+import { ClipboardCheck, Files, FolderKanban, Plus, RotateCcw, UserPlus } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { DocumentTable, DocumentTableSkeleton } from "@components/DocumentTable";
 import { Link } from "@components/Link";
-import { useCache } from "@contexts";
-import { deleteDocument, getDocumentDashboard, railsUrl, rootPath, type DashboardDocument, type DocumentDashboard } from "@services";
+import { useCache, useSessionExpiration, useToasts } from "@contexts";
+import { deleteDocument, getDocumentDashboard, HttpError, type DashboardDocument, type DocumentDashboard } from "@services";
 
 import HOME_CONFIG from "../HomePage.json";
 import { DeleteDocumentModal } from "../DeleteDocumentModal";
@@ -40,18 +41,20 @@ const DASHBOARD_CONFIG = {
 
 export const DashboardView = () => {
   const cache = useCache();
+  const { key: navigationKey } = useLocation();
+  const { addToast } = useToasts();
+  const expireSession = useSessionExpiration();
   const [dashboard, setDashboard] = useState<DocumentDashboard | null>(() => cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null);
-  const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [documentToDelete, setDocumentToDelete] = useState<DashboardDocument | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const loading = !dashboard && !error;
+  const loading = !dashboard;
 
   useEffect(() => {
     const controller = new AbortController();
+    let dismissErrorToast: (() => void) | undefined;
     const cached = cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null;
-    setError(null);
     setDashboard(cached);
     setActionError(null);
     setDocumentToDelete(null);
@@ -59,11 +62,30 @@ export const DashboardView = () => {
       .then((data) => {
         if (!controller.signal.aborted) setDashboard(data);
       })
-      .catch(() => {
-        if (!controller.signal.aborted && !cached) setError(DASHBOARD_COPY.LOAD_ERROR);
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        if (error instanceof HttpError && error.status === 401) {
+          expireSession();
+          return;
+        }
+        dismissErrorToast = addToast("error", DASHBOARD_COPY.LOAD_ERROR, {
+          persistent: true,
+          actions: (
+            <Button variant="secondary" onClick={() => {
+              dismissErrorToast?.();
+              setAttempt((current) => current + 1);
+            }}>
+              <RotateCcw size={16} aria-hidden="true" />
+              {DASHBOARD_COPY.RETRY}
+            </Button>
+          ),
+        });
       });
-    return () => controller.abort();
-  }, [cache, attempt]);
+    return () => {
+      controller.abort();
+      dismissErrorToast?.();
+    };
+  }, [cache, attempt, addToast, navigationKey, expireSession]);
 
   useEffect(() => {
     if (dashboard) cache.set(DASHBOARD_CACHE_KEY, dashboard);
@@ -119,11 +141,6 @@ export const DashboardView = () => {
             </Card>
           </section>
         </>
-      ) : error ? (
-        <div>
-          <p role="alert">{error}</p>
-          <Button variant="secondary" className="retry" onClick={() => setAttempt((current) => current + 1)}>{DASHBOARD_COPY.RETRY}</Button>
-        </div>
       ) : dashboard && (
         <>
           {documentToDelete && (
@@ -191,7 +208,7 @@ export const DashboardView = () => {
                 <div className="emptyContent">
                   <DASHBOARD_CONFIG.submitted.icon className="emptyIcon" aria-hidden="true" />
                   <p>{DASHBOARD_CONFIG.submitted.emptyMessage}</p>
-                  <Link to={railsUrl(`${rootPath()}documents/new/`)} className="submitLink">
+                  <Link to="/new" className="submitLink">
                     <Plus size={16} aria-hidden="true" />
                     {DASHBOARD_CONFIG.submitted.submitLabel}
                   </Link>

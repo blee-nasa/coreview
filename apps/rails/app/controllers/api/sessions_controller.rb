@@ -16,7 +16,7 @@ module Api
 
     def show
       user = request.env['warden']&.user
-      render json: user&.as_json(only: USER_FIELDS)
+      render json: user && session_user(user)
     end
 
     def create
@@ -29,7 +29,7 @@ module Api
 
       user.remember_me = credentials[:rememberMe] == true
       sign_in(:user, user)
-      render json: user.as_json(only: USER_FIELDS)
+      render json: session_user(user)
     end
 
     def destroy
@@ -38,6 +38,19 @@ module Api
     end
 
     private
+
+    def session_user(user)
+      level = if user.admin
+                'administrator'
+              elsif user.branch_mgmt?
+                'branchManager'
+              elsif user.group_leader?
+                'groupLeader'
+              else
+                'user'
+              end
+      user.as_json(only: USER_FIELDS).merge(level: level)
+    end
 
     def credentials
       @credentials ||= request.request_parameters.slice('email', 'password', 'rememberMe').symbolize_keys

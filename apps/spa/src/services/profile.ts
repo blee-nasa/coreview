@@ -1,5 +1,6 @@
 import { apiUrl } from "./paths";
 import type { components } from "./api";
+import { HttpError } from "./HttpError";
 
 export type Profile = components["schemas"]["Profile"];
 export type ProfileUpdate = components["schemas"]["ProfileUpdate"];
@@ -15,8 +16,9 @@ const requestProfile = async (method: string, csrfToken?: string, user?: Profile
     ...(user ? { body: JSON.stringify({ user }) } : {}),
   });
   if (response.status === 204) return null;
+  if (response.status === 401) throw new HttpError(response.status, "Unauthorized");
   const body = await response.json();
-  if (!response.ok) throw new Error(body.error);
+  if (!response.ok) throw new HttpError(response.status, body.error);
   return body;
 };
 

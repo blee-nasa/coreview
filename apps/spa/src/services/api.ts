@@ -192,6 +192,11 @@ export interface components {
             affiliation: string;
             phone: string;
             email: string;
+            /**
+             * @description Highest user level, with administrator taking precedence over branch manager and group leader.
+             * @enum {string}
+             */
+            level: "administrator" | "branchManager" | "groupLeader" | "user";
         };
         Error: {
             error: string;

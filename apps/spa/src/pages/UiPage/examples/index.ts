@@ -1,3 +1,4 @@
+export { AvatarExample } from "./AvatarExample";
 export { BadgeExample } from "./BadgeExample";
 export { ButtonExample } from "./ButtonExample";
 export { CardExample } from "./CardExample";
@@ -15,3 +16,4 @@ export { NoticeExample } from "./NoticeExample";
 export { TextFieldExample } from "./TextFieldExample";
 export { ToastExample } from "./ToastExample";
 export { TooltipExample } from "./TooltipExample";
+export { UserCardExample } from "./UserCardExample";

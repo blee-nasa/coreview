@@ -14,6 +14,7 @@
     "INVALID_FIELD": "Check this value",
     "LOADING": "Loading your profile…",
     "LOAD_ERROR": "Unable to load profile",
+    "RETRY": "Try again",
     "SAVE_ERROR": "Unable to save changes"
   },
   "COMMON": {

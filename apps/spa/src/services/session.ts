@@ -3,6 +3,7 @@ import { apiUrl } from "./paths";
 export type User = {
   id: number;
   name: string;
+  level?: components["schemas"]["SessionUser"]["level"];
 };
 export type Credentials = Omit<components["schemas"]["Credentials"], "rememberMe"> & { rememberMe?: boolean };
 /** A non-2xx response from the session endpoint, carrying the HTTP status and the body's error message. */

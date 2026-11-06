@@ -96,13 +96,20 @@ pages/
 ## Forms, Loading, and Autosave
 
 - Use the shared `TextField` and `Button` components for forms instead of recreating their markup and styles.
-- Keep form fields mounted while their data loads. Render empty, disabled fields and disable unavailable actions rather than replacing the form with loading text alone. Keep fields visible and disabled on load failure, with an inline error and retry action.
+- Keep form fields mounted while their data loads. Render empty, disabled fields and disable unavailable actions rather than replacing the form with loading text alone. Keep fields visible and disabled on load failure, and report the failure through the retry-toast pattern below rather than an inline load-error notice.
 - Use `TextField`'s `loading` prop for loading inputs. It disables the input and pulses the input itself without changing its dimensions. Ordinary disabled inputs remain static, and `prefers-reduced-motion: reduce` disables the pulse.
 - For field-autosave forms such as `ProfilePage`, save on blur or Enter. Prevent Enter from submitting the whole form, respect IME composition, validate the field, send only changed fields, and avoid duplicate Enter/blur requests.
 - Serialize autosave requests and compare responses with the latest draft before applying them. Preserve newer typing, retain failed edits for retry, and apply server-normalized values only when the user has not changed that field again. Wait for queued saves before password changes or account cancellation.
 - Show saving/saved feedback and use `TextField`'s `isValid` state for successful saves or validation errors. Clear stale feedback when a field is edited. Announce status with `role="status"` and failures with `role="alert"`; do not claim the whole form is saved while any current draft remains unsaved or invalid.
 - `ProfilePage` saves ordinary profile details without a password. Keep new password, confirmation, and current-password verification inside the Change Password modal. Keep Change Password and Cancel My Account as the two main-form actions on one row, with account cancellation opening an in-app `ConfirmDialog` rather than a separate account section.
 - Reuse `ConfirmDialog` for both primary modal actions and destructive confirmations, configuring its role, button variant, and labels. Disabling a focused button while pending can move focus to the document body; restore focus inside the dialog when busy ends if focus was lost, so Escape and retry still work. Restore focus to the trigger on close.
+
+## Load Failures and Retry Toasts
+
+- Prefer a persistent error toast with a "Try again" action for page-level fetch failures, not a nearly empty failure view. Keep the normal page structure visible: retain table skeletons or empty, disabled form fields when no data is available, and preserve cached content when a refresh fails. Keep field-validation and mutation errors near the relevant field or dialog.
+- Use `useToasts().addToast` with `{ persistent: true, actions: ... }` and the shared `Button`. Place the retry action in the toast's right-side action slot immediately before dismiss, not inside the message. Keep its icon and label on one nonwrapping row.
+- Retry must make a fresh request. Use the dismissal function returned by `addToast` to remove only that failure toast on retry or page cleanup; do not clear unrelated toasts. Fetch again when the page is entered, even if the previous attempt failed.
+- Preserve HTTP status codes in service errors. Treat `401 Unauthorized` as session expiry, not a retryable load failure: request server logout, clear the local session and its cache, redirect to login, and show an info toast asking the user to sign in again. Let it use the default auto-dismiss timing rather than making it persistent; page cleanup must not remove it during the redirect.
 
 ## Message Space Reservation
 
@@ -123,7 +130,7 @@ pages/
 
 - Allow only the document title column to wrap; keep other columns on one line. Match faint side borders to the between-row separators.
 - Render titles as plain text and make rows with a document destination clickable and keyboard navigable. Delete and assignment actions, including their cell padding, must not trigger row navigation.
-- Show `DocumentTableSkeleton` inside cards while dashboard documents load, matching the relevant table columns. Use non-interactive placeholders, an accessible loading status, and reduced-motion-aware animation. Replace skeletons with the loaded or error state when the request settles.
+- Show `DocumentTableSkeleton` inside cards while dashboard documents load, matching the relevant table columns. Use non-interactive placeholders, an accessible loading status, and reduced-motion-aware animation. Replace skeletons only when data loads successfully; on failure, keep them visible and show a persistent retry toast.
 
 ## Plain, Nested CSS
 

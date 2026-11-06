@@ -1,0 +1,51 @@
+.Avatar {
+  --avatar-background: var(--color-gray-lightest);
+  --avatar-color: var(--color-gray-dark);
+  --avatar-border: var(--color-gray-light);
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 2px solid var(--avatar-border);
+  border-radius: 50%;
+  background: var(--avatar-background);
+  color: var(--avatar-color);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+
+  &.administrator {
+    --avatar-background: var(--color-secondary-lightest);
+    --avatar-color: var(--color-secondary-darkest);
+    --avatar-border: var(--color-secondary);
+  }
+
+  &.branchManager {
+    --avatar-background: var(--color-gold-lightest);
+    --avatar-color: var(--color-gray-dark);
+    --avatar-border: var(--color-gold);
+  }
+
+  &.groupLeader {
+    --avatar-background: var(--color-green-lightest);
+    --avatar-color: var(--color-green);
+    --avatar-border: var(--color-green);
+  }
+
+  &.user {
+    --avatar-background: var(--color-primary-alt-lightest);
+    --avatar-color: var(--color-primary-darker);
+    --avatar-border: var(--color-primary);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

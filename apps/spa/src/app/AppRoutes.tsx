@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { useSession } from "@contexts";
 import { redirectToRails } from "@services";
-import { ChangelogPage, HomePage, ProfilePage, UiPage } from "@pages";
+import { ChangelogPage, HomePage, NewDocumentPage, ProfilePage, UiPage } from "@pages";
 const PUBLIC_PATHS = ["/", "/new", "/ui", "/forgot-password", "/sign-up", "/changelog"];
 interface RedirectProps {
   to: string;
@@ -29,7 +29,7 @@ export const AppRoutes = () => {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/new" element={<Redirect to="documents/new/" />} />
+      <Route path="/new" element={<NewDocumentPage />} />
       <Route path="/in-review" element={<Redirect to="documents/" />} />
       <Route path="/complete" element={<Redirect to="approved_docs/" />} />
       <Route path="/archive" element={<Redirect to="archived_docs/" />} />

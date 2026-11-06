@@ -4,9 +4,9 @@ import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { Tooltip } from "@components/Tooltip";
-import { useCache, useSetSession } from "@contexts";
-import { cancelAccount, fetchProfile, updateProfile, type Profile } from "@services";
-import { CircleCheck, CircleX, KeyRound, LoaderCircle } from "lucide-react";
+import { useCache, useSessionExpiration, useSetSession, useToasts } from "@contexts";
+import { cancelAccount, fetchProfile, HttpError, updateProfile, type Profile } from "@services";
+import { CircleCheck, CircleX, KeyRound, LoaderCircle, RotateCcw } from "lucide-react";
 import PROFILE_CONFIG from "./ProfilePage.json";
 import { ChangePasswordModal, type PasswordFields } from "./ChangePasswordModal";
 import { DeleteAccountModal } from "./DeleteAccountModal";
@@ -17,7 +17,6 @@ const PROFILE_MESSAGE_PLACEHOLDER = [
   PROFILE_CONFIG.PAGE.SAVING,
   PROFILE_CONFIG.PAGE.PROFILE_UPDATED,
   PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_UPDATED,
-  PROFILE_CONFIG.PAGE.LOAD_ERROR,
   PROFILE_CONFIG.PAGE.SAVE_ERROR,
   ...Object.values(PROFILE_CONFIG.PAGE.FIELDS).map((label) => `${label}: ${PROFILE_CONFIG.PAGE.INVALID_FIELD}`),
 ].reduce((longest, message) => message.length > longest.length ? message : longest, "");
@@ -39,6 +38,8 @@ export const ProfilePage = () => {
   const setSession = useSetSession();
   const navigate = useNavigate();
   const cache = useCache();
+  const { addToast } = useToasts();
+  const expireSession = useSessionExpiration();
   const [profile, setProfile] = useState<Profile | null>(() => cache.get<Profile>(PROFILE_CACHE_KEY) ?? null);
   const [fields, setFields] = useState<ProfileFields>(() => profile ? profileFields(profile) : EMPTY_FIELDS);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ProfileFields, string>>>({});
@@ -52,11 +53,11 @@ export const ProfilePage = () => {
   const [passwords, setPasswords] = useState<PasswordFields>(EMPTY_PASSWORDS);
   const [dialog, setDialog] = useState<"password" | "cancel" | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [dialogNotice, setDialogNotice] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const loading = !profile && !error;
+  const loading = !profile;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -65,7 +66,7 @@ export const ProfilePage = () => {
 
   useEffect(() => {
     let active = true;
-    setError(null);
+    let dismissErrorToast: (() => void) | undefined;
     fetchProfile().then((result) => {
       // Save responses are newer than this refresh, so they win.
       if (!active || saveStartedRef.current) return;
@@ -78,11 +79,30 @@ export const ProfilePage = () => {
       savedProfileRef.current = result;
       latestFieldsRef.current = drafts;
       setFields(drafts);
-    }).catch(() => {
-      if (active && !savedProfileRef.current) setError(PROFILE_CONFIG.PAGE.LOAD_ERROR);
+    }).catch((error) => {
+      if (!active) return;
+      if (error instanceof HttpError && error.status === 401) {
+        expireSession();
+        return;
+      }
+      dismissErrorToast = addToast("error", PROFILE_CONFIG.PAGE.LOAD_ERROR, {
+        persistent: true,
+        actions: (
+          <Button variant="secondary" onClick={() => {
+            dismissErrorToast?.();
+            setAttempt((current) => current + 1);
+          }}>
+            <RotateCcw size={16} aria-hidden="true" />
+            {PROFILE_CONFIG.PAGE.RETRY}
+          </Button>
+        ),
+      });
     });
-    return () => { active = false; };
-  }, [cache]);
+    return () => {
+      active = false;
+      dismissErrorToast?.();
+    };
+  }, [cache, attempt, addToast, expireSession]);
 
   useEffect(() => {
     if (profile) cache.set(PROFILE_CACHE_KEY, profile);
@@ -178,7 +198,6 @@ export const ProfilePage = () => {
     }
     setBusy(true);
     saveStartedRef.current = true;
-    setError(null);
     setDialogError(null);
     setDialogNotice(null);
     setNotice(null);
@@ -258,7 +277,6 @@ export const ProfilePage = () => {
           <div className="messages">
             <div className="messagePlaceholder" aria-hidden="true">{PROFILE_MESSAGE_PLACEHOLDER}</div>
             <div className="messageContent">
-              {error && <Notice message={error} icon={CircleX} variant="error" />}
               {Object.entries(fieldErrors).map(([field, message]) => message && <Notice key={field} message={`${PROFILE_FIELD_LABELS[field as keyof ProfileFields]}: ${message}`} icon={CircleX} variant="error" />)}
               <Notice
                 message={loading ? PROFILE_CONFIG.PAGE.LOADING : pendingSaves > 0 ? PROFILE_CONFIG.PAGE.SAVING : saveFailed ? PROFILE_CONFIG.PAGE.SAVE_ERROR : !Object.values(fieldErrors).some(Boolean) ? notice : null}

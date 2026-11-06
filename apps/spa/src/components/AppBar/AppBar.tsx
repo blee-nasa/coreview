@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useMetadata, useSession } from "@contexts";
 import { AppDrawer } from "@components/AppDrawer";
+import { Link } from "@components/Link";
+import { UserCard } from "@components/UserCard";
 import { AppIcon } from "../AppIcon";
 interface AppBarProps {
   onLoggingOutChange: (loggingOut: boolean) => void;
@@ -33,6 +35,7 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
     }
     setDrawerOpen((open) => !open);
   };
+  const userCard = <UserCard name={user?.name} level={user?.level} loading={user === undefined} />;
   return (
     <>
       <header ref={headerRef} className={"AppBar"}>
@@ -50,6 +53,11 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
             <span>CoReview · {branchNameShort}</span>
           </button>
         </div>
+        {user === undefined ? userCard : (
+          <Link to={user ? "/profile" : "/"} className="userCardLink">
+            {userCard}
+          </Link>
+        )}
         <button
           type="button"
           className={["floatingButton", headerHidden ? "visible" : ""].filter(Boolean).join(" ")}

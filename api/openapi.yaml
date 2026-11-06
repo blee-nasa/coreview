@@ -351,7 +351,7 @@ components:
           description: true keeps the user signed in across browser restarts; false signs them out when the browser closes.
     SessionUser:
       type: object
-      required: [id, name, affiliation, phone, email]
+      required: [id, name, affiliation, phone, email, level]
       additionalProperties: false
       properties:
         id:
@@ -364,6 +364,10 @@ components:
           type: string
         email:
           type: string
+        level:
+          type: string
+          enum: [administrator, branchManager, groupLeader, user]
+          description: Highest user level, with administrator taking precedence over branch manager and group leader.
     Error:
       type: object
       required: [error]
