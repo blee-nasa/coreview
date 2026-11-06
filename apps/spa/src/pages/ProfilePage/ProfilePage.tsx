@@ -21,9 +21,6 @@ const PROFILE_MESSAGE_PLACEHOLDER = [
   PROFILE_CONFIG.PAGE.SAVE_ERROR,
   ...Object.values(PROFILE_CONFIG.PAGE.FIELDS).map((label) => `${label}: ${PROFILE_CONFIG.PAGE.INVALID_FIELD}`),
 ].reduce((longest, message) => message.length > longest.length ? message : longest, "");
-const FIELD_STATUS_PLACEHOLDER = [PROFILE_CONFIG.PAGE.SAVING, PROFILE_CONFIG.PAGE.SAVED]
-  .reduce((longest, message) => message.length > longest.length ? message : longest, "");
-
 type ProfileFields = Pick<Profile["user"], "name" | "email" | "phone" | "affiliation" | "org">;
 const PROFILE_FIELD_LABELS: Record<keyof ProfileFields, string> = {
   name: PROFILE_CONFIG.PAGE.FIELDS.NAME,
@@ -40,7 +37,6 @@ export const ProfilePage = () => {
   const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [fields, setFields] = useState<ProfileFields>(EMPTY_FIELDS);
-  const [fieldStatus, setFieldStatus] = useState<Partial<Record<keyof ProfileFields, "saving" | "saved">>>({});
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ProfileFields, string>>>({});
   const [saveFailed, setSaveFailed] = useState(false);
   const [pendingSaves, setPendingSaves] = useState(0);
@@ -89,7 +85,6 @@ export const ProfilePage = () => {
     }
     if (value === savedProfileRef.current.user[field] && pendingSaves === 0) return;
     setSaveFailed(false);
-    setFieldStatus((current) => ({ ...current, [field]: "saving" }));
     setPendingSaves((current) => current + 1);
     setNotice(null);
     saveQueueRef.current = saveQueueRef.current.then(async () => {
@@ -105,7 +100,6 @@ export const ProfilePage = () => {
         if (latestFieldsRef.current[field] === value) {
           latestFieldsRef.current = { ...latestFieldsRef.current, [field]: result.user[field] };
           setFields((current) => ({ ...current, [field]: result.user[field] }));
-          setFieldStatus((current) => ({ ...current, [field]: "saved" }));
           setFieldErrors((current) => ({ ...current, [field]: undefined }));
           const allFieldsSaved = (Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[])
             .every((key) => latestFieldsRef.current[key] === result.user[key]);
@@ -113,7 +107,6 @@ export const ProfilePage = () => {
         }
       } catch {
         if (mountedRef.current && latestFieldsRef.current[field] === value) {
-          setFieldStatus((current) => ({ ...current, [field]: undefined }));
           setSaveFailed(true);
           setNotice(null);
         }
@@ -222,17 +215,10 @@ export const ProfilePage = () => {
               required
               loading={loading}
               disabled={!profile || busy}
-              labelEnd={
-                <div className="fieldStatus">
-                  <div className="messagePlaceholder" aria-hidden="true">{FIELD_STATUS_PLACEHOLDER}</div>
-                  <span role="status">{fieldStatus[field] && (fieldStatus[field] === "saving" ? PROFILE_CONFIG.PAGE.SAVING : PROFILE_CONFIG.PAGE.SAVED)}</span>
-                </div>
-              }
-              isValid={fieldErrors[field] ? false : fieldStatus[field] === "saved" ? true : undefined}
+              isValid={fieldErrors[field] ? false : undefined}
               onChange={(event) => {
                 latestFieldsRef.current = { ...latestFieldsRef.current, [field]: event.target.value };
                 setFields(latestFieldsRef.current);
-                setFieldStatus((current) => ({ ...current, [field]: undefined }));
                 setFieldErrors((current) => ({ ...current, [field]: undefined }));
                 setSaveFailed(false);
                 setNotice(null);
@@ -261,7 +247,7 @@ export const ProfilePage = () => {
               <Notice
                 message={loading ? PROFILE_CONFIG.PAGE.LOADING : pendingSaves > 0 ? PROFILE_CONFIG.PAGE.SAVING : saveFailed ? PROFILE_CONFIG.PAGE.SAVE_ERROR : !Object.values(fieldErrors).some(Boolean) ? notice : null}
                 icon={loading || pendingSaves > 0 ? LoaderCircle : saveFailed ? CircleX : notice === PROFILE_CONFIG.passwordUpdated ? KeyRound : CircleCheck}
-                variant={saveFailed ? "error" : "success"}
+                variant={saveFailed ? "error" : loading || pendingSaves > 0 ? "loading" : "success"}
               />
             </div>
           </div>

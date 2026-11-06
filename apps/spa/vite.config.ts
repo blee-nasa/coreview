@@ -37,7 +37,6 @@ export default defineConfig({
       "@pages": path.resolve(import.meta.dirname, "src/pages"),
       "@contexts": path.resolve(import.meta.dirname, "src/contexts"),
       "@services": path.resolve(import.meta.dirname, "src/services"),
-      "@fixtures": path.resolve(import.meta.dirname, "src/fixtures"),
       "@components": path.resolve(import.meta.dirname, "src/components"),
       "@packageJson": path.resolve(import.meta.dirname, "../../package.json"),
     },

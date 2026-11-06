@@ -4,14 +4,11 @@
   gap: 0.5rem;
   margin: 0;
   padding-bottom: 0.5rem;
-  color: var(--color-success);
   font-size: 0.875rem;
   font-weight: 400;
   overflow-wrap: anywhere;
 
-  &.invalid {
-    color: var(--color-error);
-  }
+
 
   &.placeholder {
     visibility: hidden;
@@ -20,6 +17,38 @@
   }
 
   .icon {
+    color: var(--color-text-muted);
     flex: 0 0 auto;
+    translate: 0 -1px;
+  }
+
+  &.error {
+    .icon {
+      color: var(--color-error);
+    }
+  }
+
+  &.success {
+    .icon {
+      color: var(--color-success);
+    }
+  }
+
+  &.loading {
+    .icon {
+      animation: NoticeSpin 1300ms linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &.loading .icon {
+      animation: none;
+    }
+  }
+}
+
+@keyframes NoticeSpin {
+  to {
+    transform: rotate(360deg);
   }
 }

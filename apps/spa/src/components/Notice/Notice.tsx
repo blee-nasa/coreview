@@ -4,12 +4,12 @@ import "./Notice.css";
 interface NoticeProps {
   message?: string | null;
   icon: LucideIcon;
-  variant?: "success" | "error";
+  variant: "success" | "error" | "loading";
 }
 
-export const Notice = ({ message, icon: Icon, variant = "success" }: NoticeProps) => {
+export const Notice = ({ message, icon: Icon, variant }: NoticeProps) => {
   const placeholder = !message;
-  const classes = ["Notice", placeholder && "placeholder", variant === "error" && "invalid"]
+  const classes = ["Notice", variant, placeholder && "placeholder"]
     .filter(Boolean)
     .join(" ");
 
