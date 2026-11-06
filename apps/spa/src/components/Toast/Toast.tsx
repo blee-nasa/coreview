@@ -47,6 +47,7 @@ export const Toast = ({
         type="button"
         className={"close"}
         aria-label="Close"
+        title="Close"
         onClick={onDismiss}
       >
         <X aria-hidden />

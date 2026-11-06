@@ -105,9 +105,6 @@
 
   .retry {
     margin-top: 0.5rem;
-    color: var(--color-primary-darker);
-    text-decoration: underline;
-    cursor: pointer;
   }
 
   @media (max-width: 40rem) {

@@ -1,6 +1,6 @@
 import Meatball from "./nasa-meatball.svg?react";
 export const NasaMeatball = ({ className }: {
-    className?: string;
+  className?: string;
 }) => {
-    return <Meatball role="img" aria-label="NASA" className={className}/>;
+  return <Meatball role="img" aria-label="NASA" className={className}/>;
 };

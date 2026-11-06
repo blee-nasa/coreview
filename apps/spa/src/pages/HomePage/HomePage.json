@@ -1,0 +1,39 @@
+{
+  "DASHBOARD": {
+    "ACTIONS": {
+      "TITLE": "Your Actions",
+      "EMPTY_MESSAGE": "No documents awaiting your review."
+    },
+    "PENDING_ASSIGNMENT": {
+      "TITLE": "Awaiting Reviewer Assignment"
+    },
+    "SUBMITTED": {
+      "TITLE": "Your Documents In Review",
+      "EMPTY_MESSAGE": "No documents in review.",
+      "SUBMIT_LABEL": "Submit Document"
+    },
+    "MANAGED": {
+      "TITLE": "Managed Documents In Review",
+      "EMPTY_GROUP_MESSAGE": "No group documents in review.",
+      "EMPTY_BRANCH_MESSAGE": "No branch documents in review."
+    },
+    "LOAD_ERROR": "Unable to load documents.",
+    "RETRY": "Try again"
+  },
+  "DELETE_DOCUMENT": {
+    "TITLE": "Delete document?",
+    "CONFIRM_LABEL": "Delete document",
+    "CANCEL": "Cancel",
+    "BUSY_LABEL": "Deleting…",
+    "DESCRIPTION_PREFIX": "Delete ",
+    "DESCRIPTION_SUFFIX": "? This cannot be undone.",
+    "ERROR": "Unable to delete document."
+  },
+  "LOGIN": {
+    "TITLE": "Sign in",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "SUBMIT": "Sign in",
+    "NETWORK_ERROR": "Could not reach the server. Check your connection and try again."
+  }
+}

@@ -9,10 +9,6 @@
   font-weight: 400;
   overflow-wrap: anywhere;
 
-  &.medium {
-    font-size: 0.9375rem;
-  }
-
   &.invalid {
     color: var(--color-error);
   }

@@ -5,12 +5,11 @@ interface NoticeProps {
   message?: string | null;
   icon: LucideIcon;
   variant?: "success" | "error";
-  size?: "small" | "medium";
 }
 
-export const Notice = ({ message, icon: Icon, variant = "success", size = "small" }: NoticeProps) => {
+export const Notice = ({ message, icon: Icon, variant = "success" }: NoticeProps) => {
   const placeholder = !message;
-  const classes = ["Notice", placeholder && "placeholder", variant === "error" && "invalid", size]
+  const classes = ["Notice", placeholder && "placeholder", variant === "error" && "invalid"]
     .filter(Boolean)
     .join(" ");
 

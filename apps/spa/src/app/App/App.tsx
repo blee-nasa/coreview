@@ -15,7 +15,7 @@ export const App = () => {
     <AppProviders>
       <BrowserRouter basename={`${rootPath()}_`}>
         <div className="App">
-          <div inert={loggingOut} aria-busy={loggingOut}>
+          <div className="shell" inert={loggingOut} aria-busy={loggingOut}>
             <AppBar onLoggingOutChange={setLoggingOut} />
             <main className="main">
               <AppRoutes />

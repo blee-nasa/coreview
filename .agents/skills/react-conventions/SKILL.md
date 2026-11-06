@@ -35,6 +35,7 @@ export const DocumentTable = () => (
 - Use `View` for alternative presentations of the same page. `DashboardView` and `LoginView` are alternatives rendered by `HomePage`, not separate pages.
 - Keep those views colocated beneath the owning page and give styled views their own component folders and barrels.
 - Give page-specific views and dialogs dedicated, PascalCase files colocated with their owning page so they are easy to locate. When a view or modal needs CSS, use a same-named directory with its TSX file, stylesheet, and barrel; keep unstyled ones as standalone TSX files.
+- Keep a page's subcomponents as siblings of the page file by default. When a page has a large set of similar subcomponents, such as `UiPage`'s one-file-per-item examples, group them in a lowercase directory (`UiPage/examples/`) with an `index.ts` barrel and import them from that barrel.
 - Update route elements and page barrels to use the current names without changing route URLs or page behavior.
 
 ## Component Structure

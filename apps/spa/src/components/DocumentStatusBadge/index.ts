@@ -1,1 +1,0 @@
-export { DocumentStatusBadge, DOCUMENT_STATUS_BADGES } from "./DocumentStatusBadge";

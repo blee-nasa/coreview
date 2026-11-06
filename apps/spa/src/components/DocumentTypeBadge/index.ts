@@ -1,1 +1,0 @@
-export { DocumentTypeBadge, DOCUMENT_TYPE_BADGES } from "./DocumentTypeBadge";

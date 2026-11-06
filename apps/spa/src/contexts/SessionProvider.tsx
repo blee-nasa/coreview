@@ -4,19 +4,21 @@ type SetUser = (user: User | null) => void;
 const SessionContext = createContext<User | null | undefined>(undefined);
 const SetSessionContext = createContext<SetUser>(() => { });
 export const SessionProvider = ({ children }: {
-    children: ReactNode;
+  children: ReactNode;
 }) => {
-    const [user, setUser] = useState<User | null>();
-    useEffect(() => {
-        fetchSession().then(setUser);
-    }, []);
-    return (<SessionContext value={user}>
+  const [user, setUser] = useState<User | null>();
+  useEffect(() => {
+    fetchSession().then(setUser);
+  }, []);
+  return (
+    <SessionContext value={user}>
       <SetSessionContext value={setUser}>{children}</SetSessionContext>
-    </SessionContext>);
+    </SessionContext>
+  );
 };
 export const useSession = () => {
-    return useContext(SessionContext);
+  return useContext(SessionContext);
 };
 export const useSetSession = () => {
-    return useContext(SetSessionContext);
+  return useContext(SetSessionContext);
 };

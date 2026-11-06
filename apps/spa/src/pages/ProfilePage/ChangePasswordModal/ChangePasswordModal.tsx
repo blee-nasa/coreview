@@ -46,7 +46,7 @@ export const ChangePasswordModal = ({ busy, passwords, error, notice, onPassword
       busyLabel={COMMON_CONFIG.UPDATING}
       busy={busy}
       confirmDisabled={Object.values(passwords).some((value) => !value.trim())}
-      notice={<Notice message={error ?? notice} icon={error ? CircleX : CircleCheck} variant={error ? "error" : "success"} size="medium" />}
+      notice={<Notice message={error ?? notice} icon={error ? CircleX : CircleCheck} variant={error ? "error" : "success"} />}
       reserveErrorSpace
       errorPlaceholder={PASSWORD_FEEDBACK_PLACEHOLDER}
       onCancel={onCancel}

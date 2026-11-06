@@ -1,35 +1,39 @@
 import { useEffect, useState } from "react";
 import { ClipboardCheck, Files, FolderKanban, Plus, UserPlus } from "lucide-react";
+import { Button } from "@components/Button";
 import { Card } from "@components/Card";
-import { ConfirmDialog } from "@components/ConfirmDialog";
 import { DocumentTable, DocumentTableSkeleton } from "@components/DocumentTable";
 import { Link } from "@components/Link";
 import { useSession } from "@contexts";
 import { deleteDocument, getDocumentDashboard, railsUrl, rootPath, type DashboardDocument, type DocumentDashboard } from "@services";
 
+import HOME_CONFIG from "../HomePage.json";
+import { DeleteDocumentModal } from "../DeleteDocumentModal";
 import "./DashboardView.css";
+
+const DASHBOARD_COPY = HOME_CONFIG.DASHBOARD;
 
 const DASHBOARD_CONFIG = {
   actions: {
-    title: "Your Actions",
+    title: DASHBOARD_COPY.ACTIONS.TITLE,
     icon: ClipboardCheck,
-    emptyMessage: "No documents awaiting your review.",
+    emptyMessage: DASHBOARD_COPY.ACTIONS.EMPTY_MESSAGE,
   },
   pendingAssignment: {
-    title: "Awaiting Reviewer Assignment",
+    title: DASHBOARD_COPY.PENDING_ASSIGNMENT.TITLE,
     icon: UserPlus,
   },
   submitted: {
-    title: "Your Documents In Review",
+    title: DASHBOARD_COPY.SUBMITTED.TITLE,
     icon: Files,
-    emptyMessage: "No documents in review.",
-    submitLabel: "Submit Document",
+    emptyMessage: DASHBOARD_COPY.SUBMITTED.EMPTY_MESSAGE,
+    submitLabel: DASHBOARD_COPY.SUBMITTED.SUBMIT_LABEL,
   },
   managed: {
-    title: "Managed Documents In Review",
+    title: DASHBOARD_COPY.MANAGED.TITLE,
     icon: FolderKanban,
-    emptyGroupMessage: "No group documents in review.",
-    emptyBranchMessage: "No branch documents in review.",
+    emptyGroupMessage: DASHBOARD_COPY.MANAGED.EMPTY_GROUP_MESSAGE,
+    emptyBranchMessage: DASHBOARD_COPY.MANAGED.EMPTY_BRANCH_MESSAGE,
   },
 };
 
@@ -55,7 +59,7 @@ export const DashboardView = () => {
         if (!controller.signal.aborted) setDashboard(data);
       })
       .catch(() => {
-        if (!controller.signal.aborted) setError("Unable to load documents.");
+        if (!controller.signal.aborted) setError(DASHBOARD_COPY.LOAD_ERROR);
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
@@ -84,7 +88,7 @@ export const DashboardView = () => {
       } : current);
       setDocumentToDelete(null);
     } catch (failure) {
-      setActionError(failure instanceof Error ? failure.message : "Unable to delete document.");
+      setActionError(failure instanceof Error ? failure.message : HOME_CONFIG.DELETE_DOCUMENT.ERROR);
     } finally {
       setDeletingId(null);
     }
@@ -116,21 +120,18 @@ export const DashboardView = () => {
       ) : error ? (
         <div>
           <p role="alert">{error}</p>
-          <button type="button" className="retry" onClick={() => setAttempt((current) => current + 1)}>Try again</button>
+          <Button variant="secondary" className="retry" onClick={() => setAttempt((current) => current + 1)}>{DASHBOARD_COPY.RETRY}</Button>
         </div>
       ) : dashboard && (
         <>
           {documentToDelete && (
-            <ConfirmDialog
-              title="Delete document?"
-              confirmLabel="Delete document"
+            <DeleteDocumentModal
+              title={documentToDelete.title}
               busy={deletingId !== null}
               error={actionError}
               onConfirm={handleDelete}
               onCancel={() => setDocumentToDelete(null)}
-            >
-              <p>Delete <strong>{documentToDelete.title}</strong>? This cannot be undone.</p>
-            </ConfirmDialog>
+            />
           )}
           <section aria-labelledby="dashboard-actions">
             <h2 id="dashboard-actions">
