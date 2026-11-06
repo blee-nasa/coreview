@@ -4,6 +4,9 @@ module Api
   class DocumentsController < ActionController::API
     include ActionController::RequestForgeryProtection
     include DocumentsHelper
+    include SessionEtag
+
+    DASHBOARD_MODELS = [Document, AttachedFile, Author, Role, User, Subject, Group, Manager].freeze
 
     protect_from_forgery with: :exception, only: :destroy
 
@@ -22,6 +25,7 @@ module Api
     def dashboard
       user = request.env['warden']&.user
       return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+      return unless stale?(etag: [user, session_etag, dashboard_fingerprint])
 
       groups = DocumentDashboard.new(user).call
       render json: {
@@ -71,6 +75,14 @@ module Api
     end
 
     private
+
+    # Cheap aggregates over every table the dashboard reads; any insert, update, or delete changes them.
+    def dashboard_fingerprint
+      connection = ActiveRecord::Base.connection
+      DASHBOARD_MODELS.map { |model| model.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)')) } +
+        [connection.select_rows('SELECT COUNT(*), MAX(id), MAX(time_stamp), SUM(e_type) FROM events'),
+         connection.select_rows('SELECT COUNT(*), SUM(user_id), SUM(role_id), SUM(user_id * role_id) FROM users_roles')]
+    end
 
     def dashboard_document(document, user)
       policy = DocumentPolicy.new(user, document)

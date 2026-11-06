@@ -3,6 +3,7 @@
 module Api
   class ProfilesController < ActionController::API
     include ActionController::RequestForgeryProtection
+    include SessionEtag
 
     USER_FIELDS = %i[id name email phone affiliation org].freeze
 
@@ -18,7 +19,7 @@ module Api
     end
 
     def show
-      render_profile
+      render_profile if stale?(etag: [@user, session_etag])
     end
 
     def update

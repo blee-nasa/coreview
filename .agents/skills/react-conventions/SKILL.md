@@ -75,6 +75,14 @@ pages/
 
 - Keep API requests behind functions in the service layer. Pages and components should call a service rather than use `fetch` directly; add or extend a service function when the UI needs an endpoint.
 
+## Caching Fetched Data
+
+- Cache page-level GET results in `CacheProvider` via `useCache()`, as `ProfilePage` and `DashboardView` do. The cache is in memory only and scoped to the signed-in user; it is cleared on sign-out. Never persist cached responses to `localStorage` or `sessionStorage`.
+- Seed state from the cache in the `useState` initializer so cached data renders immediately with no loading state, then always refetch on mount and replace the state. Write state back to the cache in an effect whenever it changes, so local edits (saves, deletes) stay cached.
+- Show a load error only when there is no cached data to fall back on.
+- When a refresh lands on an editable form, update only fields whose drafts still match the previously saved value, and ignore the refresh once a save has started.
+- Rails endpoints backing cached data should use `stale?`/`fresh_when` with an ETag so the browser's HTTP cache revalidates and unchanged results return `304`. Include `session_etag` (from the `SessionEtag` concern) in the ETag when the response embeds a `csrfToken`. Services need no ETag handling; the browser converts `304` into the cached `200`. Backend details are in the `rails-api-conventions` skill.
+
 ## Shared UI and Configuration
 
 - Add examples of new reusable components and new component features or states to `UiPage`. Interactive examples must be safe to try without deleting or modifying stored data.

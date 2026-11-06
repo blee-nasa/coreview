@@ -4,7 +4,7 @@ import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { DocumentTable, DocumentTableSkeleton } from "@components/DocumentTable";
 import { Link } from "@components/Link";
-import { useSession } from "@contexts";
+import { useCache } from "@contexts";
 import { deleteDocument, getDocumentDashboard, railsUrl, rootPath, type DashboardDocument, type DocumentDashboard } from "@services";
 
 import HOME_CONFIG from "../HomePage.json";
@@ -12,6 +12,7 @@ import { DeleteDocumentModal } from "../DeleteDocumentModal";
 import "./DashboardView.css";
 
 const DASHBOARD_COPY = HOME_CONFIG.DASHBOARD;
+const DASHBOARD_CACHE_KEY = "dashboard";
 
 const DASHBOARD_CONFIG = {
   actions: {
@@ -38,20 +39,20 @@ const DASHBOARD_CONFIG = {
 };
 
 export const DashboardView = () => {
-  const user = useSession();
-  const [dashboard, setDashboard] = useState<DocumentDashboard | null>(null);
-  const [loading, setLoading] = useState(true);
+  const cache = useCache();
+  const [dashboard, setDashboard] = useState<DocumentDashboard | null>(() => cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [documentToDelete, setDocumentToDelete] = useState<DashboardDocument | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const loading = !dashboard && !error;
 
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
+    const cached = cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null;
     setError(null);
-    setDashboard(null);
+    setDashboard(cached);
     setActionError(null);
     setDocumentToDelete(null);
     getDocumentDashboard(controller.signal)
@@ -59,13 +60,14 @@ export const DashboardView = () => {
         if (!controller.signal.aborted) setDashboard(data);
       })
       .catch(() => {
-        if (!controller.signal.aborted) setError(DASHBOARD_COPY.LOAD_ERROR);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted && !cached) setError(DASHBOARD_COPY.LOAD_ERROR);
       });
     return () => controller.abort();
-  }, [user?.id, attempt]);
+  }, [cache, attempt]);
+
+  useEffect(() => {
+    if (dashboard) cache.set(DASHBOARD_CACHE_KEY, dashboard);
+  }, [cache, dashboard]);
 
   const requestDelete = (document: DashboardDocument) => {
     setActionError(null);

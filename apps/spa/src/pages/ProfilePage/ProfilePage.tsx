@@ -4,7 +4,7 @@ import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { Tooltip } from "@components/Tooltip";
-import { useSetSession } from "@contexts";
+import { useCache, useSetSession } from "@contexts";
 import { cancelAccount, fetchProfile, updateProfile, type Profile } from "@services";
 import { CircleCheck, CircleX, KeyRound, LoaderCircle } from "lucide-react";
 import PROFILE_CONFIG from "./ProfilePage.json";
@@ -31,17 +31,22 @@ const PROFILE_FIELD_LABELS: Record<keyof ProfileFields, string> = {
 };
 const EMPTY_FIELDS: ProfileFields = { name: "", email: "", phone: "", affiliation: "", org: "" };
 const EMPTY_PASSWORDS: PasswordFields = { current_password: "", password: "", password_confirmation: "" };
+const PROFILE_CACHE_KEY = "profile";
+const profileFields = ({ user: { name, email, phone, affiliation, org } }: Profile): ProfileFields =>
+  ({ name, email, phone, affiliation, org });
 
 export const ProfilePage = () => {
   const setSession = useSetSession();
   const navigate = useNavigate();
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [fields, setFields] = useState<ProfileFields>(EMPTY_FIELDS);
+  const cache = useCache();
+  const [profile, setProfile] = useState<Profile | null>(() => cache.get<Profile>(PROFILE_CACHE_KEY) ?? null);
+  const [fields, setFields] = useState<ProfileFields>(() => profile ? profileFields(profile) : EMPTY_FIELDS);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ProfileFields, string>>>({});
   const [saveFailed, setSaveFailed] = useState(false);
   const [pendingSaves, setPendingSaves] = useState(0);
-  const savedProfileRef = useRef<Profile | null>(null);
-  const latestFieldsRef = useRef<ProfileFields>(EMPTY_FIELDS);
+  const savedProfileRef = useRef<Profile | null>(profile);
+  const latestFieldsRef = useRef<ProfileFields>(fields);
+  const saveStartedRef = useRef(false);
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const mountedRef = useRef(true);
   const [passwords, setPasswords] = useState<PasswordFields>(EMPTY_PASSWORDS);
@@ -62,17 +67,26 @@ export const ProfilePage = () => {
     let active = true;
     setError(null);
     fetchProfile().then((result) => {
-      if (!active) return;
+      // Save responses are newer than this refresh, so they win.
+      if (!active || saveStartedRef.current) return;
+      const previous = savedProfileRef.current;
+      const drafts = { ...latestFieldsRef.current };
+      for (const field of Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]) {
+        if (!previous || drafts[field] === previous.user[field]) drafts[field] = result.user[field];
+      }
       setProfile(result);
       savedProfileRef.current = result;
-      const { name, email, phone, affiliation, org } = result.user;
-      latestFieldsRef.current = { name, email, phone, affiliation, org };
-      setFields(latestFieldsRef.current);
+      latestFieldsRef.current = drafts;
+      setFields(drafts);
     }).catch(() => {
-      if (active) setError(PROFILE_CONFIG.PAGE.LOAD_ERROR);
+      if (active && !savedProfileRef.current) setError(PROFILE_CONFIG.PAGE.LOAD_ERROR);
     });
     return () => { active = false; };
-  }, []);
+  }, [cache]);
+
+  useEffect(() => {
+    if (profile) cache.set(PROFILE_CACHE_KEY, profile);
+  }, [cache, profile]);
 
   const saveField = (field: keyof ProfileFields, input: HTMLInputElement) => {
     if (!savedProfileRef.current || busy) return;
@@ -84,6 +98,7 @@ export const ProfilePage = () => {
       return;
     }
     if (value === savedProfileRef.current.user[field] && pendingSaves === 0) return;
+    saveStartedRef.current = true;
     setSaveFailed(false);
     setPendingSaves((current) => current + 1);
     setNotice(null);
@@ -162,6 +177,7 @@ export const ProfilePage = () => {
       return;
     }
     setBusy(true);
+    saveStartedRef.current = true;
     setError(null);
     setDialogError(null);
     setDialogNotice(null);

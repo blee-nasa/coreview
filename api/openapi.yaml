@@ -33,6 +33,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DocumentDashboard"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
         "401":
           description: Not signed in
           content:
@@ -135,6 +137,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Profile"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
         default:
           description: Request failed
           content:
