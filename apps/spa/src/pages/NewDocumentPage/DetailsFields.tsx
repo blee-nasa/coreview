@@ -21,6 +21,17 @@ interface DetailsFieldsProps {
 
 export const DetailsFields = ({ draft, errors, options, disabled, onChange }: DetailsFieldsProps) => (
   <Fieldset legend={COPY.LEGEND} columns={3} disabled={disabled}>
+    <FileDrop
+      className="wide"
+      label={COPY.FILE}
+      prompt={COPY.FILE_PROMPT}
+      clearLabel={COPY.FILE_CLEAR}
+      file={draft.file}
+      required
+      disabled={disabled}
+      isValid={errors.file ? false : undefined}
+      onChange={(file) => onChange("file", file)}
+    />
     <Select
       label={COPY.AVAILABILITY}
       placeholder={COPY.AVAILABILITY_PLACEHOLDER}
@@ -38,16 +49,5 @@ export const DetailsFields = ({ draft, errors, options, disabled, onChange }: De
       onChange={(event) => onChange("dueDate", event.target.value)}
     />
     <TextArea className="wide" label={COPY.NOTES} value={draft.notes} onChange={(event) => onChange("notes", event.target.value)} />
-    <FileDrop
-      className="wide"
-      label={COPY.FILE}
-      prompt={COPY.FILE_PROMPT}
-      clearLabel={COPY.FILE_CLEAR}
-      file={draft.file}
-      required
-      disabled={disabled}
-      isValid={errors.file ? false : undefined}
-      onChange={(file) => onChange("file", file)}
-    />
   </Fieldset>
 );

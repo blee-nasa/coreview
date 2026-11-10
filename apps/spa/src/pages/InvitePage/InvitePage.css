@@ -1,0 +1,49 @@
+.InvitePage {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+
+  .content {
+    width: 100%;
+    max-width: 27rem;
+    margin-inline: auto;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .actions {
+    display: flex;
+    margin-top: 0.5rem;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+  }
+
+  .messages {
+    display: grid;
+
+    >* {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .messagePlaceholder {
+    visibility: hidden;
+    user-select: none;
+    pointer-events: none;
+  }
+}

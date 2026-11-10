@@ -1,0 +1,29 @@
+{
+  "ARCHIVE": {
+    "TITLE": "Archive",
+    "EMPTY_MESSAGE": "No completed documents match these filters.",
+    "LOAD_ERROR": "Unable to load archived documents.",
+    "RETRY": "Try again",
+    "FILTERS": {
+      "LABEL": "Filter archived documents",
+      "TITLE": "Title contains",
+      "AUTHOR": "Author or co-author contains",
+      "YEAR": "Year submitted",
+      "ALL_YEARS": "All years",
+      "SUBJECT": "Subject",
+      "ALL_SUBJECTS": "All subjects",
+      "CATEGORY": "Type",
+      "ALL_CATEGORIES": "All types",
+      "CONTACT": "Point of contact",
+      "ALL_CONTACTS": "All points of contact",
+      "SEARCH": "Search",
+      "CLEAR": "Clear"
+    },
+    "PAGINATION": {
+      "LABEL": "Archive pages",
+      "RANGE": "{start}–{end} of {total}",
+      "PREVIOUS": "Previous",
+      "NEXT": "Next"
+    }
+  }
+}

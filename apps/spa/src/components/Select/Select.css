@@ -10,16 +10,47 @@
     line-height: 1.2rem;
   }
 
+  .control {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset-block: 1px;
+      right: 1px;
+      width: 2.5rem;
+      border-left: 1px solid var(--color-gray-lighter);
+      border-radius: 0 0.3125rem 0.3125rem 0;
+      background-color: var(--color-gray-lightest);
+      content: "";
+      pointer-events: none;
+    }
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 1rem;
+      width: 0.625rem;
+      height: 0.625rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      color: var(--color-base);
+      content: "";
+      pointer-events: none;
+      transform: translateY(-70%) rotate(45deg);
+    }
+  }
+
   .input {
     display: block;
     width: 100%;
-    padding: 0.375rem 0.75rem;
+    padding: 0.375rem 3.25rem 0.375rem 0.75rem;
     font: inherit;
     font-size: 1rem;
     line-height: 1.5rem;
     background-color: white;
     border: 1px solid;
     border-radius: 0.375rem;
+    appearance: none;
     transition:
       border-color 150ms,
       box-shadow 150ms;

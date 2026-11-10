@@ -6,6 +6,8 @@ import { HttpError } from "./HttpError";
 export type DocumentSummary = components["schemas"]["DocumentSummary"];
 export type DashboardDocument = components["schemas"]["DashboardDocument"];
 export type DocumentDashboard = components["schemas"]["DocumentDashboard"];
+export type ArchiveDocument = components["schemas"]["ArchiveDocument"];
+export type DocumentArchive = components["schemas"]["DocumentArchive"];
 export type NewDocumentOptions = components["schemas"]["NewDocumentOptions"];
 
 export interface DocumentSubmission {
@@ -73,6 +75,15 @@ export const getDocumentDashboard = async (signal?: AbortSignal): Promise<Docume
   const response = await fetch(apiUrl("documents/dashboard"), { signal });
   if (!response.ok) {
     throw new HttpError(response.status, `GET /api/documents/dashboard responded ${response.status}`);
+  }
+  return response.json();
+};
+
+/** `query` is a URL query string of archive filters and page. */
+export const getDocumentArchive = async (query: string, signal?: AbortSignal): Promise<DocumentArchive> => {
+  const response = await fetch(apiUrl(`documents/archive${query ? `?${query}` : ""}`), { signal });
+  if (!response.ok) {
+    throw new HttpError(response.status, `GET /api/documents/archive responded ${response.status}`);
   }
   return response.json();
 };

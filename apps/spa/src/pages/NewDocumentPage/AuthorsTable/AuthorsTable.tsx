@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { EditableCell } from "@components/EditableCell";
 import { IconButton } from "@components/IconButton";
 import { Select } from "@components/Select";
@@ -97,23 +97,30 @@ export const AuthorsTable = ({ authors, users, disabled, isValid, onChange }: Au
                 </td>
               </tr>
             ))}
+            <tr className="addRow">
+              <td colSpan={AUTHOR_FIELDS.length + 1}>
+                <div className="addControl">
+                  <Plus size={16} aria-hidden="true" />
+                  <Select
+                    className="add"
+                    label={COPY.ADD_LABEL}
+                    value=""
+                    placeholder={COPY.ADD_ANOTHER}
+                    options={[
+                      ...available.map(({ id, name }) => ({ value: String(id), label: name })),
+                      { value: BLANK_AUTHOR_VALUE, label: COPY.BLANK_AUTHOR },
+                    ]}
+                    loading={loading}
+                    disabled={disabled}
+                    isValid={isValid === false && authors.length === 0 ? false : undefined}
+                    onChange={(event) => add(event.target.value)}
+                  />
+                </div>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <Select
-        className="add"
-        label={COPY.ADD_LABEL}
-        value=""
-        placeholder={authors.length ? COPY.ADD_ANOTHER : COPY.ADD_FIRST}
-        options={[
-          ...available.map(({ id, name }) => ({ value: String(id), label: name })),
-          { value: BLANK_AUTHOR_VALUE, label: COPY.BLANK_AUTHOR },
-        ]}
-        loading={loading}
-        disabled={disabled}
-        isValid={isValid === false && authors.length === 0 ? false : undefined}
-        onChange={(event) => add(event.target.value)}
-      />
     </div>
   );
 };

@@ -44,8 +44,27 @@
   }
 
   td.delete,
-  td.assignment {
+  td.assignment,
+  td.file {
     cursor: default;
+  }
+
+  .fileLinks {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 4px;
+
+      &:hover {
+        background: var(--color-gray-lightest);
+      }
+    }
   }
 
   .title {

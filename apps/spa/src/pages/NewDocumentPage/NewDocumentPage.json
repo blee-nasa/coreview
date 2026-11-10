@@ -4,6 +4,7 @@
     "REQUIRED_HINT": "Fields marked * are required.",
     "TITLE_FIELD": "Title *",
     "SUBMIT": "Submit document",
+    "SUBMIT_DISABLED_HINT": "Complete all required fields before submitting.",
     "SUBMITTING": "Submitting document…",
     "CLEAR": "Clear form",
     "SUBMITTED": "Document submitted. Management has been notified.",
@@ -24,8 +25,7 @@
     "NAME_PLACEHOLDER": "Click to add a name",
     "EMPTY": "No authors added yet.",
     "ADD_LABEL": "Add author",
-    "ADD_FIRST": "Add an author…",
-    "ADD_ANOTHER": "Add another author…",
+    "ADD_ANOTHER": "Add another author",
     "BLANK_AUTHOR": "Author not in CoReview…",
     "MOVE_UP": "Move author up",
     "MOVE_DOWN": "Move author down",
@@ -34,10 +34,10 @@
   "DOCUMENT": {
     "LEGEND": "Document",
     "TYPE": "Document type *",
-    "TYPE_PLACEHOLDER": "Select a document type…",
+    "TYPE_PLACEHOLDER": "",
     "OTHER_TYPE": "Specify document type",
     "SUBJECT": "Subject category *",
-    "SUBJECT_PLACEHOLDER": "Select a subject…",
+    "SUBJECT_PLACEHOLDER": "",
     "OTHER_SUBJECT": "Specify subject category"
   },
   "CONFERENCE": {
@@ -50,7 +50,7 @@
   "DETAILS": {
     "LEGEND": "Details",
     "AVAILABILITY": "Availability",
-    "AVAILABILITY_PLACEHOLDER": "Select availability…",
+    "AVAILABILITY_PLACEHOLDER": "",
     "WBS": "WBS",
     "DUE_DATE": "Due date",
     "NOTES": "Notes",

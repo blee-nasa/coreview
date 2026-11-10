@@ -1,0 +1,16 @@
+{
+  "PAGE": {
+    "TITLE": "Invite User",
+    "FIELDS": {
+      "EMAIL": "Email address *",
+      "NAME": "Name (first and last) *",
+      "PHONE": "Phone number or NASA extension *",
+      "AFFILIATION": "Affiliation *",
+      "ORG": "Organization *"
+    },
+    "SUBMIT": "Send Invitation",
+    "SENDING": "Sending invitation...",
+    "SENT": "Invitation sent successfully.",
+    "SEND_ERROR": "The invitation could not be sent."
+  }
+}

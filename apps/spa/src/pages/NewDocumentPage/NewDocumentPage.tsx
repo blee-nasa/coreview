@@ -15,6 +15,7 @@ import { emptyDraft, OTHER_CATEGORY, OTHER_SUBJECT, type DraftChange, type Draft
 import { SubmissionSummary } from "./SubmissionSummary";
 import { sanitizeTitle, validateDraft, type DraftErrors } from "./validation";
 import { ValidationToast } from "./ValidationToast";
+import { Tooltip } from "@components/Tooltip";
 import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
 import "./NewDocumentPage.css";
 
@@ -28,6 +29,7 @@ const RELATED_ERRORS: Partial<Record<DraftField, (keyof DraftErrors)[]>> = {
   category: ["category", "otherDocType"],
   subjectId: ["subjectId", "otherSubject"],
 };
+const REQUIRED_FIELDS: (keyof DraftErrors)[] = ["title", "authors", "category", "otherDocType", "subjectId", "otherSubject", "file"];
 
 const defaultAuthors = (users: Author[] | null, userId: number | undefined): Author[] => {
   const user = users?.find(({ id }) => id === userId);
@@ -49,6 +51,10 @@ export const NewDocumentPage = () => {
   const [clearing, setClearing] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
   const [attempt, setAttempt] = useState(0);
+  const currentErrors = options ? validateDraft(draft, options.subjects) : {};
+  const requiredFieldsInvalid = REQUIRED_FIELDS.some((field) => currentErrors[field]);
+  const submitDisabled = !options || submitting || requiredFieldsInvalid;
+  const submitButton = <Button type="submit" disabled={submitDisabled}>{COPY.SUBMIT}</Button>;
   const authorsSeededRef = useRef(cache.get(DRAFT_CACHE_KEY) !== undefined || draft.authors.length > 0);
   const formRef = useRef<HTMLFormElement>(null);
   const dismissValidationToastRef = useRef<(() => void) | undefined>(undefined);
@@ -202,19 +208,21 @@ export const NewDocumentPage = () => {
         </div>
         <DetailsFields draft={draft} errors={errors} options={options} disabled={submitting} onChange={change} />
         <SubmissionSummary draft={draft} options={options} />
-        <div className="messages">
-          <div className="messagePlaceholder" aria-hidden="true">{MESSAGE_PLACEHOLDER}</div>
-          <div className="messageContent">
-            {submitting
-              ? <Notice message={COPY.SUBMITTING} icon={LoaderCircle} variant="loading" />
-              : errorMessages.map((message) => <Notice key={message} message={message} icon={CircleX} variant="error" />)}
-          </div>
-        </div>
         <div className="formActions">
           <Button variant="secondary" disabled={submitting} onClick={() => setClearing(true)}>{COPY.CLEAR}</Button>
-          <Button type="submit" disabled={!options || submitting}>{COPY.SUBMIT}</Button>
+          {requiredFieldsInvalid
+            ? <Tooltip message={COPY.SUBMIT_DISABLED_HINT}>{submitButton}</Tooltip>
+            : submitButton}
         </div>
       </form>
+      <div className="messages">
+        <div className="messagePlaceholder" aria-hidden="true">{MESSAGE_PLACEHOLDER}</div>
+        <div className="messageContent">
+          {submitting
+            ? <Notice message={COPY.SUBMITTING} icon={LoaderCircle} variant="loading" />
+            : errorMessages.map((message) => <Notice key={message} message={message} icon={CircleX} variant="error" />)}
+        </div>
+      </div>
       {clearing && <ClearFormDialog onCancel={() => setClearing(false)} onConfirm={clearForm} />}
     </div>
   );

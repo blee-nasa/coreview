@@ -4,6 +4,40 @@
  */
 
 export interface paths {
+    "/api/invitations/new": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the CSRF token for inviting a user */
+        get: operations["getInvitationOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Invite a user through Devise and send the invitation email */
+        post: operations["createInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/authors": {
         parameters: {
             query?: never;
@@ -65,6 +99,23 @@ export interface paths {
         };
         /** Current user's in-review dashboard */
         get: operations["getDocumentDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search completed documents, newest completion first, one page at a time */
+        get: operations["getDocumentArchive"];
         put?: never;
         post?: never;
         delete?: never;
@@ -151,6 +202,17 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        InvitationOptions: {
+            csrfToken: string;
+        };
+        Invitation: {
+            /** Format: email */
+            email: string;
+            name: string;
+            phone: string;
+            affiliation: string;
+            org: string;
+        };
         Author: {
             id: number;
             name: string;
@@ -241,6 +303,46 @@ export interface components {
             assignmentPath: string | null;
             canDelete: boolean;
         };
+        DocumentArchive: {
+            documents: components["schemas"]["ArchiveDocument"][];
+            page: number;
+            perPage: number;
+            totalPages: number;
+            totalCount: number;
+            filters: {
+                years: number[];
+                subjects: {
+                    id: number;
+                    name: string;
+                }[];
+                documentTypes: {
+                    value: string;
+                    label: string;
+                }[];
+                contacts: {
+                    id: number;
+                    name: string | null;
+                }[];
+            };
+        };
+        ArchiveDocument: {
+            id: number;
+            title: string;
+            authors: components["schemas"]["DocumentSummary"]["authors"];
+            category: string | null;
+            subject: string | null;
+            contact: string | null;
+            /**
+             * Format: date
+             * @description Final review end date, or the submission date when there is none
+             */
+            completedOn: string;
+            /** @description Upper-case extension of the latest file, such as PDF */
+            fileType: string | null;
+            /** @description Inline view path, present only for PDFs */
+            viewPath: string | null;
+            downloadPath: string | null;
+        };
         DocumentSummary: {
             id: number;
             title: string;
@@ -287,6 +389,95 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getInvitationOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitation form options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvitationOptions"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createInvitation: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    user: components["schemas"]["Invitation"];
+                };
+            };
+        };
+        responses: {
+            /** @description Invitation sent */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description No invitations remaining */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid invitation or CSRF token */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     getAuthors: {
         parameters: {
             query?: never;
@@ -450,6 +641,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentDashboard"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getDocumentArchive: {
+        parameters: {
+            query?: {
+                /** @description Title contains */
+                title?: string;
+                /** @description Author or co-author name contains */
+                author?: string;
+                /** @description Year the document was submitted */
+                year?: number;
+                subjectId?: number;
+                /** @description Document type value from DocumentArchive.filters.documentTypes */
+                category?: string;
+                /** @description User id of the point of contact */
+                contactId?: number;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of completed documents and the filter choices */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentArchive"];
                 };
             };
             /** @description Unchanged since the ETag sent in If-None-Match */

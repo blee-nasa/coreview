@@ -43,23 +43,25 @@ export const Select = ({
   return (
     <div className={["Select", className].filter(Boolean).join(" ")}>
       <label htmlFor={id}>{label}</label>
-      <select
-        id={id}
-        className={inputClasses}
-        name={name}
-        value={value}
-        disabled={disabled || loading}
-        aria-busy={loading || undefined}
-        required={required}
-        onChange={onChange}
-        onFocus={onFocus}
-        aria-invalid={isValid === false || undefined}
-      >
-        {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
-        ))}
-      </select>
+      <div className="control">
+        <select
+          id={id}
+          className={inputClasses}
+          name={name}
+          value={value}
+          disabled={disabled || loading}
+          aria-busy={loading || undefined}
+          required={required}
+          onChange={onChange}
+          onFocus={onFocus}
+          aria-invalid={isValid === false || undefined}
+        >
+          {placeholder !== undefined && <option value="" hidden={required || undefined}>{placeholder}</option>}
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </div>
     </div>
   );
 };

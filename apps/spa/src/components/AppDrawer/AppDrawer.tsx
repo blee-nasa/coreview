@@ -41,9 +41,8 @@ const sections = [
     label: "Documents",
     items: [
       { label: "Submit New Document", to: "/new", icon: FilePlus },
-      { label: "In Review", to: "/in-review", icon: ClipboardList },
-      { label: "Completed", to: "/complete", icon: FileCheck },
-      { label: "Archived", to: "/archive", icon: Archive },
+      { label: "View Documents", to: "/", icon: ClipboardList },
+      { label: "Archive", to: "/archive", icon: Archive },
     ],
   },
   {

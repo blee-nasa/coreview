@@ -3,6 +3,66 @@ info:
   title: CoReview API
   version: 1.0.0
 paths:
+  /api/invitations/new:
+    get:
+      operationId: getInvitationOptions
+      summary: Get the CSRF token for inviting a user
+      responses:
+        "200":
+          description: Invitation form options
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InvitationOptions"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/invitations:
+    post:
+      operationId: createInvitation
+      summary: Invite a user through Devise and send the invitation email
+      parameters:
+        - in: header
+          name: X-CSRF-Token
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user]
+              properties:
+                user:
+                  $ref: "#/components/schemas/Invitation"
+      responses:
+        "201":
+          description: Invitation sent
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: No invitations remaining
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: Invalid invitation or CSRF token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/authors:
     get:
       operationId: getAuthors
@@ -112,6 +172,61 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/DocumentDashboard"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/documents/archive:
+    get:
+      operationId: getDocumentArchive
+      summary: Search completed documents, newest completion first, one page at a time
+      parameters:
+        - in: query
+          name: title
+          description: Title contains
+          schema:
+            type: string
+        - in: query
+          name: author
+          description: Author or co-author name contains
+          schema:
+            type: string
+        - in: query
+          name: year
+          description: Year the document was submitted
+          schema:
+            type: integer
+        - in: query
+          name: subjectId
+          schema:
+            type: integer
+        - in: query
+          name: category
+          description: Document type value from DocumentArchive.filters.documentTypes
+          schema:
+            type: string
+        - in: query
+          name: contactId
+          description: User id of the point of contact
+          schema:
+            type: integer
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        "200":
+          description: A page of completed documents and the filter choices
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentArchive"
         "304":
           description: Unchanged since the ETag sent in If-None-Match
         "401":
@@ -276,6 +391,29 @@ paths:
                 $ref: "#/components/schemas/Error"
 components:
   schemas:
+    InvitationOptions:
+      type: object
+      required: [csrfToken]
+      additionalProperties: false
+      properties:
+        csrfToken:
+          type: string
+    Invitation:
+      type: object
+      required: [email, name, phone, affiliation, org]
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        phone:
+          type: string
+        affiliation:
+          type: string
+        org:
+          type: string
     Author:
       type: object
       required: [id, name, affiliation, phone, email]
@@ -473,6 +611,101 @@ components:
           nullable: true
         canDelete:
           type: boolean
+    DocumentArchive:
+      type: object
+      required: [documents, page, perPage, totalPages, totalCount, filters]
+      additionalProperties: false
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/ArchiveDocument"
+        page:
+          type: integer
+        perPage:
+          type: integer
+        totalPages:
+          type: integer
+        totalCount:
+          type: integer
+        filters:
+          type: object
+          required: [years, subjects, documentTypes, contacts]
+          additionalProperties: false
+          properties:
+            years:
+              type: array
+              items:
+                type: integer
+            subjects:
+              type: array
+              items:
+                type: object
+                required: [id, name]
+                additionalProperties: false
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+            documentTypes:
+              type: array
+              items:
+                type: object
+                required: [value, label]
+                additionalProperties: false
+                properties:
+                  value:
+                    type: string
+                  label:
+                    type: string
+            contacts:
+              type: array
+              items:
+                type: object
+                required: [id, name]
+                additionalProperties: false
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                    nullable: true
+    ArchiveDocument:
+      type: object
+      required: [id, title, authors, category, subject, contact, completedOn, fileType, viewPath, downloadPath]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        authors:
+          $ref: "#/components/schemas/DocumentSummary/properties/authors"
+        category:
+          type: string
+          nullable: true
+        subject:
+          type: string
+          nullable: true
+        contact:
+          type: string
+          nullable: true
+        completedOn:
+          type: string
+          format: date
+          description: Final review end date, or the submission date when there is none
+        fileType:
+          type: string
+          nullable: true
+          description: Upper-case extension of the latest file, such as PDF
+        viewPath:
+          type: string
+          nullable: true
+          description: Inline view path, present only for PDFs
+        downloadPath:
+          type: string
+          nullable: true
     DocumentSummary:
       type: object
       required: [id, title, authors]

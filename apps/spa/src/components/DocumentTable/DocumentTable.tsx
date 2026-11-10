@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, Trash2, UserPlus } from "lucide-react";
-import { railsUrl, type DashboardDocument, type DocumentSummary } from "@services";
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, Trash2, UserPlus } from "lucide-react";
+import { railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
 import { DocumentRoleBadge } from "@components/DocumentRoleBadge";
 import { DocumentStatusBadge } from "@components/DocumentStatusBadge";
 import { DocumentTypeBadge } from "@components/DocumentTypeBadge";
@@ -14,18 +14,23 @@ const FIELD_LABELS = {
   authors: "Author(s)",
   category: "Type",
   contact: "Point of Contact",
+  subject: "Subject",
   lastRevised: "Last Revised",
+  completedOn: "Completed",
   dueDate: "Due Date",
   submittedOn: "Submitted",
   roles: "Your Role(s)",
   delete: " ",
   assignment: " ",
+  file: " ",
 };
+
+const ACTION_FIELDS: DocumentField[] = ["delete", "assignment", "file"];
 
 export type DocumentField = keyof typeof FIELD_LABELS;
 
 interface DocumentTableProps {
-  docs?: (DocumentSummary | DashboardDocument)[];
+  docs?: (DocumentSummary | DashboardDocument | ArchiveDocument)[];
   fields?: DocumentField[];
   onDelete?: (document: DashboardDocument) => void;
   deletingId?: number | null;
@@ -40,13 +45,44 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     : docs;
   const SortIcon = sortDirection === "asc" ? ArrowUp : sortDirection === "desc" ? ArrowDown : ArrowUpDown;
 
-  const renderField = (document: DocumentSummary | DashboardDocument, field: DocumentField) => {
+  const renderField = (document: DocumentSummary | DashboardDocument | ArchiveDocument, field: DocumentField) => {
     const details = "stage" in document ? document : null;
+    const archived = "completedOn" in document ? document : null;
+    const category = "category" in document ? document.category : null;
     switch (field) {
       case "stage":
         return <DocumentStatusBadge status={details?.stage} />;
       case "category":
-        return <DocumentTypeBadge type={details?.category} />;
+        return <DocumentTypeBadge type={category} />;
+      case "contact":
+        return ("contact" in document && document.contact) || "-";
+      case "subject":
+        return archived?.subject || "-";
+      case "completedOn":
+        return archived?.completedOn || "-";
+      case "file":
+        return archived?.downloadPath ? (
+          <span className="fileLinks">
+            {archived.viewPath && (
+              <a
+                href={railsUrl(archived.viewPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${document.title} (${archived.fileType})`}
+                title={`View ${archived.fileType}`}
+              >
+                <Eye size={16} aria-hidden="true" />
+              </a>
+            )}
+            <a
+              href={railsUrl(archived.downloadPath)}
+              aria-label={`Download ${document.title} (${archived.fileType})`}
+              title={`Download ${archived.fileType}`}
+            >
+              <Download size={16} aria-hidden="true" />
+            </a>
+          </span>
+        ) : null;
       case "roles": {
         const roles = details?.roles.split(",").map((role) => role.trim()).filter(Boolean) || [];
         return roles.length > 0 ? (
@@ -58,7 +94,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "title":
         return (
           <div className="titleContent">
-            <DocumentIcon type={details?.category} />
+            <DocumentIcon type={category} />
             <span>{document.title}</span>
           </div>
         );
@@ -133,8 +169,8 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
                   <td
                     key={field}
                     className={field}
-                    onClick={field === "delete" || field === "assignment" ? (event) => event.stopPropagation() : undefined}
-                    onKeyDown={field === "delete" || field === "assignment" ? (event) => event.stopPropagation() : undefined}
+                    onClick={ACTION_FIELDS.includes(field) ? (event) => event.stopPropagation() : undefined}
+                    onKeyDown={ACTION_FIELDS.includes(field) ? (event) => event.stopPropagation() : undefined}
                   >
                     {renderField(document, field)}
                   </td>

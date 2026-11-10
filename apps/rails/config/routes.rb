@@ -16,6 +16,7 @@ Rails.application.routes.draw do
     resources :authors, only: [:index]
     resources :documents, only: %i[index new create destroy] do
       get :dashboard, on: :collection
+      get :archive, on: :collection
     end
     resources :document_types, only: [:index]
     resource :metadata, only: [:show]
@@ -24,6 +25,7 @@ Rails.application.routes.draw do
     resources :subjects, only: [:index]
     resource :session, only: %i[show create destroy]
     resource :profile, only: %i[show update destroy]
+    resources :invitations, only: %i[new create]
   end
 
   resources :users

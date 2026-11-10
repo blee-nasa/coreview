@@ -2,7 +2,8 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 1rem;
-  padding: 1.25rem;
+  padding-inline: 1.25rem;
+  padding-block: .25rem;
   background: var(--color-gray-lightest);
   font-family: var(--font-heading);
   font-size: 1.125rem;

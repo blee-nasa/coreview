@@ -7,6 +7,10 @@ module Api
     include SessionEtag
 
     DASHBOARD_MODELS = [Document, AttachedFile, Author, Role, User, Subject, Group, Manager].freeze
+    ARCHIVE_MODELS = [Document, AttachedFile, Author, User, Subject].freeze
+    ARCHIVE_PER_PAGE = 15
+    ARCHIVE_FIRST_YEAR = 2020
+    ARCHIVE_PARAMS = %i[title author year subjectId category contactId page].freeze
 
     protect_from_forgery with: :exception, only: %i[create destroy]
 
@@ -40,6 +44,32 @@ module Api
         canManage: groups[:can_manage],
         groupLeader: groups[:group_leader],
         csrfToken: form_authenticity_token
+      }
+    end
+
+    def archive
+      user = request.env['warden']&.user
+      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
+
+      filters = params.permit(*ARCHIVE_PARAMS).to_h.symbolize_keys
+      return unless stale?(etag: [user, filters.sort, archive_fingerprint])
+
+      documents = archived_documents(user, filters)
+                  .preload(:subject, :user, :authors, attached_files: { my_content_attachment: :blob })
+                  .paginate(page: [filters[:page].to_i, 1].max, per_page: ARCHIVE_PER_PAGE)
+
+      render json: {
+        documents: documents.map { |document| archive_document(document) },
+        page: documents.current_page,
+        perPage: ARCHIVE_PER_PAGE,
+        totalPages: documents.total_pages,
+        totalCount: documents.total_entries,
+        filters: {
+          years: (ARCHIVE_FIRST_YEAR..Date.current.year).to_a.reverse,
+          subjects: Subject.order(:sort).map { |subject| { id: subject.id, name: subject_label(subject) } },
+          documentTypes: Document.translated_categories.map { |label, value| { value: value, label: label } },
+          contacts: User.order(:name).map { |contact| { id: contact.id, name: contact.name } }
+        }
       }
     end
 
@@ -95,10 +125,60 @@ module Api
 
     # Cheap aggregates over every table the dashboard reads; any insert, update, or delete changes them.
     def dashboard_fingerprint
-      connection = ActiveRecord::Base.connection
-      DASHBOARD_MODELS.map { |model| model.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)')) } +
-        [connection.select_rows('SELECT COUNT(*), MAX(id), MAX(time_stamp), SUM(e_type) FROM events'),
-         connection.select_rows('SELECT COUNT(*), SUM(user_id), SUM(role_id), SUM(user_id * role_id) FROM users_roles')]
+      table_fingerprint(DASHBOARD_MODELS) + [events_fingerprint] +
+        [ActiveRecord::Base.connection.select_rows('SELECT COUNT(*), SUM(user_id), SUM(role_id), SUM(user_id * role_id) FROM users_roles')]
+    end
+
+    def archive_fingerprint
+      table_fingerprint(ARCHIVE_MODELS) + [events_fingerprint]
+    end
+
+    def table_fingerprint(models)
+      models.map { |model| model.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)')) }
+    end
+
+    def events_fingerprint
+      ActiveRecord::Base.connection.select_rows('SELECT COUNT(*), MAX(id), MAX(time_stamp), SUM(e_type) FROM events')
+    end
+
+    def archived_documents(user, filters)
+      query = {
+        title_cont: filters[:title].presence,
+        authors_name_cont: filters[:author].presence,
+        subject_id_eq: filters[:subjectId].presence,
+        user_id_eq: filters[:contactId].presence
+      }.compact
+      year = filters[:year].to_i
+      if year.between?(ARCHIVE_FIRST_YEAR, Date.current.year)
+        query[:created_at_gteq] = Time.zone.local(year).beginning_of_year
+        query[:created_at_lteq] = Time.zone.local(year).end_of_year
+      end
+
+      documents = DocumentPolicy::ApprovedScope.new(user, Document).resolve.ransack(query).result(distinct: true)
+      filters[:category].present? ? documents.where(category: filters[:category]) : documents
+    end
+
+    def archive_document(document)
+      file = document.attached_files.last&.my_content
+      file = nil unless file&.attached?
+      extension = file&.filename&.extension&.downcase
+
+      {
+        id: document.id,
+        title: document.title,
+        authors: document.authors.as_json(only: %i[id name]),
+        category: document.category,
+        subject: document.subject && subject_label(document.subject),
+        contact: document.user&.name,
+        completedOn: document.review_ended_or_created_date.in_time_zone('Eastern Time (US & Canada)').to_date.iso8601,
+        fileType: extension&.upcase,
+        viewPath: extension == 'pdf' ? rails_blob_path(file, disposition: :inline) : nil,
+        downloadPath: file ? rails_blob_path(file, disposition: :attachment) : nil
+      }
+    end
+
+    def subject_label(subject)
+      I18n.t("activerecord.attributes.document.subject_list.#{subject.name}", default: subject.name.humanize)
     end
 
     def dashboard_document(document, user)
