@@ -1,4 +1,5 @@
 .DocumentTable {
+  container-type: inline-size;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -45,7 +46,8 @@
 
   td.delete,
   td.assignment,
-  td.file {
+  td.file,
+  td.form {
     cursor: default;
   }
 
@@ -71,6 +73,42 @@
     min-width: 15rem;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  .clip {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @container (max-width: 80rem) {
+
+    th,
+    td {
+      padding-inline: 0.5rem;
+    }
+
+    .title {
+      min-width: 12rem;
+    }
+
+    .clip {
+      max-width: 14rem;
+    }
+  }
+
+  @container (max-width: 64rem) {
+
+    td.delete,
+    td.assignment,
+    td.file,
+    td.form {
+      padding-inline: 0.125rem;
+    }
+
+    .clip {
+      max-width: 7.5rem;
+    }
   }
 
   .titleContent {

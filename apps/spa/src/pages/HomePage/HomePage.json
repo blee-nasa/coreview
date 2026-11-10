@@ -20,15 +20,6 @@
     "LOAD_ERROR": "Unable to load documents.",
     "RETRY": "Try again"
   },
-  "DELETE_DOCUMENT": {
-    "TITLE": "Delete document?",
-    "CONFIRM_LABEL": "Delete document",
-    "CANCEL": "Cancel",
-    "BUSY_LABEL": "Deleting…",
-    "DESCRIPTION_PREFIX": "Delete ",
-    "DESCRIPTION_SUFFIX": "? This cannot be undone.",
-    "ERROR": "Unable to delete document."
-  },
   "LOGIN": {
     "TITLE": "Sign in",
     "EMAIL": "Email",

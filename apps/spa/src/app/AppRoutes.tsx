@@ -28,6 +28,7 @@ export const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/active" element={<HomePage />} />
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/new" element={<NewDocumentPage />} />
       <Route path="/archive" element={<ArchivePage />} />

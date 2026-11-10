@@ -7,9 +7,9 @@ module Api
     include SessionEtag
 
     DASHBOARD_MODELS = [Document, AttachedFile, Author, Role, User, Subject, Group, Manager].freeze
-    ARCHIVE_MODELS = [Document, AttachedFile, Author, User, Subject].freeze
+    ARCHIVE_MODELS = [Document, AttachedFile, Author, User, Subject, Group, Manager].freeze
     ARCHIVE_PER_PAGE = 15
-    ARCHIVE_PARAMS = %i[title author year subjectId category contactId page].freeze
+    ARCHIVE_PARAMS = %i[scope title author year subjectId category contactId page].freeze
 
     protect_from_forgery with: :exception, only: %i[create destroy]
 
@@ -51,14 +51,15 @@ module Api
       return render json: { error: 'Not signed in' }, status: :unauthorized unless user
 
       filters = params.permit(*ARCHIVE_PARAMS).to_h.symbolize_keys
-      return unless stale?(etag: ['archive-v3', user, filters.sort, archive_fingerprint])
+      return unless stale?(etag: ['archive-v4', user, session_etag, filters.sort, archive_fingerprint])
 
       documents = archived_documents(user, filters)
                   .preload(:subject, :user, :authors, attached_files: { my_content_attachment: :blob })
                   .paginate(page: [filters[:page].to_i, 1].max, per_page: ARCHIVE_PER_PAGE)
+      managed_ids = FetchManagedDocuments.new(Document.where(id: documents.map(&:id)), user).call.pluck(:id).to_set
 
       render json: {
-        documents: documents.map { |document| archive_document(document) },
+        documents: documents.map { |document| archive_document(document, user, managed_ids) },
         page: documents.current_page,
         perPage: ARCHIVE_PER_PAGE,
         totalPages: documents.total_pages,
@@ -67,8 +68,10 @@ module Api
           years: archive_years(user),
           subjects: Subject.order(:sort).map { |subject| { id: subject.id, name: subject_label(subject) } },
           documentTypes: Document.translated_categories.map { |label, value| { value: value, label: label } },
-          contacts: User.order(:name).map { |contact| { id: contact.id, name: contact.name } }
-        }
+          contacts: User.order(:name).map { |contact| { id: contact.id, name: contact.name } },
+          canManage: user.manages_documents?
+        },
+        csrfToken: form_authenticity_token
       }
     end
 
@@ -155,7 +158,12 @@ module Api
 
       documents = DocumentPolicy::ApprovedScope.new(user, Document).resolve.ransack(query).result(distinct: true)
                           .reorder(date_final_review_complete: :desc, id: :desc)
-      filters[:category].present? ? documents.where(category: filters[:category]) : documents
+      documents = documents.where(category: filters[:category]) if filters[:category].present?
+      case filters[:scope]
+      when 'mine' then documents.submitted_by_user(user)
+      when 'managed' then FetchManagedDocuments.new(documents, user).call
+      else documents
+      end
     end
 
     def archive_years(user)
@@ -163,10 +171,15 @@ module Api
                                   .distinct.pluck(Arel.sql('YEAR(created_at)'))
     end
 
-    def archive_document(document)
+    def archive_document(document, user, managed_ids)
       file = document.attached_files.last&.my_content
       file = nil unless file&.attached?
       extension = file&.filename&.extension&.downcase
+      relation = if document.user_id == user.id
+                   'mine'
+                 elsif managed_ids.include?(document.id)
+                   'managed'
+                 end
 
       {
         id: document.id,
@@ -181,7 +194,11 @@ module Api
         completedOn: document.review_ended_or_created_date.in_time_zone('Eastern Time (US & Canada)').to_date.iso8601,
         fileType: extension&.upcase,
         viewPath: extension == 'pdf' ? rails_blob_path(file, disposition: :inline) : nil,
-        downloadPath: file ? rails_blob_path(file, disposition: :attachment) : nil
+        downloadPath: file ? rails_blob_path(file, disposition: :attachment) : nil,
+        relation: relation,
+        documentPath: relation ? approved_doc_path(document) : nil,
+        formPath: relation ? dl_strives_form_approved_doc_path(document) : nil,
+        canDelete: relation.present? && DocumentPolicy.new(user, document).destroy?
       }
     end
 

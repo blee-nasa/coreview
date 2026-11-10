@@ -186,6 +186,12 @@ paths:
       summary: Search completed documents, newest completion first, one page at a time
       parameters:
         - in: query
+          name: scope
+          description: Limit to documents submitted by the user (mine) or managed by them (managed); omit for all
+          schema:
+            type: string
+            enum: [mine, managed]
+        - in: query
           name: title
           description: Title contains
           schema:
@@ -613,7 +619,7 @@ components:
           type: boolean
     DocumentArchive:
       type: object
-      required: [documents, page, perPage, totalPages, totalCount, filters]
+      required: [documents, page, perPage, totalPages, totalCount, filters, csrfToken]
       additionalProperties: false
       properties:
         documents:
@@ -630,7 +636,7 @@ components:
           type: integer
         filters:
           type: object
-          required: [years, subjects, documentTypes, contacts]
+          required: [years, subjects, documentTypes, contacts, canManage]
           additionalProperties: false
           properties:
             years:
@@ -671,9 +677,14 @@ components:
                   name:
                     type: string
                     nullable: true
+            canManage:
+              type: boolean
+              description: Whether the user is a branch manager or group leader, enabling the managed scope
+        csrfToken:
+          type: string
     ArchiveDocument:
       type: object
-      required: [id, title, authors, category, subjectId, subject, contactId, contact, submittedOn, completedOn, fileType, viewPath, downloadPath]
+      required: [id, title, authors, category, subjectId, subject, contactId, contact, submittedOn, completedOn, fileType, viewPath, downloadPath, relation, documentPath, formPath, canDelete]
       additionalProperties: false
       properties:
         id:
@@ -716,6 +727,21 @@ components:
         downloadPath:
           type: string
           nullable: true
+        relation:
+          type: string
+          enum: [mine, managed]
+          nullable: true
+          description: Whether the user submitted or manages this document
+        documentPath:
+          type: string
+          nullable: true
+          description: Review details page, present only for the user's own or managed documents
+        formPath:
+          type: string
+          nullable: true
+          description: NF1915 STRIVES form download, present only for the user's own or managed documents
+        canDelete:
+          type: boolean
     DocumentSummary:
       type: object
       required: [id, title, authors]

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, Trash2, UserPlus } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, FilePenLine, Trash2, UserPlus } from "lucide-react";
 import { railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
 import { DocumentRoleBadge } from "@components/DocumentRoleBadge";
 import { DocumentStatusBadge } from "@components/DocumentStatusBadge";
@@ -23,16 +23,18 @@ const FIELD_LABELS = {
   delete: " ",
   assignment: " ",
   file: " ",
+  form: " ",
 };
 
-const ACTION_FIELDS: DocumentField[] = ["delete", "assignment", "file"];
+const ACTION_FIELDS: DocumentField[] = ["delete", "assignment", "file", "form"];
 
 export type DocumentField = keyof typeof FIELD_LABELS;
+export type DeletableDocument = DashboardDocument | ArchiveDocument;
 
 interface DocumentTableProps {
   docs?: (DocumentSummary | DashboardDocument | ArchiveDocument)[];
   fields?: DocumentField[];
-  onDelete?: (document: DashboardDocument) => void;
+  onDelete?: (document: DeletableDocument) => void;
   deletingId?: number | null;
   highlights?: Partial<Record<DocumentField, string>>;
 }
@@ -53,9 +55,14 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     return text.split(pattern).map((part, index) => index % 2 === 1 ? <mark key={index}>{part}</mark> : part);
   };
 
+  const clipText = (text: string, field: DocumentField) => (
+    <span className="clip" title={text}>{highlightText(text, field)}</span>
+  );
+
   const renderField = (document: DocumentSummary | DashboardDocument | ArchiveDocument, field: DocumentField) => {
     const details = "stage" in document ? document : null;
     const archived = "completedOn" in document ? document : null;
+    const deletable = details ?? archived;
     const category = "category" in document ? document.category : null;
     switch (field) {
       case "stage":
@@ -65,9 +72,9 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           ? <mark><DocumentTypeBadge type={category} /></mark>
           : <DocumentTypeBadge type={category} />;
       case "contact":
-        return highlightText(("contact" in document && document.contact) || "-", field);
+        return clipText(("contact" in document && document.contact) || "-", field);
       case "subject":
-        return highlightText(archived?.subject || "-", field);
+        return clipText(archived?.subject || "-", field);
       case "completedOn":
         return archived?.completedOn || "-";
       case "file":
@@ -93,6 +100,18 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
             </a>
           </span>
         ) : null;
+      case "form":
+        return archived?.formPath ? (
+          <span className="fileLinks">
+            <a
+              href={railsUrl(archived.formPath)}
+              aria-label={`Download NF1915 form for ${document.title}`}
+              title="Download NF1915 form"
+            >
+              <Download size={16} aria-hidden="true" />
+            </a>
+          </span>
+        ) : null;
       case "roles": {
         const roles = details?.roles.split(",").map((role) => role.trim()).filter(Boolean) || [];
         return roles.length > 0 ? (
@@ -109,9 +128,9 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           </div>
         );
       case "authors":
-        return highlightText(document.authors.map((author) => author.name).filter(Boolean).join(", "), field);
+        return clipText(document.authors.map((author) => author.name).filter(Boolean).join(", "), field);
       case "delete":
-        return details?.canDelete && onDelete ? (
+        return deletable?.canDelete && onDelete ? (
           <button
             type="button"
             className="delete"
@@ -119,7 +138,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
             title={`Delete ${document.title}`}
             disabled={deletingId != null}
             aria-busy={deletingId === document.id}
-            onClick={() => onDelete(details)}
+            onClick={() => onDelete(deletable)}
           >
             <Trash2 size={16} aria-hidden="true" />
           </button>

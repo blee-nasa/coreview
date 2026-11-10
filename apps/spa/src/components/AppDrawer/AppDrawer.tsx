@@ -7,7 +7,6 @@ import { destroySession, SessionError } from "@services";
 import {
   Archive,
   ClipboardList,
-  FileCheck,
   FilePlus,
   FlaskConical,
   FolderTree,
@@ -41,7 +40,7 @@ const sections = [
     label: "Documents",
     items: [
       { label: "Submit New Document", to: "/new", icon: FilePlus },
-      { label: "View Documents", to: "/", icon: ClipboardList },
+      { label: "Active Documents", to: "/active", icon: ClipboardList },
       { label: "Archive", to: "/archive", icon: Archive },
     ],
   },

@@ -7,6 +7,10 @@
     "RESULTS_LABEL": "Archived documents",
     "FILTERS": {
       "LABEL": "Filter archived documents",
+      "SCOPE": "Show",
+      "ALL_SCOPES": "(all documents)",
+      "SCOPE_MINE": "My Documents",
+      "SCOPE_MANAGED": "Managed By Me",
       "TITLE": "Title contains",
       "TITLE_PLACEHOLDER": "(any)",
       "AUTHOR": "Author or co-author contains",

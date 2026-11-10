@@ -3,11 +3,12 @@ import { useSearchParams } from "react-router";
 import { Archive, RotateCcw, X } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
-import { DocumentTable, DocumentTableSkeleton, type DocumentField } from "@components/DocumentTable";
+import { DELETE_DOCUMENT_COPY, DeleteDocumentModal } from "@components/DeleteDocumentModal";
+import { DocumentTable, DocumentTableSkeleton, type DeletableDocument, type DocumentField } from "@components/DocumentTable";
 import { Select } from "@components/Select";
 import { TextField } from "@components/TextField";
 import { useCache, useSessionExpiration, useToasts } from "@contexts";
-import { getDocumentArchive, HttpError, type DocumentArchive } from "@services";
+import { deleteDocument, getDocumentArchive, HttpError, type DocumentArchive } from "@services";
 
 import ARCHIVE_PAGE_CONFIG from "./ArchivePage.json";
 import "./ArchivePage.css";
@@ -23,8 +24,8 @@ const ARCHIVE_CONFIG = {
   emptyMessage: ARCHIVE_COPY.EMPTY_MESSAGE,
 };
 
-const ARCHIVE_FIELDS: DocumentField[] = ["title", "authors", "category", "subject", "contact", "completedOn", "file"];
-const FILTER_KEYS = ["title", "author", "year", "subjectId", "category", "contactId"] as const;
+const ARCHIVE_FIELDS: DocumentField[] = ["title", "authors", "category", "subject", "contact", "completedOn", "file", "form", "delete"];
+const FILTER_KEYS = ["scope", "title", "author", "year", "subjectId", "category", "contactId"] as const;
 
 type FilterKey = typeof FILTER_KEYS[number];
 type Filters = Record<FilterKey, string>;
@@ -62,6 +63,9 @@ export const ArchivePage = () => {
   const [request, setRequest] = useState({ query, page: 1 });
   const [pending, setPending] = useState(true);
   const [failed, setFailed] = useState(false);
+  const [documentToDelete, setDocumentToDelete] = useState<DeletableDocument | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const scrollContainer = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const page = request.query === query ? request.page : 1;
@@ -72,6 +76,7 @@ export const ArchivePage = () => {
     ? archive.data
     : cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
   const localDocuments = source?.documents.filter((document) =>
+    (!activeFilters.scope || document.relation === activeFilters.scope) &&
     (!activeFilters.title || document.title.toLowerCase().includes(activeFilters.title.toLowerCase())) &&
     (!activeFilters.author || document.authors.some((author) => author.name?.toLowerCase().includes(activeFilters.author.toLowerCase()))) &&
     (!activeFilters.year || document.submittedOn.slice(0, 4) === activeFilters.year) &&
@@ -202,8 +207,38 @@ export const ArchivePage = () => {
     setSearchParams({});
   };
 
+  const handleDelete = async () => {
+    const csrfToken = archive?.data.csrfToken ?? source?.csrfToken;
+    if (!documentToDelete || !csrfToken || deletingId !== null) return;
+    const { id } = documentToDelete;
+    setDeletingId(id);
+    setDeleteError(null);
+    try {
+      await deleteDocument(id, csrfToken);
+      const without = (data: DocumentArchive) => data.documents.some((document) => document.id === id)
+        ? { ...data, documents: data.documents.filter((document) => document.id !== id), totalCount: data.totalCount - 1 }
+        : data;
+      setArchive((current) => current && { ...current, data: without(current.data) });
+      setStoredArchive((current) => current && without(current));
+      setDocumentToDelete(null);
+    } catch (failure) {
+      setDeleteError(failure instanceof Error ? failure.message : DELETE_DOCUMENT_COPY.ERROR);
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   return (
     <div className="ArchivePage">
+      {documentToDelete && (
+        <DeleteDocumentModal
+          title={documentToDelete.title}
+          busy={deletingId !== null}
+          error={deleteError}
+          onConfirm={handleDelete}
+          onCancel={() => setDocumentToDelete(null)}
+        />
+      )}
       <section aria-labelledby="archive-title">
         <h1 id="archive-title">
           <ARCHIVE_CONFIG.icon className="headingIcon" aria-hidden="true" />
@@ -212,6 +247,18 @@ export const ArchivePage = () => {
         </h1>
         <Card className="filters">
           <form role="search" aria-label={FILTERS_COPY.LABEL} onSubmit={(event) => event.preventDefault()}>
+            <Select
+              label={FILTERS_COPY.SCOPE}
+              name="scope"
+              placeholder={FILTERS_COPY.ALL_SCOPES}
+              options={[
+                { value: "mine", label: FILTERS_COPY.SCOPE_MINE },
+                ...(options?.canManage || draft.scope === "managed" ? [{ value: "managed", label: FILTERS_COPY.SCOPE_MANAGED }] : []),
+              ]}
+              value={draft.scope}
+              loading={!options}
+              onChange={updateDraft("scope")}
+            />
             <TextField label={FILTERS_COPY.TITLE} name="title" value={draft.title} placeholder={FILTERS_COPY.TITLE_PLACEHOLDER} onChange={updateDraft("title")} />
             <TextField label={FILTERS_COPY.AUTHOR} name="author" value={draft.author} placeholder={FILTERS_COPY.AUTHOR_PLACEHOLDER} onChange={updateDraft("author")} />
             <Select
@@ -264,7 +311,16 @@ export const ArchivePage = () => {
               <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={5} />
             ) : results.documents.length > 0 ? (
               <>
-                <DocumentTable docs={results.documents} fields={ARCHIVE_FIELDS} highlights={highlights} />
+                <DocumentTable
+                  docs={results.documents}
+                  fields={ARCHIVE_FIELDS}
+                  highlights={highlights}
+                  onDelete={(document) => {
+                    setDeleteError(null);
+                    setDocumentToDelete(document);
+                  }}
+                  deletingId={deletingId}
+                />
                 <div className="sentinel" ref={sentinel}>
                   {pending && <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={3} />}
                 </div>

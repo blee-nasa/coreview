@@ -3,13 +3,13 @@ import { useLocation } from "react-router";
 import { ClipboardCheck, Files, FolderKanban, Plus, RotateCcw, UserPlus } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
-import { DocumentTable, DocumentTableSkeleton } from "@components/DocumentTable";
+import { DELETE_DOCUMENT_COPY, DeleteDocumentModal } from "@components/DeleteDocumentModal";
+import { DocumentTable, DocumentTableSkeleton, type DeletableDocument } from "@components/DocumentTable";
 import { Link } from "@components/Link";
 import { useCache, useSessionExpiration, useToasts } from "@contexts";
-import { deleteDocument, getDocumentDashboard, HttpError, type DashboardDocument, type DocumentDashboard } from "@services";
+import { deleteDocument, getDocumentDashboard, HttpError, type DocumentDashboard } from "@services";
 
 import HOME_CONFIG from "../HomePage.json";
-import { DeleteDocumentModal } from "../DeleteDocumentModal";
 import "./DashboardView.css";
 
 const DASHBOARD_COPY = HOME_CONFIG.DASHBOARD;
@@ -46,7 +46,7 @@ export const DashboardView = () => {
   const expireSession = useSessionExpiration();
   const [dashboard, setDashboard] = useState<DocumentDashboard | null>(() => cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null);
   const [actionError, setActionError] = useState<string | null>(null);
-  const [documentToDelete, setDocumentToDelete] = useState<DashboardDocument | null>(null);
+  const [documentToDelete, setDocumentToDelete] = useState<DeletableDocument | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [attempt, setAttempt] = useState(0);
   const loading = !dashboard;
@@ -91,7 +91,7 @@ export const DashboardView = () => {
     if (dashboard) cache.set(DASHBOARD_CACHE_KEY, dashboard);
   }, [cache, dashboard]);
 
-  const requestDelete = (document: DashboardDocument) => {
+  const requestDelete = (document: DeletableDocument) => {
     setActionError(null);
     setDocumentToDelete(document);
   };
@@ -112,7 +112,7 @@ export const DashboardView = () => {
       } : current);
       setDocumentToDelete(null);
     } catch (failure) {
-      setActionError(failure instanceof Error ? failure.message : HOME_CONFIG.DELETE_DOCUMENT.ERROR);
+      setActionError(failure instanceof Error ? failure.message : DELETE_DOCUMENT_COPY.ERROR);
     } finally {
       setDeletingId(null);
     }

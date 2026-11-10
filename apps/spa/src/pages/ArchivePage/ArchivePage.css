@@ -56,12 +56,18 @@
 
   .filters form {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(14rem, 1.1fr) auto;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
     gap: 0.5rem 0.75rem;
     align-items: end;
 
     >* {
       min-width: 0;
+    }
+
+    label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
   }
 

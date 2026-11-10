@@ -323,7 +323,10 @@ export interface components {
                     id: number;
                     name: string | null;
                 }[];
+                /** @description Whether the user is a branch manager or group leader, enabling the managed scope */
+                canManage: boolean;
             };
+            csrfToken: string;
         };
         ArchiveDocument: {
             id: number;
@@ -349,6 +352,16 @@ export interface components {
             /** @description Inline view path, present only for PDFs */
             viewPath: string | null;
             downloadPath: string | null;
+            /**
+             * @description Whether the user submitted or manages this document
+             * @enum {string|null}
+             */
+            relation: "mine" | "managed" | null;
+            /** @description Review details page, present only for the user's own or managed documents */
+            documentPath: string | null;
+            /** @description NF1915 STRIVES form download, present only for the user's own or managed documents */
+            formPath: string | null;
+            canDelete: boolean;
         };
         DocumentSummary: {
             id: number;
@@ -671,6 +684,8 @@ export interface operations {
     getDocumentArchive: {
         parameters: {
             query?: {
+                /** @description Limit to documents submitted by the user (mine) or managed by them (managed); omit for all */
+                scope?: "mine" | "managed";
                 /** @description Title contains */
                 title?: string;
                 /** @description Author or co-author name contains */
