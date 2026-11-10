@@ -34,16 +34,24 @@ interface DocumentTableProps {
   fields?: DocumentField[];
   onDelete?: (document: DashboardDocument) => void;
   deletingId?: number | null;
+  highlights?: Partial<Record<DocumentField, string>>;
 }
 
 const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
-export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId }: DocumentTableProps) => {
+export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {} }: DocumentTableProps) => {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
   const sortedDocs = sortDirection
     ? [...docs].sort((first, second) => first.title.localeCompare(second.title) * (sortDirection === "asc" ? 1 : -1))
     : docs;
   const SortIcon = sortDirection === "asc" ? ArrowUp : sortDirection === "desc" ? ArrowDown : ArrowUpDown;
+
+  const highlightText = (text: string, field: DocumentField) => {
+    const term = highlights[field]?.trim();
+    if (!term) return text;
+    const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+    return text.split(pattern).map((part, index) => index % 2 === 1 ? <mark key={index}>{part}</mark> : part);
+  };
 
   const renderField = (document: DocumentSummary | DashboardDocument | ArchiveDocument, field: DocumentField) => {
     const details = "stage" in document ? document : null;
@@ -53,11 +61,13 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "stage":
         return <DocumentStatusBadge status={details?.stage} />;
       case "category":
-        return <DocumentTypeBadge type={category} />;
+        return category && category === highlights.category
+          ? <mark><DocumentTypeBadge type={category} /></mark>
+          : <DocumentTypeBadge type={category} />;
       case "contact":
-        return ("contact" in document && document.contact) || "-";
+        return highlightText(("contact" in document && document.contact) || "-", field);
       case "subject":
-        return archived?.subject || "-";
+        return highlightText(archived?.subject || "-", field);
       case "completedOn":
         return archived?.completedOn || "-";
       case "file":
@@ -95,11 +105,11 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         return (
           <div className="titleContent">
             <DocumentIcon type={category} />
-            <span>{document.title}</span>
+            <span>{highlightText(document.title, field)}</span>
           </div>
         );
       case "authors":
-        return document.authors.map((author) => author.name).filter(Boolean).join(", ");
+        return highlightText(document.authors.map((author) => author.name).filter(Boolean).join(", "), field);
       case "delete":
         return details?.canDelete && onDelete ? (
           <button

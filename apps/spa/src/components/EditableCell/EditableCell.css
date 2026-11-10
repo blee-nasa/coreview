@@ -39,7 +39,8 @@
   }
 
   .unset {
-    color: var(--color-gray);
+    color: color-mix(in srgb, var(--color-gray) 70%, transparent);
+    font-size: 0.875rem;
     font-style: italic;
   }
 

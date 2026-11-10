@@ -1,6 +1,6 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { useLocation, useSearchParams } from "react-router";
-import { Archive, ChevronLeft, ChevronRight, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import { Archive, RotateCcw, X } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { DocumentTable, DocumentTableSkeleton, type DocumentField } from "@components/DocumentTable";
@@ -14,8 +14,8 @@ import "./ArchivePage.css";
 
 const ARCHIVE_COPY = ARCHIVE_PAGE_CONFIG.ARCHIVE;
 const FILTERS_COPY = ARCHIVE_COPY.FILTERS;
-const PAGINATION_COPY = ARCHIVE_COPY.PAGINATION;
 const ARCHIVE_CACHE_KEY = "archive";
+const STORED_ARCHIVE_CACHE_KEY = "archive:loaded";
 
 const ARCHIVE_CONFIG = {
   title: ARCHIVE_COPY.TITLE,
@@ -38,47 +38,108 @@ const filtersFrom = (params: URLSearchParams): Filters =>
   Object.fromEntries(FILTER_KEYS.map((key) => [key, params.get(key) ?? ""])) as Filters;
 
 const archiveQuery = (params: URLSearchParams) =>
-  new URLSearchParams([...FILTER_KEYS, "page"].flatMap((key) => {
+  new URLSearchParams(FILTER_KEYS.flatMap((key) => {
     const value = params.get(key)?.trim();
     return value ? [[key, value]] : [];
   })).toString();
 
 export const ArchivePage = () => {
   const cache = useCache();
-  const { key: navigationKey } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
-  const query = archiveQuery(searchParams);
+  const handleSessionExpiration = useEffectEvent(() => expireSession());
+  const urlQuery = archiveQuery(searchParams);
+  const draft = filtersFrom(searchParams);
+  const [query, setQuery] = useState(urlQuery);
   const [archive, setArchive] = useState<LoadedArchive | null>(() => {
     const data = cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
     return data ? { query, data } : null;
   });
-  const [draft, setDraft] = useState<Filters>(() => filtersFrom(searchParams));
+  const [storedArchive, setStoredArchive] = useState<DocumentArchive | null>(() =>
+    cache.get<DocumentArchive>(STORED_ARCHIVE_CACHE_KEY) ?? archive?.data ?? null);
   const [attempt, setAttempt] = useState(0);
-  const results = archive?.query === query ? archive.data : null;
-  const options = archive?.data.filters;
+  const [request, setRequest] = useState({ query, page: 1 });
+  const [pending, setPending] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const scrollContainer = useRef<HTMLDivElement>(null);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const page = request.query === query ? request.page : 1;
+  const source = storedArchive ?? archive?.data;
+  const options = archive?.data.filters ?? source?.filters;
+  const activeFilters = filtersFrom(new URLSearchParams(query));
+  const confirmedResults = archive?.query === query
+    ? archive.data
+    : cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
+  const localDocuments = source?.documents.filter((document) =>
+    (!activeFilters.title || document.title.toLowerCase().includes(activeFilters.title.toLowerCase())) &&
+    (!activeFilters.author || document.authors.some((author) => author.name?.toLowerCase().includes(activeFilters.author.toLowerCase()))) &&
+    (!activeFilters.year || document.submittedOn.slice(0, 4) === activeFilters.year) &&
+    (!activeFilters.subjectId || String(document.subjectId) === activeFilters.subjectId) &&
+    (!activeFilters.category || document.category === activeFilters.category) &&
+    (!activeFilters.contactId || String(document.contactId) === activeFilters.contactId));
+  const results = confirmedResults ?? (source && localDocuments ? {
+    ...source,
+    documents: localDocuments,
+    totalCount: localDocuments.length,
+  } : null);
+  const highlights = {
+    title: activeFilters.title,
+    authors: activeFilters.author,
+    category: activeFilters.category,
+    subject: options?.subjects.find((subject) => String(subject.id) === activeFilters.subjectId)?.name ?? "",
+    contact: options?.contacts.find((contact) => String(contact.id) === activeFilters.contactId)?.name ?? "",
+  };
 
   useEffect(() => {
-    setDraft(filtersFrom(new URLSearchParams(query)));
+    setRequest({ query, page: 1 });
+    scrollContainer.current?.scrollTo(0, 0);
   }, [query]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setQuery(urlQuery), 300);
+    return () => window.clearTimeout(timeout);
+  }, [urlQuery]);
 
   useEffect(() => {
     const controller = new AbortController();
     let dismissErrorToast: (() => void) | undefined;
     const cached = cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
-    if (cached) setArchive({ query, data: cached });
-    getDocumentArchive(query, controller.signal)
+    if (page === 1 && cached) setArchive({ query, data: cached });
+    setPending(true);
+    setFailed(false);
+    const load = async () => {
+      const params = new URLSearchParams(query);
+      params.set("page", String(page));
+      let data = await getDocumentArchive(params.toString(), controller.signal);
+      if (page === 1 && cached) {
+        const pages = Math.min(cached.page, data.totalPages);
+        for (let nextPage = 2; nextPage <= pages; nextPage += 1) {
+          params.set("page", String(nextPage));
+          const next = await getDocumentArchive(params.toString(), controller.signal);
+          data = { ...next, documents: [...data.documents, ...next.documents] };
+        }
+      }
+      return data;
+    };
+    load()
       .then((data) => {
-        if (!controller.signal.aborted) setArchive({ query, data });
+        if (controller.signal.aborted) return;
+        setArchive((current) => {
+          const documents = page > 1 && current?.query === query
+            ? [...current.data.documents, ...data.documents]
+            : data.documents;
+          return { query, data: { ...data, documents: [...new Map(documents.map((document) => [document.id, document])).values()] } };
+        });
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
         if (error instanceof HttpError && error.status === 401) {
-          expireSession();
+          handleSessionExpiration();
           return;
         }
-        if (cached) return;
+        setFailed(!(page === 1 && cached));
+        if (page === 1 && cached) return;
         dismissErrorToast = addToast("error", ARCHIVE_COPY.LOAD_ERROR, {
           persistent: true,
           actions: (
@@ -91,41 +152,55 @@ export const ArchivePage = () => {
             </Button>
           ),
         });
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPending(false);
       });
     return () => {
       controller.abort();
       dismissErrorToast?.();
     };
-  }, [cache, query, attempt, addToast, navigationKey, expireSession]);
+  }, [cache, query, page, attempt, addToast]);
 
   useEffect(() => {
-    if (archive) cache.set(`${ARCHIVE_CACHE_KEY}?${archive.query}`, archive.data);
+    if (!archive) return;
+    cache.set(`${ARCHIVE_CACHE_KEY}?${archive.query}`, archive.data);
+    setStoredArchive((current) => ({
+      ...archive.data,
+      documents: [...new Map([...(current?.documents ?? []), ...archive.data.documents]
+        .map((document) => [document.id, document])).values()],
+    }));
   }, [cache, archive]);
+
+  useEffect(() => {
+    if (storedArchive) cache.set(STORED_ARCHIVE_CACHE_KEY, storedArchive);
+  }, [cache, storedArchive]);
+
+  useEffect(() => {
+    if (pending || failed || archive?.query !== query || !results || results.page >= results.totalPages || !sentinel.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setPending(true);
+      setRequest({ query, page: results.page + 1 });
+    }, { root: scrollContainer.current, rootMargin: "0px 0px 160px 0px" });
+    observer.observe(sentinel.current);
+    return () => observer.disconnect();
+  }, [pending, failed, results, query, archive?.query]);
 
   const updateDraft = (key: FilterKey) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { value } = event.target;
-    setDraft((current) => ({ ...current, [key]: value }));
-  };
-
-  const search = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setSearchParams(archiveQuery(new URLSearchParams(Object.entries(draft))));
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(key, value);
+      else next.delete(key);
+      next.delete("page");
+      return next;
+    }, { replace: key === "title" || key === "author" });
   };
 
   const clear = () => {
-    setDraft(filtersFrom(new URLSearchParams()));
     setSearchParams({});
   };
-
-  const goToPage = (page: number) => {
-    const params = new URLSearchParams(query);
-    if (page > 1) params.set("page", String(page));
-    else params.delete("page");
-    setSearchParams(params);
-  };
-
-  const rangeStart = results ? (results.page - 1) * results.perPage + 1 : 0;
-  const rangeEnd = results ? rangeStart + results.documents.length - 1 : 0;
 
   return (
     <div className="ArchivePage">
@@ -136,9 +211,9 @@ export const ArchivePage = () => {
           {results && <span className="count">{results.totalCount}</span>}
         </h1>
         <Card className="filters">
-          <form role="search" aria-label={FILTERS_COPY.LABEL} onSubmit={search}>
-            <TextField label={FILTERS_COPY.TITLE} name="title" value={draft.title} onChange={updateDraft("title")} />
-            <TextField label={FILTERS_COPY.AUTHOR} name="author" value={draft.author} onChange={updateDraft("author")} />
+          <form role="search" aria-label={FILTERS_COPY.LABEL} onSubmit={(event) => event.preventDefault()}>
+            <TextField label={FILTERS_COPY.TITLE} name="title" value={draft.title} placeholder={FILTERS_COPY.TITLE_PLACEHOLDER} onChange={updateDraft("title")} />
+            <TextField label={FILTERS_COPY.AUTHOR} name="author" value={draft.author} placeholder={FILTERS_COPY.AUTHOR_PLACEHOLDER} onChange={updateDraft("author")} />
             <Select
               label={FILTERS_COPY.YEAR}
               name="year"
@@ -176,10 +251,6 @@ export const ArchivePage = () => {
               onChange={updateDraft("contactId")}
             />
             <div className="formActions">
-              <Button type="submit">
-                <Search size={16} aria-hidden="true" />
-                {FILTERS_COPY.SEARCH}
-              </Button>
               <Button variant="secondary" onClick={clear}>
                 <X size={16} aria-hidden="true" />
                 {FILTERS_COPY.CLEAR}
@@ -187,44 +258,25 @@ export const ArchivePage = () => {
             </div>
           </form>
         </Card>
-        {!results ? (
-          <Card>
-            <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={5} />
-          </Card>
-        ) : results.documents.length > 0 ? (
-          <>
-            <Card>
-              <DocumentTable docs={results.documents} fields={ARCHIVE_FIELDS} />
-            </Card>
-            <nav className="pagination" aria-label={PAGINATION_COPY.LABEL}>
-              <p>
-                {PAGINATION_COPY.RANGE
-                  .replace("{start}", String(rangeStart))
-                  .replace("{end}", String(rangeEnd))
-                  .replace("{total}", String(results.totalCount))}
-              </p>
-              {results.totalPages > 1 && (
-                <div className="pageButtons">
-                  <Button variant="secondary" disabled={results.page <= 1} onClick={() => goToPage(results.page - 1)}>
-                    <ChevronLeft size={16} aria-hidden="true" />
-                    {PAGINATION_COPY.PREVIOUS}
-                  </Button>
-                  <Button variant="secondary" disabled={results.page >= results.totalPages} onClick={() => goToPage(results.page + 1)}>
-                    {PAGINATION_COPY.NEXT}
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Button>
+        <Card className="resultsFrame">
+          <div className="results" ref={scrollContainer} role="region" aria-label={ARCHIVE_COPY.RESULTS_LABEL} tabIndex={0} aria-busy={pending}>
+            {!results ? (
+              <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={5} />
+            ) : results.documents.length > 0 ? (
+              <>
+                <DocumentTable docs={results.documents} fields={ARCHIVE_FIELDS} highlights={highlights} />
+                <div className="sentinel" ref={sentinel}>
+                  {pending && <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={3} />}
                 </div>
-              )}
-            </nav>
-          </>
-        ) : (
-          <Card className="emptyMessage">
-            <div className="emptyContent">
-              <ARCHIVE_CONFIG.icon className="emptyIcon" aria-hidden="true" />
-              <p>{ARCHIVE_CONFIG.emptyMessage}</p>
-            </div>
-          </Card>
-        )}
+              </>
+            ) : (
+              <div className="emptyContent">
+                <ARCHIVE_CONFIG.icon className="emptyIcon" aria-hidden="true" />
+                <p>{ARCHIVE_CONFIG.emptyMessage}</p>
+              </div>
+            )}
+          </div>
+        </Card>
       </section>
     </div>
   );

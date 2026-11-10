@@ -102,6 +102,16 @@
     color: var(--color-primary-darker);
   }
 
+  mark {
+    background: #fff1a8;
+    color: inherit;
+
+    .Badge {
+      background: transparent;
+      color: inherit;
+    }
+  }
+
   button {
     cursor: pointer;
   }

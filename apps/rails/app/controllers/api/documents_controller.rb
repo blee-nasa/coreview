@@ -9,7 +9,6 @@ module Api
     DASHBOARD_MODELS = [Document, AttachedFile, Author, Role, User, Subject, Group, Manager].freeze
     ARCHIVE_MODELS = [Document, AttachedFile, Author, User, Subject].freeze
     ARCHIVE_PER_PAGE = 15
-    ARCHIVE_FIRST_YEAR = 2020
     ARCHIVE_PARAMS = %i[title author year subjectId category contactId page].freeze
 
     protect_from_forgery with: :exception, only: %i[create destroy]
@@ -52,7 +51,7 @@ module Api
       return render json: { error: 'Not signed in' }, status: :unauthorized unless user
 
       filters = params.permit(*ARCHIVE_PARAMS).to_h.symbolize_keys
-      return unless stale?(etag: [user, filters.sort, archive_fingerprint])
+      return unless stale?(etag: ['archive-v3', user, filters.sort, archive_fingerprint])
 
       documents = archived_documents(user, filters)
                   .preload(:subject, :user, :authors, attached_files: { my_content_attachment: :blob })
@@ -65,7 +64,7 @@ module Api
         totalPages: documents.total_pages,
         totalCount: documents.total_entries,
         filters: {
-          years: (ARCHIVE_FIRST_YEAR..Date.current.year).to_a.reverse,
+          years: archive_years(user),
           subjects: Subject.order(:sort).map { |subject| { id: subject.id, name: subject_label(subject) } },
           documentTypes: Document.translated_categories.map { |label, value| { value: value, label: label } },
           contacts: User.order(:name).map { |contact| { id: contact.id, name: contact.name } }
@@ -149,13 +148,19 @@ module Api
         user_id_eq: filters[:contactId].presence
       }.compact
       year = filters[:year].to_i
-      if year.between?(ARCHIVE_FIRST_YEAR, Date.current.year)
+      if year.between?(1, 9999)
         query[:created_at_gteq] = Time.zone.local(year).beginning_of_year
         query[:created_at_lteq] = Time.zone.local(year).end_of_year
       end
 
       documents = DocumentPolicy::ApprovedScope.new(user, Document).resolve.ransack(query).result(distinct: true)
+                          .reorder(date_final_review_complete: :desc, id: :desc)
       filters[:category].present? ? documents.where(category: filters[:category]) : documents
+    end
+
+    def archive_years(user)
+      archived_documents(user, {}).reorder(Arel.sql('YEAR(created_at) DESC'))
+                                  .distinct.pluck(Arel.sql('YEAR(created_at)'))
     end
 
     def archive_document(document)
@@ -168,8 +173,11 @@ module Api
         title: document.title,
         authors: document.authors.as_json(only: %i[id name]),
         category: document.category,
+        subjectId: document.subject_id,
         subject: document.subject && subject_label(document.subject),
+        contactId: document.user_id,
         contact: document.user&.name,
+        submittedOn: document.created_at.to_date.iso8601,
         completedOn: document.review_ended_or_created_date.in_time_zone('Eastern Time (US & Canada)').to_date.iso8601,
         fileType: extension&.upcase,
         viewPath: extension == 'pdf' ? rails_blob_path(file, disposition: :inline) : nil,

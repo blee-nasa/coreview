@@ -8,6 +8,7 @@ interface TextFieldProps {
   type?: "text" | "email" | "password" | "date";
   name?: string;
   value?: string;
+  placeholder?: string;
   disabled?: boolean;
   loading?: boolean;
   required?: boolean;
@@ -26,6 +27,7 @@ export const TextField = ({
   type = "text",
   name,
   value,
+  placeholder,
   disabled,
   loading = false,
   required,
@@ -53,6 +55,7 @@ export const TextField = ({
         type={type}
         name={name}
         value={value}
+        placeholder={placeholder}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         required={required}

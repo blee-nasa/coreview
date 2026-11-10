@@ -168,6 +168,24 @@ if Rails.env.development?
     }
   ]
 
+  45.times do |index|
+    contact = [author, reviewer, manager, aerith, cid, yuffie][index % 6]
+    topic = [
+      'Composite Panel Thermal Cycling',
+      'Metallic Joint Fatigue Measurements',
+      'Space Radiation Sensor Evaluation',
+      'Flight Systems Reliability Assessment',
+      'Deployable Structure Qualification'
+    ][index % 5]
+    documents << {
+      title: format('%s - Archive Study %02d', topic, index + 1),
+      subject: [composites, metals, radiation, general][index % 4],
+      category: %i[TM TP Journal_article CR SP][index % 5],
+      user: contact, authors: [contact, admin],
+      tag: :strives_approved, completed_days_ago: 90 + index * 14
+    }
+  end
+
   Document.transaction do
     documents.each do |entry|
       doc = Document.find_or_initialize_by(title: entry[:title])

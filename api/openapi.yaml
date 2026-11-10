@@ -673,7 +673,7 @@ components:
                     nullable: true
     ArchiveDocument:
       type: object
-      required: [id, title, authors, category, subject, contact, completedOn, fileType, viewPath, downloadPath]
+      required: [id, title, authors, category, subjectId, subject, contactId, contact, submittedOn, completedOn, fileType, viewPath, downloadPath]
       additionalProperties: false
       properties:
         id:
@@ -685,12 +685,22 @@ components:
         category:
           type: string
           nullable: true
+        subjectId:
+          type: integer
+          nullable: true
         subject:
           type: string
+          nullable: true
+        contactId:
+          type: integer
           nullable: true
         contact:
           type: string
           nullable: true
+        submittedOn:
+          type: string
+          format: date
+          description: Submission date used by the year filter
         completedOn:
           type: string
           format: date

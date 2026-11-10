@@ -12,7 +12,7 @@ export const TextFieldExample = () => {
     <div className="item">
       <h3>&lt;TextField /&gt;</h3>
       <div className="column">
-        <TextField label="Email" type="email" labelEnd={<Link to="/ui">Sign up</Link>} />
+        <TextField label="Email" type="email" placeholder="name@example.com" labelEnd={<Link to="/ui">Sign up</Link>} />
         <TextField label="Password" type="password" labelEnd={<Link to="/ui">Forgot password?</Link>} />
         <div className="rowEnd">
           <TextField label={validityLabel} isValid={isValid} />

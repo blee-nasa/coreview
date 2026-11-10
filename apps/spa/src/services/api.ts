@@ -330,8 +330,15 @@ export interface components {
             title: string;
             authors: components["schemas"]["DocumentSummary"]["authors"];
             category: string | null;
+            subjectId: number | null;
             subject: string | null;
+            contactId: number | null;
             contact: string | null;
+            /**
+             * Format: date
+             * @description Submission date used by the year filter
+             */
+            submittedOn: string;
             /**
              * Format: date
              * @description Final review end date, or the submission date when there is none

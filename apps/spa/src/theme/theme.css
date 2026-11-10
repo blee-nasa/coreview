@@ -105,7 +105,9 @@ input:disabled {
 
 ::placeholder {
   opacity: 1;
-  color: color-mix(in srgb, currentColor 50%, transparent);
+  color: color-mix(in srgb, var(--color-gray) 70%, transparent);
+  font-size: 0.875rem;
+  font-style: italic;
 }
 
 img,

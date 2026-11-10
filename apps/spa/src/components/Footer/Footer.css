@@ -10,6 +10,8 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
+  background-color: var(--color-base);
+  color: var(--color-gray-light);
 
   .logo,
   .links {

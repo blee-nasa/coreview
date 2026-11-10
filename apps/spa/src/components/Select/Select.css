@@ -63,18 +63,22 @@
       outline: none;
     }
 
-    &.unselected {
-      color: var(--color-gray);
-    }
-
     option {
       color: var(--color-base);
+      font-size: 1rem;
+      font-style: normal;
     }
 
     &:disabled {
       background-color: var(--color-gray-lightest);
       color: var(--color-gray);
       cursor: not-allowed;
+    }
+
+    &.unselected {
+      color: color-mix(in srgb, var(--color-gray) 70%, transparent);
+      font-size: 0.875rem;
+      font-style: italic;
     }
 
     &.loading:disabled {
