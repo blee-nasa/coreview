@@ -38,15 +38,14 @@
 
         <div class="mt-2">
           <% file = doc.attached_files.last&.my_content %>
-          <% ext = file.filename.extension.downcase %>
-          <% if ext == "pdf" %>
-            <%= link_to "View (#{ext.upcase})",
-                        rails_blob_path(file, disposition: :inline),
-                        target: "_blank" %>
-            <%= link_to "Download (#{ext.upcase})",
-                        rails_blob_path(file, disposition: :attachment) %>
-          <% else %>
-            <%= link_to "Download (#{ext.upcase})",
+          <% if file&.attached? %>
+            <% ext = file.filename.extension.to_s.downcase %>
+            <% if ext == "pdf" %>
+              <%= link_to "View (#{ext.upcase})",
+                          rails_blob_path(file, disposition: :inline),
+                          target: "_blank" %>
+            <% end %>
+            <%= link_to ext.present? ? "Download (#{ext.upcase})" : "Download",
                         rails_blob_path(file, disposition: :attachment) %>
           <% end %>
         </div>
