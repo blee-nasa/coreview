@@ -11,6 +11,7 @@ import PROFILE_CONFIG from "./ProfilePage.json";
 import { ChangePasswordModal, type PasswordFields } from "./ChangePasswordModal";
 import { DeleteAccountModal } from "./DeleteAccountModal";
 import "./ProfilePage.css";
+import { Card } from "@components/Card";
 
 const PROFILE_MESSAGE_PLACEHOLDER = [
   PROFILE_CONFIG.PAGE.LOADING,
@@ -253,109 +254,111 @@ export const ProfilePage = () => {
 
   return (
     <div className="ProfilePage">
-      <div className="content" ref={contentRef}>
-        <div className="header">
-          <h1>{PROFILE_CONFIG.PAGE.TITLE}</h1>
-          {editing ? (
-            <Button
-              onClick={() => {
-                // Blur autosave may have just flagged an invalid field; stay so it can be fixed.
-                if (!Object.values(fieldErrors).some(Boolean)) setEditing(false);
-              }}
-            >
-              <Check size={16} aria-hidden="true" />
-              {PROFILE_CONFIG.PAGE.DONE}
-            </Button>
-          ) : (
-            <Button variant="secondary" disabled={!profile || busy} onClick={() => setEditing(true)}>
-              <Pencil size={16} aria-hidden="true" />
-              {PROFILE_CONFIG.PAGE.EDIT}
-            </Button>
-          )}
-        </div>
-        {editing ? (
-          <form onSubmit={(event) => event.preventDefault()} aria-busy={loading || busy || pendingSaves > 0}>
-            {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
-              <TextField
-                key={field}
-                label={PROFILE_FIELD_LABELS[field]}
-                name={field}
-                type={field === "email" ? "email" : "text"}
-                value={profile ? fields[field] : ""}
-                required
-                loading={loading}
-                disabled={!profile || busy}
-                isValid={fieldErrors[field] ? false : undefined}
-                onChange={(event) => {
-                  latestFieldsRef.current = { ...latestFieldsRef.current, [field]: event.target.value };
-                  setFields(latestFieldsRef.current);
-                  setFieldErrors((current) => ({ ...current, [field]: undefined }));
-                  setSaveFailed(false);
-                  setNotice(null);
+      <Card>
+        <div className="content" ref={contentRef}>
+          <div className="header">
+            <h1>{PROFILE_CONFIG.PAGE.TITLE}</h1>
+            {editing ? (
+              <Button
+                onClick={() => {
+                  // Blur autosave may have just flagged an invalid field; stay so it can be fixed.
+                  if (!Object.values(fieldErrors).some(Boolean)) setEditing(false);
                 }}
-                onBlur={(event) => saveField(field, event.currentTarget)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-                    event.preventDefault();
-                    saveField(field, event.currentTarget);
-                  }
-                }}
-              />
-            ))}
-          </form>
-        ) : (
-          <dl className="details" aria-busy={loading || pendingSaves > 0}>
-            {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
-              <div key={field} className="detail">
-                <dt>{PROFILE_FIELD_LABELS[field]}</dt>
-                <dd className={loading ? "loading" : profile.user[field] ? undefined : "unset"}>
-                  {loading ? null : profile.user[field] || PROFILE_CONFIG.PAGE.EMPTY_VALUE}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className="footer">
-          <div className="actions">
-            <Button variant="secondary" disabled={!profile || busy} onClick={() => openDialog("password")}>{PROFILE_CONFIG.CHANGE_PASSWORD.TITLE}</Button>
-            { /* Deletion is currently broken; disabled the button until fixed. See issue #106 */}
-            <Tooltip message={PROFILE_CONFIG.DELETE_ACCOUNT.UNAVAILABLE}>
-              <Button variant="destructive" disabled onClick={() => openDialog("cancel")}>{PROFILE_CONFIG.DELETE_ACCOUNT.CONFIRM_LABEL}</Button>
-            </Tooltip>
+              >
+                <Check size={16} aria-hidden="true" />
+                {PROFILE_CONFIG.PAGE.DONE}
+              </Button>
+            ) : (
+              <Button variant="secondary" disabled={!profile || busy} onClick={() => setEditing(true)}>
+                <Pencil size={16} aria-hidden="true" />
+                {PROFILE_CONFIG.PAGE.EDIT}
+              </Button>
+            )}
           </div>
-          <div className="messages">
-            <div className="messagePlaceholder" aria-hidden="true">{PROFILE_MESSAGE_PLACEHOLDER}</div>
-            <div className="messageContent">
-              {Object.entries(fieldErrors).map(([field, message]) => message && <Notice key={field} message={`${PROFILE_FIELD_LABELS[field as keyof ProfileFields]}: ${message}`} icon={OctagonAlert} variant="error" />)}
-              <Notice
-                message={loading ? PROFILE_CONFIG.PAGE.LOADING : pendingSaves > 0 ? PROFILE_CONFIG.PAGE.SAVING : saveFailed ? PROFILE_CONFIG.PAGE.SAVE_ERROR : !Object.values(fieldErrors).some(Boolean) ? notice : null}
-                icon={loading || pendingSaves > 0 ? LoaderCircle : saveFailed ? OctagonAlert : notice === PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_UPDATED ? KeyRound : CircleCheck}
-                variant={saveFailed ? "error" : loading || pendingSaves > 0 ? "loading" : "success"}
-              />
+          {editing ? (
+            <form onSubmit={(event) => event.preventDefault()} aria-busy={loading || busy || pendingSaves > 0}>
+              {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
+                <TextField
+                  key={field}
+                  label={PROFILE_FIELD_LABELS[field]}
+                  name={field}
+                  type={field === "email" ? "email" : "text"}
+                  value={profile ? fields[field] : ""}
+                  required
+                  loading={loading}
+                  disabled={!profile || busy}
+                  isValid={fieldErrors[field] ? false : undefined}
+                  onChange={(event) => {
+                    latestFieldsRef.current = { ...latestFieldsRef.current, [field]: event.target.value };
+                    setFields(latestFieldsRef.current);
+                    setFieldErrors((current) => ({ ...current, [field]: undefined }));
+                    setSaveFailed(false);
+                    setNotice(null);
+                  }}
+                  onBlur={(event) => saveField(field, event.currentTarget)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                      event.preventDefault();
+                      saveField(field, event.currentTarget);
+                    }
+                  }}
+                />
+              ))}
+            </form>
+          ) : (
+            <dl className="details" aria-busy={loading || pendingSaves > 0}>
+              {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
+                <div key={field} className="detail">
+                  <dt>{PROFILE_FIELD_LABELS[field]}</dt>
+                  <dd className={loading ? "loading" : profile.user[field] ? undefined : "unset"}>
+                    {loading ? null : profile.user[field] || PROFILE_CONFIG.PAGE.EMPTY_VALUE}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className="footer">
+            <div className="actions">
+              <Button variant="secondary" disabled={!profile || busy} onClick={() => openDialog("password")}>{PROFILE_CONFIG.CHANGE_PASSWORD.TITLE}</Button>
+              { /* Deletion is currently broken; disabled the button until fixed. See issue #106 */}
+              <Tooltip message={PROFILE_CONFIG.DELETE_ACCOUNT.UNAVAILABLE}>
+                <Button variant="destructive" disabled onClick={() => openDialog("cancel")}>{PROFILE_CONFIG.DELETE_ACCOUNT.CONFIRM_LABEL}</Button>
+              </Tooltip>
+            </div>
+            <div className="messages">
+              <div className="messagePlaceholder" aria-hidden="true">{PROFILE_MESSAGE_PLACEHOLDER}</div>
+              <div className="messageContent">
+                {Object.entries(fieldErrors).map(([field, message]) => message && <Notice key={field} message={`${PROFILE_FIELD_LABELS[field as keyof ProfileFields]}: ${message}`} icon={OctagonAlert} variant="error" />)}
+                <Notice
+                  message={loading ? PROFILE_CONFIG.PAGE.LOADING : pendingSaves > 0 ? PROFILE_CONFIG.PAGE.SAVING : saveFailed ? PROFILE_CONFIG.PAGE.SAVE_ERROR : !Object.values(fieldErrors).some(Boolean) ? notice : null}
+                  icon={loading || pendingSaves > 0 ? LoaderCircle : saveFailed ? OctagonAlert : notice === PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_UPDATED ? KeyRound : CircleCheck}
+                  variant={saveFailed ? "error" : loading || pendingSaves > 0 ? "loading" : "success"}
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      {dialog === "password" && (
-        <ChangePasswordModal
-          busy={busy}
-          passwords={passwords}
-          error={dialogError}
-          notice={dialogNotice}
-          onPasswordChange={changePasswordField}
-          onPasswordBlur={validatePasswordMatch}
-          onSubmit={savePassword}
-          onCancel={closeDialog}
-        />
-      )}
-      {dialog === "cancel" && (
-        <DeleteAccountModal
-          busy={busy}
-          error={dialogError}
-          onCancel={closeDialog}
-          onConfirm={confirmCancellation}
-        />
-      )}
+        {dialog === "password" && (
+          <ChangePasswordModal
+            busy={busy}
+            passwords={passwords}
+            error={dialogError}
+            notice={dialogNotice}
+            onPasswordChange={changePasswordField}
+            onPasswordBlur={validatePasswordMatch}
+            onSubmit={savePassword}
+            onCancel={closeDialog}
+          />
+        )}
+        {dialog === "cancel" && (
+          <DeleteAccountModal
+            busy={busy}
+            error={dialogError}
+            onCancel={closeDialog}
+            onConfirm={confirmCancellation}
+          />
+        )}
+      </Card>
     </div>
   );
 };

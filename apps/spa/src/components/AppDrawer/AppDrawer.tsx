@@ -105,20 +105,10 @@ export const AppDrawer = ({
     if (!open) return;
     const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
-    const previousPaddingRight = document.body.style.paddingRight;
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    if (scrollbarWidth > 0) {
-      const bodyPaddingRight = Number.parseFloat(
-        window.getComputedStyle(document.body).paddingRight,
-      ) || 0;
-      document.body.style.paddingRight = `${bodyPaddingRight + scrollbarWidth}px`;
-    }
     document.body.style.overflow = "hidden";
     drawerRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.body.style.paddingRight = previousPaddingRight;
       previousFocus?.focus();
     };
   }, [open]);
