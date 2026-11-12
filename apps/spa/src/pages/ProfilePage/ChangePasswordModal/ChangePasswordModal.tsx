@@ -3,7 +3,7 @@ import { Button } from "@components/Button";
 import { ConfirmDialog } from "@components/ConfirmDialog";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
-import { CircleCheck, CircleX } from "lucide-react";
+import { CircleCheck, OctagonAlert } from "lucide-react";
 import PROFILE_CONFIG from "../ProfilePage.json";
 import "./ChangePasswordModal.css";
 
@@ -46,7 +46,7 @@ export const ChangePasswordModal = ({ busy, passwords, error, notice, onPassword
       busyLabel={COMMON_CONFIG.UPDATING}
       busy={busy}
       confirmDisabled={Object.values(passwords).some((value) => !value.trim())}
-      notice={<Notice message={error ?? notice} icon={error ? CircleX : CircleCheck} variant={error ? "error" : "success"} />}
+      notice={<Notice message={error ?? notice} icon={error ? OctagonAlert : CircleCheck} variant={error ? "error" : "success"} />}
       reserveErrorSpace
       errorPlaceholder={PASSWORD_FEEDBACK_PLACEHOLDER}
       onCancel={onCancel}

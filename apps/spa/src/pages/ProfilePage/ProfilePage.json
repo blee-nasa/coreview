@@ -1,6 +1,9 @@
 {
   "PAGE": {
     "TITLE": "Your profile",
+    "EDIT": "Edit profile",
+    "DONE": "Done",
+    "EMPTY_VALUE": "Not provided",
     "FIELDS": {
       "NAME": "Name",
       "EMAIL": "Email",

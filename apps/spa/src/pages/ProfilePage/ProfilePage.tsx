@@ -4,9 +4,9 @@ import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { Tooltip } from "@components/Tooltip";
-import { useCache, useSessionExpiration, useSetSession, useToasts } from "@contexts";
+import { useCache, useSession, useSessionExpiration, useSetSession, useToasts } from "@contexts";
 import { cancelAccount, fetchProfile, HttpError, updateProfile, type Profile } from "@services";
-import { CircleCheck, CircleX, KeyRound, LoaderCircle, RotateCcw } from "lucide-react";
+import { Check, CircleCheck, KeyRound, LoaderCircle, OctagonAlert, Pencil, RotateCcw } from "lucide-react";
 import PROFILE_CONFIG from "./ProfilePage.json";
 import { ChangePasswordModal, type PasswordFields } from "./ChangePasswordModal";
 import { DeleteAccountModal } from "./DeleteAccountModal";
@@ -35,7 +35,12 @@ const profileFields = ({ user: { name, email, phone, affiliation, org } }: Profi
   ({ name, email, phone, affiliation, org });
 
 export const ProfilePage = () => {
+  const session = useSession();
   const setSession = useSetSession();
+  // Profile responses omit the session's level, so keep it when updating the name.
+  const updateSessionName = (name: string) => {
+    if (session) setSession({ ...session, name });
+  };
   const navigate = useNavigate();
   const cache = useCache();
   const { addToast } = useToasts();
@@ -57,12 +62,23 @@ export const ProfilePage = () => {
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [dialogNotice, setDialogNotice] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const editingMountedRef = useRef(false);
   const loading = !profile;
 
   useEffect(() => {
     mountedRef.current = true;
     return () => { mountedRef.current = false; };
   }, []);
+
+  useEffect(() => {
+    if (!editingMountedRef.current) {
+      editingMountedRef.current = true;
+      return;
+    }
+    contentRef.current?.querySelector<HTMLElement>(editing ? "form input" : ".header button")?.focus();
+  }, [editing]);
 
   useEffect(() => {
     let active = true;
@@ -131,7 +147,7 @@ export const ProfilePage = () => {
         savedProfileRef.current = result;
         if (!mountedRef.current) return;
         setProfile(result);
-        setSession(result.user);
+        updateSessionName(result.user.name);
         if (latestFieldsRef.current[field] === value) {
           latestFieldsRef.current = { ...latestFieldsRef.current, [field]: result.user[field] };
           setFields((current) => ({ ...current, [field]: result.user[field] }));
@@ -206,7 +222,7 @@ export const ProfilePage = () => {
       const result = await updateProfile(passwords, savedProfileRef.current!.csrfToken);
       savedProfileRef.current = result;
       setProfile(result);
-      setSession(result.user);
+      updateSessionName(result.user.name);
       closeDialog();
       setNotice(PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_UPDATED);
     } catch (failure) {
@@ -237,36 +253,69 @@ export const ProfilePage = () => {
 
   return (
     <div className="ProfilePage">
-      <div className="content">
-        <h1>{PROFILE_CONFIG.PAGE.TITLE}</h1>
-        <form onSubmit={(event) => event.preventDefault()} aria-busy={loading || busy || pendingSaves > 0}>
-          {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
-            <TextField
-              key={field}
-              label={PROFILE_FIELD_LABELS[field]}
-              name={field}
-              type={field === "email" ? "email" : "text"}
-              value={profile ? fields[field] : ""}
-              required
-              loading={loading}
-              disabled={!profile || busy}
-              isValid={fieldErrors[field] ? false : undefined}
-              onChange={(event) => {
-                latestFieldsRef.current = { ...latestFieldsRef.current, [field]: event.target.value };
-                setFields(latestFieldsRef.current);
-                setFieldErrors((current) => ({ ...current, [field]: undefined }));
-                setSaveFailed(false);
-                setNotice(null);
+      <div className="content" ref={contentRef}>
+        <div className="header">
+          <h1>{PROFILE_CONFIG.PAGE.TITLE}</h1>
+          {editing ? (
+            <Button
+              onClick={() => {
+                // Blur autosave may have just flagged an invalid field; stay so it can be fixed.
+                if (!Object.values(fieldErrors).some(Boolean)) setEditing(false);
               }}
-              onBlur={(event) => saveField(field, event.currentTarget)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  saveField(field, event.currentTarget);
-                }
-              }}
-            />
-          ))}
+            >
+              <Check size={16} aria-hidden="true" />
+              {PROFILE_CONFIG.PAGE.DONE}
+            </Button>
+          ) : (
+            <Button variant="secondary" disabled={!profile || busy} onClick={() => setEditing(true)}>
+              <Pencil size={16} aria-hidden="true" />
+              {PROFILE_CONFIG.PAGE.EDIT}
+            </Button>
+          )}
+        </div>
+        {editing ? (
+          <form onSubmit={(event) => event.preventDefault()} aria-busy={loading || busy || pendingSaves > 0}>
+            {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
+              <TextField
+                key={field}
+                label={PROFILE_FIELD_LABELS[field]}
+                name={field}
+                type={field === "email" ? "email" : "text"}
+                value={profile ? fields[field] : ""}
+                required
+                loading={loading}
+                disabled={!profile || busy}
+                isValid={fieldErrors[field] ? false : undefined}
+                onChange={(event) => {
+                  latestFieldsRef.current = { ...latestFieldsRef.current, [field]: event.target.value };
+                  setFields(latestFieldsRef.current);
+                  setFieldErrors((current) => ({ ...current, [field]: undefined }));
+                  setSaveFailed(false);
+                  setNotice(null);
+                }}
+                onBlur={(event) => saveField(field, event.currentTarget)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                    event.preventDefault();
+                    saveField(field, event.currentTarget);
+                  }
+                }}
+              />
+            ))}
+          </form>
+        ) : (
+          <dl className="details" aria-busy={loading || pendingSaves > 0}>
+            {(Object.keys(PROFILE_FIELD_LABELS) as (keyof ProfileFields)[]).map((field) => (
+              <div key={field} className="detail">
+                <dt>{PROFILE_FIELD_LABELS[field]}</dt>
+                <dd className={loading ? "loading" : profile.user[field] ? undefined : "unset"}>
+                  {loading ? null : profile.user[field] || PROFILE_CONFIG.PAGE.EMPTY_VALUE}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="footer">
           <div className="actions">
             <Button variant="secondary" disabled={!profile || busy} onClick={() => openDialog("password")}>{PROFILE_CONFIG.CHANGE_PASSWORD.TITLE}</Button>
             { /* Deletion is currently broken; disabled the button until fixed. See issue #106 */}
@@ -277,15 +326,15 @@ export const ProfilePage = () => {
           <div className="messages">
             <div className="messagePlaceholder" aria-hidden="true">{PROFILE_MESSAGE_PLACEHOLDER}</div>
             <div className="messageContent">
-              {Object.entries(fieldErrors).map(([field, message]) => message && <Notice key={field} message={`${PROFILE_FIELD_LABELS[field as keyof ProfileFields]}: ${message}`} icon={CircleX} variant="error" />)}
+              {Object.entries(fieldErrors).map(([field, message]) => message && <Notice key={field} message={`${PROFILE_FIELD_LABELS[field as keyof ProfileFields]}: ${message}`} icon={OctagonAlert} variant="error" />)}
               <Notice
                 message={loading ? PROFILE_CONFIG.PAGE.LOADING : pendingSaves > 0 ? PROFILE_CONFIG.PAGE.SAVING : saveFailed ? PROFILE_CONFIG.PAGE.SAVE_ERROR : !Object.values(fieldErrors).some(Boolean) ? notice : null}
-                icon={loading || pendingSaves > 0 ? LoaderCircle : saveFailed ? CircleX : notice === PROFILE_CONFIG.passwordUpdated ? KeyRound : CircleCheck}
+                icon={loading || pendingSaves > 0 ? LoaderCircle : saveFailed ? OctagonAlert : notice === PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_UPDATED ? KeyRound : CircleCheck}
                 variant={saveFailed ? "error" : loading || pendingSaves > 0 ? "loading" : "success"}
               />
             </div>
           </div>
-        </form>
+        </div>
       </div>
       {dialog === "password" && (
         <ChangePasswordModal

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
-import { CircleX, LoaderCircle, RotateCcw } from "lucide-react";
+import { LoaderCircle, OctagonAlert, RotateCcw } from "lucide-react";
 import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
@@ -220,7 +220,7 @@ export const NewDocumentPage = () => {
         <div className="messageContent">
           {submitting
             ? <Notice message={COPY.SUBMITTING} icon={LoaderCircle} variant="loading" />
-            : errorMessages.map((message) => <Notice key={message} message={message} icon={CircleX} variant="error" />)}
+            : errorMessages.map((message) => <Notice key={message} message={message} icon={OctagonAlert} variant="error" />)}
         </div>
       </div>
       {clearing && <ClearFormDialog onCancel={() => setClearing(false)} onConfirm={clearForm} />}

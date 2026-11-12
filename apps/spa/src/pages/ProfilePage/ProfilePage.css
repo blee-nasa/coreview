@@ -9,16 +9,73 @@
     margin-inline: auto;
   }
 
-  h1 {
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 1rem;
+
+    .Button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+  }
+
+  h1 {
     font-size: 1.5rem;
     font-weight: 500;
   }
 
-  form {
+  form,
+  .details,
+  .footer {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+  }
+
+  .footer {
+    margin-top: 0.5rem;
+  }
+
+  /* Rows match TextField's dimensions so switching modes doesn't shift the layout. */
+  .detail {
+    font-family: var(--font-heading);
+
+    dt {
+      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      line-height: 1.2rem;
+    }
+
+    dd {
+      min-height: calc(1.5rem + 0.75rem + 2px);
+      padding: 0.375rem 0.75rem;
+      border: 1px solid transparent;
+      font-size: 1rem;
+      line-height: 1.5rem;
+      overflow-wrap: anywhere;
+
+      &.unset {
+        color: var(--color-gray);
+        font-style: italic;
+      }
+
+      &.loading {
+        background-color: var(--color-gray-lightest);
+        border-radius: 0.375rem;
+        animation: ProfilePagePulse 1.4s ease-in-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          & {
+            animation: none;
+          }
+        }
+      }
+    }
   }
 
   .fieldStatus {
@@ -59,4 +116,16 @@
     margin-top: 0.5rem;
   }
 
+}
+
+@keyframes ProfilePagePulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
 }

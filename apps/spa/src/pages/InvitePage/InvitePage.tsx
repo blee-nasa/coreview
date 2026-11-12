@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { CircleCheck, CircleX, LoaderCircle, Send } from "lucide-react";
+import { CircleCheck, LoaderCircle, OctagonAlert, Send } from "lucide-react";
 import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
@@ -93,7 +93,7 @@ export const InvitePage = () => {
             <div className="messagePlaceholder" aria-hidden="true">{MESSAGE_PLACEHOLDER}</div>
             <Notice
               message={sending ? COPY.SENDING : error ?? (sent ? COPY.SENT : null)}
-              icon={sending ? LoaderCircle : error ? CircleX : CircleCheck}
+              icon={sending ? LoaderCircle : error ? OctagonAlert : CircleCheck}
               variant={sending ? "loading" : error ? "error" : "success"}
             />
           </div>
