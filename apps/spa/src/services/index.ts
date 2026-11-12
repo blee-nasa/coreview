@@ -1,3 +1,4 @@
+export { canAccess, getPageAccess } from "./access";
 export { getAuthors, type Author } from "./authors";
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
 export { createDocument, deleteDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getNewDocumentOptions, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions } from "./documents";

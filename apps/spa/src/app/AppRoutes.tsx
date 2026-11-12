@@ -1,9 +1,17 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { useSession } from "@contexts";
-import { redirectToRails } from "@services";
+import { useSession, useToasts } from "@contexts";
+import { canAccess, getPageAccess, redirectToRails } from "@services";
 import { ChangelogPage, HomePage, NewDocumentPage, ProfilePage, UiPage, ArchivePage, InvitePage } from "@pages";
-const PUBLIC_PATHS = ["/", "/ui", "/forgot-password", "/sign-up", "/changelog"];
+const NOT_FOUND_MESSAGE = "Page not found.";
+// Also used for pages the user can't access, so their existence isn't revealed.
+const NotFound = () => {
+  const { addToast } = useToasts();
+  useEffect(() => {
+    addToast("error", NOT_FOUND_MESSAGE);
+  }, [addToast]);
+  return <Navigate to="/" replace />;
+};
 interface RedirectProps {
   to: string;
 }
@@ -14,8 +22,8 @@ const Redirect = ({ to }: RedirectProps) => {
 export const AppRoutes = () => {
   const user = useSession();
   const location = useLocation();
-  const isPublic = PUBLIC_PATHS.includes(location.pathname);
-  if (!isPublic) {
+  const access = getPageAccess(location.pathname);
+  if (access !== "public") {
     if (user === undefined)
       return null;
     if (user === null) {
@@ -24,6 +32,9 @@ export const AppRoutes = () => {
   }
   if (location.pathname === "/" && user && location.state?.returnTo) {
     return <Navigate to={location.state.returnTo} replace />;
+  }
+  if (!canAccess(location.pathname, user)) {
+    return <NotFound />;
   }
   return (
     <Routes>
@@ -41,7 +52,7 @@ export const AppRoutes = () => {
       <Route path="/request" element={<p>[request page]</p>} />
       <Route path="/changelog" element={<ChangelogPage />} />
       <Route path="/ui" element={<UiPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

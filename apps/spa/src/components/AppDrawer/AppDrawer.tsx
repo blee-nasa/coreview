@@ -2,8 +2,8 @@ import "./AppDrawer.css";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import { NavLink } from "react-router";
-import { useMetadata, useSetSession, useToasts } from "@contexts";
-import { destroySession, SessionError } from "@services";
+import { useMetadata, useSession, useSetSession, useToasts } from "@contexts";
+import { canAccess, destroySession, SessionError } from "@services";
 import {
   Archive,
   ClipboardList,
@@ -73,6 +73,7 @@ export const AppDrawer = ({
   className,
 }: AppDrawerProps) => {
   const { branchNameShort } = useMetadata();
+  const user = useSession();
   const setSession = useSetSession();
   const { addToast } = useToasts();
   const navigate = useNavigate();
@@ -161,6 +162,15 @@ export const AppDrawer = ({
       </NavLink>
     );
   };
+  const visibleSections = sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => canAccess(item.to, user)),
+    }))
+    .filter((section) => section.items.length > 0);
+  const visibleBottomItems = bottomItems.filter((item) =>
+    canAccess(item.to, user),
+  );
   return (
     <div className="AppDrawer">
       <div
@@ -194,7 +204,7 @@ export const AppDrawer = ({
           </button>
         </div>
         <nav aria-label="Main" className={"navigation"}>
-          {sections.map((section) => (
+          {visibleSections.map((section) => (
             <div
               key={section.label ?? "Home"}
               className={section.label ? "section" : ""}
@@ -214,7 +224,7 @@ export const AppDrawer = ({
               <span>Log Out</span>
             </button>
             <div className={"bottomLinksSeparated"}>
-              {bottomItems.map(renderItem)}
+              {visibleBottomItems.map(renderItem)}
             </div>
           </div>
         </nav>
