@@ -1,13 +1,13 @@
 import "./Toast.css";
 import { useEffect } from "react";
-import { CircleCheck, CircleX, Info, TriangleAlert, X } from "lucide-react";
+import { CircleCheck, Info, OctagonAlert, TriangleAlert, X } from "lucide-react";
 type ToastVariant = "error" | "warning" | "info" | "success";
 const AUTO_DISMISS_MS = 5000;
 const DEFAULT_ICONS: Record<ToastVariant, React.ReactNode> = {
   info: <Info aria-hidden />,
   success: <CircleCheck aria-hidden />,
   warning: <TriangleAlert aria-hidden />,
-  error: <CircleX aria-hidden />,
+  error: <OctagonAlert aria-hidden />,
 };
 const PERSISTENT_BY_DEFAULT: Record<ToastVariant, boolean> = {
   info: false,
