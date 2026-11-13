@@ -16,15 +16,26 @@
 
   section>h2,
   .tableDisclosure>summary,
-  .emptyContent {
+  .EmptyState {
     width: 100%;
     max-width: 64rem;
     margin-inline: auto;
-    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
+  }
+
+  h2,
+  h3,
+  .tableDisclosure>summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: margin-bottom var(--compact-transition), font-size var(--compact-transition);
   }
 
   .toolbar,
-  .pending,
+  .subsection,
   .Card {
     transition: margin var(--compact-transition), padding var(--compact-transition);
   }
@@ -34,11 +45,6 @@
   }
 
   .tableDisclosure>summary {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
     list-style: none;
     cursor: pointer;
 
@@ -47,7 +53,6 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-primary);
       outline-offset: 3px;
     }
 
@@ -58,18 +63,8 @@
     }
   }
 
-  h2,
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
-  }
-
-  .headingIcon {
+  .headingIcon,
+  .disclosureIcon {
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
@@ -77,10 +72,8 @@
   }
 
   .disclosureIcon {
-    flex: none;
     width: 1.125rem;
     height: 1.125rem;
-    color: var(--color-gray);
     transition: transform 160ms ease;
   }
 
@@ -102,60 +95,12 @@
     }
   }
 
-  .emptyContent {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.25rem;
-  }
-
-  .emptyIcon {
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    color: var(--color-gray-light);
-  }
-
   .submitLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.25rem;
     margin-left: auto;
-    padding: 0.375rem 0.75rem;
-    border: 1px solid var(--color-gray-lighter);
-    border-radius: 4px;
-    color: var(--color-primary-darker);
-    font-size: 0.875rem;
-    font-weight: 600;
-    white-space: nowrap;
-    text-decoration: none;
-
-    &:hover {
-      background: var(--color-gray-lightest);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
   }
 
-  .pending {
+  .subsection {
     margin-top: 1.5rem;
-  }
-
-  p {
-    color: var(--color-gray);
-    font-size: 0.9375rem;
-  }
-
-  [role="alert"] {
-    color: var(--color-error);
-  }
-
-  .retry {
-    margin-top: 0.5rem;
   }
 
   .toolbar {
@@ -174,12 +119,6 @@
       margin-bottom: -0.5rem;
     }
 
-    section>h2,
-    .tableDisclosure>summary,
-    .emptyContent {
-      max-width: 100%;
-    }
-
     h2,
     h3,
     .tableDisclosure>summary {
@@ -187,7 +126,7 @@
       font-size: 1rem;
     }
 
-    .pending {
+    .subsection {
       margin-top: 0.75rem;
     }
 
