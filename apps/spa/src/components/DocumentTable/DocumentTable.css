@@ -140,6 +140,26 @@
     }
   }
 
+  &.compact {
+
+    th,
+    td {
+      padding: 0.3rem 0.5rem;
+    }
+
+    .title {
+      width: 100%;
+      max-width: 0;
+      min-width: 12rem;
+    }
+
+    .titleContent>span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
   .roleBadges {
     display: inline-flex;
     align-items: center;

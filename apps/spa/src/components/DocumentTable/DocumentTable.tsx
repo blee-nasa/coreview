@@ -37,11 +37,12 @@ interface DocumentTableProps {
   onDelete?: (document: DeletableDocument) => void;
   deletingId?: number | null;
   highlights?: Partial<Record<DocumentField, string>>;
+  compact?: boolean;
 }
 
 const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
-export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {} }: DocumentTableProps) => {
+export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, compact = false }: DocumentTableProps) => {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
   const sortedDocs = sortDirection
     ? [...docs].sort((first, second) => first.title.localeCompare(second.title) * (sortDirection === "asc" ? 1 : -1))
@@ -124,7 +125,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         return (
           <div className="titleContent">
             <DocumentIcon type={category} />
-            <span>{highlightText(document.title, field)}</span>
+            <span title={compact ? document.title : undefined}>{highlightText(document.title, field)}</span>
           </div>
         );
       case "authors":
@@ -159,7 +160,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
   };
 
   return (
-    <div className="DocumentTable" tabIndex={0} role="region" aria-label="Documents">
+    <div className={compact ? "DocumentTable compact" : "DocumentTable"} tabIndex={0} role="region" aria-label="Documents">
       <table>
         <thead>
           <tr>
