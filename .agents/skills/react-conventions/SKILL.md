@@ -107,7 +107,7 @@ pages/
 ## Load Failures and Retry Toasts
 
 - Prefer a persistent error toast with a "Try again" action for page-level fetch failures, not a nearly empty failure view. Keep the normal page structure visible: retain table skeletons or empty, disabled form fields when no data is available, and preserve cached content when a refresh fails. Keep field-validation and mutation errors near the relevant field or dialog.
-- Use `useToasts().addToast` with `{ persistent: true, actions: ... }` and the shared `Button`. Place the retry action in the toast's right-side action slot immediately before dismiss, not inside the message. Keep its icon and label on one nonwrapping row.
+- Use `useLoadFailure(message, retryLabel)` from `@contexts` for page-load failures. It returns `attempt` (include it in fetch-effect dependencies) and `reportLoadFailure(error)`, which expires the session on 401 or shows a persistent error toast with a shared `Button` retry action and returns its dismiss function. The retry action sits in the toast's right-side action slot immediately before dismiss.
 - Retry must make a fresh request. Use the dismissal function returned by `addToast` to remove only that failure toast on retry or page cleanup; do not clear unrelated toasts. Fetch again when the page is entered, even if the previous attempt failed.
 - Preserve HTTP status codes in service errors. Treat `401 Unauthorized` as session expiry, not a retryable load failure: request server logout, clear the local session and its cache, redirect to login, and show an info toast asking the user to sign in again. Let it use the default auto-dismiss timing rather than making it persistent; page cleanup must not remove it during the redirect.
 
@@ -124,7 +124,9 @@ pages/
 - Existing `UiPage`, `ProfilePage`, and `ChangelogPage` use a `64rem` maximum width. `LoginView` keeps its narrower `32rem` maximum. Do not automatically impose these limits on new pages.
 - Dashboard table cards span the available desktop width. Align dashboard section headings and empty-state text within a centered `64rem` column without constraining the cards.
 - Give dashboard section headings the same CSS size, weight, and spacing, even when their semantic heading levels differ.
-- Render dashboard empty states in full-width `Card` components matching the table cards. Do not nest cards.
+- Render dashboard empty states in full-width `Card` components matching the table cards, using the shared `EmptyState` component. Do not nest cards.
+- Use `useDocumentDeletion` (from `@components/DeleteDocumentModal`) for document delete confirmation; render its `deleteModal` and pass `requestDelete`/`deletingId` to `DocumentTable`.
+- Join conditional class names with `cx` from `@services`. The global theme provides the `:focus-visible` outline; components override only `outline-offset` or color when needed.
 
 ## Document Tables
 
