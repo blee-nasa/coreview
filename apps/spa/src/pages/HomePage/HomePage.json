@@ -17,6 +17,7 @@
       "EMPTY_GROUP_MESSAGE": "No group documents in review.",
       "EMPTY_BRANCH_MESSAGE": "No branch documents in review."
     },
+    "COMPACT_MODE": "",
     "LOAD_ERROR": "Unable to load documents.",
     "RETRY": "Try again"
   },

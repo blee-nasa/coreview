@@ -7,17 +7,55 @@
   padding: 1.5rem 1rem 2.5rem;
   color: var(--color-base);
   text-align: left;
+  --compact-transition: 250ms ease;
+  transition: gap var(--compact-transition), padding var(--compact-transition);
 
   section {
     min-width: 0;
   }
 
   section>h2,
-  .pending>h3,
+  .tableDisclosure>summary,
   .emptyContent {
     width: 100%;
     max-width: 64rem;
     margin-inline: auto;
+    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
+  }
+
+  .toolbar,
+  .pending,
+  .Card {
+    transition: margin var(--compact-transition), padding var(--compact-transition);
+  }
+
+  .DocumentTable :is(th, td) {
+    transition: padding var(--compact-transition);
+  }
+
+  .tableDisclosure>summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+
+    h2,
+    h3 {
+      flex: 1;
+      margin-bottom: 0;
+    }
   }
 
   h2,
@@ -28,6 +66,7 @@
     margin-bottom: 0.75rem;
     font-size: 1.125rem;
     font-weight: 600;
+    transition: max-width var(--compact-transition), margin-bottom var(--compact-transition), font-size var(--compact-transition);
   }
 
   .headingIcon {
@@ -35,6 +74,18 @@
     width: 1.25rem;
     height: 1.25rem;
     color: var(--color-gray);
+  }
+
+  .disclosureIcon {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-gray);
+    transition: transform 160ms ease;
+  }
+
+  .tableDisclosure:not([open]) .disclosureIcon {
+    transform: rotate(-90deg);
   }
 
   .count {
@@ -105,6 +156,56 @@
 
   .retry {
     margin-top: 0.5rem;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -1.25rem;
+    font-size: 0.875rem;
+    color: var(--color-gray);
+  }
+
+  &.compact {
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 1rem;
+
+    .toolbar {
+      margin-bottom: -0.5rem;
+    }
+
+    section>h2,
+    .tableDisclosure>summary,
+    .emptyContent {
+      max-width: 100%;
+    }
+
+    h2,
+    h3,
+    .tableDisclosure>summary {
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .pending {
+      margin-top: 0.75rem;
+    }
+
+    .Card {
+      padding: 0;
+    }
+
+    .Card.emptyMessage {
+      padding: 0.25rem 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --compact-transition: 0s;
+
+    .disclosureIcon {
+      transition: none;
+    }
   }
 
   @media (max-width: 40rem) {

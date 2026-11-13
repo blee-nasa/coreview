@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
-import { ClipboardCheck, Files, FolderKanban, Plus, RotateCcw, UserPlus } from "lucide-react";
+import { ChevronDown, ClipboardCheck, Files, FolderKanban, Plus, RotateCcw, Rows3, Rows4, UserPlus } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { DELETE_DOCUMENT_COPY, DeleteDocumentModal } from "@components/DeleteDocumentModal";
 import { DocumentTable, DocumentTableSkeleton, type DeletableDocument } from "@components/DocumentTable";
 import { Link } from "@components/Link";
+import { Toggle } from "@components/Toggle";
 import { useCache, useSessionExpiration, useToasts } from "@contexts";
 import { deleteDocument, getDocumentDashboard, HttpError, type DocumentDashboard } from "@services";
 
@@ -14,6 +15,15 @@ import "./DashboardView.css";
 
 const DASHBOARD_COPY = HOME_CONFIG.DASHBOARD;
 const DASHBOARD_CACHE_KEY = "dashboard";
+const COMPACT_STORAGE_KEY = "coreview.dashboard.compact";
+
+const readCompact = () => {
+  try {
+    return localStorage.getItem(COMPACT_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+};
 
 const DASHBOARD_CONFIG = {
   actions: {
@@ -49,6 +59,7 @@ export const DashboardView = () => {
   const [documentToDelete, setDocumentToDelete] = useState<DeletableDocument | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const [compact, setCompact] = useState(readCompact);
   const loading = !dashboard;
 
   useEffect(() => {
@@ -91,6 +102,14 @@ export const DashboardView = () => {
     if (dashboard) cache.set(DASHBOARD_CACHE_KEY, dashboard);
   }, [cache, dashboard]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(COMPACT_STORAGE_KEY, String(compact));
+    } catch {
+      // Storage can be unavailable (e.g. blocked); compact mode still works for this visit.
+    }
+  }, [compact]);
+
   const requestDelete = (document: DeletableDocument) => {
     setActionError(null);
     setDocumentToDelete(document);
@@ -119,7 +138,17 @@ export const DashboardView = () => {
   };
 
   return (
-    <div className="DashboardView">
+    <div className={compact ? "DashboardView compact" : "DashboardView"}>
+      <div className="toolbar">
+        <Toggle
+          checked={compact}
+          onChange={(event) => setCompact(event.target.checked)}
+          offIcon={<Rows3 size={16} />}
+          onIcon={<Rows4 size={16} />}
+        >
+          {DASHBOARD_COPY.COMPACT_MODE}
+        </Toggle>
+      </div>
       {loading ? (
         <>
           <section aria-labelledby="dashboard-actions">
@@ -153,93 +182,116 @@ export const DashboardView = () => {
             />
           )}
           <section aria-labelledby="dashboard-actions">
-            <h2 id="dashboard-actions">
-              <DASHBOARD_CONFIG.actions.icon className="headingIcon" aria-hidden="true" />
-              <span>{DASHBOARD_CONFIG.actions.title}</span>
-              <span className="count">{dashboard.assigned.length}</span>
-            </h2>
-            {dashboard.assigned.length > 0 ? (
-              <Card>
-                <DocumentTable
-                  docs={dashboard.assigned}
-                  fields={["stage", "title", "category", "lastRevised", "dueDate", "roles", "delete"]}
-                  onDelete={requestDelete}
-                  deletingId={deletingId}
-                />
-              </Card>
-            ) : (
-              <Card className="emptyMessage">
-                <div className="emptyContent">
-                  <DASHBOARD_CONFIG.actions.icon className="emptyIcon" aria-hidden="true" />
-                  <p>{DASHBOARD_CONFIG.actions.emptyMessage}</p>
-                </div>
-              </Card>
-            )}
-            {dashboard.pendingAssignment.length > 0 && (
-              <div className="pending">
-                <h3>
-                  <DASHBOARD_CONFIG.pendingAssignment.icon className="headingIcon" aria-hidden="true" />
-                  <span>{DASHBOARD_CONFIG.pendingAssignment.title}</span>
-                  <span className="count">{dashboard.pendingAssignment.length}</span>
-                </h3>
-                <Card>
-                  <DocumentTable docs={dashboard.pendingAssignment} fields={["title", "category", "contact", "submittedOn", "assignment"]} />
-                </Card>
-              </div>
-            )}
-          </section>
-          <section aria-labelledby="dashboard-submitted">
-            <h2 id="dashboard-submitted">
-              <DASHBOARD_CONFIG.submitted.icon className="headingIcon" aria-hidden="true" />
-              <span>{DASHBOARD_CONFIG.submitted.title}</span>
-              <span className="count">{dashboard.submitted.length}</span>
-            </h2>
-            {dashboard.submitted.length > 0 ? (
-              <Card>
-                <DocumentTable
-                  docs={dashboard.submitted}
-                  fields={["stage", "title", "category", "lastRevised", "dueDate", "delete"]}
-                  onDelete={requestDelete}
-                  deletingId={deletingId}
-                />
-              </Card>
-            ) : (
-              <Card className="emptyMessage">
-                <div className="emptyContent">
-                  <DASHBOARD_CONFIG.submitted.icon className="emptyIcon" aria-hidden="true" />
-                  <p>{DASHBOARD_CONFIG.submitted.emptyMessage}</p>
-                  <Link to="/new" className="submitLink">
-                    <Plus size={16} aria-hidden="true" />
-                    {DASHBOARD_CONFIG.submitted.submitLabel}
-                  </Link>
-                </div>
-              </Card>
-            )}
-          </section>
-          {dashboard.canManage && (
-            <section aria-labelledby="dashboard-managed">
-              <h2 id="dashboard-managed">
-                <DASHBOARD_CONFIG.managed.icon className="headingIcon" aria-hidden="true" />
-                <span>{DASHBOARD_CONFIG.managed.title}</span>
-                <span className="count">{dashboard.managed.length}</span>
-              </h2>
-              {dashboard.managed.length > 0 ? (
+            <details className="tableDisclosure" open>
+              <summary>
+                <h2 id="dashboard-actions">
+                  <DASHBOARD_CONFIG.actions.icon className="headingIcon" aria-hidden="true" />
+                  <span>{DASHBOARD_CONFIG.actions.title}</span>
+                  <span className="count">{dashboard.assigned.length}</span>
+                </h2>
+                <ChevronDown className="disclosureIcon" aria-hidden="true" />
+              </summary>
+              {dashboard.assigned.length > 0 ? (
                 <Card>
                   <DocumentTable
-                    docs={dashboard.managed}
-                    fields={["stage", "title", "category", "contact", "lastRevised", "dueDate", "delete"]}
+                    docs={dashboard.assigned}
+                    fields={["stage", "title", "category", "lastRevised", "dueDate", "roles", "delete"]}
                     onDelete={requestDelete}
                     deletingId={deletingId}
+                    compact={compact}
                   />
                 </Card>
               ) : (
                 <Card className="emptyMessage">
                   <div className="emptyContent">
-                    <DASHBOARD_CONFIG.managed.icon className="emptyIcon" aria-hidden="true" />
-                    <p>{dashboard.groupLeader ? DASHBOARD_CONFIG.managed.emptyGroupMessage : DASHBOARD_CONFIG.managed.emptyBranchMessage}</p>
+                    <DASHBOARD_CONFIG.actions.icon className="emptyIcon" aria-hidden="true" />
+                    <p>{DASHBOARD_CONFIG.actions.emptyMessage}</p>
                   </div>
                 </Card>
               )}
+            </details>
+            {dashboard.pendingAssignment.length > 0 && (
+              <div className="pending">
+                <details className="tableDisclosure" open>
+                  <summary>
+                    <h3>
+                      <DASHBOARD_CONFIG.pendingAssignment.icon className="headingIcon" aria-hidden="true" />
+                      <span>{DASHBOARD_CONFIG.pendingAssignment.title}</span>
+                      <span className="count">{dashboard.pendingAssignment.length}</span>
+                    </h3>
+                    <ChevronDown className="disclosureIcon" aria-hidden="true" />
+                  </summary>
+                  <Card>
+                    <DocumentTable docs={dashboard.pendingAssignment} fields={["title", "category", "contact", "submittedOn", "assignment"]} compact={compact} />
+                  </Card>
+                </details>
+              </div>
+            )}
+          </section>
+          <section aria-labelledby="dashboard-submitted">
+            <details className="tableDisclosure" open>
+              <summary>
+                <h2 id="dashboard-submitted">
+                  <DASHBOARD_CONFIG.submitted.icon className="headingIcon" aria-hidden="true" />
+                  <span>{DASHBOARD_CONFIG.submitted.title}</span>
+                  <span className="count">{dashboard.submitted.length}</span>
+                </h2>
+                <ChevronDown className="disclosureIcon" aria-hidden="true" />
+              </summary>
+              {dashboard.submitted.length > 0 ? (
+                <Card>
+                  <DocumentTable
+                    docs={dashboard.submitted}
+                    fields={["stage", "title", "category", "lastRevised", "dueDate", "delete"]}
+                    onDelete={requestDelete}
+                    deletingId={deletingId}
+                    compact={compact}
+                  />
+                </Card>
+              ) : (
+                <Card className="emptyMessage">
+                  <div className="emptyContent">
+                    <DASHBOARD_CONFIG.submitted.icon className="emptyIcon" aria-hidden="true" />
+                    <p>{DASHBOARD_CONFIG.submitted.emptyMessage}</p>
+                    <Link to="/new" className="submitLink">
+                      <Plus size={16} aria-hidden="true" />
+                      {DASHBOARD_CONFIG.submitted.submitLabel}
+                    </Link>
+                  </div>
+                </Card>
+              )}
+            </details>
+          </section>
+          {dashboard.canManage && (
+            <section aria-labelledby="dashboard-managed">
+              <details className="tableDisclosure" open>
+                <summary>
+                  <h2 id="dashboard-managed">
+                    <DASHBOARD_CONFIG.managed.icon className="headingIcon" aria-hidden="true" />
+                    <span>{DASHBOARD_CONFIG.managed.title}</span>
+                    <span className="count">{dashboard.managed.length}</span>
+                  </h2>
+                  <ChevronDown className="disclosureIcon" aria-hidden="true" />
+                </summary>
+                {dashboard.managed.length > 0 ? (
+                  <Card>
+                    <DocumentTable
+                      docs={dashboard.managed}
+                      fields={["stage", "title", "category", "contact", "lastRevised", "dueDate", "delete"]}
+                      onDelete={requestDelete}
+                      deletingId={deletingId}
+                      compact={compact}
+                    />
+                  </Card>
+                ) : (
+                  <Card className="emptyMessage">
+                    <div className="emptyContent">
+                      <DASHBOARD_CONFIG.managed.icon className="emptyIcon" aria-hidden="true" />
+                      <p>{dashboard.groupLeader ? DASHBOARD_CONFIG.managed.emptyGroupMessage : DASHBOARD_CONFIG.managed.emptyBranchMessage}</p>
+                    </div>
+                  </Card>
+                )}
+              </details>
             </section>
           )}
         </>
