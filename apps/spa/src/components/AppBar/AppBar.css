@@ -36,7 +36,6 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color-primary);
       outline-offset: 4px;
     }
   }
@@ -84,12 +83,6 @@
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
-  }
-
-  .button:focus-visible,
-  .floatingButton:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
   }
 
 }
