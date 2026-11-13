@@ -1,4 +1,5 @@
 import "./Fieldset.css";
+import { cx } from "@services";
 
 interface FieldsetProps {
   className?: string;
@@ -11,7 +12,7 @@ interface FieldsetProps {
 
 export const Fieldset = ({ className, legend, columns = 2, disabled, children }: FieldsetProps) => (
   <fieldset
-    className={["Fieldset", className].filter(Boolean).join(" ")}
+    className={cx("Fieldset", className)}
     style={{ "--columns": columns } as React.CSSProperties}
     disabled={disabled}
   >

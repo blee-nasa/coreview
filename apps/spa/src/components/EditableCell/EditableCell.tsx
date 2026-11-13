@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cx } from "@services";
 import "./EditableCell.css";
 
 interface EditableCellProps {
@@ -35,7 +36,7 @@ export const EditableCell = ({ className, value, label, placeholder = "", disabl
     setDraft(null);
   };
 
-  const classes = ["EditableCell", isValid === false && "invalid", className].filter(Boolean).join(" ");
+  const classes = cx("EditableCell", isValid === false && "invalid", className);
   return (
     <td className={classes}>
       {loading ? (

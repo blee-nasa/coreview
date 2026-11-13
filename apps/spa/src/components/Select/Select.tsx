@@ -1,5 +1,6 @@
 import "./Select.css";
 import { useId } from "react";
+import { cx } from "@services";
 
 export interface SelectOption {
   value: string;
@@ -39,9 +40,9 @@ export const Select = ({
 }: SelectProps) => {
   const id = useId();
   const validity = isValid === true ? "valid" : isValid === false ? "invalid" : "neutral";
-  const inputClasses = ["input", validity, loading && "loading", !value && "unselected"].filter(Boolean).join(" ");
+  const inputClasses = cx("input", validity, loading && "loading", !value && "unselected");
   return (
-    <div className={["Select", className].filter(Boolean).join(" ")}>
+    <div className={cx("Select", className)}>
       <label htmlFor={id}>{label}</label>
       <div className="control">
         <select

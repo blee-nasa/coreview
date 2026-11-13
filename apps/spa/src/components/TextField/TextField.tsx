@@ -1,6 +1,7 @@
 import "./TextField.css";
 // Styling reference: see the "Rails sign-in fields" comment on issue #52.
 import { useId } from "react";
+import { cx } from "@services";
 interface TextFieldProps {
   className?: string;
   label?: string;
@@ -39,10 +40,10 @@ export const TextField = ({
   isValid,
 }: TextFieldProps) => {
   const id = useId();
-  const fieldClasses = ["TextField", className].filter(Boolean).join(" ");
+  const fieldClasses = cx("TextField", className);
   const validity =
     isValid === true ? "valid" : isValid === false ? "invalid" : "neutral";
-  const inputClasses = ["input", validity, loading && "loading"].filter(Boolean).join(" ");
+  const inputClasses = cx("input", validity, loading && "loading");
   return (
     <div className={fieldClasses}>
       <div className={"labelRow"}>

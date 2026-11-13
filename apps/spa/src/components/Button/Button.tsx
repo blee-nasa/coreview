@@ -1,4 +1,5 @@
 import "./Button.css";
+import { cx } from "@services";
 type ButtonVariant = "primary" | "secondary" | "destructive";
 interface ButtonProps {
   className?: string;
@@ -17,7 +18,7 @@ export const Button = ({
   children,
 }: ButtonProps) => (
   <button
-    className={["Button", `${variant}`, className].filter(Boolean).join(" ")}
+    className={cx("Button", variant, className)}
     type={type}
     onClick={onClick}
     disabled={disabled}

@@ -1,4 +1,5 @@
 import "./Toggle.css";
+import { cx } from "@services";
 
 interface ToggleProps {
   className?: string;
@@ -21,7 +22,7 @@ export const Toggle = ({
   "aria-label": ariaLabel,
   children,
 }: ToggleProps) => (
-  <label className={["Toggle", className].filter(Boolean).join(" ")}>
+  <label className={cx("Toggle", className)}>
     {children && <span className="toggleLabel">{children}</span>}
     {offIcon && <span className="offIcon" aria-hidden="true">{offIcon}</span>}
     <input

@@ -2,6 +2,7 @@ import "./AppBar.css";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useMetadata, useSession } from "@contexts";
+import { cx } from "@services";
 import { AppDrawer } from "@components/AppDrawer";
 import { Link } from "@components/Link";
 import { UserCard } from "@components/UserCard";
@@ -60,7 +61,7 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
         )}
         <button
           type="button"
-          className={["floatingButton", headerHidden ? "visible" : ""].filter(Boolean).join(" ")}
+          className={cx("floatingButton", headerHidden && "visible")}
           aria-label="Open navigation"
           aria-expanded={drawerOpen}
           aria-controls="app-drawer"

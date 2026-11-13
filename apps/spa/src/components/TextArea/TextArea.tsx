@@ -1,5 +1,6 @@
 import "./TextArea.css";
 import { useId } from "react";
+import { cx } from "@services";
 
 interface TextAreaProps {
   className?: string;
@@ -33,9 +34,9 @@ export const TextArea = ({
 }: TextAreaProps) => {
   const id = useId();
   const validity = isValid === true ? "valid" : isValid === false ? "invalid" : "neutral";
-  const inputClasses = ["input", validity, loading && "loading"].filter(Boolean).join(" ");
+  const inputClasses = cx("input", validity, loading && "loading");
   return (
-    <div className={["TextArea", className].filter(Boolean).join(" ")}>
+    <div className={cx("TextArea", className)}>
       <label htmlFor={id}>{label}</label>
       <textarea
         id={id}

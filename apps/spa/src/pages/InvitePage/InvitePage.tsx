@@ -4,7 +4,7 @@ import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { useSessionExpiration } from "@contexts";
-import { createInvitation, getInvitationOptions, HttpError, type Invitation } from "@services";
+import { createInvitation, getInvitationOptions, isUnauthorized, type Invitation } from "@services";
 import INVITE_CONFIG from "./InvitePage.json";
 import "./InvitePage.css";
 
@@ -44,7 +44,7 @@ export const InvitePage = () => {
       setInvalidFields({});
       setSent(true);
     } catch (failure) {
-      if (failure instanceof HttpError && failure.status === 401) {
+      if (isUnauthorized(failure)) {
         expireSession();
         return;
       }

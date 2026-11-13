@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { EditableCell } from "@components/EditableCell";
 import { IconButton } from "@components/IconButton";
 import { Select } from "@components/Select";
-import type { Author } from "@services";
+import { cx, type Author } from "@services";
 import NEW_DOCUMENT_CONFIG from "../NewDocumentPage.json";
 import "./AuthorsTable.css";
 
@@ -52,7 +52,7 @@ export const AuthorsTable = ({ authors, users, disabled, isValid, onChange }: Au
   };
 
   return (
-    <div className={["AuthorsTable", isValid === false && "invalid"].filter(Boolean).join(" ")}>
+    <div className={cx("AuthorsTable", isValid === false && "invalid")}>
       <div className="frame">
         <table>
           <caption>{COPY.LABEL}</caption>

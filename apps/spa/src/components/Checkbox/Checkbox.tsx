@@ -1,4 +1,5 @@
 import "./Checkbox.css";
+import { cx } from "@services";
 interface CheckboxProps {
   className?: string;
   checked?: boolean;
@@ -13,7 +14,7 @@ export const Checkbox = ({
   disabled,
   children,
 }: CheckboxProps) => {
-  const checkboxClasses = ["checkbox", className].filter(Boolean).join(" ");
+  const checkboxClasses = cx("checkbox", className);
   return (
     <label className={"Checkbox"}>
       <input

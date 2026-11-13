@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { cx } from "@services";
 import "./IconButton.css";
 
 interface IconButtonProps {
@@ -14,7 +15,7 @@ interface IconButtonProps {
 export const IconButton = ({ className, icon: Icon, label, variant = "neutral", disabled, onClick }: IconButtonProps) => (
   <button
     type="button"
-    className={["IconButton", variant, className].filter(Boolean).join(" ")}
+    className={cx("IconButton", variant, className)}
     aria-label={label}
     disabled={disabled}
     onClick={onClick}

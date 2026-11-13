@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FileUp, X } from "lucide-react";
 import { IconButton } from "@components/IconButton";
+import { cx } from "@services";
 import "./FileDrop.css";
 
 interface FileDropProps {
@@ -28,9 +29,9 @@ export const FileDrop = ({ className, label, prompt, clearLabel, file, accept, d
     if (!file && inputRef.current) inputRef.current.value = "";
   }, [file]);
 
-  const zoneClasses = ["zone", dragging && "dragging", isValid === false && "invalid", file && "selected"].filter(Boolean).join(" ");
+  const zoneClasses = cx("zone", dragging && "dragging", isValid === false && "invalid", file && "selected");
   return (
-    <div className={["FileDrop", className].filter(Boolean).join(" ")}>
+    <div className={cx("FileDrop", className)}>
       <label className="label" htmlFor={id}>{label}</label>
       <div
         className={zoneClasses}
