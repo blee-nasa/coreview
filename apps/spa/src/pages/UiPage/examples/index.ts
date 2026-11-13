@@ -21,5 +21,6 @@ export { SelectExample } from "./SelectExample";
 export { TextAreaExample } from "./TextAreaExample";
 export { TextFieldExample } from "./TextFieldExample";
 export { ToastExample } from "./ToastExample";
+export { ToggleExample } from "./ToggleExample";
 export { TooltipExample } from "./TooltipExample";
 export { UserCardExample } from "./UserCardExample";

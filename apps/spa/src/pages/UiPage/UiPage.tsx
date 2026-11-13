@@ -23,6 +23,7 @@ import {
   TextAreaExample,
   TextFieldExample,
   ToastExample,
+  ToggleExample,
   TooltipExample,
   UserCardExample,
 } from "./examples";
@@ -54,6 +55,7 @@ export const UiPage = () => (
     <TextAreaExample />
     <TextFieldExample />
     <ToastExample />
+    <ToggleExample />
     <TooltipExample />
     <UserCardExample />
   </div>
