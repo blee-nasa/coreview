@@ -5,8 +5,9 @@
     <%# Turbolinks visits from classic pages must fully load the SPA %>
     <meta name="turbolinks-visit-control" content="reload">
     <title>CoReview</title>
-    <link rel="stylesheet" href="<%= root_path %>spa/spa.css">
-    <script type="module" src="<%= root_path %>spa/spa.js"></script>
+    <%# Bundle names aren't hashed, so bust browser caches on each build %>
+    <link rel="stylesheet" href="<%= root_path %>spa/spa.css?v=<%= @spa_version %>">
+    <script type="module" src="<%= root_path %>spa/spa.js?v=<%= @spa_version %>"></script>
   </head>
   <body data-root-path="<%= root_path %>">
     <div id="root"></div>
