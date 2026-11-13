@@ -51,6 +51,7 @@ services:
     volumes:
       - mariadb_data:/var/lib/mysql
       - ./apps/rails/db/dumps/:/dumps
+      - ./apps/rails/db/docker-entrypoint-initdb.d/:/docker-entrypoint-initdb.d:ro
       - mysql_socket:/run/mysqld
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
@@ -69,8 +70,8 @@ services:
       - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
     depends_on:
       - rails
-      - keycloak
   keycloak:
+    profiles: [oidc]
     restart: unless-stopped
     image: quay.io/keycloak/keycloak:26.0
     command: ${KEYCLOAK_COMMAND-start --import-realm}

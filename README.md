@@ -38,7 +38,7 @@ cd coreview
 docker compose up
 ```
 
-Docker will then download the images, install dependencies, and start up the container. This starts `rails` (Puma), `mariadb`, `keycloak`, and `nginx`. Only `nginx` is published to the host; it proxies Rails at `/` and Keycloak at `/kc`.
+Docker will then download the images, install dependencies, and start `rails` (Puma), `mariadb`, and `nginx`. Keycloak is opt-in: when enabling `OIDC_LOGIN_ENABLED`, also set `COMPOSE_PROFILES=oidc` in `.env` to start the bundled identity service. Compose profiles are independent of Rails' OIDC setting; leave both unset for password login. Only `nginx` is published to the host; it proxies Rails at `/` and, when running, Keycloak at `/kc`.
 
 By default `docker compose up -d` runs **production mode** on port 8473 (override with `RAILS_PORT`) from the built image, with uploads in the `rails_storage` volume. Compose refuses to start without `DB_PASS`, and Rails refuses to start without `SECRET_KEY_BASE` (plus `OIDC_CLIENT_SECRET` when `OIDC_LOGIN_ENABLED` is set). Production does not seed test accounts; set `RESPONSIBLE_DEVELOPER_EMAIL` and `RESPONSIBLE_DEVELOPER_NAME` to create the first admin, whose temporary password is printed once to `docker compose logs rails`.
 
@@ -75,6 +75,14 @@ RedirectMatch 301 ^/mrl_app$ /mrl_app/
 
 Keycloak reads the realm's redirect URIs and client secret only when it first imports the realm. After changing `PUBLIC_ORIGIN`, `URL_PREFIX` or `OIDC_CLIENT_SECRET` on an existing database, update the `coreview` client in the Keycloak admin console.
 
+MariaDB initializes the separate `keycloak` database and grants access to the configured `DB_USER` on first startup. For an existing database volume created before the init scripts were mounted, apply the non-destructive repair once:
+
+```sh
+docker compose exec -T mariadb sh < apps/rails/db/docker-entrypoint-initdb.d/02-keycloak-db.sh
+```
+
+If Keycloak was already running when OIDC was disabled, stop it with `docker compose --profile oidc stop keycloak`; subsequent plain `docker compose up -d` commands will not start it. Do not delete database volumes to repair authentication setup.
+
 The Rails app can be accessed at [localhost:8473](http://localhost:8473).
 
 "Sign in with card" on the login page goes through Keycloak, proxied by nginx at [localhost:8473/kc](http://localhost:8473/kc/admin) (admin console: `admin` / `admin`; its port is not published), which redirects back to `/auth`. The `coreview` realm is imported from `keycloak/coreview-realm.json`. In dev, `KEYCLOAK_USERS=./keycloak/users/dev.json` also imports the seeded accounts (password `testpass`) plus `stranger@test.dev`, who has no CoReview account and is turned away; production imports no users. In production the redirect URI is `<domain>/<instance_name>/auth`, configured with the `OIDC_*` keys in `application.yml`.
@@ -89,6 +97,22 @@ The Rails views are being replaced by React, which lives in two places:
 - `apps/spa/` is the **single-page app** that will eventually replace the Rails views entirely. `bun run build:spa` (or `bun run build:spa:watch`) compiles it into `apps/rails/public/spa/`, and Rails serves it at [localhost:8473](http://localhost:8473/) to everyone who hasn't opted out of CoReview 2.0; opted-out users get the classic Rails pages at the same URLs. It shares the login session with the Rails pages.
 
 Run `bun install` in `apps/react/` and `apps/spa/` once before building.
+
+### Docker development deployment troubleshooting
+
+The staging deployment showed a blank page because its host-mounted `apps/rails/public/spa/` contained an older build whose router expected `/_/`. The current source and image bundle use the root URL correctly. In development mode, rebuilding the Docker image does not replace an existing host SPA bundle: the entrypoint deliberately preserves it for local builds and watchers.
+
+After rebuilding the image, refresh the development mount from that image and reload the browser:
+
+```sh
+docker compose exec -T rails sh -c 'cp -r /spa-bundle/. /apps/rails/public/spa/'
+```
+
+Alternatively, rebuild from the host with `bun --bun run build:spa`. The explicit Bun runtime avoids using an unsupported host Node version (Node 18 failed with Vite's `styleText` import). The host build also requires writable build output and `apps/spa/node_modules/.vite-temp`; staging's root-owned Vite cache prevented that build, so the image-copy command above was used instead. Production does not use these development bind mounts.
+
+The same deployment had Keycloak restarting because the MariaDB init directory was not mounted and its separate database had never been created. Compose now mounts the init scripts, and the script grants access to the configured database user rather than hard-coding `user`. The existing volume was repaired using the command in the reverse-proxy section, without deleting application data. Since this staging instance has OIDC disabled, Keycloak was then stopped and excluded from normal startup via the opt-in `oidc` profile.
+
+Verification: the public staging root rendered the SPA password sign-in screen, `/coreview_staging/health` returned HTTP 200, and plain `docker compose up -d` left Keycloak stopped. Authenticated workflows were not verified without sign-in credentials.
 
 ## Deployment
 
