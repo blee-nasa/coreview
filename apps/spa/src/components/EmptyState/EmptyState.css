@@ -1,0 +1,18 @@
+.EmptyState {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+
+  .icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--color-gray-light);
+  }
+
+  p {
+    color: var(--color-gray);
+    font-size: 0.9375rem;
+  }
+}

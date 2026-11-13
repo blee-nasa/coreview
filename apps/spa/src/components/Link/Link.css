@@ -1,4 +1,12 @@
 .Link {
   color: inherit;
   text-decoration-line: underline;
+
+  &.Button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    text-decoration: none;
+  }
 }

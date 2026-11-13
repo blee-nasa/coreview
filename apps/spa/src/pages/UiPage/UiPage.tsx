@@ -13,6 +13,7 @@ import {
   DocumentTableSkeletonExample,
   DocumentTypeBadgeExample,
   EditableCellExample,
+  EmptyStateExample,
   FieldsetExample,
   FileDropExample,
   IconButtonExample,
@@ -45,6 +46,7 @@ export const UiPage = () => (
     <DocumentTableSkeletonExample />
     <DocumentTypeBadgeExample />
     <EditableCellExample />
+    <EmptyStateExample />
     <FieldsetExample />
     <FileDropExample />
     <IconButtonExample />

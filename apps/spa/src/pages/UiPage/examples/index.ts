@@ -11,6 +11,7 @@ export { DocumentTableExample } from "./DocumentTableExample";
 export { DocumentTableSkeletonExample } from "./DocumentTableSkeletonExample";
 export { DocumentTypeBadgeExample } from "./DocumentTypeBadgeExample";
 export { EditableCellExample } from "./EditableCellExample";
+export { EmptyStateExample } from "./EmptyStateExample";
 export { FieldsetExample } from "./FieldsetExample";
 export { FileDropExample } from "./FileDropExample";
 export { IconButtonExample } from "./IconButtonExample";
