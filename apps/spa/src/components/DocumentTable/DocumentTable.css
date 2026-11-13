@@ -142,6 +142,10 @@
 
   &.compact {
 
+    tbody tr {
+      height: 2.125rem;
+    }
+
     th,
     td {
       padding: 0.1rem;
@@ -149,6 +153,14 @@
       &:not(.category, .action) {
         padding-inline: 0.4rem;
       }
+    }
+
+    .Badge {
+      padding: 0 0.375rem;
+    }
+
+    .roleBadges {
+      gap: 0.125rem;
     }
 
     .title {
