@@ -20,8 +20,17 @@
   th,
   td {
     padding: 0.65rem 0.75rem;
-    vertical-align: top;
+    vertical-align: middle;
     white-space: nowrap;
+  }
+
+  th.stage,
+  td.stage,
+  th.category,
+  td.category,
+  th.roles,
+  td.roles {
+    text-align: center;
   }
 
   tbody tr {
@@ -30,9 +39,7 @@
     &:last-child {
       border-bottom: 1px solid var(--color-gray-lighter);
     }
-  }
 
-  tbody tr {
     &:nth-child(even) {
       background-color: color-mix(in srgb, var(--color-gray-lightest) 50%, white);
     }
@@ -40,25 +47,21 @@
     &:nth-child(odd) {
       background-color: white;
     }
-  }
 
-  tbody tr:hover {
-    background-color: var(--color-primary-alt-lightest);
-  }
+    &:hover {
+      background-color: var(--color-primary-alt-lightest);
+    }
 
-  tbody tr.clickable {
-    cursor: pointer;
+    &.clickable {
+      cursor: pointer;
 
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: -2px;
+      &:focus-visible {
+        outline-offset: -2px;
+      }
     }
   }
 
-  td.delete,
-  td.assignment,
-  td.file,
-  td.form {
+  td.action {
     cursor: default;
   }
 
@@ -110,10 +113,7 @@
 
   @container (max-width: 64rem) {
 
-    td.delete,
-    td.assignment,
-    td.file,
-    td.form {
+    td.action {
       padding-inline: 0.125rem;
     }
 
@@ -144,7 +144,11 @@
 
     th,
     td {
-      padding: 0.3rem 0.5rem;
+      padding: 0.1rem;
+
+      &:not(.category, .action) {
+        padding-inline: 0.4rem;
+      }
     }
 
     .title {
@@ -207,12 +211,5 @@
       opacity: 0.45;
       cursor: wait;
     }
-  }
-
-  &:focus-visible,
-  button:focus-visible,
-  a:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
   }
 }

@@ -17,10 +17,10 @@ export const DocumentTableSkeleton = ({ fields = DEFAULT_FIELDS, rows = 3 }: Doc
           {fields.map((field) => (
             <th key={field} className={field}><span className="placeholder" /></th>
           ))}
-          </tr>
-          </thead>
-          <tbody>
-          {Array.from({ length: rows }, (_, rowIndex) => (
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: rows }, (_, rowIndex) => (
           <tr key={rowIndex}>
             {fields.map((field) => (
               <td key={field} className={field}><span className="placeholder" /></td>

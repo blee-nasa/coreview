@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, FilePenLine, Trash2, UserPlus } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, Trash2, UserPlus } from "lucide-react";
 import { railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
 import { DocumentRoleBadge } from "@components/DocumentRoleBadge";
 import { DocumentStatusBadge } from "@components/DocumentStatusBadge";
-import { DocumentTypeBadge } from "@components/DocumentTypeBadge";
+import { DOCUMENT_TYPE_BADGES, DocumentTypeBadge } from "@components/DocumentTypeBadge";
 import { DocumentIcon } from "@components/DocumentIcon";
 
 import "./DocumentTable.css";
@@ -26,7 +26,13 @@ const FIELD_LABELS = {
   form: " ",
 };
 
+const FIELD_LABELS_COMPACT = {
+  ...FIELD_LABELS,
+  category: " ",
+}
+
 const ACTION_FIELDS: DocumentField[] = ["delete", "assignment", "file", "form"];
+const cellClass = (field: DocumentField) => ACTION_FIELDS.includes(field) ? `${field} action` : field;
 
 export type DocumentField = keyof typeof FIELD_LABELS;
 export type DeletableDocument = DashboardDocument | ArchiveDocument;
@@ -44,6 +50,11 @@ const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
 export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, compact = false }: DocumentTableProps) => {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
+  const displayFields = compact ? [...fields] : fields;
+  if (compact && displayFields.includes("category") && displayFields.includes("title")) {
+    displayFields.splice(displayFields.indexOf("category"), 1);
+    displayFields.splice(displayFields.indexOf("title"), 0, "category");
+  }
   const sortedDocs = sortDirection
     ? [...docs].sort((first, second) => first.title.localeCompare(second.title) * (sortDirection === "asc" ? 1 : -1))
     : docs;
@@ -65,13 +76,20 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     const archived = "completedOn" in document ? document : null;
     const deletable = details ?? archived;
     const category = "category" in document ? document.category : null;
+
     switch (field) {
       case "stage":
-        return <DocumentStatusBadge status={details?.stage} />;
-      case "category":
+        return <DocumentStatusBadge status={details?.stage} compact={compact} />;
+      case "category": {
+        const typeLabel = category ? DOCUMENT_TYPE_BADGES[category]?.text ?? category : "Unknown";
+        if (compact) {
+          const icon = <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />;
+          return category === highlights.category ? <mark>{icon}</mark> : icon;
+        }
         return category && category === highlights.category
           ? <mark><DocumentTypeBadge type={category} /></mark>
           : <DocumentTypeBadge type={category} />;
+      }
       case "contact":
         return clipText(("contact" in document && document.contact) || "-", field);
       case "subject":
@@ -117,14 +135,14 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         const roles = details?.roles.split(",").map((role) => role.trim()).filter(Boolean) || [];
         return roles.length > 0 ? (
           <span className="roleBadges">
-            {roles.map((role) => <DocumentRoleBadge key={role} role={role} />)}
+            {roles.map((role) => <DocumentRoleBadge key={role} role={role} compact={compact} />)}
           </span>
         ) : "-";
       }
       case "title":
         return (
           <div className="titleContent">
-            <DocumentIcon type={category} />
+            {!compact && <DocumentIcon type={category} />}
             <span title={compact ? document.title : undefined}>{highlightText(document.title, field)}</span>
           </div>
         );
@@ -159,25 +177,27 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     }
   };
 
+  const fieldLabels = compact ? FIELD_LABELS_COMPACT : FIELD_LABELS;
+
   return (
     <div className={compact ? "DocumentTable compact" : "DocumentTable"} tabIndex={0} role="region" aria-label="Documents">
       <table>
         <thead>
           <tr>
-            {fields.map((field) => (
-              <th key={field} scope="col" aria-sort={field === "title" ? (sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none") : undefined}>
+            {displayFields.map((field) => (
+              <th key={field} scope="col" className={cellClass(field)} aria-sort={field === "title" ? (sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none") : undefined}>
                 {field === "title" ? (
                   <button type="button" className="sort" title="Sort by title" onClick={() => setSortDirection(sortDirection === "asc" ? "desc" : "asc")}>
                     Title <SortIcon size={14} aria-hidden="true" />
                   </button>
-                ) : FIELD_LABELS[field]}
+                ) : fieldLabels[field]}
               </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {sortedDocs.length === 0 ? (
-            <tr><td colSpan={fields.length}>No documents found.</td></tr>
+            <tr><td colSpan={displayFields.length}>No documents found.</td></tr>
           ) : sortedDocs.map((document) => {
             const path = "documentPath" in document ? document.documentPath : null;
             const href = path ? railsUrl(path) : null;
@@ -195,10 +215,10 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
                   }
                 } : undefined}
               >
-                {fields.map((field) => (
+                {displayFields.map((field) => (
                   <td
                     key={field}
-                    className={field}
+                    className={cellClass(field)}
                     onClick={ACTION_FIELDS.includes(field) ? (event) => event.stopPropagation() : undefined}
                     onKeyDown={ACTION_FIELDS.includes(field) ? (event) => event.stopPropagation() : undefined}
                   >
