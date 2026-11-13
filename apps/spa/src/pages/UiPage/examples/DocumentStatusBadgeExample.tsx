@@ -9,5 +9,11 @@ export const DocumentStatusBadgeExample = () => (
       <DocumentStatusBadge status="Final branch" />
       <DocumentStatusBadge status="Completed" />
     </div>
+    <div className="row">
+      <DocumentStatusBadge status="Submitted" compact />
+      <DocumentStatusBadge status="First branch" compact />
+      <DocumentStatusBadge status="Final branch" compact />
+      <DocumentStatusBadge status="Completed" compact />
+    </div>
   </div>
 );

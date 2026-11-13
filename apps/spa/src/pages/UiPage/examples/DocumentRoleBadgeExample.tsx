@@ -10,5 +10,12 @@ export const DocumentRoleBadgeExample = () => (
       <DocumentRoleBadge role="final" />
       <DocumentRoleBadge role="SRG-mgmt" />
     </div>
+    <div className="row">
+      <DocumentRoleBadge role="first" compact />
+      <DocumentRoleBadge role="ed. chair" compact />
+      <DocumentRoleBadge role="ed. member" compact />
+      <DocumentRoleBadge role="final" compact />
+      <DocumentRoleBadge role="SRG-mgmt" compact />
+    </div>
   </div>
 );
