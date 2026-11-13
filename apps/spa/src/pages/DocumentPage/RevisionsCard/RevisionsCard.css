@@ -1,0 +1,34 @@
+.RevisionsCard {
+  .Notice {
+    padding-bottom: 0.75rem;
+  }
+
+  .files {
+    display: inline-flex;
+    gap: 1rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--color-primary-darker);
+    }
+  }
+
+  .unavailable {
+    color: var(--color-gray);
+    font-style: italic;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+
+    .Button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  }
+}

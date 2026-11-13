@@ -1,7 +1,6 @@
 import type { components } from "./api";
 import type { Author } from "./authors";
-import { apiUrl } from "./paths";
-import { HttpError } from "./HttpError";
+import { requestJson } from "./request";
 
 export type DocumentSummary = components["schemas"]["DocumentSummary"];
 export type DashboardDocument = components["schemas"]["DashboardDocument"];
@@ -9,15 +8,17 @@ export type DocumentDashboard = components["schemas"]["DocumentDashboard"];
 export type ArchiveDocument = components["schemas"]["ArchiveDocument"];
 export type DocumentArchive = components["schemas"]["DocumentArchive"];
 export type NewDocumentOptions = components["schemas"]["NewDocumentOptions"];
+export type DocumentDetail = components["schemas"]["DocumentDetail"];
+export type DocumentMutation = components["schemas"]["DocumentMutation"];
+export type Revision = components["schemas"]["Revision"];
+export type VersionTag = NonNullable<Revision["versionTag"]>;
 
-export interface DocumentSubmission {
+export interface DocumentMetadata {
   title: string;
   authors: Author[];
   category: string;
   otherDocType: string;
-  subjectId: number;
   otherSubject: string;
-  file: File;
   dueDate: string;
   wbs: string;
   availability: string;
@@ -28,80 +29,88 @@ export interface DocumentSubmission {
   notes: string;
 }
 
-export const getNewDocumentOptions = async (signal?: AbortSignal): Promise<NewDocumentOptions> => {
-  const response = await fetch(apiUrl("documents/new"), { signal });
-  if (!response.ok) {
-    throw new HttpError(response.status, `GET /api/documents/new responded ${response.status}`);
-  }
-  return response.json();
-};
+export interface DocumentSubmission extends DocumentMetadata {
+  subjectId: number;
+  file: File;
+}
 
-export const createDocument = async (submission: DocumentSubmission, csrfToken: string): Promise<{ id: number }> => {
+export interface RevisionUpload {
+  content: File | null;
+  notes: File | null;
+  message: string;
+}
+
+/** Cache key for a document page's `DocumentDetail`, shared by pages that read or update it. */
+export const documentCacheKey = (id: number) => `document:${id}`;
+
+export const getNewDocumentOptions = (signal?: AbortSignal) =>
+  requestJson<NewDocumentOptions>("GET", "documents/new", { signal });
+
+/** Author `id`s above 0 are CoReview user ids; others are authors outside CoReview. */
+const metadataFormData = (metadata: DocumentMetadata) => {
   const body = new FormData();
-  body.append("title", submission.title);
-  body.append("category", submission.category);
-  body.append("other_doc_type", submission.otherDocType);
-  body.append("subject_id", String(submission.subjectId));
-  body.append("other", submission.otherSubject);
-  body.append("file", submission.file);
-  body.append("date_due", submission.dueDate);
-  body.append("wbs", submission.wbs);
-  body.append("availability", submission.availability);
-  body.append("conference_name", submission.conferenceName);
-  body.append("conference_location", submission.conferenceLocation);
-  body.append("date_conference", submission.conferenceDate);
-  body.append("presenter", submission.presenter);
-  body.append("notes", submission.notes);
-  body.append("authors", JSON.stringify(submission.authors.map(({ id, name, affiliation, phone, email }) => ({
+  body.append("title", metadata.title);
+  body.append("category", metadata.category);
+  body.append("other_doc_type", metadata.otherDocType);
+  body.append("other", metadata.otherSubject);
+  body.append("date_due", metadata.dueDate);
+  body.append("wbs", metadata.wbs);
+  body.append("availability", metadata.availability);
+  body.append("conference_name", metadata.conferenceName);
+  body.append("conference_location", metadata.conferenceLocation);
+  body.append("date_conference", metadata.conferenceDate);
+  body.append("presenter", metadata.presenter);
+  body.append("notes", metadata.notes);
+  body.append("authors", JSON.stringify(metadata.authors.map(({ id, name, affiliation, phone, email }) => ({
     name,
     affiliation,
     extension: phone,
     email,
     user_id: id > 0 ? id : null,
   }))));
-  const response = await fetch(apiUrl("documents"), {
-    method: "POST",
-    headers: { Accept: "application/json", "X-CSRF-Token": csrfToken },
-    body,
-  });
-  const result = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new HttpError(response.status, result?.error ?? `POST /api/documents responded ${response.status}`);
-  }
-  return result;
+  return body;
 };
 
-export const getDocumentDashboard = async (signal?: AbortSignal): Promise<DocumentDashboard> => {
-  const response = await fetch(apiUrl("documents/dashboard"), { signal });
-  if (!response.ok) {
-    throw new HttpError(response.status, `GET /api/documents/dashboard responded ${response.status}`);
-  }
-  return response.json();
+export const createDocument = (submission: DocumentSubmission, csrfToken: string) => {
+  const body = metadataFormData(submission);
+  body.append("subject_id", String(submission.subjectId));
+  body.append("file", submission.file);
+  return requestJson<{ id: number }>("POST", "documents", { body, csrfToken });
 };
+
+export const updateDocument = (id: number, metadata: DocumentMetadata, csrfToken: string) =>
+  requestJson<DocumentMutation>("PATCH", `documents/${id}`, { body: metadataFormData(metadata), csrfToken });
+
+export const getDocumentDashboard = (signal?: AbortSignal) =>
+  requestJson<DocumentDashboard>("GET", "documents/dashboard", { signal });
 
 /** `query` is a URL query string of archive filters and page. */
-export const getDocumentArchive = async (query: string, signal?: AbortSignal): Promise<DocumentArchive> => {
-  const response = await fetch(apiUrl(`documents/archive${query ? `?${query}` : ""}`), { signal });
-  if (!response.ok) {
-    throw new HttpError(response.status, `GET /api/documents/archive responded ${response.status}`);
-  }
-  return response.json();
+export const getDocumentArchive = (query: string, signal?: AbortSignal) =>
+  requestJson<DocumentArchive>("GET", `documents/archive${query ? `?${query}` : ""}`, { signal });
+
+export const getDocument = (id: number, signal?: AbortSignal) =>
+  requestJson<DocumentDetail>("GET", `documents/${id}`, { signal });
+
+export const approveDocument = (id: number, csrfToken: string) =>
+  requestJson<DocumentMutation>("POST", `documents/${id}/approve`, { csrfToken });
+
+export const redactDocument = (id: number, csrfToken: string) =>
+  requestJson<DocumentMutation>("PATCH", `documents/${id}/redact`, { csrfToken });
+
+export const uploadRevision = (documentId: number, { content, notes, message }: RevisionUpload, csrfToken: string) => {
+  const body = new FormData();
+  if (content) body.append("content", content);
+  if (notes) body.append("notes", notes);
+  body.append("message", message);
+  return requestJson<DocumentMutation>("POST", `documents/${documentId}/revisions`, { body, csrfToken });
 };
+
+export const tagRevision = (documentId: number, revisionId: number, versionTag: VersionTag | null, csrfToken: string) =>
+  requestJson<DocumentMutation>("PATCH", `documents/${documentId}/revisions/${revisionId}`, { body: { versionTag }, csrfToken });
 
 export const deleteDocument = async (id: number, csrfToken: string): Promise<void> => {
-  const response = await fetch(apiUrl(`documents/${id}`), {
-    method: "DELETE",
-    headers: { "X-CSRF-Token": csrfToken },
-  });
-  if (!response.ok) {
-    throw new Error(`Unable to delete document (${response.status}).`);
-  }
+  await requestJson<null>("DELETE", `documents/${id}`, { csrfToken });
 };
 
-export const getDocuments = async (signal?: AbortSignal): Promise<DocumentSummary[]> => {
-  const response = await fetch(apiUrl("documents"), { signal });
-  if (!response.ok) {
-    throw new Error(`GET /api/documents responded ${response.status}`);
-  }
-  return response.json();
-};
+export const getDocuments = (signal?: AbortSignal) =>
+  requestJson<DocumentSummary[]>("GET", "documents", { signal });

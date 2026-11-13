@@ -2,17 +2,12 @@
 
 module Api
   class ProfilesController < ActionController::API
-    include ActionController::RequestForgeryProtection
+    include ApiAuthentication
     include SessionEtag
 
     USER_FIELDS = %i[id name email phone affiliation org].freeze
 
     protect_from_forgery with: :exception, only: %i[update destroy]
-    before_action :require_user
-
-    rescue_from ActionController::InvalidAuthenticityToken do
-      render json: { error: 'Your session has expired. Reload the page and try again.' }, status: :unprocessable_entity
-    end
 
     rescue_from ActiveRecord::RecordNotDestroyed do
       render json: { error: 'Your account could not be cancelled.' }, status: :unprocessable_entity
@@ -46,11 +41,6 @@ module Api
     end
 
     private
-
-    def require_user
-      @user = request.env['warden']&.user
-      render json: { error: 'Not signed in' }, status: :unauthorized unless @user
-    end
 
     def render_profile
       render json: { user: @user.as_json(only: USER_FIELDS), csrfToken: form_authenticity_token }

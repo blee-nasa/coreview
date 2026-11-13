@@ -4,7 +4,7 @@ import "./Notice.css";
 interface NoticeProps {
   message?: string | null;
   icon: LucideIcon;
-  variant: "success" | "error" | "loading";
+  variant: "success" | "error" | "loading" | "info";
 }
 
 export const Notice = ({ message, icon: Icon, variant }: NoticeProps) => {

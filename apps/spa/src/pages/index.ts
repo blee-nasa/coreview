@@ -1,4 +1,6 @@
 export { ChangelogPage } from "./ChangelogPage/index";
+export { DocumentPage } from "./DocumentPage";
+export { EditDocumentPage } from "./EditDocumentPage";
 export { HomePage } from "./HomePage";
 export { NewDocumentPage } from "./NewDocumentPage";
 export { ProfilePage } from "./ProfilePage/index";

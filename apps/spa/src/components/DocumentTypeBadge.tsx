@@ -1,6 +1,6 @@
-import { Badge } from "@components/Badge";
+import { Badge, badgeFor, type BadgeConfig } from "@components/Badge";
 
-export const DOCUMENT_TYPE_BADGES: Record<string, { text: string; abbreviation: string; color: string }> = {
+export const DOCUMENT_TYPE_BADGES: Record<string, BadgeConfig> = {
   TM: { text: "Technical Memo", abbreviation: "TM", color: "var(--color-gray)" },
   TP: { text: "Technical Paper", abbreviation: "TP", color: "var(--color-gray)" },
   CR: { text: "Contractor Report", abbreviation: "CR", color: "var(--color-gray)" },
@@ -23,9 +23,6 @@ interface DocumentTypeBadgeProps {
 }
 
 export const DocumentTypeBadge = ({ type, compact }: DocumentTypeBadgeProps) => {
-  const value = type || "Unknown";
-  const badge = Object.prototype.hasOwnProperty.call(DOCUMENT_TYPE_BADGES, value)
-    ? DOCUMENT_TYPE_BADGES[value]
-    : { text: value, abbreviation: value, color: "var(--color-gray)" };
+  const badge = badgeFor(DOCUMENT_TYPE_BADGES, type);
   return <Badge text={compact ? badge.abbreviation : badge.text} color={badge.color} />;
 };

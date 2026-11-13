@@ -1,0 +1,78 @@
+.VersionTagPicker {
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.25rem;
+    border-radius: 4px;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--color-gray-lightest);
+    }
+  }
+
+  .unset {
+    color: var(--color-gray);
+    font-size: 0.8125rem;
+    font-style: italic;
+  }
+
+  .chevron {
+    color: var(--color-gray);
+    transition: transform 160ms ease;
+  }
+
+  &[open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  &.busy summary {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .menu {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    border: 1px solid var(--color-gray-lighter);
+    border-radius: 0.375rem;
+    background: white;
+    box-shadow: 0 4px 12px #0000001a;
+
+    button {
+      padding: 0.125rem 0.25rem;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background: var(--color-gray-lightest);
+      }
+
+      &[aria-pressed="true"] {
+        background: var(--color-primary-alt-lightest);
+      }
+    }
+
+    .none {
+      color: var(--color-gray-dark);
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none;
+    }
+  }
+}

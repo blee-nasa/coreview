@@ -6,9 +6,9 @@ import { TextField } from "@components/TextField";
 import type { NewDocumentOptions } from "@services";
 import type { DraftChange, NewDocumentDraft } from "./draft";
 import type { DraftErrors } from "./validation";
-import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
+import DOCUMENT_FORM_CONFIG from "./DocumentForm.json";
 
-const COPY = NEW_DOCUMENT_CONFIG.DETAILS;
+const COPY = DOCUMENT_FORM_CONFIG.DETAILS;
 
 interface DetailsFieldsProps {
   draft: NewDocumentDraft;
@@ -16,22 +16,26 @@ interface DetailsFieldsProps {
   /** null while the choices load. */
   options: NewDocumentOptions | null;
   disabled?: boolean;
+  /** Shows the required file upload, which only new submissions have. */
+  withFile?: boolean;
   onChange: DraftChange;
 }
 
-export const DetailsFields = ({ draft, errors, options, disabled, onChange }: DetailsFieldsProps) => (
+export const DetailsFields = ({ draft, errors, options, disabled, withFile = true, onChange }: DetailsFieldsProps) => (
   <Fieldset legend={COPY.LEGEND} columns={3} disabled={disabled}>
-    <FileDrop
-      className="wide"
-      label={COPY.FILE}
-      prompt={COPY.FILE_PROMPT}
-      clearLabel={COPY.FILE_CLEAR}
-      file={draft.file}
-      required
-      disabled={disabled}
-      isValid={errors.file ? false : undefined}
-      onChange={(file) => onChange("file", file)}
-    />
+    {withFile && (
+      <FileDrop
+        className="wide"
+        label={COPY.FILE}
+        prompt={COPY.FILE_PROMPT}
+        clearLabel={COPY.FILE_CLEAR}
+        file={draft.file}
+        required
+        disabled={disabled}
+        isValid={errors.file ? false : undefined}
+        onChange={(file) => onChange("file", file)}
+      />
+    )}
     <Select
       label={COPY.AVAILABILITY}
       placeholder={COPY.AVAILABILITY_PLACEHOLDER}

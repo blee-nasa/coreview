@@ -4,9 +4,9 @@ import { TextField } from "@components/TextField";
 import type { NewDocumentOptions } from "@services";
 import { OTHER_CATEGORY, OTHER_SUBJECT, type DraftChange, type NewDocumentDraft } from "./draft";
 import type { DraftErrors } from "./validation";
-import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
+import DOCUMENT_FORM_CONFIG from "./DocumentForm.json";
 
-const COPY = NEW_DOCUMENT_CONFIG.DOCUMENT;
+const COPY = DOCUMENT_FORM_CONFIG.DOCUMENT;
 
 interface DocumentFieldsProps {
   draft: NewDocumentDraft;
@@ -14,10 +14,12 @@ interface DocumentFieldsProps {
   /** null while the choices load. */
   options: NewDocumentOptions | null;
   disabled?: boolean;
+  /** The subject can't change after submission. */
+  subjectLocked?: boolean;
   onChange: DraftChange;
 }
 
-export const DocumentFields = ({ draft, errors, options, disabled, onChange }: DocumentFieldsProps) => {
+export const DocumentFields = ({ draft, errors, options, disabled, subjectLocked, onChange }: DocumentFieldsProps) => {
   const loading = !options;
   const isOtherType = draft.category === OTHER_CATEGORY;
   const isOtherSubject = options?.subjects.some(({ id, name }) => String(id) === draft.subjectId && name === OTHER_SUBJECT) ?? false;
@@ -43,11 +45,12 @@ export const DocumentFields = ({ draft, errors, options, disabled, onChange }: D
         onChange={(event) => onChange("otherDocType", event.target.value)}
       />
       <Select
-        label={COPY.SUBJECT}
+        label={subjectLocked ? COPY.SUBJECT_LOCKED : COPY.SUBJECT}
         placeholder={COPY.SUBJECT_PLACEHOLDER}
         options={(options?.subjects ?? []).map(({ id, name }) => ({ value: String(id), label: name }))}
         value={draft.subjectId}
         required
+        disabled={subjectLocked}
         loading={loading}
         isValid={errors.subjectId ? false : undefined}
         onChange={(event) => onChange("subjectId", event.target.value)}

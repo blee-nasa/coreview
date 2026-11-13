@@ -1,0 +1,154 @@
+{
+  "PAGE": {
+    "LOAD_ERROR": "Unable to load this document.",
+    "RETRY": "Try again",
+    "LOADING": "Loading document",
+    "OTHER_SUBJECT_SEPARATOR": ": "
+  },
+  "ACTIONS": {
+    "LABEL": "Document actions",
+    "APPROVE": {
+      "committee": "Approve & send to editorial committee",
+      "final": "Approve & send to final review",
+      "srgManagement": "Approve & send to SRG management",
+      "complete": "Approve document"
+    },
+    "UPLOAD": {
+      "submission": "Submit revised document",
+      "firstReviewer": "Send revision to first reviewer",
+      "srgManagement": "Send revision to SRG management",
+      "committee": "Send revision to committee",
+      "finalReviewer": "Send revision to final reviewer",
+      "author": "Send revision to author",
+      "archive": "Upload new version"
+    },
+    "EDIT": "Edit metadata",
+    "ASSIGN": "Assign reviewers",
+    "FORM": "NF1915 form",
+    "DELETE": "Delete"
+  },
+  "REVIEW_NOTICES": {
+    "finalAwaitsCommittee": "The final branch review does not begin until the editorial committee review of the document ends.",
+    "firstEnded": "The first branch review of this document has ended.",
+    "committeeEnded": "The editorial committee review of this document has ended.",
+    "committeeAwaitsFirst": "The editorial committee review does not begin until the preliminary first review of the document ends.",
+    "srgCommitteeEnded": "The SRG editorial committee review has ended.",
+    "srgManagementEnded": "The SRG management review has ended.",
+    "srgManagementAwaitsCommittee": "You will be able to start the SRG management review once the SRG editorial committee review has ended.",
+    "finalAwaitsSrgManagement": "You will be able to start the final branch review of this document once the SRG management review has ended."
+  },
+  "DETAILS": {
+    "HEADING": "Details",
+    "YOUR_ROLES": "Your role(s)",
+    "SUBMITTED": "Submitted",
+    "DUE_DATE": "Due date",
+    "NO_DUE_DATE": "Not set",
+    "WBS": "WBS",
+    "AVAILABILITY": "Availability",
+    "CONFERENCE_NAME": "Conference",
+    "CONFERENCE_LOCATION": "Conference location",
+    "CONFERENCE_DATE": "Conference date",
+    "PRESENTER": "Presenter",
+    "NOTES": "Notes"
+  },
+  "REVIEWERS": {
+    "HEADING": "Reviewers",
+    "ROLE": "Role",
+    "NAME": "Name",
+    "EMAIL": "Email",
+    "EMPTY": "No reviewers have been assigned yet.",
+    "LOADING": "Loading reviewers"
+  },
+  "AUTHORS": {
+    "HEADING": "Authors",
+    "NAME": "Name",
+    "AFFILIATION": "Affiliation",
+    "EMAIL": "Email",
+    "EMPTY": "No authors listed.",
+    "LOADING": "Loading authors"
+  },
+  "TIMELINE": {
+    "HEADING": "Timeline",
+    "SUBMITTED": "Initial submission",
+    "LOADING": "Loading timeline",
+    "EVENTS": {
+      "sent_to_branch_1st": "Sent to first reviewer",
+      "branch_1st_returned_to_author": "First reviewer returned to author",
+      "sent_to_committee": "Sent to editorial committee",
+      "committee_returned_to_author": "Committee returned to author",
+      "sent_to_branch_final": "Sent to final reviewer",
+      "branch_final_returned_to_author": "Final reviewer returned to author",
+      "final_review_ends": "Review completed",
+      "strives_nf1915_downloaded": "NF1915 form downloaded"
+    },
+    "SRG_EVENTS": {
+      "sent_to_branch_1st": "Sent to SRG management",
+      "branch_1st_returned_to_author": "SRG management returned to author"
+    }
+  },
+  "REVISIONS": {
+    "HEADING": "Revisions",
+    "UPLOADED_BY": "Uploaded by",
+    "UPLOADED_AT": "Uploaded",
+    "VERSION_TAG": "Version tag",
+    "FILES": "Files",
+    "CONTENT": "Content",
+    "NOTES": "Notes",
+    "DOWNLOAD_PREFIX": "Download ",
+    "NO_FILES": "No files available",
+    "UNKNOWN_UPLOADER": "Unknown",
+    "EMPTY": "No revisions have been uploaded.",
+    "LOADING": "Loading revisions",
+    "ALL_REDACTED": "The files for this document have been redacted and are no longer available for download.",
+    "REDACT": "Redact files",
+    "ALREADY_REDACTED": "There are no files left to redact."
+  },
+  "VERSION_TAG": {
+    "SET": "Set version tag",
+    "NONE": "No tag",
+    "MENU_LABEL": "Version tag options",
+    "SAVING": "Saving…",
+    "ERROR": "Unable to update the version tag."
+  },
+  "APPROVE_DIALOG": {
+    "TITLE": "Approve document?",
+    "DESCRIPTIONS": {
+      "committee": "The editorial committee will be notified that the document is ready for review.",
+      "final": "The final reviewer will be notified that the document is ready for review.",
+      "srgManagement": "SRG management will be notified that the document is ready for review.",
+      "complete": "The review will end and the point of contact will be notified that it is complete."
+    },
+    "CANCEL": "Cancel",
+    "BUSY": "Approving…",
+    "ERROR": "Unable to approve the document."
+  },
+  "REDACT_DIALOG": {
+    "TITLE": "Redact document files?",
+    "DESCRIPTION": "This permanently deletes every uploaded file for this document, including all revisions and notes. This cannot be undone.",
+    "CONFIRM": "Redact files",
+    "CANCEL": "Cancel",
+    "BUSY": "Redacting…",
+    "ERROR": "Unable to redact the document files."
+  },
+  "UPLOAD_DIALOG": {
+    "CONTENT": "Content",
+    "NOTES": "Notes",
+    "PROMPT": "Drop a file here or click to browse",
+    "CLEAR_CONTENT": "Remove content file",
+    "CLEAR_NOTES": "Remove notes file",
+    "HINT": "Upload the revised document, a file of notes or comments, or both.",
+    "MESSAGE": "Message",
+    "MESSAGE_HINTS": {
+      "firstReviewer": "Included in the notification sent to the first reviewer.",
+      "srgManagement": "Included in the notification sent to SRG management.",
+      "committee": "Included in the notification sent to the editorial committee.",
+      "finalReviewer": "Included in the notification sent to the final reviewer.",
+      "author": "Included in the notification sent to the point of contact."
+    },
+    "CONFIRM": "Upload",
+    "CANCEL": "Cancel",
+    "BUSY": "Uploading…",
+    "FILE_REQUIRED": "Choose a content or notes file to upload.",
+    "ERROR": "Unable to upload the revision."
+  }
+}

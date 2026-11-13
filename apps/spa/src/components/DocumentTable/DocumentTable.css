@@ -1,28 +1,6 @@
+/* Base table styles come from DataTable. */
 .DocumentTable {
   container-type: inline-size;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-
-  th {
-    background-color: var(--color-gray-lightest);
-    text-align: left;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  th,
-  td {
-    padding: 0.65rem 0.75rem;
-    vertical-align: middle;
-    white-space: nowrap;
-  }
 
   th.stage,
   td.stage,
@@ -34,24 +12,6 @@
   }
 
   tbody tr {
-    border-top: 1px solid var(--color-gray-lighter);
-
-    &:last-child {
-      border-bottom: 1px solid var(--color-gray-lighter);
-    }
-
-    &:nth-child(even) {
-      background-color: color-mix(in srgb, var(--color-gray-lightest) 50%, white);
-    }
-
-    &:nth-child(odd) {
-      background-color: white;
-    }
-
-    &:hover {
-      background-color: var(--color-primary-alt-lightest);
-    }
-
     &.clickable {
       cursor: pointer;
 

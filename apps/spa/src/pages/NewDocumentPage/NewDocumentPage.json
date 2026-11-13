@@ -2,7 +2,6 @@
   "PAGE": {
     "TITLE": "Submit a document",
     "REQUIRED_HINT": "Fields marked * are required.",
-    "TITLE_FIELD": "Title *",
     "SUBMIT": "Submit document",
     "SUBMIT_DISABLED_HINT": "Complete all required fields before submitting.",
     "SUBMITTING": "Submitting document…",
@@ -12,64 +11,6 @@
     "VALIDATION_INTRO": "Please fix the following before submitting:",
     "LOAD_ERROR": "Unable to load the submission form",
     "RETRY": "Try again"
-  },
-  "AUTHORS": {
-    "LABEL": "Authors *",
-    "COLUMNS": {
-      "NAME": "Name",
-      "AFFILIATION": "Affiliation",
-      "PHONE": "Phone",
-      "EMAIL": "Email",
-      "ACTIONS": "Actions"
-    },
-    "NAME_PLACEHOLDER": "Click to add a name",
-    "EMPTY": "No authors added yet.",
-    "ADD_LABEL": "Add author",
-    "ADD_ANOTHER": "Add another author",
-    "BLANK_AUTHOR": "Author not in CoReview…",
-    "MOVE_UP": "Move author up",
-    "MOVE_DOWN": "Move author down",
-    "REMOVE": "Remove author"
-  },
-  "DOCUMENT": {
-    "LEGEND": "Document",
-    "TYPE": "Document type *",
-    "TYPE_PLACEHOLDER": "",
-    "OTHER_TYPE": "Specify document type",
-    "SUBJECT": "Subject category *",
-    "SUBJECT_PLACEHOLDER": "",
-    "OTHER_SUBJECT": "Specify subject category"
-  },
-  "CONFERENCE": {
-    "LEGEND": "Conference",
-    "NAME": "Conference name",
-    "DATE": "Conference date",
-    "LOCATION": "Conference location",
-    "PRESENTER": "Presenter"
-  },
-  "DETAILS": {
-    "LEGEND": "Details",
-    "AVAILABILITY": "Availability",
-    "AVAILABILITY_PLACEHOLDER": "",
-    "WBS": "WBS",
-    "DUE_DATE": "Due date",
-    "NOTES": "Notes",
-    "FILE": "File *",
-    "FILE_PROMPT": "Drag and drop a file here, or click to browse",
-    "FILE_CLEAR": "Remove file"
-  },
-  "VALIDATION": {
-    "TITLE_REQUIRED": "Title is required.",
-    "TITLE_TOO_LONG": "Title must be 500 characters or fewer.",
-    "AUTHORS_REQUIRED": "At least one author is required.",
-    "AUTHOR_NAME_REQUIRED": "Every author needs a name.",
-    "TYPE_REQUIRED": "Document type is required.",
-    "OTHER_TYPE_REQUIRED": "Specify the document type.",
-    "SUBJECT_REQUIRED": "Subject category is required.",
-    "OTHER_SUBJECT_REQUIRED": "Specify the subject category.",
-    "FILE_REQUIRED": "A file is required.",
-    "DUE_DATE_PAST": "Due date cannot be in the past.",
-    "CONFERENCE_DATE_PAST": "Conference date cannot be in the past."
   },
   "SUMMARY": {
     "HEADING": "Summary",

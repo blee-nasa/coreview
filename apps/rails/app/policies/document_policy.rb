@@ -71,6 +71,11 @@ class DocumentPolicy
     @model.status_completed? && @user.id == @model.user_id || ManagerOfDoc.new(@model, @user).call
   end
 
+  # Any of the legacy review, edit, or completed-review pages.
+  def view?
+    show? || edit? || show_approved?
+  end
+
   def destroy?
     if ManagerOfDoc.new(@model, @user).call
       true
@@ -84,6 +89,8 @@ class DocumentPolicy
   end
 
   def approve?
+    return false if @model.status_completed?
+
     @model.first_review? && @user.has_role?(:branch_first, @model) ||
       @model.editorial_review? && @user.has_role?(:chair_reviewer, @model) ||
       @model.sent_to_branch_final? && @user.has_role?(:branch_final, @model)

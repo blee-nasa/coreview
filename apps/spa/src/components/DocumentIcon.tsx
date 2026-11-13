@@ -14,6 +14,7 @@ import {
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
+import { badgeFor } from "@components/Badge";
 import { DOCUMENT_TYPE_BADGES } from "@components/DocumentTypeBadge";
 import { cx } from "@services";
 
@@ -44,9 +45,7 @@ export const DocumentIcon = ({ type, title, className, ...props }: DocumentIconP
     ? DOCUMENT_TYPE_ICONS[type]
     : FileText;
   const labelled = Boolean(props["aria-label"] || props["aria-labelledby"]);
-  const tooltip = title ?? (type && Object.prototype.hasOwnProperty.call(DOCUMENT_TYPE_BADGES, type)
-    ? DOCUMENT_TYPE_BADGES[type].text
-    : undefined);
+  const tooltip = title ?? (type ? badgeFor(DOCUMENT_TYPE_BADGES, type).text : undefined);
   return (
     <Icon
       size={20}

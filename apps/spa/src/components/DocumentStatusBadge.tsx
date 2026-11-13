@@ -1,6 +1,6 @@
-import { Badge } from "@components/Badge";
+import { Badge, badgeFor, type BadgeConfig } from "@components/Badge";
 
-export const DOCUMENT_STATUS_BADGES: Record<string, { text: string; abbreviation: string; color: string }> = {
+export const DOCUMENT_STATUS_BADGES: Record<string, BadgeConfig> = {
   Submitted: { text: "Submitted", abbreviation: "Submit", color: "var(--color-gray)" },
   "First branch": { text: "First Review", abbreviation: "First", color: "var(--color-primary)" },
   Committee: { text: "Editorial Review", abbreviation: "Editorial", color: "var(--color-primary-alt-darkest)" },
@@ -17,9 +17,6 @@ interface DocumentStatusBadgeProps {
 }
 
 export const DocumentStatusBadge = ({ status, compact }: DocumentStatusBadgeProps) => {
-  const value = status || "Unknown";
-  const badge = Object.prototype.hasOwnProperty.call(DOCUMENT_STATUS_BADGES, value)
-    ? DOCUMENT_STATUS_BADGES[value]
-    : { text: value, abbreviation: value, color: "var(--color-gray)" };
+  const badge = badgeFor(DOCUMENT_STATUS_BADGES, status);
   return <Badge text={compact ? badge.abbreviation : badge.text} color={badge.color} />;
 };

@@ -68,17 +68,23 @@ module DocumentsHelper
     arry.empty? ? 'Assign' : 'Update'
   end
 
-  def my_roles(doc, user)
-    arry = []
-    if doc.subject.name?('Space_Radiation') && user.has_role?(:branch_first, doc)
-      arry << 'SRG-mgmt' if user.has_role?(:branch_first, doc)
-    elsif user.has_role?(:branch_first, doc)
-      arry << 'first' if user.has_role?(:branch_first, doc)
+  REVIEWER_ROLES = %i[branch_first chair_reviewer member_reviewer branch_final].freeze
+
+  def reviewer_role_label(role, doc)
+    case role
+    when :branch_first then doc.subject.name?('Space_Radiation') ? 'SRG-mgmt' : 'first'
+    when :chair_reviewer then 'ed. chair'
+    when :member_reviewer then 'ed. member'
+    when :branch_final then 'final'
     end
-    arry << 'ed. chair' if user.has_role?(:chair_reviewer, doc)
-    arry << 'ed. member' if user.has_role?(:member_reviewer, doc)
-    arry << 'final' if user.has_role?(:branch_final, doc)
-    arry * ', '
+  end
+
+  def my_roles(doc, user)
+    REVIEWER_ROLES.select { |role| user.has_role?(role, doc) }.map { |role| reviewer_role_label(role, doc) } * ', '
+  end
+
+  def document_subject_label(subject)
+    I18n.t("activerecord.attributes.document.subject_list.#{subject.name}", default: subject.name.humanize)
   end
 
 end

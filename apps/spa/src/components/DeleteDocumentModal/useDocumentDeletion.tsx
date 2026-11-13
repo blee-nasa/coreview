@@ -1,46 +1,33 @@
-import { useCallback, useState } from "react";
-import type { DeletableDocument } from "@components/DocumentTable";
+import { useDialogAction } from "@contexts";
 import { deleteDocument } from "@services";
 import { DELETE_DOCUMENT_COPY, DeleteDocumentModal } from "./DeleteDocumentModal";
 
+interface DeletionTarget {
+  id: number;
+  title: string;
+}
+
 /** Confirms and deletes a document, calling `onDeleted` with its id once the server succeeds. */
 export const useDocumentDeletion = (csrfToken: string | undefined, onDeleted: (id: number) => void) => {
-  const [documentToDelete, setDocumentToDelete] = useState<DeletableDocument | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const { target, busy, error, open, close, run } = useDialogAction<DeletionTarget>(DELETE_DOCUMENT_COPY.ERROR);
 
-  const requestDelete = (document: DeletableDocument) => {
-    setError(null);
-    setDocumentToDelete(document);
-  };
-
-  const cancelDelete = useCallback(() => setDocumentToDelete(null), []);
-
-  const confirmDelete = async () => {
-    if (!documentToDelete || !csrfToken || deletingId !== null) return;
-    const { id } = documentToDelete;
-    setDeletingId(id);
-    setError(null);
-    try {
+  const confirmDelete = () => {
+    if (!csrfToken) return;
+    run(async ({ id }) => {
       await deleteDocument(id, csrfToken);
       onDeleted(id);
-      setDocumentToDelete(null);
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : DELETE_DOCUMENT_COPY.ERROR);
-    } finally {
-      setDeletingId(null);
-    }
+    });
   };
 
-  const deleteModal = documentToDelete && (
+  const deleteModal = target && (
     <DeleteDocumentModal
-      title={documentToDelete.title}
-      busy={deletingId !== null}
+      title={target.title}
+      busy={busy}
       error={error}
       onConfirm={confirmDelete}
-      onCancel={cancelDelete}
+      onCancel={close}
     />
   );
 
-  return { requestDelete, cancelDelete, deletingId, deleteModal };
+  return { requestDelete: open, cancelDelete: close, deletingId: busy ? target?.id ?? null : null, deleteModal };
 };

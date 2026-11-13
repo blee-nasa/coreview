@@ -1,0 +1,26 @@
+.DetailList {
+  display: grid;
+  grid-template-columns: repeat(var(--detail-columns, 3), minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    &.unset {
+      color: var(--color-gray);
+      font-style: italic;
+    }
+  }
+}

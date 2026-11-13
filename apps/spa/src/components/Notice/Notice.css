@@ -34,6 +34,12 @@
     }
   }
 
+  &.info {
+    .icon {
+      color: var(--color-info);
+    }
+  }
+
   &.loading {
     .icon {
       animation: NoticeSpin 1300ms linear infinite;

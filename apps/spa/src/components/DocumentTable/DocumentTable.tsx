@@ -1,11 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, Trash2, UserPlus } from "lucide-react";
-import { railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
+import { cx, railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
+import { badgeFor } from "@components/Badge";
 import { DocumentRoleBadge } from "@components/DocumentRoleBadge";
 import { DocumentStatusBadge } from "@components/DocumentStatusBadge";
 import { DOCUMENT_TYPE_BADGES, DocumentTypeBadge } from "@components/DocumentTypeBadge";
 import { DocumentIcon } from "@components/DocumentIcon";
 
+import "@components/DataTable";
 import "./DocumentTable.css";
 
 const FIELD_LABELS = {
@@ -49,6 +52,7 @@ interface DocumentTableProps {
 const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
 export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, compact = false }: DocumentTableProps) => {
+  const navigate = useNavigate();
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
   const displayFields = compact ? [...fields] : fields;
   if (compact && displayFields.includes("category") && displayFields.includes("title")) {
@@ -81,7 +85,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "stage":
         return <DocumentStatusBadge status={details?.stage} compact={compact} />;
       case "category": {
-        const typeLabel = category ? DOCUMENT_TYPE_BADGES[category]?.text ?? category : "Unknown";
+        const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
         if (compact) {
           const icon = <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />;
           return category === highlights.category ? <mark>{icon}</mark> : icon;
@@ -180,7 +184,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
   const fieldLabels = compact ? FIELD_LABELS_COMPACT : FIELD_LABELS;
 
   return (
-    <div className={compact ? "DocumentTable compact" : "DocumentTable"} tabIndex={0} role="region" aria-label="Documents">
+    <div className={cx("DataTable DocumentTable", compact && "compact")} tabIndex={0} role="region" aria-label="Documents">
       <table>
         <thead>
           <tr>
@@ -199,19 +203,18 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           {sortedDocs.length === 0 ? (
             <tr><td colSpan={displayFields.length}>No documents found.</td></tr>
           ) : sortedDocs.map((document) => {
-            const path = "documentPath" in document ? document.documentPath : null;
-            const href = path ? railsUrl(path) : null;
+            const path = "canView" in document && document.canView ? `/documents/${document.id}` : null;
             return (
               <tr
                 key={document.id}
-                className={href ? "clickable" : undefined}
-                tabIndex={href ? 0 : undefined}
-                aria-label={href ? `Open ${document.title}` : undefined}
-                onClick={href ? () => window.location.assign(href) : undefined}
-                onKeyDown={href ? (event) => {
+                className={path ? "clickable" : undefined}
+                tabIndex={path ? 0 : undefined}
+                aria-label={path ? `Open ${document.title}` : undefined}
+                onClick={path ? () => navigate(path) : undefined}
+                onKeyDown={path ? (event) => {
                   if (event.key === "Enter" && event.target === event.currentTarget) {
                     event.preventDefault();
-                    window.location.assign(href);
+                    navigate(path);
                   }
                 } : undefined}
               >

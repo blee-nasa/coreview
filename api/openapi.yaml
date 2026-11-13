@@ -242,6 +242,87 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /api/documents/{id}:
+    get:
+      operationId: getDocument
+      summary: Review details, revisions, and the user's permitted actions for one document
+      parameters:
+        - $ref: "#/components/parameters/DocumentId"
+      responses:
+        "200":
+          description: Document details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DocumentDetail"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Document not found, or not visible to the user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      operationId: updateDocument
+      summary: Update a document's metadata and authors; the subject can't change
+      parameters:
+        - $ref: "#/components/parameters/DocumentId"
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [title, category, authors]
+              properties:
+                title:
+                  type: string
+                category:
+                  type: string
+                other_doc_type:
+                  type: string
+                other:
+                  type: string
+                  description: Subject category when the subject is Other
+                authors:
+                  type: string
+                  description: JSON array of { name, affiliation, extension, email, user_id }, replacing the current authors
+                date_due:
+                  type: string
+                  format: date
+                wbs:
+                  type: string
+                availability:
+                  type: string
+                conference_name:
+                  type: string
+                conference_location:
+                  type: string
+                date_conference:
+                  type: string
+                  format: date
+                presenter:
+                  type: string
+                notes:
+                  type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/DocumentMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
     delete:
       operationId: deleteDocument
       summary: Delete a document when authorized by its policy
@@ -267,6 +348,119 @@ paths:
           description: Document not found
         "422":
           description: Invalid CSRF token
+  /api/documents/{id}/approve:
+    post:
+      operationId: approveDocument
+      summary: Approve the document's current review stage and send it on
+      parameters:
+        - $ref: "#/components/parameters/DocumentId"
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "200":
+          $ref: "#/components/responses/DocumentMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/documents/{id}/redact:
+    patch:
+      operationId: redactDocument
+      summary: Permanently delete every uploaded file for the document
+      parameters:
+        - $ref: "#/components/parameters/DocumentId"
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "200":
+          $ref: "#/components/responses/DocumentMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/documents/{documentId}/revisions:
+    post:
+      operationId: uploadRevision
+      summary: Upload a revision and notify its recipient
+      parameters:
+        - in: path
+          name: documentId
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              description: At least one of content or notes is required.
+              properties:
+                content:
+                  type: string
+                  format: binary
+                notes:
+                  type: string
+                  format: binary
+                message:
+                  type: string
+                  description: Inserted into the notification email
+      responses:
+        "201":
+          $ref: "#/components/responses/DocumentMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/documents/{documentId}/revisions/{id}:
+    patch:
+      operationId: tagRevision
+      summary: Set or clear a completed document revision's version tag
+      parameters:
+        - in: path
+          name: documentId
+          required: true
+          schema:
+            type: integer
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [versionTag]
+              additionalProperties: false
+              properties:
+                versionTag:
+                  $ref: "#/components/schemas/Revision/properties/versionTag"
+      responses:
+        "200":
+          $ref: "#/components/responses/DocumentMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
   /api/metadata:
     get:
       operationId: getMetadata
@@ -396,6 +590,32 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 components:
+  parameters:
+    DocumentId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+    CsrfToken:
+      in: header
+      name: X-CSRF-Token
+      required: true
+      schema:
+        type: string
+  responses:
+    DocumentMutation:
+      description: The mutation's notice and the updated document
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/DocumentMutation"
+    Failure:
+      description: Not signed in (401), not allowed (403), not found (404), or invalid request or CSRF token (422)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
   schemas:
     InvitationOptions:
       type: object
@@ -581,7 +801,7 @@ components:
           type: string
     DashboardDocument:
       type: object
-      required: [id, title, authors, stage, category, contact, lastRevised, dueDate, submittedOn, roles, documentPath, assignmentPath, canDelete]
+      required: [id, title, authors, stage, category, contact, lastRevised, dueDate, submittedOn, roles, canView, assignmentPath, canDelete]
       additionalProperties: false
       properties:
         id:
@@ -609,9 +829,9 @@ components:
           format: date
         roles:
           type: string
-        documentPath:
-          type: string
-          nullable: true
+        canView:
+          type: boolean
+          description: Whether the user may open the document page
         assignmentPath:
           type: string
           nullable: true
@@ -684,7 +904,7 @@ components:
           type: string
     ArchiveDocument:
       type: object
-      required: [id, title, authors, category, subjectId, subject, contactId, contact, submittedOn, completedOn, fileType, viewPath, downloadPath, relation, documentPath, formPath, canDelete]
+      required: [id, title, authors, category, subjectId, subject, contactId, contact, submittedOn, completedOn, fileType, viewPath, downloadPath, relation, canView, formPath, canDelete]
       additionalProperties: false
       properties:
         id:
@@ -732,16 +952,235 @@ components:
           enum: [mine, managed]
           nullable: true
           description: Whether the user submitted or manages this document
-        documentPath:
-          type: string
-          nullable: true
-          description: Review details page, present only for the user's own or managed documents
+        canView:
+          type: boolean
+          description: Whether the user may open the document page; true only for the user's own or managed documents
         formPath:
           type: string
           nullable: true
           description: NF1915 STRIVES form download, present only for the user's own or managed documents
         canDelete:
           type: boolean
+    DocumentDetail:
+      type: object
+      required: [id, title, category, otherDocType, subject, subjectId, otherSubject, srg, stage, submittedAt, dueDate, wbs, availability, conferenceName, conferenceLocation, conferenceDate, presenter, notes, contact, authors, reviewers, events, viewerRoles, reviewNotice, approveAction, revisionTarget, revisions, canRedact, canDelete, canEdit, assignmentPath, formPath, csrfToken]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+          nullable: true
+        otherDocType:
+          type: string
+          nullable: true
+        subject:
+          type: string
+          nullable: true
+        subjectId:
+          type: integer
+          nullable: true
+        otherSubject:
+          type: string
+          nullable: true
+          description: Subject category entered when the subject is Other
+        srg:
+          type: boolean
+          description: Whether the Space Radiation Group review process applies
+        stage:
+          type: string
+          description: Same values as DashboardDocument.stage
+        submittedAt:
+          type: string
+          format: date-time
+        dueDate:
+          type: string
+          format: date
+          nullable: true
+        wbs:
+          type: string
+          nullable: true
+        availability:
+          type: string
+          nullable: true
+        conferenceName:
+          type: string
+          nullable: true
+        conferenceLocation:
+          type: string
+          nullable: true
+        conferenceDate:
+          type: string
+          format: date
+          nullable: true
+        presenter:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        contact:
+          type: object
+          nullable: true
+          required: [name, email]
+          additionalProperties: false
+          properties:
+            name:
+              type: string
+            email:
+              type: string
+        authors:
+          type: array
+          items:
+            type: object
+            required: [id, userId, name, affiliation, phone, email]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              userId:
+                type: integer
+                nullable: true
+                description: The CoReview user this author is, if any
+              name:
+                type: string
+                nullable: true
+              affiliation:
+                type: string
+                nullable: true
+              phone:
+                type: string
+                nullable: true
+              email:
+                type: string
+                nullable: true
+        reviewers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Reviewer"
+        events:
+          type: array
+          description: Review events, oldest first
+          items:
+            $ref: "#/components/schemas/DocumentEvent"
+        viewerRoles:
+          type: array
+          description: The user's reviewer roles, using Reviewer.role values
+          items:
+            type: string
+        reviewNotice:
+          type: string
+          nullable: true
+          enum: [finalAwaitsCommittee, firstEnded, committeeEnded, committeeAwaitsFirst, srgCommitteeEnded, srgManagementEnded, srgManagementAwaitsCommittee, finalAwaitsSrgManagement, null]
+          description: Explains to a reviewer why their review is waiting or over
+        approveAction:
+          type: string
+          nullable: true
+          enum: [committee, final, srgManagement, complete, null]
+          description: Where approving sends the document, or null when the user can't approve
+        revisionTarget:
+          type: string
+          nullable: true
+          enum: [submission, firstReviewer, srgManagement, committee, finalReviewer, author, archive, null]
+          description: Who an uploaded revision goes to, or null when the user can't upload one
+        revisions:
+          type: array
+          description: Newest first
+          items:
+            $ref: "#/components/schemas/Revision"
+        canRedact:
+          type: boolean
+        canDelete:
+          type: boolean
+        canEdit:
+          type: boolean
+          description: Whether the user may edit the document's metadata and authors
+        assignmentPath:
+          type: string
+          nullable: true
+          description: Rails page for assigning reviewers
+        formPath:
+          type: string
+          nullable: true
+          description: NF1915 STRIVES form download for completed documents
+        csrfToken:
+          type: string
+    DocumentMutation:
+      type: object
+      required: [notice, document]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+          nullable: true
+        document:
+          description: Null when the user can no longer view the document
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/DocumentDetail"
+    Reviewer:
+      type: object
+      required: [role, name, email]
+      additionalProperties: false
+      properties:
+        role:
+          type: string
+          description: first, SRG-mgmt, ed. chair, ed. member, or final
+        name:
+          type: string
+          nullable: true
+        email:
+          type: string
+    DocumentEvent:
+      type: object
+      required: [type, at]
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum: [sent_to_branch_1st, branch_1st_returned_to_author, sent_to_committee, committee_returned_to_author, sent_to_branch_final, branch_final_returned_to_author, final_review_ends, strives_nf1915_downloaded]
+        at:
+          type: string
+          format: date-time
+          nullable: true
+    Revision:
+      type: object
+      required: [id, label, uploadedAt, versionTag, content, notes, canTag]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        label:
+          type: string
+          nullable: true
+          description: Who uploaded it and to whom
+        uploadedAt:
+          type: string
+          format: date-time
+        versionTag:
+          type: string
+          nullable: true
+          enum: [branch_approved, strives_approved, submitted_to_journal, accepted_by_journal, null]
+        content:
+          $ref: "#/components/schemas/RevisionFile"
+        notes:
+          $ref: "#/components/schemas/RevisionFile"
+        canTag:
+          type: boolean
+    RevisionFile:
+      type: object
+      nullable: true
+      description: Null when no file was uploaded or it was redacted
+      required: [name, path]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        path:
+          type: string
+          description: Rails download path
     DocumentSummary:
       type: object
       required: [id, title, authors]

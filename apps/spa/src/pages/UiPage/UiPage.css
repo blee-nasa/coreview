@@ -42,6 +42,10 @@
     max-width: 32rem;
   }
 
+  .wide {
+    width: 100%;
+  }
+
   .exampleTable {
     width: 100%;
     max-width: 32rem;

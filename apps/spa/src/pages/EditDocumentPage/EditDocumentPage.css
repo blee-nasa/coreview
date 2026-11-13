@@ -1,0 +1,16 @@
+.EditDocumentPage {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hint {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-gray);
+  }
+}

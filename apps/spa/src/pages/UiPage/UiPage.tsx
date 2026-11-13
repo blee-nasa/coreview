@@ -6,6 +6,9 @@ import {
   CardExample,
   CheckboxExample,
   ConfirmDialogExample,
+  DataTableExample,
+  DetailListExample,
+  DocumentHeaderExample,
   DocumentIconExample,
   DocumentRoleBadgeExample,
   DocumentStatusBadgeExample,
@@ -18,15 +21,20 @@ import {
   FileDropExample,
   IconButtonExample,
   LinkExample,
+  MessageSlotExample,
   NasaMeatballExample,
   NoticeExample,
+  SectionHeadingExample,
   SelectExample,
+  SkeletonExample,
   TextAreaExample,
   TextFieldExample,
+  TimelineExample,
   ToastExample,
   ToggleExample,
   TooltipExample,
   UserCardExample,
+  VersionTagBadgeExample,
 } from "./examples";
 
 export const UiPage = () => (
@@ -39,6 +47,9 @@ export const UiPage = () => (
     <CardExample />
     <CheckboxExample />
     <ConfirmDialogExample />
+    <DataTableExample />
+    <DetailListExample />
+    <DocumentHeaderExample />
     <DocumentIconExample />
     <DocumentRoleBadgeExample />
     <DocumentStatusBadgeExample />
@@ -51,14 +62,19 @@ export const UiPage = () => (
     <FileDropExample />
     <IconButtonExample />
     <LinkExample />
+    <MessageSlotExample />
     <NasaMeatballExample />
     <NoticeExample />
+    <SectionHeadingExample />
     <SelectExample />
+    <SkeletonExample />
     <TextAreaExample />
     <TextFieldExample />
+    <TimelineExample />
     <ToastExample />
     <ToggleExample />
     <TooltipExample />
     <UserCardExample />
+    <VersionTagBadgeExample />
   </div>
 );

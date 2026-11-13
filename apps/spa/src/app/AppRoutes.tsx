@@ -1,17 +1,9 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
-import { useSession, useToasts } from "@contexts";
+import { NotFound } from "@components/NotFound";
+import { useSession } from "@contexts";
 import { canAccess, getPageAccess, redirectToRails } from "@services";
-import { ChangelogPage, HomePage, NewDocumentPage, ProfilePage, UiPage, ArchivePage, InvitePage } from "@pages";
-const NOT_FOUND_MESSAGE = "Page not found.";
-// Also used for pages the user can't access, so their existence isn't revealed.
-const NotFound = () => {
-  const { addToast } = useToasts();
-  useEffect(() => {
-    addToast("error", NOT_FOUND_MESSAGE);
-  }, [addToast]);
-  return <Navigate to="/" replace />;
-};
+import { ChangelogPage, DocumentPage, EditDocumentPage, HomePage, NewDocumentPage, ProfilePage, UiPage, ArchivePage, InvitePage } from "@pages";
 interface RedirectProps {
   to: string;
 }
@@ -43,6 +35,8 @@ export const AppRoutes = () => {
       <Route path="/profile" element={<ProfilePage />} />
       <Route path="/new" element={<NewDocumentPage />} />
       <Route path="/archive" element={<ArchivePage />} />
+      <Route path="/documents/:id" element={<DocumentPage />} />
+      <Route path="/documents/:id/edit" element={<EditDocumentPage />} />
       <Route path="/invite" element={<InvitePage />} />
       <Route path="/assign" element={<p>[assign page]</p>} />
       <Route path="/users/" element={<p>[users page]</p>} />

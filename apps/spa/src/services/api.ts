@@ -131,14 +131,84 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Review details, revisions, and the user's permitted actions for one document */
+        get: operations["getDocument"];
         put?: never;
         post?: never;
         /** Delete a document when authorized by its policy */
         delete: operations["deleteDocument"];
         options?: never;
         head?: never;
+        /** Update a document's metadata and authors; the subject can't change */
+        patch: operations["updateDocument"];
+        trace?: never;
+    };
+    "/api/documents/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve the document's current review stage and send it on */
+        post: operations["approveDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{id}/redact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Permanently delete every uploaded file for the document */
+        patch: operations["redactDocument"];
+        trace?: never;
+    };
+    "/api/documents/{documentId}/revisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a revision and notify its recipient */
+        post: operations["uploadRevision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{documentId}/revisions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Set or clear a completed document revision's version tag */
+        patch: operations["tagRevision"];
         trace?: never;
     };
     "/api/metadata": {
@@ -299,7 +369,8 @@ export interface components {
             /** Format: date */
             submittedOn: string;
             roles: string;
-            documentPath: string | null;
+            /** @description Whether the user may open the document page */
+            canView: boolean;
             assignmentPath: string | null;
             canDelete: boolean;
         };
@@ -357,12 +428,117 @@ export interface components {
              * @enum {string|null}
              */
             relation: "mine" | "managed" | null;
-            /** @description Review details page, present only for the user's own or managed documents */
-            documentPath: string | null;
+            /** @description Whether the user may open the document page; true only for the user's own or managed documents */
+            canView: boolean;
             /** @description NF1915 STRIVES form download, present only for the user's own or managed documents */
             formPath: string | null;
             canDelete: boolean;
         };
+        DocumentDetail: {
+            id: number;
+            title: string;
+            category: string | null;
+            otherDocType: string | null;
+            subject: string | null;
+            subjectId: number | null;
+            /** @description Subject category entered when the subject is Other */
+            otherSubject: string | null;
+            /** @description Whether the Space Radiation Group review process applies */
+            srg: boolean;
+            /** @description Same values as DashboardDocument.stage */
+            stage: string;
+            /** Format: date-time */
+            submittedAt: string;
+            /** Format: date */
+            dueDate: string | null;
+            wbs: string | null;
+            availability: string | null;
+            conferenceName: string | null;
+            conferenceLocation: string | null;
+            /** Format: date */
+            conferenceDate: string | null;
+            presenter: string | null;
+            notes: string | null;
+            contact: {
+                name: string;
+                email: string;
+            } | null;
+            authors: {
+                id: number;
+                /** @description The CoReview user this author is, if any */
+                userId: number | null;
+                name: string | null;
+                affiliation: string | null;
+                phone: string | null;
+                email: string | null;
+            }[];
+            reviewers: components["schemas"]["Reviewer"][];
+            /** @description Review events, oldest first */
+            events: components["schemas"]["DocumentEvent"][];
+            /** @description The user's reviewer roles, using Reviewer.role values */
+            viewerRoles: string[];
+            /**
+             * @description Explains to a reviewer why their review is waiting or over
+             * @enum {string|null}
+             */
+            reviewNotice: "finalAwaitsCommittee" | "firstEnded" | "committeeEnded" | "committeeAwaitsFirst" | "srgCommitteeEnded" | "srgManagementEnded" | "srgManagementAwaitsCommittee" | "finalAwaitsSrgManagement" | null;
+            /**
+             * @description Where approving sends the document, or null when the user can't approve
+             * @enum {string|null}
+             */
+            approveAction: "committee" | "final" | "srgManagement" | "complete" | null;
+            /**
+             * @description Who an uploaded revision goes to, or null when the user can't upload one
+             * @enum {string|null}
+             */
+            revisionTarget: "submission" | "firstReviewer" | "srgManagement" | "committee" | "finalReviewer" | "author" | "archive" | null;
+            /** @description Newest first */
+            revisions: components["schemas"]["Revision"][];
+            canRedact: boolean;
+            canDelete: boolean;
+            /** @description Whether the user may edit the document's metadata and authors */
+            canEdit: boolean;
+            /** @description Rails page for assigning reviewers */
+            assignmentPath: string | null;
+            /** @description NF1915 STRIVES form download for completed documents */
+            formPath: string | null;
+            csrfToken: string;
+        };
+        DocumentMutation: {
+            notice: string | null;
+            /** @description Null when the user can no longer view the document */
+            document: components["schemas"]["DocumentDetail"] | null;
+        };
+        Reviewer: {
+            /** @description first, SRG-mgmt, ed. chair, ed. member, or final */
+            role: string;
+            name: string | null;
+            email: string;
+        };
+        DocumentEvent: {
+            /** @enum {string} */
+            type: "sent_to_branch_1st" | "branch_1st_returned_to_author" | "sent_to_committee" | "committee_returned_to_author" | "sent_to_branch_final" | "branch_final_returned_to_author" | "final_review_ends" | "strives_nf1915_downloaded";
+            /** Format: date-time */
+            at: string | null;
+        };
+        Revision: {
+            id: number;
+            /** @description Who uploaded it and to whom */
+            label: string | null;
+            /** Format: date-time */
+            uploadedAt: string;
+            /** @enum {string|null} */
+            versionTag: "branch_approved" | "strives_approved" | "submitted_to_journal" | "accepted_by_journal" | null;
+            content: components["schemas"]["RevisionFile"];
+            notes: components["schemas"]["RevisionFile"];
+            canTag: boolean;
+        };
+        /** @description Null when no file was uploaded or it was redacted */
+        RevisionFile: {
+            name: string;
+            /** @description Rails download path */
+            path: string;
+        } | null;
         DocumentSummary: {
             id: number;
             title: string;
@@ -401,8 +577,30 @@ export interface components {
             error: string;
         };
     };
-    responses: never;
-    parameters: never;
+    responses: {
+        /** @description The mutation's notice and the updated document */
+        DocumentMutation: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["DocumentMutation"];
+            };
+        };
+        /** @description Not signed in (401), not allowed (403), not found (404), or invalid request or CSRF token (422) */
+        Failure: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+    };
+    parameters: {
+        DocumentId: number;
+        CsrfToken: string;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
@@ -732,6 +930,53 @@ export interface operations {
             };
         };
     };
+    getDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentDetail"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Document not found, or not visible to the user */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     deleteDocument: {
         parameters: {
             query?: never;
@@ -780,6 +1025,146 @@ export interface operations {
                 };
                 content?: never;
             };
+        };
+    };
+    updateDocument: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    title: string;
+                    category: string;
+                    other_doc_type?: string;
+                    /** @description Subject category when the subject is Other */
+                    other?: string;
+                    /** @description JSON array of { name, affiliation, extension, email, user_id }, replacing the current authors */
+                    authors: string;
+                    /** Format: date */
+                    date_due?: string;
+                    wbs?: string;
+                    availability?: string;
+                    conference_name?: string;
+                    conference_location?: string;
+                    /** Format: date */
+                    date_conference?: string;
+                    presenter?: string;
+                    notes?: string;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["DocumentMutation"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    approveDocument: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["DocumentMutation"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    redactDocument: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: components["parameters"]["DocumentId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["DocumentMutation"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    uploadRevision: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                documentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    content?: string;
+                    /** Format: binary */
+                    notes?: string;
+                    /** @description Inserted into the notification email */
+                    message?: string;
+                };
+            };
+        };
+        responses: {
+            201: components["responses"]["DocumentMutation"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    tagRevision: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                documentId: number;
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    versionTag: components["schemas"]["Revision"]["versionTag"];
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["DocumentMutation"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
         };
     };
     getMetadata: {

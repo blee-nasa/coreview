@@ -1,6 +1,7 @@
-import { Badge } from "@components/Badge";
+import { Badge, badgeFor, type BadgeConfig } from "@components/Badge";
 
-export const DOCUMENT_ROLE_BADGES: Record<string, { text: string; abbreviation: string; color: string }> = {
+export const DOCUMENT_ROLE_BADGES: Record<string, BadgeConfig> = {
+  contact: { text: "Point of Contact", abbreviation: "Contact", color: "var(--color-primary)" },
   first: { text: "First Reviewer", abbreviation: "First", color: "var(--color-gray)" },
   "ed. chair": { text: "Editorial Chair", abbreviation: "Ed. Chair", color: "var(--color-gray)" },
   "ed. member": { text: "Editorial Member", abbreviation: "Ed. Member", color: "var(--color-gray)" },
@@ -14,9 +15,6 @@ interface DocumentRoleBadgeProps {
 }
 
 export const DocumentRoleBadge = ({ role, compact }: DocumentRoleBadgeProps) => {
-  const value = role || "Unknown";
-  const badge = Object.prototype.hasOwnProperty.call(DOCUMENT_ROLE_BADGES, value)
-    ? DOCUMENT_ROLE_BADGES[value]
-    : { text: value, abbreviation: value, color: "var(--color-gray)" };
+  const badge = badgeFor(DOCUMENT_ROLE_BADGES, role);
   return <Badge text={compact ? badge.abbreviation : badge.text} color={badge.color} />;
 };

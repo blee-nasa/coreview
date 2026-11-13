@@ -74,12 +74,14 @@ pages/
 ## API Services
 
 - Keep API requests behind functions in the service layer. Pages and components should call a service rather than use `fetch` directly; add or extend a service function when the UI needs an endpoint.
+- Build service functions on `requestJson` (`services/request.ts`), which sends JSON or `FormData`, adds the CSRF header, and throws `HttpError` with the server's `{ error }` message and status.
 
 ## Caching Fetched Data
 
 - Cache page-level GET results in `CacheProvider` via `useCache()`, as `ProfilePage` and `DashboardView` do. The cache is in memory only and scoped to the signed-in user; it is cleared on sign-out. Never persist cached responses to `localStorage` or `sessionStorage`.
 - Seed state from the cache in the `useState` initializer so cached data renders immediately with no loading state, then always refetch on mount and replace the state. Write state back to the cache in an effect whenever it changes, so local edits (saves, deletes) stay cached.
 - Show a load error only when there is no cached data to fall back on.
+- Mutation endpoints that return `{ notice, document }` replace the page state with `document` and show `notice` as a success toast. When `document` is null, the user can no longer view the record: clear its cache entry and navigate back to the list.
 - When a refresh lands on an editable form, update only fields whose drafts still match the previously saved value, and ignore the refresh once a save has started.
 - Rails endpoints backing cached data should use `stale?`/`fresh_when` with an ETag so the browser's HTTP cache revalidates and unchanged results return `304`. Include `session_etag` (from the `SessionEtag` concern) in the ETag when the response embeds a `csrfToken`. Services need no ETag handling; the browser converts `304` into the cached `200`. Backend details are in the `rails-api-conventions` skill.
 
@@ -88,7 +90,10 @@ pages/
 - Add examples of new reusable components and new component features or states to `UiPage`. Interactive examples must be safe to try without deleting or modifying stored data.
 - Use Lucide icons for icon-only actions, with an accessible label and a tooltip. Reuse `DocumentIcon` for document-type icons; missing or unknown types default to Lucide's `FileText`. Forward standard Lucide props rather than inventing a separate icon API.
 - Use `ConfirmDialog` for destructive confirmations instead of `window.confirm`. Preserve Cancel/Escape handling, focus restoration, disabled controls while pending, and inline errors that allow retry.
-- Use `Badge` for pill UI. Domain wrappers such as `DocumentStatusBadge`, `DocumentTypeBadge`, and `DocumentRoleBadge` map backend strings to frontend labels and colors through editable configuration objects. Preserve a neutral fallback for unknown values.
+- Drive confirm dialogs' target, pending state, and inline error with `useDialogAction` from `@contexts`; it expires the session on 401.
+- Reuse the shared building blocks before writing new markup: `DataTable` (column-config tables with skeleton and empty states), `DetailList` (label/value grids), `DocumentHeader`, `SectionHeading`, `Timeline`, `Skeleton` for loading placeholders, and `MessageSlot` for reserved form messages.
+- Build document metadata forms from `DocumentForm` with `useDocumentDraft` and `useDocumentFormData` (all from `@components/DocumentForm`), as `NewDocumentPage` and `EditDocumentPage` do; `editing` hides the file upload and locks the subject.
+- Use `Badge` for pill UI. Domain wrappers such as `DocumentStatusBadge`, `DocumentTypeBadge`, `DocumentRoleBadge`, and `VersionTagBadge` map backend strings to frontend labels and colors through editable configuration objects looked up with `badgeFor`. Preserve a neutral fallback for unknown values.
 - Show multiple roles as separate inline badges rather than one combined badge. Keep their labels and colors configurable independently of backend strings.
 - Keep dashboard section titles and empty-state messages in `DASHBOARD_CONFIG` at the top of `DashboardView`, rather than embedding them in JSX.
 - Keep page-owned UI strings in a PascalCase-named JSON configuration file colocated with the owning page. Group strings by page and modal, use SCREAMING_SNAKE_CASE keys, and import the relevant sections where needed. Include field labels, hints, action labels, dialog copy, loading/saving/success messages, and client-side errors; derive placeholders from these strings rather than duplicating copy.
@@ -133,6 +138,7 @@ pages/
 - Allow only the document title column to wrap; keep other columns on one line. Match faint side borders to the between-row separators.
 - Render titles as plain text and make rows with a document destination clickable and keyboard navigable. Delete and assignment actions, including their cell padding, must not trigger row navigation.
 - Show `DocumentTableSkeleton` inside cards while dashboard documents load, matching the relevant table columns. Use non-interactive placeholders, an accessible loading status, and reduced-motion-aware animation. Replace skeletons only when data loads successfully; on failure, keep them visible and show a persistent retry toast.
+- `DataTable` and `DocumentTable` scroll horizontally, which clips absolutely positioned descendants. Position menus or popovers inside table cells with `position: fixed` from the trigger's bounding rect, and close them on scroll and resize, as `VersionTagPicker` does.
 
 ## Plain, Nested CSS
 
@@ -146,6 +152,7 @@ pages/
 - Keep hover, focus, disabled, validation, and transition styles scoped to their owning elements. Update both CSS selectors and JSX class expressions together, including dynamically constructed classes.
 - Nest media queries within the owning component. Use `&` to target the current root within a nested query; repeating `.Footer` there would target a descendant instead of the root.
 - Every shortened class must have the intended component root as its ancestor. For components with sibling panels or overlays, use an appropriate root wrapper when needed rather than leaving generic selectors global. Preserve refs, focus management, `inert`, ARIA attributes, and stacking behavior.
+- Shared components render inside the page's DOM, including `ConfirmDialog`, so a page rule such as `.DocumentPage .actions` also styles a dialog's `.actions`. Scope page rules for generic class names under the element that owns them (`.top .actions`), not directly under the page root.
 
 ```tsx
 import "./UiPage.css";

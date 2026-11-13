@@ -1,3 +1,4 @@
+import { matchPath } from "react-router";
 import type { User } from "./session";
 
 type Level = NonNullable<User["level"]>;
@@ -16,6 +17,8 @@ const PAGE_ACCESS: Record<string, PageAccess> = {
   "/profile": "signedIn",
   "/new": "signedIn",
   "/archive": "signedIn",
+  "/documents/:id": "signedIn",
+  "/documents/:id/edit": "signedIn",
   "/request": "signedIn",
   "/invite": MANAGERS,
   "/assign": MANAGERS,
@@ -28,7 +31,9 @@ const PAGE_ACCESS: Record<string, PageAccess> = {
 
 export const getPageAccess = (path: string): PageAccess | undefined => {
   const normalized = path.length > 1 ? path.replace(/\/+$/, "") : path;
-  return Object.prototype.hasOwnProperty.call(PAGE_ACCESS, normalized) ? PAGE_ACCESS[normalized] : undefined;
+  if (Object.prototype.hasOwnProperty.call(PAGE_ACCESS, normalized)) return PAGE_ACCESS[normalized];
+  const pattern = Object.keys(PAGE_ACCESS).find((key) => key.includes(":") && matchPath(key, normalized));
+  return pattern ? PAGE_ACCESS[pattern] : undefined;
 };
 
 export const canAccess = (path: string, user: User | null | undefined): boolean => {

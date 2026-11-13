@@ -2,9 +2,9 @@ import { Fieldset } from "@components/Fieldset";
 import { TextField } from "@components/TextField";
 import type { DraftChange, NewDocumentDraft } from "./draft";
 import type { DraftErrors } from "./validation";
-import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
+import DOCUMENT_FORM_CONFIG from "./DocumentForm.json";
 
-const COPY = NEW_DOCUMENT_CONFIG.CONFERENCE;
+const COPY = DOCUMENT_FORM_CONFIG.CONFERENCE;
 
 interface ConferenceFieldsProps {
   draft: NewDocumentDraft;

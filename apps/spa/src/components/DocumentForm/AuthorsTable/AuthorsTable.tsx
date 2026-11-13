@@ -3,10 +3,10 @@ import { EditableCell } from "@components/EditableCell";
 import { IconButton } from "@components/IconButton";
 import { Select } from "@components/Select";
 import { cx, type Author } from "@services";
-import NEW_DOCUMENT_CONFIG from "../NewDocumentPage.json";
+import DOCUMENT_FORM_CONFIG from "../DocumentForm.json";
 import "./AuthorsTable.css";
 
-const COPY = NEW_DOCUMENT_CONFIG.AUTHORS;
+const COPY = DOCUMENT_FORM_CONFIG.AUTHORS;
 const BLANK_AUTHOR_VALUE = "blank";
 const AUTHOR_FIELDS = [
   { field: "name", label: COPY.COLUMNS.NAME },

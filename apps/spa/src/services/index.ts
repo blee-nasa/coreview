@@ -1,8 +1,9 @@
 export { canAccess, getPageAccess } from "./access";
 export { getAuthors, type Author } from "./authors";
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
-export { createDocument, deleteDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getNewDocumentOptions, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions } from "./documents";
+export { approveDocument, createDocument, deleteDocument, documentCacheKey, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
 export { cx } from "./classNames";
+export { formatDate, formatDateTime } from "./dates";
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
 export { createSession, destroySession, fetchSession, SessionError, type Credentials, type User } from "./session";
 export { isValidEmail } from "./validation";

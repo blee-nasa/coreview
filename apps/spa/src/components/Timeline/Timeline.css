@@ -1,0 +1,71 @@
+.Timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.125rem 1rem;
+    padding: 0 0 1rem 1.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.75rem;
+      bottom: -0.25rem;
+      left: 0.3125rem;
+      border-left: 2px solid var(--color-gray-lighter);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  .marker {
+    position: absolute;
+    top: 0.3125rem;
+    left: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--color-gray-light);
+    border-radius: 50%;
+    background: white;
+  }
+
+  .label {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  time {
+    color: var(--color-gray);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .current .marker {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+
+  .pending {
+    .marker {
+      border-style: dashed;
+    }
+
+    .label {
+      font-weight: 400;
+      color: var(--color-gray-dark);
+    }
+  }
+}

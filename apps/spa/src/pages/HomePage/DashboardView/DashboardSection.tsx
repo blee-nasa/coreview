@@ -3,6 +3,7 @@ import { ChevronDown, type LucideIcon } from "lucide-react";
 import { Card } from "@components/Card";
 import { DocumentTable, DocumentTableSkeleton, type DeletableDocument, type DocumentField } from "@components/DocumentTable";
 import { EmptyState } from "@components/EmptyState";
+import { SectionHeading } from "@components/SectionHeading";
 import type { DashboardDocument } from "@services";
 
 interface DashboardSectionProps {
@@ -32,13 +33,10 @@ export const DashboardSection = ({
   children,
 }: DashboardSectionProps) => {
   const headingId = useId();
-  const Heading = subsection ? "h3" : "h2";
   const heading = (
-    <Heading id={headingId}>
-      <Icon className="headingIcon" aria-hidden="true" />
-      <span>{title}</span>
-      {docs && <span className="count">{docs.length}</span>}
-    </Heading>
+    <SectionHeading id={headingId} level={subsection ? 3 : 2} icon={Icon} count={docs?.length}>
+      {title}
+    </SectionHeading>
   );
 
   const body = !docs ? (
