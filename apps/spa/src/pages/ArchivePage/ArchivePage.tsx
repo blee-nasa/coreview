@@ -1,14 +1,15 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Archive, RotateCcw, X } from "lucide-react";
+import { Archive, X } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
-import { DELETE_DOCUMENT_COPY, DeleteDocumentModal } from "@components/DeleteDocumentModal";
-import { DocumentTable, DocumentTableSkeleton, type DeletableDocument, type DocumentField } from "@components/DocumentTable";
+import { useDocumentDeletion } from "@components/DeleteDocumentModal";
+import { DocumentTable, DocumentTableSkeleton, type DocumentField } from "@components/DocumentTable";
+import { EmptyState } from "@components/EmptyState";
 import { Select } from "@components/Select";
 import { TextField } from "@components/TextField";
-import { useCache, useSessionExpiration, useToasts } from "@contexts";
-import { deleteDocument, getDocumentArchive, HttpError, type DocumentArchive } from "@services";
+import { useCache, useLoadFailure } from "@contexts";
+import { getDocumentArchive, isUnauthorized, type DocumentArchive } from "@services";
 
 import ARCHIVE_PAGE_CONFIG from "./ArchivePage.json";
 import "./ArchivePage.css";
@@ -24,7 +25,7 @@ const ARCHIVE_CONFIG = {
   emptyMessage: ARCHIVE_COPY.EMPTY_MESSAGE,
 };
 
-const ARCHIVE_FIELDS: DocumentField[] = ["title", "authors", "category", "subject", "contact", "completedOn", "file", "form", "delete"];
+const ARCHIVE_FIELDS: DocumentField[] = ["category", "title", "authors", "subject", "contact", "completedOn", "file", "form", "delete"];
 const FILTER_KEYS = ["scope", "title", "author", "year", "subjectId", "category", "contactId"] as const;
 
 type FilterKey = typeof FILTER_KEYS[number];
@@ -47,9 +48,7 @@ const archiveQuery = (params: URLSearchParams) =>
 export const ArchivePage = () => {
   const cache = useCache();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { addToast } = useToasts();
-  const expireSession = useSessionExpiration();
-  const handleSessionExpiration = useEffectEvent(() => expireSession());
+  const { attempt, reportLoadFailure } = useLoadFailure(ARCHIVE_COPY.LOAD_ERROR, ARCHIVE_COPY.RETRY);
   const urlQuery = archiveQuery(searchParams);
   const draft = filtersFrom(searchParams);
   const [query, setQuery] = useState(urlQuery);
@@ -59,17 +58,20 @@ export const ArchivePage = () => {
   });
   const [storedArchive, setStoredArchive] = useState<DocumentArchive | null>(() =>
     cache.get<DocumentArchive>(STORED_ARCHIVE_CACHE_KEY) ?? archive?.data ?? null);
-  const [attempt, setAttempt] = useState(0);
   const [request, setRequest] = useState({ query, page: 1 });
   const [pending, setPending] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [documentToDelete, setDocumentToDelete] = useState<DeletableDocument | null>(null);
-  const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
   const scrollContainer = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);
   const page = request.query === query ? request.page : 1;
   const source = storedArchive ?? archive?.data;
+  const { requestDelete, deletingId, deleteModal } = useDocumentDeletion(archive?.data.csrfToken ?? source?.csrfToken, (id) => {
+    const without = (data: DocumentArchive) => data.documents.some((document) => document.id === id)
+      ? { ...data, documents: data.documents.filter((document) => document.id !== id), totalCount: data.totalCount - 1 }
+      : data;
+    setArchive((current) => current && { ...current, data: without(current.data) });
+    setStoredArchive((current) => current && without(current));
+  });
   const options = archive?.data.filters ?? source?.filters;
   const activeFilters = filtersFrom(new URLSearchParams(query));
   const confirmedResults = archive?.query === query
@@ -139,24 +141,11 @@ export const ArchivePage = () => {
       })
       .catch((error) => {
         if (controller.signal.aborted) return;
-        if (error instanceof HttpError && error.status === 401) {
-          handleSessionExpiration();
-          return;
+        if (!isUnauthorized(error)) {
+          setFailed(!(page === 1 && cached));
+          if (page === 1 && cached) return;
         }
-        setFailed(!(page === 1 && cached));
-        if (page === 1 && cached) return;
-        dismissErrorToast = addToast("error", ARCHIVE_COPY.LOAD_ERROR, {
-          persistent: true,
-          actions: (
-            <Button variant="secondary" onClick={() => {
-              dismissErrorToast?.();
-              setAttempt((current) => current + 1);
-            }}>
-              <RotateCcw size={16} aria-hidden="true" />
-              {ARCHIVE_COPY.RETRY}
-            </Button>
-          ),
-        });
+        dismissErrorToast = reportLoadFailure(error);
       })
       .finally(() => {
         if (!controller.signal.aborted) setPending(false);
@@ -165,7 +154,7 @@ export const ArchivePage = () => {
       controller.abort();
       dismissErrorToast?.();
     };
-  }, [cache, query, page, attempt, addToast]);
+  }, [cache, query, page, attempt, reportLoadFailure]);
 
   useEffect(() => {
     if (!archive) return;
@@ -207,38 +196,9 @@ export const ArchivePage = () => {
     setSearchParams({});
   };
 
-  const handleDelete = async () => {
-    const csrfToken = archive?.data.csrfToken ?? source?.csrfToken;
-    if (!documentToDelete || !csrfToken || deletingId !== null) return;
-    const { id } = documentToDelete;
-    setDeletingId(id);
-    setDeleteError(null);
-    try {
-      await deleteDocument(id, csrfToken);
-      const without = (data: DocumentArchive) => data.documents.some((document) => document.id === id)
-        ? { ...data, documents: data.documents.filter((document) => document.id !== id), totalCount: data.totalCount - 1 }
-        : data;
-      setArchive((current) => current && { ...current, data: without(current.data) });
-      setStoredArchive((current) => current && without(current));
-      setDocumentToDelete(null);
-    } catch (failure) {
-      setDeleteError(failure instanceof Error ? failure.message : DELETE_DOCUMENT_COPY.ERROR);
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
   return (
     <div className="ArchivePage">
-      {documentToDelete && (
-        <DeleteDocumentModal
-          title={documentToDelete.title}
-          busy={deletingId !== null}
-          error={deleteError}
-          onConfirm={handleDelete}
-          onCancel={() => setDocumentToDelete(null)}
-        />
-      )}
+      {deleteModal}
       <section aria-labelledby="archive-title">
         <h1 id="archive-title">
           <ARCHIVE_CONFIG.icon className="headingIcon" aria-hidden="true" />
@@ -315,10 +275,7 @@ export const ArchivePage = () => {
                   docs={results.documents}
                   fields={ARCHIVE_FIELDS}
                   highlights={highlights}
-                  onDelete={(document) => {
-                    setDeleteError(null);
-                    setDocumentToDelete(document);
-                  }}
+                  onDelete={requestDelete}
                   deletingId={deletingId}
                 />
                 <div className="sentinel" ref={sentinel}>
@@ -326,10 +283,9 @@ export const ArchivePage = () => {
                 </div>
               </>
             ) : (
-              <div className="emptyContent">
-                <ARCHIVE_CONFIG.icon className="emptyIcon" aria-hidden="true" />
+              <EmptyState icon={ARCHIVE_CONFIG.icon}>
                 <p>{ARCHIVE_CONFIG.emptyMessage}</p>
-              </div>
+              </EmptyState>
             )}
           </div>
         </Card>

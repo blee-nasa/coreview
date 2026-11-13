@@ -4,9 +4,9 @@ import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { Tooltip } from "@components/Tooltip";
-import { useCache, useSession, useSessionExpiration, useSetSession, useToasts } from "@contexts";
-import { cancelAccount, fetchProfile, HttpError, updateProfile, type Profile } from "@services";
-import { Check, CircleCheck, KeyRound, LoaderCircle, OctagonAlert, Pencil, RotateCcw } from "lucide-react";
+import { useCache, useLoadFailure, useSession, useSetSession } from "@contexts";
+import { cancelAccount, fetchProfile, updateProfile, type Profile } from "@services";
+import { Check, CircleCheck, KeyRound, LoaderCircle, OctagonAlert, Pencil } from "lucide-react";
 import PROFILE_CONFIG from "./ProfilePage.json";
 import { ChangePasswordModal, type PasswordFields } from "./ChangePasswordModal";
 import { DeleteAccountModal } from "./DeleteAccountModal";
@@ -44,8 +44,7 @@ export const ProfilePage = () => {
   };
   const navigate = useNavigate();
   const cache = useCache();
-  const { addToast } = useToasts();
-  const expireSession = useSessionExpiration();
+  const { attempt, reportLoadFailure } = useLoadFailure(PROFILE_CONFIG.PAGE.LOAD_ERROR, PROFILE_CONFIG.PAGE.RETRY);
   const [profile, setProfile] = useState<Profile | null>(() => cache.get<Profile>(PROFILE_CACHE_KEY) ?? null);
   const [fields, setFields] = useState<ProfileFields>(() => profile ? profileFields(profile) : EMPTY_FIELDS);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof ProfileFields, string>>>({});
@@ -59,7 +58,6 @@ export const ProfilePage = () => {
   const [passwords, setPasswords] = useState<PasswordFields>(EMPTY_PASSWORDS);
   const [dialog, setDialog] = useState<"password" | "cancel" | null>(null);
   const [busy, setBusy] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [dialogNotice, setDialogNotice] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -97,29 +95,13 @@ export const ProfilePage = () => {
       latestFieldsRef.current = drafts;
       setFields(drafts);
     }).catch((error) => {
-      if (!active) return;
-      if (error instanceof HttpError && error.status === 401) {
-        expireSession();
-        return;
-      }
-      dismissErrorToast = addToast("error", PROFILE_CONFIG.PAGE.LOAD_ERROR, {
-        persistent: true,
-        actions: (
-          <Button variant="secondary" onClick={() => {
-            dismissErrorToast?.();
-            setAttempt((current) => current + 1);
-          }}>
-            <RotateCcw size={16} aria-hidden="true" />
-            {PROFILE_CONFIG.PAGE.RETRY}
-          </Button>
-        ),
-      });
+      if (active) dismissErrorToast = reportLoadFailure(error);
     });
     return () => {
       active = false;
       dismissErrorToast?.();
     };
-  }, [cache, attempt, addToast, expireSession]);
+  }, [cache, attempt, reportLoadFailure]);
 
   useEffect(() => {
     if (profile) cache.set(PROFILE_CACHE_KEY, profile);

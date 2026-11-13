@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
-import { LoaderCircle, OctagonAlert, RotateCcw } from "lucide-react";
+import { LoaderCircle, OctagonAlert } from "lucide-react";
 import { Button } from "@components/Button";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
-import { useCache, useSession, useSessionExpiration, useToasts } from "@contexts";
-import { createDocument, getAuthors, getNewDocumentOptions, HttpError, type Author, type NewDocumentOptions } from "@services";
+import { useCache, useLoadFailure, useSession, useSessionExpiration, useToasts } from "@contexts";
+import { createDocument, getAuthors, getNewDocumentOptions, isUnauthorized, type Author, type NewDocumentOptions } from "@services";
 import { AuthorsTable } from "./AuthorsTable";
 import { ClearFormDialog } from "./ClearFormDialog";
 import { ConferenceFields } from "./ConferenceFields";
@@ -42,6 +42,7 @@ export const NewDocumentPage = () => {
   const userId = useSession()?.id;
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
+  const { attempt, reportLoadFailure } = useLoadFailure(COPY.LOAD_ERROR, COPY.RETRY);
   const [users, setUsers] = useState<Author[] | null>(() => cache.get<Author[]>(AUTHORS_CACHE_KEY) ?? null);
   const [options, setOptions] = useState<NewDocumentOptions | null>(() => cache.get<NewDocumentOptions>(OPTIONS_CACHE_KEY) ?? null);
   const [draft, setDraft] = useState<NewDocumentDraft>(() => cache.get<NewDocumentDraft>(DRAFT_CACHE_KEY) ?? emptyDraft(defaultAuthors(users, userId)));
@@ -50,7 +51,6 @@ export const NewDocumentPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [clearing, setClearing] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
-  const [attempt, setAttempt] = useState(0);
   const currentErrors = options ? validateDraft(draft, options.subjects) : {};
   const requiredFieldsInvalid = REQUIRED_FIELDS.some((field) => currentErrors[field]);
   const submitDisabled = !options || submitting || requiredFieldsInvalid;
@@ -75,28 +75,13 @@ export const NewDocumentPage = () => {
       if (controller.signal.aborted) return;
       const failures = results.flatMap((result) => result.status === "rejected" ? [result.reason] : []);
       if (!failures.length) return;
-      if (failures.some((failure) => failure instanceof HttpError && failure.status === 401)) {
-        expireSession();
-        return;
-      }
-      dismissErrorToast = addToast("error", COPY.LOAD_ERROR, {
-        persistent: true,
-        actions: (
-          <Button variant="secondary" onClick={() => {
-            dismissErrorToast?.();
-            setAttempt((current) => current + 1);
-          }}>
-            <RotateCcw size={16} aria-hidden="true" />
-            {COPY.RETRY}
-          </Button>
-        ),
-      });
+      dismissErrorToast = reportLoadFailure(failures.find(isUnauthorized) ?? failures[0]);
     });
     return () => {
       controller.abort();
       dismissErrorToast?.();
     };
-  }, [cache, attempt, addToast, expireSession]);
+  }, [cache, attempt, reportLoadFailure]);
 
   useEffect(() => {
     if (users) cache.set(AUTHORS_CACHE_KEY, users);
@@ -164,7 +149,7 @@ export const NewDocumentPage = () => {
       addToast("success", COPY.SUBMITTED);
       navigate("/");
     } catch (failure) {
-      if (failure instanceof HttpError && failure.status === 401) {
+      if (isUnauthorized(failure)) {
         expireSession();
         return;
       }
