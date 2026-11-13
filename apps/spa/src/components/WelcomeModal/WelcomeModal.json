@@ -1,0 +1,8 @@
+{
+  "TITLE": "Welcome to CoReview 2.0!",
+  "DESCRIPTION": "Use the CoReview icon and name in the top-left corner to open navigation. If you prefer, you can swap back to the legacy UI on the settings page.",
+  "FLOATING_DESCRIPTION": "Use the highlighted CoReview icon in the top-left corner to open navigation. The icon and app name also open navigation when the app bar is visible.",
+  "CONFIRM": "Got it",
+  "BUSY": "Saving...",
+  "ERROR": "Your welcome dismissal could not be saved. Please try again."
+}

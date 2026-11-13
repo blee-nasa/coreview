@@ -1,0 +1,12 @@
+{
+  "TITLE": "Settings",
+  "INTERFACE": "Interface",
+  "VERSION": "CoReview 2.0",
+  "OPT_OUT": "Opt out of CoReview 2.0",
+  "OPT_IN": "Opt back in to CoReview 2.0",
+  "OPT_OUT_HINT": "Opting out opens the classic CoReview interface from the home page instead of CoReview 2.0. You can opt back in at any time from the Edit Account page.",
+  "SAVING": "Saving...",
+  "SAVED": "Saved.",
+  "OPTED_OUT": "You've opted out of CoReview 2.0. Redirecting to the classic interface...",
+  "ERROR": "Your settings could not be saved. Please try again."
+}

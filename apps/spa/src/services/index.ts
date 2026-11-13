@@ -5,7 +5,7 @@ export { approveDocument, createDocument, deleteDocument, documentCacheKey, getD
 export { cx } from "./classNames";
 export { formatDate, formatDateTime } from "./dates";
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
-export { createSession, destroySession, fetchSession, SessionError, type Credentials, type User } from "./session";
+export { createSession, destroySession, fetchSession, dismissWelcome, updateSettings, SessionError, type Credentials, type User } from "./session";
 export { isValidEmail } from "./validation";
 export { cancelAccount, fetchProfile, updateProfile, type Profile, type ProfileUpdate } from "./profile";
 export { HttpError, isUnauthorized } from "./HttpError";

@@ -6,7 +6,8 @@ COPY apps/react/package.json apps/react/bun.lock ./
 RUN bun install --ignore-scripts
 
 COPY apps/react/ .
-COPY CHANGELOG.md package.json /
+COPY apps/rails/CHANGELOG.md /apps/rails/
+COPY package.json /
 RUN bun run build
 
 FROM oven/bun AS spa
@@ -18,7 +19,7 @@ RUN bun install --ignore-scripts
 
 COPY apps/spa/ .
 COPY api/ /api/
-COPY package.json /
+COPY package.json CHANGELOG.md /
 RUN bun run build
 
 FROM node:20-bullseye-slim AS node

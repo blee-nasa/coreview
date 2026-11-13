@@ -12,7 +12,8 @@ const ENV_DEFAULTS = {
 export const getEnv = () =>
   JSON.parse(document.body?.dataset?.app || JSON.stringify(ENV_DEFAULTS));
 export const getAppName = (): string => pkg.displayName || pkg.name;
-export const getVersion = (): string => pkg.version;
+// The classic Rails UI stays on the 1.2.x line; package.json tracks the SPA's version.
+export const getVersion = (): string => "1.2.20";
 
 export const getBuildDate = (): string =>
   new Date(__BUILD_DATE__).toLocaleDateString("en-GB", {

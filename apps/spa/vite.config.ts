@@ -8,20 +8,6 @@ export default defineConfig({
   plugins: [
     react(),
     svgr(),
-    {
-      name: "spa-dev-root-redirect",
-      apply: "serve",
-      configureServer(server) {
-        server.middlewares.use((request, response, next) => {
-          if (request.url === "/" || request.url?.startsWith("/?")) {
-            response.writeHead(302, { Location: "/_/" });
-            response.end();
-            return;
-          }
-          next();
-        });
-      },
-    },
   ],
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
@@ -39,6 +25,7 @@ export default defineConfig({
       "@services": path.resolve(import.meta.dirname, "src/services"),
       "@components": path.resolve(import.meta.dirname, "src/components"),
       "@packageJson": path.resolve(import.meta.dirname, "../../package.json"),
+      "@repoRoot": path.resolve(import.meta.dirname, "../.."),
     },
   },
   build: {

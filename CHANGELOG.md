@@ -5,6 +5,27 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+##### **2.0.0** - 2026-11-13
+
+CoReview 2.0 is a redesigned interface for every part of the document review process. The classic interface is still available: opt out from **Settings**, and opt back in from the classic **Edit Account** page.
+
+###### Added
+- **Navigation menu** - open it from the CoReview icon and name in the top-left corner. A welcome message points it out on your first visit, and the icon stays available as you scroll.
+- **Home page** - documents waiting on you, documents you submitted, and documents you manage each have their own section. Branch managers also see documents waiting for reviewers. Click any row to open the document, sort by title, and switch to a compact view to fit more on screen.
+- **Document page** - details, reviewers, authors, a timeline of the review, and every revision are on one page. Approve, upload revisions, edit document information, download the NF1915 form, set version tags, redact files, and delete the document from the same place.
+- **Upload revision** - drop in the revised document, a notes file, or both, and add a message for whoever receives it next.
+- **Edit document information** - update the title, authors, type, subject, dates, and other details of a document in review.
+- **Archive** - search completed documents by title, author, year, subject, type, point of contact, or whether they're yours or managed by you. Matches are highlighted, more results load as you scroll, and the filters are part of the address, so a search can be bookmarked or shared. View and download files and NF1915 forms straight from the list.
+- **Profile** - edit your details in place; each change saves when you leave the field. Change your password or delete your account from the same page.
+- **Invite users** - branch managers can invite new users from the navigation menu.
+- **Settings** - opt out of CoReview 2.0. A short countdown takes you to the classic interface, which confirms the change.
+
+###### Changed
+- **Faster pages** - pages you've already visited appear immediately and update in the background.
+- **Error recovery** - if a page can't load, a message offers to try again without losing what's on screen. If your session expires, you're asked to sign in again and returned to the page you were on.
+- **Links** to documents, including those in notification emails, open the matching CoReview 2.0 page, or the classic page if you've opted out.
+- Assigning reviewers and managing users, subjects, and groups still use the classic pages.
+
 ##### **1.2.20** - 2026-11-03
 
 ###### Fixed

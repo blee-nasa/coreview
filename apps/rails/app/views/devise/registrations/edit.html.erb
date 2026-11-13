@@ -48,6 +48,16 @@
   <% end %>
 </div>
 <div class="authform">
+  <h3>CoReview 2.0</h3>
+  <% if resource.spa_opt_out %>
+    <p>You're using the classic interface. Opt back in to open CoReview 2.0 from the home page.</p>
+    <%= button_to 'Opt back in to CoReview 2.0', spa_preference_path, method: :patch, params: { use_spa: '1' }, class: 'button right' %>
+  <% else %>
+    <p>Opting out opens this classic interface from the home page instead of CoReview 2.0.</p>
+    <%= button_to 'Opt out of CoReview 2.0', spa_preference_path, method: :patch, params: { use_spa: '0' }, class: 'button right' %>
+  <% end %>
+</div>
+<div class="authform">
 <h3>Cancel Account</h3>
 <p>Unhappy? We'll be sad to see you go.</p>
 <%= button_to "Cancel my account", registration_path(resource_name), :data => { :confirm => "Are you sure?" }, :method => :delete, :class => 'button right' %>

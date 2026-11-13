@@ -1,10 +1,18 @@
 import type { components } from "./api";
 import { apiUrl } from "./paths";
+import { requestJson } from "./request";
 export type User = {
   id: number;
   name: string;
   level?: components["schemas"]["SessionUser"]["level"];
+  welcomeDismissed: components["schemas"]["SessionUser"]["welcomeDismissed"];
+  spaOptOut: components["schemas"]["SessionUser"]["spaOptOut"];
+  csrfToken: components["schemas"]["SessionUser"]["csrfToken"];
 };
+export const updateSettings = (spaOptOut: boolean, csrfToken: string) =>
+  requestJson<components["schemas"]["UserSettings"]>("PATCH", "settings", { csrfToken, body: { spaOptOut } });
+export const dismissWelcome = (csrfToken: string) =>
+  requestJson<components["schemas"]["WelcomeDismissal"]>("PATCH", "welcome", { csrfToken });
 export type Credentials = Omit<components["schemas"]["Credentials"], "rememberMe"> & { rememberMe?: boolean };
 /** A non-2xx response from the session endpoint, carrying the HTTP status and the body's error message. */
 export class SessionError extends Error {

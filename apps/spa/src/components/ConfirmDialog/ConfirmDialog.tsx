@@ -1,10 +1,13 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useRef, type ReactNode, type RefObject } from "react";
 import { Button } from "@components/Button";
 import "./ConfirmDialog.css";
 
 interface ConfirmDialogProps {
   title: string;
   children: ReactNode;
+  decoration?: ReactNode;
+  showCancel?: boolean;
+  restoreFocusRef?: RefObject<HTMLElement | null>;
   confirmLabel: string;
   cancelLabel?: string;
   busyLabel?: string;
@@ -20,10 +23,15 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-export const ConfirmDialog = ({ title, children, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
+export const ConfirmDialog = ({ title, children, decoration, showCancel = true, restoreFocusRef, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const restoreFocus = useEffectEvent((previousFocus: Element | null) => {
+    const target = previousFocus instanceof HTMLElement && previousFocus !== document.body && previousFocus.isConnected
+      ? previousFocus : restoreFocusRef?.current;
+    target?.focus();
+  });
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -36,7 +44,7 @@ export const ConfirmDialog = ({ title, children, confirmLabel, cancelLabel = "Ca
     return () => {
       dialog.close();
       document.body.style.overflow = previousOverflow;
-      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+      restoreFocus(previousFocus);
     };
   }, []);
 
@@ -50,7 +58,7 @@ export const ConfirmDialog = ({ title, children, confirmLabel, cancelLabel = "Ca
   return (
     <dialog
       ref={dialogRef}
-      className="ConfirmDialog"
+      className={decoration ? "ConfirmDialog decorated" : "ConfirmDialog"}
       role={role}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
@@ -67,23 +75,26 @@ export const ConfirmDialog = ({ title, children, confirmLabel, cancelLabel = "Ca
         if (!busy) onCancel();
       }}
     >
-      <h2 id={titleId}>{title}</h2>
-      <div id={descriptionId} className="description">{children}</div>
-      {reserveErrorSpace ? (
-        <div className="feedback">
-          <div className="messagePlaceholder" aria-hidden="true">{errorPlaceholder}</div>
+      {decoration && <div className="decoration" aria-hidden="true">{decoration}</div>}
+      <div className="content">
+        <h2 id={titleId}>{title}</h2>
+        <div id={descriptionId} className="description">{children}</div>
+        {reserveErrorSpace ? (
+          <div className="feedback">
+            <div className="messagePlaceholder" aria-hidden="true">{errorPlaceholder}</div>
+            {error && <p className="error" role="alert">{error}</p>}
+            {notice}
+          </div>
+        ) : <>
           {error && <p className="error" role="alert">{error}</p>}
           {notice}
+        </>}
+        <div className="actions">
+          {showCancel && <Button variant="secondary" disabled={busy} onClick={onCancel}>{cancelLabel}</Button>}
+          <Button variant={confirmVariant} disabled={busy || confirmDisabled} onClick={onConfirm}>
+            {busy ? busyLabel : confirmLabel}
+          </Button>
         </div>
-      ) : <>
-        {error && <p className="error" role="alert">{error}</p>}
-        {notice}
-      </>}
-      <div className="actions">
-        <Button variant="secondary" disabled={busy} onClick={onCancel}>{cancelLabel}</Button>
-        <Button variant={confirmVariant} disabled={busy || confirmDisabled} onClick={onConfirm}>
-          {busy ? busyLabel : confirmLabel}
-        </Button>
       </div>
     </dialog>
   );

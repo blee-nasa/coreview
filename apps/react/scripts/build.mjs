@@ -20,7 +20,7 @@ const config = {
   },
   loader: { ".md": "text" },
   alias: {
-    "@changelog": "../../CHANGELOG.md",
+    "@changelog": "../rails/CHANGELOG.md",
     "@packageJson": "../../package.json",
   },
   define: {

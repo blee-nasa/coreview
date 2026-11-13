@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router";
 import { NotFound } from "@components/NotFound";
 import { useSession } from "@contexts";
 import { canAccess, getPageAccess, redirectToRails } from "@services";
-import { ChangelogPage, DocumentPage, EditDocumentPage, HomePage, NewDocumentPage, ProfilePage, UiPage, ArchivePage, InvitePage } from "@pages";
+import { ChangelogPage, DocumentPage, EditDocumentPage, HomePage, NewDocumentPage, ProfilePage, SettingsPage, UiPage, ArchivePage, InvitePage } from "@pages";
 interface RedirectProps {
   to: string;
 }
@@ -33,6 +33,7 @@ export const AppRoutes = () => {
       <Route path="/" element={<HomePage />} />
       <Route path="/active" element={<HomePage />} />
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/settings" element={<SettingsPage />} />
       <Route path="/new" element={<NewDocumentPage />} />
       <Route path="/archive" element={<ArchivePage />} />
       <Route path="/documents/:id" element={<DocumentPage />} />

@@ -2,6 +2,8 @@
 
 module Api
   class SessionsController < ActionController::API
+    include ActionController::RequestForgeryProtection
+
     USER_FIELDS = %i[id name affiliation phone email].freeze
     INVALID_CREDENTIALS = 'Invalid email or password.'
 
@@ -49,7 +51,9 @@ module Api
               else
                 'user'
               end
-      user.as_json(only: USER_FIELDS).merge(level: level)
+      user.as_json(only: USER_FIELDS).merge(level: level, welcomeDismissed: user.welcome_dismissed_at.present?,
+                     spaOptOut: user.spa_opt_out,
+                     csrfToken: form_authenticity_token)
     end
 
     def credentials

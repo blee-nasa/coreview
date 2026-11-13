@@ -6,6 +6,7 @@ import { cx } from "@services";
 import { AppDrawer } from "@components/AppDrawer";
 import { Link } from "@components/Link";
 import { UserCard } from "@components/UserCard";
+import { WelcomeModal } from "@components/WelcomeModal";
 import { AppIcon } from "../AppIcon";
 interface AppBarProps {
   onLoggingOutChange: (loggingOut: boolean) => void;
@@ -15,6 +16,8 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const navigationRef = useRef<HTMLButtonElement>(null);
+  const floatingNavigationRef = useRef<HTMLButtonElement>(null);
   const user = useSession();
   const navigate = useNavigate();
 
@@ -42,6 +45,7 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
       <header ref={headerRef} className={"AppBar"}>
         <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
           <button
+            ref={navigationRef}
             type="button"
             className={"button"}
             aria-expanded={drawerOpen}
@@ -60,6 +64,7 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
           </Link>
         )}
         <button
+          ref={floatingNavigationRef}
           type="button"
           className={cx("floatingButton", headerHidden && "visible")}
           aria-label="Open navigation"
@@ -80,6 +85,15 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
         onClose={() => setDrawerOpen(false)}
         onLoggingOutChange={onLoggingOutChange}
       />
+      {user && user.welcomeDismissed === false && (
+        <WelcomeModal
+          key={user.id}
+          userId={user.id}
+          csrfToken={user.csrfToken}
+          navigationRef={headerHidden ? floatingNavigationRef : navigationRef}
+          floating={headerHidden}
+        />
+      )}
     </>
   );
 };

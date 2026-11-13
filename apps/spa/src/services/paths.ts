@@ -11,5 +11,5 @@ export const railsUrl = (path: string): string => {
 };
 /** Performs a full-page load of a Rails path under the current prefix. */
 export const redirectToRails = (path = "") => {
-  window.location.assign(`${rootPath()}${path}`);
+  window.location.assign(railsUrl(`${rootPath()}${path}`));
 };

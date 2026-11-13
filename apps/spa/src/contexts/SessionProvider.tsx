@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { fetchSession, type User } from "@services";
-type SetUser = (user: User | null) => void;
+type SetUser = Dispatch<SetStateAction<User | null | undefined>>;
 const SessionContext = createContext<User | null | undefined>(undefined);
 const SetSessionContext = createContext<SetUser>(() => { });
 export const SessionProvider = ({ children }: {

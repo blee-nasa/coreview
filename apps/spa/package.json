@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort --open /_/",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort --open /",
     "build": "bun run generate:api && vite build",
     "build:watch": "vite build --watch",
     "generate:api": "openapi-typescript ../../api/openapi.yaml -o src/services/api.ts"
@@ -15,6 +15,7 @@
     "lucide-react": "^1.43.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
     "react-router": "^8.3.1",
     "react-transition-group": "^4.4.5"
   },

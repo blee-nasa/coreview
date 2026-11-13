@@ -34,6 +34,7 @@ const sections = [
     items: [
       { label: "Home", to: "/", icon: Home },
       { label: "Profile", to: "/profile", icon: User },
+      { label: "Settings", to: "/settings", icon: Settings },
     ],
   },
   {

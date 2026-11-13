@@ -27,11 +27,40 @@ Rails.application.routes.draw do
     get 'openapi.yaml', to: 'docs#spec', as: :openapi
     resources :subjects, only: [:index]
     resource :session, only: %i[show create destroy]
+    resource :welcome, only: [:update], controller: 'welcome'
+    resource :settings, only: [:update], controller: 'settings'
     resource :profile, only: %i[show update destroy]
     resources :invitations, only: %i[new create]
   end
 
+  # CoReview 2.0 pages for everyone except opted-out users, who fall through to the classic routes below.
+  constraints(->(req) { !req.env['warden']&.user(:user)&.spa_opt_out }) do
+    scope format: false, controller: 'spa', action: 'index' do
+      get '/', as: nil
+      get 'documents/:id(/edit)', as: nil, constraints: { id: /\d+/ }
+      %w[active profile settings new archive invite changelog ui assign app-settings request].each { |page| get page, as: nil }
+    end
+  end
+
+  # Classic equivalents of 2.0-only pages, for opted-out users. Relative targets keep the deployment prefix;
+  # 302 because browsers cache 301s, which would outlive opting back in.
+  scope format: false do
+    {
+      'active' => 'documents', 'profile' => 'user/edit', 'settings' => 'user/edit', 'new' => 'documents/new',
+      'archive' => 'archived_docs', 'invite' => 'user/invitation/new', 'assign' => 'assignments'
+    }.each { |page, target| get page, to: redirect(target, status: 302), as: nil }
+    %w[ui app-settings request].each do |page|
+      get page, to: redirect(status: 302) { |_params, req| "#{req.script_name}/" }, as: nil
+    end
+  end
+
+  # Old /_/ links from before CoReview 2.0 moved to the root.
+  get '_(/*path)', format: false, as: nil,
+                   to: redirect { |params, req| [params[:path], req.query_string.presence].compact.join('?') }
+
   resources :users
+
+  resource :spa_preference, only: [:update]
 
   resources :groups
 
@@ -70,9 +99,6 @@ Rails.application.routes.draw do
   get "/sandbox", to: "sandbox#index"
 
   get "/changelog", to: "changelog#index"
-
-  get '_', to: 'spa#index'
-  get '_/*path', to: 'spa#index', format: false
 
   root to: 'documents#index'
 

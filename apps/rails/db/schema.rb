@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_05_19_010000) do
+ActiveRecord::Schema[7.0].define(version: 2026_11_13_000001) do
   create_table "active_storage_attachments", charset: "latin1", collation: "latin1_swedish_ci", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -157,6 +157,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_05_19_010000) do
     t.datetime "last_seen"
     t.boolean "mgmt"
     t.boolean "active", default: true, null: false
+    t.datetime "welcome_dismissed_at"
+    t.boolean "spa_opt_out", default: false, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invitations_count"], name: "index_users_on_invitations_count"

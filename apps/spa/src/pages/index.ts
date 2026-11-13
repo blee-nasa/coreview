@@ -7,3 +7,4 @@ export { ProfilePage } from "./ProfilePage/index";
 export { UiPage } from "./UiPage";
 export { ArchivePage } from "./ArchivePage";
 export { InvitePage } from "./InvitePage";
+export { SettingsPage } from "./SettingsPage";

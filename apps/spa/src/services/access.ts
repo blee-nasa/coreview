@@ -15,6 +15,7 @@ const PAGE_ACCESS: Record<string, PageAccess> = {
   "/changelog": "public",
   "/active": "signedIn",
   "/profile": "signedIn",
+  "/settings": "signedIn",
   "/new": "signedIn",
   "/archive": "signedIn",
   "/documents/:id": "signedIn",

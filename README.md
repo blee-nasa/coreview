@@ -86,7 +86,7 @@ Assuming you have the right local copy of Ruby, you can also run the rails serve
 The Rails views are being replaced by React, which lives in two places:
 
 - `apps/react/` holds **islands**: components mounted into existing Rails views. `bun run build` (or `bun run build:watch`) compiles them into the bundle Rails serves.
-- `apps/spa/` is the **single-page app** that will eventually replace the Rails views entirely. `bun run build:spa` (or `bun run build:spa:watch`) compiles it into `apps/rails/public/spa/`, and Rails serves it at [localhost:8473/_/](http://localhost:8473/_/). It shares the login session with the Rails pages, so sign in through Rails first.
+- `apps/spa/` is the **single-page app** that will eventually replace the Rails views entirely. `bun run build:spa` (or `bun run build:spa:watch`) compiles it into `apps/rails/public/spa/`, and Rails serves it at [localhost:8473](http://localhost:8473/) to everyone who hasn't opted out of CoReview 2.0; opted-out users get the classic Rails pages at the same URLs. It shares the login session with the Rails pages.
 
 Run `bun install` in `apps/react/` and `apps/spa/` once before building.
 

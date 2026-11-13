@@ -15,7 +15,7 @@
     padding-top: 1rem;
   }
 
-  &:has(.ArchivePage) {
+  &:has(.ArchivePage, .ChangelogPage) {
     .shell {
       height: 100dvh;
     }

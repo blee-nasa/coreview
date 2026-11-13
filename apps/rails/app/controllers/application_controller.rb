@@ -18,7 +18,7 @@ class ApplicationController < ActionController::Base
   end
 
   def spa_login_path
-    "#{root_path}_"
+    root_path
   end
 
   def pundishing_user

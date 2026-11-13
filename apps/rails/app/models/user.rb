@@ -22,6 +22,13 @@ class User < ApplicationRecord
 
   attr_reader :raw_invitation_token
 
+  def dismiss_welcome!
+    dismissed_at = Time.current
+    self.class.where(id: id, welcome_dismissed_at: nil)
+        .update_all(welcome_dismissed_at: dismissed_at, updated_at: dismissed_at)
+    reload
+  end
+
   def self.from_omniauth(auth)
     email = auth.info&.email.to_s.strip.downcase
     return if email.empty?
