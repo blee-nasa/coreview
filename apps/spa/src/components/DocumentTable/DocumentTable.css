@@ -29,16 +29,38 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
+  }
 
-    a {
-      display: grid;
-      place-items: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 4px;
+  .iconBox {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 4px;
+    vertical-align: middle;
+  }
+
+  .iconAction {
+    color: var(--color-primary-darker);
+
+    &:hover {
+      background: var(--color-gray-lightest);
+    }
+
+    &.assign:hover {
+      background: color-mix(in srgb, var(--color-primary) 12%, white);
+    }
+
+    &.delete {
+      color: var(--color-error);
 
       &:hover {
-        background: var(--color-gray-lightest);
+        background: var(--color-secondary-lightest);
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: wait;
       }
     }
   }
@@ -165,23 +187,5 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-  }
-
-  button.delete {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    color: var(--color-error);
-    border-radius: 4px;
-
-    &:hover {
-      background: var(--color-secondary-lightest);
-    }
-
-    &:disabled {
-      opacity: 0.45;
-      cursor: wait;
-    }
   }
 }

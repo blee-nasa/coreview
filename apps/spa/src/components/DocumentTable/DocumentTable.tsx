@@ -87,8 +87,12 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "category": {
         const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
         if (compact) {
-          const icon = <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />;
-          return category === highlights.category ? <mark>{icon}</mark> : icon;
+          const IconBox = category && category === highlights.category ? "mark" : "span";
+          return (
+            <IconBox className="iconBox">
+              <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />
+            </IconBox>
+          );
         }
         return category && category === highlights.category
           ? <mark><DocumentTypeBadge type={category} /></mark>
@@ -105,6 +109,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           <span className="fileLinks">
             {archived.viewPath && (
               <a
+                className="iconBox iconAction"
                 href={railsUrl(archived.viewPath)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -115,6 +120,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
               </a>
             )}
             <a
+              className="iconBox iconAction"
               href={railsUrl(archived.downloadPath)}
               aria-label={`Download ${document.title} (${archived.fileType})`}
               title={`Download ${archived.fileType}`}
@@ -127,6 +133,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         return archived?.formPath ? (
           <span className="fileLinks">
             <a
+              className="iconBox iconAction"
               href={railsUrl(archived.formPath)}
               aria-label={`Download NF1915 form for ${document.title}`}
               title="Download NF1915 form"
@@ -156,7 +163,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         return deletable?.canDelete && onDelete ? (
           <button
             type="button"
-            className="delete"
+            className="iconBox iconAction delete"
             aria-label={`Delete ${document.title}`}
             title={`Delete ${document.title}`}
             disabled={deletingId != null}
@@ -169,6 +176,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "assignment":
         return details?.assignmentPath ? (
           <a
+            className="iconBox iconAction assign"
             href={railsUrl(details.assignmentPath)}
             aria-label={`Assign reviewers for ${document.title}`}
             title="Assign reviewers"
