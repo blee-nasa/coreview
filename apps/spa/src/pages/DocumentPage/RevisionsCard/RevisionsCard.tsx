@@ -51,7 +51,7 @@ export const RevisionsCard = ({ detail, taggingId, onTag, onRedact }: RevisionsC
       key: "files",
       header: COPY.FILES,
       render: ({ content, notes }) => content || notes ? (
-        <span className="files">
+        <span className="fileLinks">
           <FileLink file={content} label={COPY.CONTENT} />
           <FileLink file={notes} label={COPY.NOTES} />
         </span>
