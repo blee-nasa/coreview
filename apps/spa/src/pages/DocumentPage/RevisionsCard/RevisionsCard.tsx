@@ -21,7 +21,6 @@ const FileLink = ({ file, label }: { file: Revision["content"]; label: string })
 
 interface RevisionsCardProps {
   detail: DocumentDetail | null;
-  /** Revision whose tag is saving. */
   taggingId: number | null;
   onTag: (revision: Revision, tag: VersionTag | null) => void;
   onRedact: () => void;

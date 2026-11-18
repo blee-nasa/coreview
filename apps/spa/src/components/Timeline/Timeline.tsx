@@ -7,17 +7,13 @@ export interface TimelineItem {
   key: Key;
   label: ReactNode;
   date: ReactNode;
-  /** ISO date or date-time for the `time` element. */
   dateTime?: string;
-  /** Marks the most recent step. */
   current?: boolean;
-  /** A future or expected step, such as a due date. */
   pending?: boolean;
 }
 
 interface TimelineProps {
   className?: string;
-  /** `null` while loading. */
   items: TimelineItem[] | null;
   loadingLabel?: string;
   skeletonItems?: number;

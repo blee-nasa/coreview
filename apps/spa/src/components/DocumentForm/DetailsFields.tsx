@@ -13,10 +13,8 @@ const COPY = DOCUMENT_FORM_CONFIG.DETAILS;
 interface DetailsFieldsProps {
   draft: NewDocumentDraft;
   errors: DraftErrors;
-  /** null while the choices load. */
   options: NewDocumentOptions | null;
   disabled?: boolean;
-  /** Shows the required file upload, which only new submissions have. */
   withFile?: boolean;
   onChange: DraftChange;
 }

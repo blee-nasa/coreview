@@ -7,16 +7,13 @@ import "./DocumentHeader.css";
 interface DocumentHeaderProps {
   className?: string;
   level?: 1 | 2 | 3;
-  /** Document type value, which picks the title icon. */
   category?: string | null;
   typeLabel?: string | null;
   subject?: string | null;
   title?: string | null;
   authors?: string[];
-  /** Muted text shown in place of each missing value; missing values without one are omitted. */
   missing?: { type?: string; subject?: string; title?: string; authors?: string };
   loading?: boolean;
-  /** Rendered below the authors, such as badges. */
   children?: ReactNode;
 }
 

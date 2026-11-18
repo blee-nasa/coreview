@@ -4,7 +4,6 @@ import { useToasts } from "@contexts";
 
 const NOT_FOUND_MESSAGE = "Page not found.";
 
-// Also used for pages and records the user can't access, so their existence isn't revealed.
 export const NotFound = () => {
   const { addToast } = useToasts();
   useEffect(() => {

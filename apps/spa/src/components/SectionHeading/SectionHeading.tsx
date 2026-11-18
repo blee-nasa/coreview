@@ -8,7 +8,6 @@ interface SectionHeadingProps {
   id?: string;
   level?: 2 | 3;
   icon: LucideIcon;
-  /** Shown after the title when set. */
   count?: number | null;
   children: ReactNode;
 }

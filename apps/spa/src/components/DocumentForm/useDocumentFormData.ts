@@ -17,10 +17,6 @@ import {
 const AUTHORS_CACHE_KEY = "authors";
 const OPTIONS_CACHE_KEY = "newDocumentOptions";
 
-/**
- * Loads and caches the document form's choices and users, plus the document being edited when `documentId` is set.
- * Pass `attempt` and `reportLoadFailure` from the page's `useLoadFailure`; all failures share one retry toast.
- */
 export const useDocumentFormData = (
   attempt: number,
   reportLoadFailure: (error: unknown) => (() => void) | undefined,

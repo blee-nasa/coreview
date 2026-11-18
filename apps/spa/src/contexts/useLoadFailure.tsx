@@ -5,21 +5,19 @@ import { isUnauthorized } from "@services";
 import { useToasts } from "./ToastProvider/ToastProvider";
 import { useSessionExpiration } from "./useSessionExpiration";
 
-/** Expires the session on 401; otherwise shows a persistent retry toast whose action increments `attempt`. */
 export const useLoadFailure = (message: string, retryLabel: string) => {
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
-  // expireSession changes with the URL; a ref keeps reportLoadFailure stable so fetch effects don't restart.
-  const expireSessionRef = useRef(expireSession);
+  const latestExpireSessionRef = useRef(expireSession);
   const [attempt, setAttempt] = useState(0);
 
   useLayoutEffect(() => {
-    expireSessionRef.current = expireSession;
+    latestExpireSessionRef.current = expireSession;
   });
 
   const reportLoadFailure = useCallback((error: unknown) => {
     if (isUnauthorized(error)) {
-      expireSessionRef.current();
+      latestExpireSessionRef.current();
       return undefined;
     }
     const dismiss = addToast("error", message, {

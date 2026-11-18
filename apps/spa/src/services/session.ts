@@ -14,7 +14,6 @@ export const updateSettings = (spaOptOut: boolean, csrfToken: string) =>
 export const dismissWelcome = (csrfToken: string) =>
   requestJson<components["schemas"]["WelcomeDismissal"]>("PATCH", "welcome", { csrfToken });
 export type Credentials = Omit<components["schemas"]["Credentials"], "rememberMe"> & { rememberMe?: boolean };
-/** A non-2xx response from the session endpoint, carrying the HTTP status and the body's error message. */
 export class SessionError extends Error {
   status: number;
   constructor(status: number, message: string) {

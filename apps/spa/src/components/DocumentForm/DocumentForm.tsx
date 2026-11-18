@@ -14,25 +14,17 @@ interface DocumentFormProps {
   formRef?: RefObject<HTMLFormElement | null>;
   draft: NewDocumentDraft;
   errors: DraftErrors;
-  /** null while the choices load. */
   options: NewDocumentOptions | null;
-  /** Authors who can be added; null while they load. */
   authorChoices: AuthorChoice[] | null;
-  /** Disables the fields while a save is pending. */
   busy?: boolean;
-  /** Shows empty, pulsing fields while the document being edited loads. */
   loading?: boolean;
-  /** Editing a submitted document: no file upload, and the subject is fixed. */
   editing?: boolean;
-  /** Rendered after the fields, such as a summary. */
   children?: ReactNode;
-  /** Buttons, aligned to the end of the form. */
   actions: ReactNode;
   onChange: DraftChange;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }
 
-/** The document metadata form used to submit and to edit documents. */
 export const DocumentForm = ({
   formRef,
   draft,

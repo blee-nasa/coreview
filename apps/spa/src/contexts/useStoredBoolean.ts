@@ -13,7 +13,7 @@ export const useStoredBoolean = (key: string) => {
     try {
       localStorage.setItem(key, String(value));
     } catch {
-      // Storage can be unavailable (e.g. blocked); the value still works for this visit.
+      return;
     }
   }, [key, value]);
 

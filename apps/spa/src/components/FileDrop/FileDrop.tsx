@@ -7,15 +7,12 @@ import "./FileDrop.css";
 interface FileDropProps {
   className?: string;
   label: string;
-  /** Shown in the drop zone while no file is selected. */
   prompt: string;
-  /** Accessible label and tooltip for the remove-file button. */
   clearLabel: string;
   file: File | null;
   accept?: string;
   disabled?: boolean;
   required?: boolean;
-  /** false shows the invalid state; true and undefined show neither. */
   isValid?: boolean;
   onChange: (file: File | null) => void;
 }

@@ -9,10 +9,6 @@ const RELATED_ERRORS: Partial<Record<DraftField, (keyof DraftErrors)[]>> = {
   subjectId: ["subjectId", "otherSubject"],
 };
 
-/**
- * Holds a document draft and its validation errors. Editing a field clears its errors; `report` lists errors
- * in a toast and focuses the first invalid field inside `formRef`.
- */
 export const useDocumentDraft = (initial: () => NewDocumentDraft, validationIntro: string, onEdit?: () => void) => {
   const { addToast } = useToasts();
   const [draft, setDraft] = useState(initial);
@@ -27,7 +23,6 @@ export const useDocumentDraft = (initial: () => NewDocumentDraft, validationIntr
     if (focusRequest) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [focusRequest]);
 
-  // Once every flagged field has been edited, the toast's list is stale.
   useEffect(() => {
     if (!Object.keys(errors).length) dismissToastRef.current?.();
   }, [errors]);
@@ -42,7 +37,6 @@ export const useDocumentDraft = (initial: () => NewDocumentDraft, validationIntr
     });
   };
 
-  /** Shows `found` errors; returns true when there are none. */
   const report = (found: DraftErrors) => {
     setErrors(found);
     dismissToastRef.current?.();

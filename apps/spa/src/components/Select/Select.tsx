@@ -19,11 +19,8 @@ export interface SelectOption {
   value: string;
   label: string;
   note?: string;
-  /** Extra text a searchable select matches against, such as an email address. */
   searchTerms?: string[];
-  /** Always listed last in a searchable select, regardless of the search. */
   pinned?: boolean;
-  /** Replaces the label while the search text doesn't exactly match any option's label; hidden when it does. */
   queryLabel?: (query: string) => ReactNode;
 }
 
@@ -33,17 +30,13 @@ interface SelectProps {
   label?: string;
   name?: string;
   options: SelectOption[];
-  /** Shown as the empty first choice; selecting it yields "". */
   placeholder?: string;
   value?: string;
   disabled?: boolean;
   loading?: boolean;
   required?: boolean;
-  /** `query` is the search text at the time of selection. */
-  onChange?: (value: string, query: string) => void;
-  /** true shows the valid state, false the invalid state, undefined neither. */
+  onChange?: (value: string, searchText: string) => void;
   isValid?: boolean;
-  /** Adds a fuzzy search field above the options. */
   searchable?: boolean;
   searchLabel?: string;
   noResultsMessage?: string;

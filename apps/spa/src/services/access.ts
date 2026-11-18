@@ -7,7 +7,6 @@ type PageAccess = "public" | "signedIn" | readonly Level[];
 const MANAGERS: readonly Level[] = ["administrator", "branchManager", "groupLeader"];
 const ADMINISTRATORS: readonly Level[] = ["administrator"];
 
-// Pages missing from this list are never accessible.
 const PAGE_ACCESS: Record<string, PageAccess> = {
   "/": "public",
   "/forgot-password": "public",

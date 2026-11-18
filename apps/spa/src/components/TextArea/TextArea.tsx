@@ -14,7 +14,6 @@ interface TextAreaProps {
   onChange?: (event: React.ChangeEvent<HTMLTextAreaElement>) => void;
   onBlur?: (event: React.FocusEvent<HTMLTextAreaElement>) => void;
   onFocus?: (event: React.FocusEvent<HTMLTextAreaElement>) => void;
-  /** true shows the valid state, false the invalid state, undefined neither. */
   isValid?: boolean;
 }
 

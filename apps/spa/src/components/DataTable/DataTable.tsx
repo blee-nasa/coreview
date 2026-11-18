@@ -7,18 +7,14 @@ export interface DataTableColumn<T> {
   key: string;
   header: ReactNode;
   render: (row: T) => ReactNode;
-  /** Lets the column wrap; other columns stay on one line. */
   wrap?: boolean;
-  /** Placeholder shape while loading; use `pill` for badge columns. */
   skeleton?: "line" | "pill";
 }
 
 interface DataTableProps<T> {
   className?: string;
-  /** Accessible name of the table region. */
   label: string;
   columns: DataTableColumn<T>[];
-  /** `null` while loading, which shows placeholder rows. */
   rows: T[] | null;
   rowKey: (row: T) => Key;
   empty?: ReactNode;

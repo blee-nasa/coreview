@@ -5,7 +5,6 @@ import "./IconButton.css";
 interface IconButtonProps {
   className?: string;
   icon: LucideIcon;
-  /** Accessible name, also shown as the tooltip. */
   label: string;
   variant?: "neutral" | "destructive";
   disabled?: boolean;

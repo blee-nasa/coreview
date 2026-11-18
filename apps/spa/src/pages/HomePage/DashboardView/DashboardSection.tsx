@@ -10,7 +10,6 @@ interface DashboardSectionProps {
   title: string;
   icon: LucideIcon;
   fields: DocumentField[];
-  /** `null` while the dashboard loads. */
   docs: DashboardDocument[] | null;
   compact: boolean;
   empty?: ReactNode;

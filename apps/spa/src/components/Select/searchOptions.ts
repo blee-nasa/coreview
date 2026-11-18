@@ -3,14 +3,12 @@ import type { SelectOption } from "./Select";
 
 export interface HighlightedText {
   text: string;
-  /** Inclusive [start, end] character ranges to emphasize. */
   ranges: readonly RangeTuple[];
 }
 
 export interface SearchResult {
   option: SelectOption;
   label: HighlightedText;
-  /** The search term that matched when the label itself didn't. */
   detail?: HighlightedText;
 }
 

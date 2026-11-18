@@ -4,7 +4,6 @@ import { cx } from "@services";
 interface FieldsetProps {
   className?: string;
   legend: string;
-  /** Number of equal-width grid columns for the fields. */
   columns?: number;
   disabled?: boolean;
   children: React.ReactNode;

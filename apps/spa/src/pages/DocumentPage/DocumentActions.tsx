@@ -13,7 +13,6 @@ interface DocumentActionsProps {
   onDelete: () => void;
 }
 
-/** Shows only the actions the server says the user may take. */
 export const DocumentActions = ({ detail, onApprove, onUpload, onDelete }: DocumentActionsProps) => (
   <div className="actions" role="group" aria-label={COPY.LABEL}>
     {detail.approveAction && (

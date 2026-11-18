@@ -5,7 +5,6 @@ import { cx } from "@services";
 interface LinkProps {
   to: string;
   className?: string;
-  /** Styles the link as a `Button` of this variant. */
   variant?: "primary" | "secondary";
   target?: React.HTMLAttributeAnchorTarget;
   rel?: string;

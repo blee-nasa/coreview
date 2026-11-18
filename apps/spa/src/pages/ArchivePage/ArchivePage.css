@@ -68,7 +68,6 @@
       justify-self: start;
     }
 
-    /* Seven fields and Clear: one row, else two balanced rows of four. */
     @container (min-width: 46rem) {
       & {
         grid-template-columns: repeat(4, minmax(0, 1fr));

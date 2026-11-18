@@ -6,7 +6,6 @@ import "./DetailList.css";
 export interface DetailItem {
   label: string;
   value?: ReactNode;
-  /** Spans every column, for long text such as notes. */
   wide?: boolean;
 }
 
@@ -15,7 +14,6 @@ interface DetailListProps {
   items: DetailItem[];
   columns?: number;
   loading?: boolean;
-  /** Shown for empty values; without it, empty items are hidden. */
   emptyValue?: string;
 }
 

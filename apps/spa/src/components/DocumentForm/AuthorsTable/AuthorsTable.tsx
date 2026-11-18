@@ -22,7 +22,6 @@ interface AuthorsTableProps {
   authors: Author[];
   choices: AuthorChoice[] | null;
   disabled?: boolean;
-  /** false highlights the table and any author missing a name. */
   isValid?: boolean;
   onChange: (authors: Author[]) => void;
 }

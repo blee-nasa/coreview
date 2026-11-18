@@ -41,7 +41,6 @@ import {
 export const UiPage = () => (
   <div className="UiPage">
     <h1>UI Primitives</h1>
-    {/* Keep examples in alphabetical order. */}
     <AvatarExample />
     <BadgeExample />
     <ButtonExample />

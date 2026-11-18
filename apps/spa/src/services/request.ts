@@ -2,13 +2,11 @@ import { apiUrl } from "./paths";
 import { HttpError } from "./HttpError";
 
 interface RequestOptions {
-  /** FormData is sent as multipart; anything else as JSON. */
   body?: FormData | object;
   csrfToken?: string;
   signal?: AbortSignal;
 }
 
-/** Sends an API request and resolves its JSON body (null for 204), throwing `HttpError` with the server's `{ error }` message on failure. */
 export const requestJson = async <T>(method: string, endpoint: string, { body, csrfToken, signal }: RequestOptions = {}): Promise<T> => {
   const json = body !== undefined && !(body instanceof FormData);
   const response = await fetch(apiUrl(endpoint), {

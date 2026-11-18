@@ -21,7 +21,6 @@ export const VersionTagPicker = ({ tag, busy = false, onChange }: VersionTagPick
 
   useLayoutEffect(() => {
     if (!open) return;
-    // Fixed positioning escapes the table's scroll container, so close rather than drift on scroll or resize.
     const summary = detailsRef.current?.querySelector("summary");
     const rect = summary?.getBoundingClientRect();
     if (rect) setPosition({ top: rect.bottom + 4, left: rect.left });

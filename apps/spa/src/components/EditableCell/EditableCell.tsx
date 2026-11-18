@@ -5,13 +5,10 @@ import "./EditableCell.css";
 interface EditableCellProps {
   className?: string;
   value: string;
-  /** Accessible name for the cell's button and input. */
   label: string;
-  /** Shown in place of an empty value. */
   placeholder?: string;
   disabled?: boolean;
   loading?: boolean;
-  /** false shows the invalid state; true and undefined show neither. */
   isValid?: boolean;
   onSave: (value: string) => void;
 }

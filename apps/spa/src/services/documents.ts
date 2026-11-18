@@ -40,13 +40,13 @@ export interface RevisionUpload {
   message: string;
 }
 
-/** Cache key for a document page's `DocumentDetail`, shared by pages that read or update it. */
 export const documentCacheKey = (id: number) => `document:${id}`;
 
 export const getNewDocumentOptions = (signal?: AbortSignal) =>
   requestJson<NewDocumentOptions>("GET", "documents/new", { signal });
 
-/** Author `id`s above 0 are CoReview user ids; others are authors outside CoReview. */
+const isCoReviewUserId = (authorId: number) => authorId > 0;
+
 const metadataFormData = (metadata: DocumentMetadata) => {
   const body = new FormData();
   body.append("title", metadata.title);
@@ -66,7 +66,7 @@ const metadataFormData = (metadata: DocumentMetadata) => {
     affiliation,
     extension: phone,
     email,
-    user_id: id > 0 ? id : null,
+    user_id: isCoReviewUserId(id) ? id : null,
   }))));
   return body;
 };
@@ -84,9 +84,8 @@ export const updateDocument = (id: number, metadata: DocumentMetadata, csrfToken
 export const getDocumentDashboard = (signal?: AbortSignal) =>
   requestJson<DocumentDashboard>("GET", "documents/dashboard", { signal });
 
-/** `query` is a URL query string of archive filters and page. */
-export const getDocumentArchive = (query: string, signal?: AbortSignal) =>
-  requestJson<DocumentArchive>("GET", `documents/archive${query ? `?${query}` : ""}`, { signal });
+export const getDocumentArchive = (filtersAndPageQuery: string, signal?: AbortSignal) =>
+  requestJson<DocumentArchive>("GET", `documents/archive${filtersAndPageQuery ? `?${filtersAndPageQuery}` : ""}`, { signal });
 
 export const getDocument = (id: number, signal?: AbortSignal) =>
   requestJson<DocumentDetail>("GET", `documents/${id}`, { signal });

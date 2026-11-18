@@ -11,10 +11,8 @@ const COPY = DOCUMENT_FORM_CONFIG.DOCUMENT;
 interface DocumentFieldsProps {
   draft: NewDocumentDraft;
   errors: DraftErrors;
-  /** null while the choices load. */
   options: NewDocumentOptions | null;
   disabled?: boolean;
-  /** The subject can't change after submission. */
   subjectLocked?: boolean;
   onChange: DraftChange;
 }

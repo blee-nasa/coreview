@@ -1,5 +1,4 @@
-// Mirrors Devise's config.email_regexp so the client agrees with the server.
-const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+$/;
+const DEVISE_EMAIL_REGEXP = /^[^@\s]+@[^@\s]+$/;
 export const isValidEmail = (email: string): boolean => {
-  return EMAIL_PATTERN.test(email);
+  return DEVISE_EMAIL_REGEXP.test(email);
 };
