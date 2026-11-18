@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
-import { CircleCheck, LoaderCircle, TriangleAlert } from "lucide-react";
-import { useSession, useSetSession, useSessionExpiration, useToasts } from "@contexts";
+import { CircleCheck, LoaderCircle, Rows3, Rows4, TriangleAlert } from "lucide-react";
+import { useCompactMode, useSession, useSetSession, useSessionExpiration, useToasts } from "@contexts";
 import { HttpError, updateSettings } from "@services";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { MessageSlot } from "@components/MessageSlot";
 import { Notice } from "@components/Notice";
+import { Toggle } from "@components/Toggle";
 import { RedirectCountdown } from "./RedirectCountdown";
 import COPY from "./SettingsPage.json";
 import "./SettingsPage.css";
@@ -20,6 +21,7 @@ export const SettingsPage = () => {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+  const [compact, setCompact] = useCompactMode();
 
   const toggleOptOut = async () => {
     if (!user || pending.current) return;
@@ -70,6 +72,19 @@ export const SettingsPage = () => {
           <Button variant="secondary" disabled={!user || saving} onClick={toggleOptOut}>
             {user?.spaOptOut ? COPY.OPT_IN : COPY.OPT_OUT}
           </Button>
+        </Card>
+        <Card className="setting">
+          <div className="text">
+            <h3>{COPY.COMPACT_MODE}</h3>
+            <p>{COPY.COMPACT_MODE_HINT}</p>
+          </div>
+          <Toggle
+            checked={compact}
+            onChange={(event) => setCompact(event.target.checked)}
+            offIcon={<Rows3 size={16} />}
+            onIcon={<Rows4 size={16} />}
+            aria-label={COPY.COMPACT_MODE}
+          />
         </Card>
       </section>
     </div>

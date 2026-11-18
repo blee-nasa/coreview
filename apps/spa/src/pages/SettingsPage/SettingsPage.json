@@ -8,5 +8,7 @@
   "SAVING": "Saving...",
   "SAVED": "Saved.",
   "OPTED_OUT": "You've opted out of CoReview 2.0. Redirecting to the classic interface...",
-  "ERROR": "Your settings could not be saved. Please try again."
+  "ERROR": "Your settings could not be saved. Please try again.",
+  "COMPACT_MODE": "Compact mode",
+  "COMPACT_MODE_HINT": "Tightens spacing and shortens labels in the dashboard and archive document tables. Saved in this browser."
 }
