@@ -12,24 +12,23 @@
 
   .top {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-
-    .DocumentHeader {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
+    flex-direction: column;
+    gap: 1rem;
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      align-items: center;
       gap: 0.5rem;
-      max-width: 50%;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-gray-lighter);
 
       .Button {
         white-space: nowrap;
+      }
+
+      .Button.destructive {
+        margin-left: auto;
       }
     }
   }
