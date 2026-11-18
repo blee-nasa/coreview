@@ -164,6 +164,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/documents/import_sources:
+    get:
+      operationId: getImportSources
+      summary: List documents the signed-in user may view, newest first
+      description: Import candidates across all workflow stages, filtered by the document view policy. Search titles and authors locally; fetch document detail to import metadata.
+      responses:
+        "200":
+          description: Accessible document summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DocumentSummary"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/documents/new:
     get:
       operationId: getNewDocumentOptions

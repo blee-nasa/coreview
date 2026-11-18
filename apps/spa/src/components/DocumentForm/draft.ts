@@ -1,4 +1,4 @@
-import type { Author } from "@services";
+import type { Author, DocumentDetail } from "@services";
 
 export interface NewDocumentDraft {
   title: string;
@@ -40,4 +40,27 @@ export const emptyDraft = (authors: Author[] = []): NewDocumentDraft => ({
   conferenceDate: "",
   presenter: "",
   notes: "",
+});
+
+export const draftFromDetail = (detail: DocumentDetail): NewDocumentDraft => ({
+  ...emptyDraft(detail.authors.map((author) => ({
+    id: author.userId ?? -author.id,
+    name: author.name ?? "",
+    affiliation: author.affiliation ?? "",
+    phone: author.phone ?? "",
+    email: author.email ?? "",
+  }))),
+  title: detail.title,
+  category: detail.category ?? "",
+  otherDocType: detail.otherDocType ?? "",
+  subjectId: detail.subjectId == null ? "" : String(detail.subjectId),
+  otherSubject: detail.otherSubject ?? "",
+  dueDate: detail.dueDate ?? "",
+  wbs: detail.wbs ?? "",
+  availability: detail.availability ?? "",
+  conferenceName: detail.conferenceName ?? "",
+  conferenceLocation: detail.conferenceLocation ?? "",
+  conferenceDate: detail.conferenceDate ?? "",
+  presenter: detail.presenter ?? "",
+  notes: detail.notes ?? "",
 });

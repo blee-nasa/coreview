@@ -3,6 +3,14 @@
   max-width: 64rem;
   margin-inline: auto;
 
+  .pageHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
   h1 {
     font-size: 1.5rem;
     font-weight: 500;

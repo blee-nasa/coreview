@@ -19,6 +19,7 @@ Rails.application.routes.draw do
     resources :documents, only: %i[index show new create update destroy] do
       get :dashboard, on: :collection
       get :archive, on: :collection
+      get :import_sources, on: :collection
       post :approve, on: :member
       patch :redact, on: :member
       resources :revisions, only: %i[create update]

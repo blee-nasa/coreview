@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
-import { LoaderCircle, OctagonAlert } from "lucide-react";
+import { Import, LoaderCircle, OctagonAlert } from "lucide-react";
 import { Button } from "@components/Button";
 import {
   DocumentForm,
@@ -19,6 +19,8 @@ import { Notice } from "@components/Notice";
 import { useCache, useLoadFailure, useSession, useSessionExpiration, useToasts } from "@contexts";
 import { authorFromChoice, createDocument, isUnauthorized, type Author, type PotentialAuthor } from "@services";
 import { ClearFormDialog } from "./ClearFormDialog";
+import { ImportPreviousDialog } from "./ImportPreviousDialog";
+import { IMPORT_GROUP_KEYS, IMPORT_GROUPS, type ImportSelection } from "./importPrevious";
 import { SubmissionSummary } from "./SubmissionSummary";
 import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
 import "./NewDocumentPage.css";
@@ -44,6 +46,7 @@ export const NewDocumentPage = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [importing, setImporting] = useState(false);
   const { draft, setDraft, errors, change, report, reset, formRef } = useDocumentDraft(
     () => cache.get<NewDocumentDraft>(DRAFT_CACHE_KEY) ?? emptyDraft(defaultAuthors(users, userId)),
     COPY.VALIDATION_INTRO,
@@ -98,9 +101,22 @@ export const NewDocumentPage = () => {
     setClearing(false);
   };
 
+  const importPrevious = (next: NewDocumentDraft, selection: ImportSelection) => {
+    for (const group of IMPORT_GROUP_KEYS) {
+      if (!selection[group]) continue;
+      for (const field of IMPORT_GROUPS[group]) change(field, next[field]);
+    }
+    setImporting(false);
+  };
+
   return (
     <div className="NewDocumentPage">
-      <h1>{COPY.TITLE}</h1>
+      <div className="pageHeading">
+        <h1>{COPY.TITLE}</h1>
+        <Button variant="secondary" disabled={submitting || !options || !authorChoices} onClick={() => setImporting(true)}>
+          <Import size={16} aria-hidden="true" />{COPY.IMPORT_PREVIOUS}
+        </Button>
+      </div>
       <p className="hint">{COPY.REQUIRED_HINT}</p>
       <DocumentForm
         formRef={formRef}
@@ -124,6 +140,12 @@ export const NewDocumentPage = () => {
           : submitError && <Notice message={submitError} icon={OctagonAlert} variant="error" />}
       </MessageSlot>
       {clearing && <ClearFormDialog onCancel={() => setClearing(false)} onConfirm={clearForm} />}
+      {importing && options && <ImportPreviousDialog
+        draft={draft}
+        options={options}
+        onCancel={() => setImporting(false)}
+        onImport={importPrevious}
+      />}
     </div>
   );
 };

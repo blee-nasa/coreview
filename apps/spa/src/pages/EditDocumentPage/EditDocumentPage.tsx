@@ -4,6 +4,7 @@ import { LoaderCircle, OctagonAlert } from "lucide-react";
 import { Button } from "@components/Button";
 import {
   DocumentForm,
+  draftFromDetail,
   emptyDraft,
   OTHER_CATEGORY,
   OTHER_SUBJECT,
@@ -19,37 +20,13 @@ import { MessageSlot } from "@components/MessageSlot";
 import { NotFound } from "@components/NotFound";
 import { Notice } from "@components/Notice";
 import { useCache, useLoadFailure, useSessionExpiration, useToasts } from "@contexts";
-import { documentCacheKey, isUnauthorized, updateDocument, type DocumentDetail } from "@services";
+import { documentCacheKey, isUnauthorized, updateDocument } from "@services";
 import EDIT_DOCUMENT_CONFIG from "./EditDocumentPage.json";
 import "./EditDocumentPage.css";
 
 const COPY = EDIT_DOCUMENT_CONFIG.PAGE;
 const MESSAGE_PLACEHOLDER = [COPY.SAVING, COPY.SAVE_ERROR]
   .reduce((longest, message) => message.length > longest.length ? message : longest, "");
-
-// Authors who are CoReview users keep their user id; others get a unique negative id.
-const draftFromDetail = (detail: DocumentDetail): NewDocumentDraft => ({
-  ...emptyDraft(detail.authors.map((author) => ({
-    id: author.userId ?? -author.id,
-    name: author.name ?? "",
-    affiliation: author.affiliation ?? "",
-    phone: author.phone ?? "",
-    email: author.email ?? "",
-  }))),
-  title: detail.title,
-  category: detail.category ?? "",
-  otherDocType: detail.otherDocType ?? "",
-  subjectId: detail.subjectId == null ? "" : String(detail.subjectId),
-  otherSubject: detail.otherSubject ?? "",
-  dueDate: detail.dueDate ?? "",
-  wbs: detail.wbs ?? "",
-  availability: detail.availability ?? "",
-  conferenceName: detail.conferenceName ?? "",
-  conferenceLocation: detail.conferenceLocation ?? "",
-  conferenceDate: detail.conferenceDate ?? "",
-  presenter: detail.presenter ?? "",
-  notes: detail.notes ?? "",
-});
 
 const sameValue = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
 

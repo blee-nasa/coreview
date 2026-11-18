@@ -25,6 +25,14 @@ module Api
       render json: documents.as_json(only: %i[id title], include: { authors: { only: %i[id name] } })
     end
 
+    def import_sources
+      return unless stale?(etag: ['import-sources-v1', @user, dashboard_fingerprint])
+
+      documents = Document.preload(:authors, subject: { group: :users }).order(created_at: :desc, id: :desc)
+                          .select { |document| DocumentPolicy.new(@user, document).view? }
+      render json: documents.as_json(only: %i[id title], include: { authors: { only: %i[id name] } })
+    end
+
     def dashboard
       return unless stale?(etag: ['dashboard-v3', @user, session_etag, dashboard_fingerprint])
 

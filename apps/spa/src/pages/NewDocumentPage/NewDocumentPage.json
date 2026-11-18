@@ -5,6 +5,7 @@
     "SUBMIT": "Submit document",
     "SUBMITTING": "Submitting document…",
     "CLEAR": "Clear form",
+    "IMPORT_PREVIOUS": "Import Previous",
     "SUBMITTED": "Document submitted. Management has been notified.",
     "SUBMIT_ERROR": "Unable to submit document",
     "VALIDATION_INTRO": "Please fix the following before submitting:",
@@ -27,6 +28,31 @@
     "CONFERENCE_DATE": "Conference date",
     "PRESENTER": "Presenter",
     "NOTES": "Notes"
+  },
+  "IMPORT_DIALOG": {
+    "TITLE": "Import Previous",
+    "SOURCE": "Previous document",
+    "PLACEHOLDER": "Select a document",
+    "SEARCH": "Search by title or author",
+    "NO_MATCHES": "No matching documents",
+    "EMPTY": "No accessible documents",
+    "DOCUMENT_ID": "Document #{id}",
+    "GROUPS": {
+      "TITLE": "Title",
+      "AUTHORS": "Authors",
+      "DOCUMENT": "Document type and category",
+      "CONFERENCE": "Conference",
+      "DETAILS": "Details"
+    },
+    "FIELDS": "Fields to import",
+    "LOADING": "Loading document...",
+    "LIST_ERROR": "Unable to load previous documents",
+    "DETAIL_ERROR": "Unable to load the selected document",
+    "SOURCE_REQUIRED": "Select a previous document to import from.",
+    "FIELDS_REQUIRED": "Select at least one group of fields to import.",
+    "RETRY": "Try again",
+    "CONFIRM": "Import",
+    "CANCEL": "Cancel"
   },
   "CLEAR_DIALOG": {
     "TITLE": "Clear form",

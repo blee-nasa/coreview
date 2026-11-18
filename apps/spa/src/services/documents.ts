@@ -114,3 +114,6 @@ export const deleteDocument = async (id: number, csrfToken: string): Promise<voi
 
 export const getDocuments = (signal?: AbortSignal) =>
   requestJson<DocumentSummary[]>("GET", "documents", { signal });
+
+export const getImportSources = (signal?: AbortSignal) =>
+  requestJson<DocumentSummary[]>("GET", "documents/import_sources", { signal });
