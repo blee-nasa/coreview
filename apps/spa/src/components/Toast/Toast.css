@@ -30,17 +30,6 @@
   .actions {
     flex-shrink: 0;
     white-space: nowrap;
-
-    .Button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      white-space: nowrap;
-
-      svg {
-        flex-shrink: 0;
-      }
-    }
   }
 
   .close {

@@ -24,11 +24,5 @@
     display: flex;
     justify-content: flex-end;
     margin-top: 1rem;
-
-    .Button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
   }
 }
