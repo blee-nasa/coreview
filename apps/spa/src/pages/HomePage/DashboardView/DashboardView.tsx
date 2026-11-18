@@ -6,7 +6,7 @@ import type { DocumentField } from "@components/DocumentTable";
 import { Link } from "@components/Link";
 import { SearchField } from "@components/SearchField";
 import { Toggle } from "@components/Toggle";
-import { useCache, useCompactMode, useLoadFailure } from "@contexts";
+import { useCache, useCompactMode, useDebouncedValue, useLoadFailure } from "@contexts";
 import { cx, getDocumentDashboard, type DocumentDashboard } from "@services";
 
 import HOME_CONFIG from "../HomePage.json";
@@ -55,7 +55,7 @@ export const DashboardView = () => {
   const [dashboard, setDashboard] = useState<DocumentDashboard | null>(() => cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null);
   const [compact, setCompact] = useCompactMode();
   const [query, setQuery] = useState("");
-  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const debouncedQuery = useDebouncedValue(query, SEARCH_DEBOUNCE_MS);
   const index = useMemo(() => createDashboardIndex(dashboard ? [
     dashboard.assigned, dashboard.submitted, dashboard.pendingAssignment,
     ...(dashboard.canManage ? [dashboard.managed] : []),
@@ -74,11 +74,6 @@ export const DashboardView = () => {
     });
   });
   const sectionProps = { compact, onDelete: requestDelete, deletingId, matchHighlights: matches ?? undefined };
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setDebouncedQuery(query), SEARCH_DEBOUNCE_MS);
-    return () => window.clearTimeout(timeout);
-  }, [query]);
 
   useEffect(() => {
     const controller = new AbortController();

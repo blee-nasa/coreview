@@ -12,6 +12,7 @@ import { useCache, useDialogAction, useLoadFailure, useSessionExpiration, useToa
 import {
   approveDocument,
   documentCacheKey,
+  errorMessage,
   getDocument,
   HttpError,
   isUnauthorized,
@@ -128,7 +129,7 @@ export const DocumentPage = () => {
     } catch (error) {
       setDetail((current) => current && withVersionTag(current, revision.id, revision.versionTag));
       if (isUnauthorized(error)) expireSession();
-      else addToast("error", error instanceof Error && error.message ? error.message : DOCUMENT_CONFIG.VERSION_TAG.ERROR);
+      else addToast("error", errorMessage(error, DOCUMENT_CONFIG.VERSION_TAG.ERROR));
     } finally {
       setTaggingId(null);
     }

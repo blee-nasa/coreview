@@ -5,15 +5,14 @@ import { draftFromDetail, type NewDocumentDraft } from "@components/DocumentForm
 import { Select } from "@components/Select";
 import { Toggle } from "@components/Toggle";
 import { useSession, useSessionExpiration } from "@contexts";
-import { getDocument, getImportSources, isUnauthorized, type DocumentSummary, type NewDocumentOptions } from "@services";
+import { getDocument, getImportSources, isUnauthorized, longestText, withErrorDetail, type DocumentSummary, type NewDocumentOptions } from "@services";
 import { defaultImportSelection, IMPORT_GROUP_KEYS, mergeImportedDraft, type ImportSelection } from "../importPrevious";
 import { SubmissionSummary } from "../SubmissionSummary";
 import NEW_DOCUMENT_CONFIG from "../NewDocumentPage.json";
 import "./ImportPreviousDialog.css";
 
 const COPY = NEW_DOCUMENT_CONFIG.IMPORT_DIALOG;
-const ERROR_PLACEHOLDER = [COPY.LIST_ERROR, COPY.DETAIL_ERROR, COPY.SOURCE_REQUIRED, COPY.FIELDS_REQUIRED]
-  .reduce((longest, message) => message.length > longest.length ? message : longest, "");
+const ERROR_PLACEHOLDER = longestText(COPY.LIST_ERROR, COPY.DETAIL_ERROR, COPY.SOURCE_REQUIRED, COPY.FIELDS_REQUIRED);
 
 interface ImportPreviousDialogProps {
   draft: NewDocumentDraft;
@@ -46,7 +45,7 @@ export const ImportPreviousDialog = ({ draft, options, onCancel, onImport }: Imp
       if (!controller.signal.aborted) setSources(result);
     }).catch((error: unknown) => {
       if (controller.signal.aborted || handleUnauthorized(error)) return;
-      setListError(error instanceof Error ? `${COPY.LIST_ERROR}: ${error.message}` : COPY.LIST_ERROR);
+      setListError(withErrorDetail(COPY.LIST_ERROR, error));
     });
     return () => controller.abort();
   }, [attempt]);
@@ -58,7 +57,7 @@ export const ImportPreviousDialog = ({ draft, options, onCancel, onImport }: Imp
       if (!controller.signal.aborted) setSource({ id: sourceId, draft: draftFromDetail(detail) });
     }).catch((error: unknown) => {
       if (controller.signal.aborted || handleUnauthorized(error)) return;
-      setDetailError(error instanceof Error ? `${COPY.DETAIL_ERROR}: ${error.message}` : COPY.DETAIL_ERROR);
+      setDetailError(withErrorDetail(COPY.DETAIL_ERROR, error));
     });
     return () => controller.abort();
   }, [sourceId, attempt]);

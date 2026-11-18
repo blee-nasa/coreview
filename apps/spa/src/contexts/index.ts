@@ -3,6 +3,7 @@ export { MetadataProvider, useMetadata } from "./MetadataProvider/MetadataProvid
 export { SessionProvider, useSession, useSetSession } from "./SessionProvider";
 export { ToastProvider, useToasts } from "./ToastProvider/ToastProvider";
 export { useCompactMode } from "./useCompactMode";
+export { useDebouncedValue } from "./useDebouncedValue";
 export { useDialogAction } from "./useDialogAction";
 export { useLoadFailure } from "./useLoadFailure";
 export { useSessionExpiration } from "./useSessionExpiration";

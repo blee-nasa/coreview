@@ -9,8 +9,8 @@ import { EmptyState } from "@components/EmptyState";
 import { Select } from "@components/Select";
 import { TextField } from "@components/TextField";
 import { Toggle } from "@components/Toggle";
-import { useCache, useCompactMode, useLoadFailure } from "@contexts";
-import { cx, getDocumentArchive, isUnauthorized, type DocumentArchive } from "@services";
+import { useCache, useCompactMode, useDebouncedValue, useLoadFailure } from "@contexts";
+import { cx, getDocumentArchive, isUnauthorized, uniqueById, type DocumentArchive } from "@services";
 
 import ARCHIVE_PAGE_CONFIG from "./ArchivePage.json";
 import "./ArchivePage.css";
@@ -19,6 +19,7 @@ const ARCHIVE_COPY = ARCHIVE_PAGE_CONFIG.ARCHIVE;
 const FILTERS_COPY = ARCHIVE_COPY.FILTERS;
 const ARCHIVE_CACHE_KEY = "archive";
 const STORED_ARCHIVE_CACHE_KEY = "archive:loaded";
+const FILTER_DEBOUNCE_MS = 300;
 
 const ARCHIVE_CONFIG = {
   title: ARCHIVE_COPY.TITLE,
@@ -53,7 +54,7 @@ export const ArchivePage = () => {
   const urlQuery = archiveQuery(searchParams);
   const draft = filtersFrom(searchParams);
   const [compact, setCompact] = useCompactMode();
-  const [query, setQuery] = useState(urlQuery);
+  const query = useDebouncedValue(urlQuery, FILTER_DEBOUNCE_MS);
   const [archive, setArchive] = useState<LoadedArchive | null>(() => {
     const data = cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
     return data ? { query, data } : null;
@@ -106,11 +107,6 @@ export const ArchivePage = () => {
   }, [query]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setQuery(urlQuery), 300);
-    return () => window.clearTimeout(timeout);
-  }, [urlQuery]);
-
-  useEffect(() => {
     const controller = new AbortController();
     let dismissErrorToast: (() => void) | undefined;
     const cached = cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
@@ -138,7 +134,7 @@ export const ArchivePage = () => {
           const documents = page > 1 && current?.query === query
             ? [...current.data.documents, ...data.documents]
             : data.documents;
-          return { query, data: { ...data, documents: [...new Map(documents.map((document) => [document.id, document])).values()] } };
+          return { query, data: { ...data, documents: uniqueById(documents) } };
         });
       })
       .catch((error) => {
@@ -163,8 +159,7 @@ export const ArchivePage = () => {
     cache.set(`${ARCHIVE_CACHE_KEY}?${archive.query}`, archive.data);
     setStoredArchive((current) => ({
       ...archive.data,
-      documents: [...new Map([...(current?.documents ?? []), ...archive.data.documents]
-        .map((document) => [document.id, document])).values()],
+      documents: uniqueById([...(current?.documents ?? []), ...archive.data.documents]),
     }));
   }, [cache, archive]);
 

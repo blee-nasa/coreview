@@ -3,12 +3,12 @@ import { badgeFor } from "@components/Badge";
 import { DOCUMENT_STATUS_BADGES } from "@components/DocumentStatusBadge";
 import { DOCUMENT_TYPE_BADGES } from "@components/DocumentTypeBadge";
 import type { DocumentField, DocumentHighlights } from "@components/DocumentTable";
-import type { DashboardDocument } from "@services";
+import { uniqueById, type DashboardDocument } from "@services";
 
 type SearchableDocument = DashboardDocument & { subject?: string | null };
 
 export const createDashboardIndex = (groups: SearchableDocument[][]) => {
-  const documents = [...new Map(groups.flat().map((document) => [document.id, document])).values()];
+  const documents = uniqueById(groups.flat());
   return new Fuse(documents.map((document) => {
     const stage = badgeFor(DOCUMENT_STATUS_BADGES, document.stage);
     const category = badgeFor(DOCUMENT_TYPE_BADGES, document.category);
@@ -55,9 +55,4 @@ export const searchDashboard = (index: ReturnType<typeof createDashboardIndex>, 
     }
     return [item.id, highlights];
   }));
-};
-
-export const matchingDocumentIds = (index: ReturnType<typeof createDashboardIndex>, query: string) => {
-  const results = searchDashboard(index, query);
-  return results ? new Set(results.keys()) : null;
 };

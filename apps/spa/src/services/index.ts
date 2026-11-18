@@ -4,6 +4,8 @@ export { getBuildDate, getMetadata, getVersion, type Metadata } from "./applicat
 export { approveDocument, createDocument, deleteDocument, documentCacheKey, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getImportSources, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
 export { cx } from "./classNames";
 export { formatDate, formatDateTime } from "./dates";
+export { errorMessage, longestText, withErrorDetail } from "./messages";
+export { uniqueById } from "./uniqueById";
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
 export { createSession, destroySession, fetchSession, dismissWelcome, updateSettings, SessionError, type Credentials, type User } from "./session";
 export { isValidEmail } from "./validation";

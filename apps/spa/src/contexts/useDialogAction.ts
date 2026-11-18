@@ -1,11 +1,7 @@
 import { useCallback, useState } from "react";
-import { isUnauthorized } from "@services";
+import { errorMessage, isUnauthorized } from "@services";
 import { useSessionExpiration } from "./useSessionExpiration";
 
-/**
- * Tracks a confirm dialog's target, pending state, and inline error around an async action.
- * The dialog closes on success, stays open with the error for retry on failure, and expires the session on 401.
- */
 export const useDialogAction = <T = true,>(fallbackError: string) => {
   const expireSession = useSessionExpiration();
   const [target, setTarget] = useState<T | null>(null);
@@ -30,7 +26,7 @@ export const useDialogAction = <T = true,>(fallbackError: string) => {
       if (isUnauthorized(failure)) {
         expireSession();
       } else {
-        setError(failure instanceof Error && failure.message ? failure.message : fallbackError);
+        setError(errorMessage(failure, fallbackError));
       }
     } finally {
       setBusy(false);

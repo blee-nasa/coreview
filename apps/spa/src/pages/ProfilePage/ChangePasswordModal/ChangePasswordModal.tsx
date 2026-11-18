@@ -1,21 +1,21 @@
 import { useRef, type FormEventHandler } from "react";
-import { Button } from "@components/Button";
 import { ConfirmDialog } from "@components/ConfirmDialog";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { CircleCheck, OctagonAlert } from "lucide-react";
+import { longestText } from "@services";
 import PROFILE_CONFIG from "../ProfilePage.json";
 import "./ChangePasswordModal.css";
 
 const CHANGE_PASSWORD_CONFIG = PROFILE_CONFIG.CHANGE_PASSWORD;
 const COMMON_CONFIG = PROFILE_CONFIG.COMMON;
-const PASSWORD_FEEDBACK_PLACEHOLDER = [
+const PASSWORD_FEEDBACK_PLACEHOLDER = longestText(
   CHANGE_PASSWORD_CONFIG.PASSWORD_MISMATCH,
   CHANGE_PASSWORD_CONFIG.PASSWORDS_REQUIRED,
   CHANGE_PASSWORD_CONFIG.CURRENT_PASSWORD_INVALID,
   CHANGE_PASSWORD_CONFIG.PASSWORD_MATCH,
   PROFILE_CONFIG.PAGE.SAVE_ERROR,
-].reduce((longest, message) => message.length > longest.length ? message : longest, "");
+);
 
 export interface PasswordFields {
   current_password: string;

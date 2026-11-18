@@ -2,12 +2,12 @@ import { useState } from "react";
 import { ConfirmDialog } from "@components/ConfirmDialog";
 import { FileDrop } from "@components/FileDrop";
 import { TextArea } from "@components/TextArea";
-import type { DocumentDetail, RevisionUpload } from "@services";
+import { longestText, type DocumentDetail, type RevisionUpload } from "@services";
 import DOCUMENT_CONFIG from "../DocumentPage.json";
 import "./UploadRevisionModal.css";
 
 const COPY = DOCUMENT_CONFIG.UPLOAD_DIALOG;
-const ERROR_PLACEHOLDER = [COPY.FILE_REQUIRED, COPY.ERROR].reduce((longest, text) => text.length > longest.length ? text : longest);
+const ERROR_PLACEHOLDER = longestText(COPY.FILE_REQUIRED, COPY.ERROR);
 
 type RevisionTarget = NonNullable<DocumentDetail["revisionTarget"]>;
 

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { CircleCheck, LoaderCircle, Rows3, Rows4, TriangleAlert } from "lucide-react";
 import { useCompactMode, useSession, useSetSession, useSessionExpiration, useToasts } from "@contexts";
-import { HttpError, updateSettings } from "@services";
+import { errorMessage, isUnauthorized, updateSettings } from "@services";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { MessageSlot } from "@components/MessageSlot";
@@ -38,11 +38,11 @@ export const SettingsPage = () => {
       if (result.spaOptOut) {
         dismissRedirect.current = addToast("success", <RedirectCountdown />, { persistent: true });
       }
-    } catch (error) {
-      if (error instanceof HttpError && error.status === 401) {
+    } catch (failure) {
+      if (isUnauthorized(failure)) {
         expireSession();
       } else {
-        setError(error instanceof Error ? error.message : COPY.ERROR);
+        setError(errorMessage(failure, COPY.ERROR));
       }
     } finally {
       pending.current = false;
