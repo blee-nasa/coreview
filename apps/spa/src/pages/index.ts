@@ -1,4 +1,5 @@
 export { ChangelogPage } from "./ChangelogPage/index";
+export { AssignmentsPage } from "./AssignmentsPage";
 export { DocumentPage } from "./DocumentPage";
 export { EditDocumentPage } from "./EditDocumentPage";
 export { HomePage } from "./HomePage";
