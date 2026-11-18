@@ -121,6 +121,7 @@ export const DashboardView = () => {
           onChange={(event) => setCompact(event.target.checked)}
           offIcon={<Rows3 size={16} />}
           onIcon={<Rows4 size={16} />}
+          aria-label={DASHBOARD_COPY.COMPACT_MODE_LABEL}
         >
           {DASHBOARD_COPY.COMPACT_MODE}
         </Toggle>

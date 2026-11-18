@@ -25,6 +25,7 @@
       "EMPTY_BRANCH_MESSAGE": "No branch documents in review."
     },
     "COMPACT_MODE": "",
+    "COMPACT_MODE_LABEL": "Compact mode",
     "LOAD_ERROR": "Unable to load documents.",
     "RETRY": "Try again"
   },
