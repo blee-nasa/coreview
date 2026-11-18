@@ -3,7 +3,6 @@
     "TITLE": "Submit a document",
     "REQUIRED_HINT": "Fields marked * are required.",
     "SUBMIT": "Submit document",
-    "SUBMIT_DISABLED_HINT": "Complete all required fields before submitting.",
     "SUBMITTING": "Submitting document…",
     "CLEAR": "Clear form",
     "SUBMITTED": "Document submitted. Management has been notified.",

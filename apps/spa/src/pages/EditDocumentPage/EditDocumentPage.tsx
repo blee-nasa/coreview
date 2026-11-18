@@ -18,7 +18,6 @@ import { Link } from "@components/Link";
 import { MessageSlot } from "@components/MessageSlot";
 import { NotFound } from "@components/NotFound";
 import { Notice } from "@components/Notice";
-import { Tooltip } from "@components/Tooltip";
 import { useCache, useLoadFailure, useSessionExpiration, useToasts } from "@contexts";
 import { documentCacheKey, isUnauthorized, updateDocument, type DocumentDetail } from "@services";
 import EDIT_DOCUMENT_CONFIG from "./EditDocumentPage.json";
@@ -27,7 +26,6 @@ import "./EditDocumentPage.css";
 const COPY = EDIT_DOCUMENT_CONFIG.PAGE;
 const MESSAGE_PLACEHOLDER = [COPY.SAVING, COPY.SAVE_ERROR]
   .reduce((longest, message) => message.length > longest.length ? message : longest, "");
-const REQUIRED_FIELDS: (keyof DraftErrors)[] = ["title", "authors", "category", "otherDocType", "otherSubject"];
 
 // Authors who are CoReview users keep their user id; others get a unique negative id.
 const draftFromDetail = (detail: DocumentDetail): NewDocumentDraft => ({
@@ -73,9 +71,6 @@ export const EditDocumentPage = () => {
   );
   const savedRef = useRef<NewDocumentDraft | null>(detail && draftFromDetail(detail));
   const savingRef = useRef(false);
-  const currentErrors = options ? validateDraft(draft, options.subjects, { requireFile: false, saved: savedRef.current ?? undefined }) : {};
-  const requiredFieldsInvalid = REQUIRED_FIELDS.some((field) => currentErrors[field]);
-  const saveButton = <Button type="submit" disabled={!options || !detail || saving || requiredFieldsInvalid}>{COPY.SAVE}</Button>;
 
   // A refresh only updates fields the user hasn't changed, and is ignored once a save starts.
   useEffect(() => {
@@ -143,9 +138,7 @@ export const EditDocumentPage = () => {
         onSubmit={submit}
         actions={<>
           <Link to={`/documents/${id}`} variant="secondary">{COPY.CANCEL}</Link>
-          {requiredFieldsInvalid
-            ? <Tooltip message={COPY.SAVE_DISABLED_HINT}>{saveButton}</Tooltip>
-            : saveButton}
+          <Button type="submit" disabled={!options || !detail || saving}>{COPY.SAVE}</Button>
         </>}
       />
       <MessageSlot placeholder={MESSAGE_PLACEHOLDER}>

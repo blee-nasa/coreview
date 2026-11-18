@@ -190,6 +190,11 @@ export const ProfilePage = () => {
   const savePassword = async (event: FormEvent) => {
     event.preventDefault();
     if (!profile || busy) return;
+    if (Object.values(passwords).some((value) => !value.trim())) {
+      setDialogError(PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORDS_REQUIRED);
+      setDialogNotice(null);
+      return;
+    }
     if (passwords.password !== passwords.password_confirmation) {
       setDialogError(PROFILE_CONFIG.CHANGE_PASSWORD.PASSWORD_MISMATCH);
       setDialogNotice(null);

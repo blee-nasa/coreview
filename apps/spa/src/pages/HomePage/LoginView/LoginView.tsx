@@ -18,11 +18,14 @@ export const LoginView = () => {
   const [submitting, setSubmitting] = useState(false);
   const emailValid = isValidEmail(email);
   const passwordValid = password.length > 0;
-  const canSubmit = emailValid && passwordValid && !submitting;
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!canSubmit)
+    if (submitting) return;
+    if (!emailValid || !passwordValid) {
+      setEmailInvalid(!emailValid);
+      setPasswordInvalid(!passwordValid);
       return;
+    }
     clearToasts();
     setSubmitting(true);
     try {
@@ -36,13 +39,14 @@ export const LoginView = () => {
     }
   };
   return (
-    <form className={"LoginView"} onSubmit={onSubmit}>
+    <form className={"LoginView"} onSubmit={onSubmit} noValidate>
       <h1>{LOGIN_CONFIG.TITLE}</h1>
       <TextField
         label={LOGIN_CONFIG.EMAIL}
         type="email"
         name="email"
         value={email}
+        required
         disabled={submitting}
         onChange={(event) => {
           setEmail(event.target.value);
@@ -57,6 +61,7 @@ export const LoginView = () => {
         type="password"
         name="password"
         value={password}
+        required
         disabled={submitting}
         onChange={(event) => {
           setPassword(event.target.value);
@@ -69,7 +74,7 @@ export const LoginView = () => {
       <div className="actions">
         <div className="help">
         </div>
-        <Button type="submit" disabled={!canSubmit}>
+        <Button type="submit" disabled={submitting}>
           {LOGIN_CONFIG.SUBMIT}
         </Button>
       </div>

@@ -17,22 +17,28 @@ const FIELD_LABELS: Record<keyof Invitation, string> = {
   affiliation: COPY.FIELDS.AFFILIATION,
   org: COPY.FIELDS.ORG,
 };
+const FIELD_NAMES = Object.keys(FIELD_LABELS) as (keyof Invitation)[];
+const isValidField = (input: HTMLInputElement) => input.validity.valid && Boolean(input.value.trim());
 const MESSAGE_PLACEHOLDER = [COPY.SENDING, COPY.SENT, COPY.SEND_ERROR]
   .reduce((longest, message) => message.length > longest.length ? message : longest, "");
 
 export const InvitePage = () => {
   const expireSession = useSessionExpiration();
   const [fields, setFields] = useState<Invitation>(EMPTY_FIELDS);
-  const [validFields, setValidFields] = useState<Partial<Record<keyof Invitation, boolean>>>({});
   const [invalidFields, setInvalidFields] = useState<Partial<Record<keyof Invitation, boolean>>>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const formValid = (Object.keys(FIELD_LABELS) as (keyof Invitation)[]).every((field) => validFields[field]);
-
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!formValid || sending) return;
+    if (sending) return;
+    const invalid: typeof invalidFields = {};
+    for (const field of FIELD_NAMES) {
+      const input = event.currentTarget.elements.namedItem(field);
+      if (input instanceof HTMLInputElement && !isValidField(input)) invalid[field] = true;
+    }
+    setInvalidFields(invalid);
+    if (Object.keys(invalid).length) return;
     setSending(true);
     setSent(false);
     setError(null);
@@ -40,8 +46,6 @@ export const InvitePage = () => {
       const options = await getInvitationOptions();
       await createInvitation(fields, options.csrfToken);
       setFields(EMPTY_FIELDS);
-      setValidFields({});
-      setInvalidFields({});
       setSent(true);
     } catch (failure) {
       if (isUnauthorized(failure)) {
@@ -58,8 +62,8 @@ export const InvitePage = () => {
     <div className="InvitePage">
       <div className="content">
         <h1>{COPY.TITLE}</h1>
-        <form onSubmit={submit} aria-busy={sending}>
-          {(Object.keys(FIELD_LABELS) as (keyof Invitation)[]).map((field) => (
+        <form onSubmit={submit} aria-busy={sending} noValidate>
+          {FIELD_NAMES.map((field) => (
             <TextField
               key={field}
               label={FIELD_LABELS[field]}
@@ -70,21 +74,19 @@ export const InvitePage = () => {
               disabled={sending}
               isValid={invalidFields[field] ? false : undefined}
               onChange={(event) => {
-                const valid = event.currentTarget.validity.valid && Boolean(event.currentTarget.value.trim());
-                setValidFields((current) => ({ ...current, [field]: valid }));
                 setFields((current) => ({ ...current, [field]: event.target.value }));
                 setInvalidFields((current) => ({ ...current, [field]: false }));
                 setError(null);
                 setSent(false);
               }}
               onBlur={(event) => {
-                const invalid = !event.currentTarget.validity.valid || !event.currentTarget.value.trim();
+                const invalid = !isValidField(event.currentTarget);
                 setInvalidFields((current) => ({ ...current, [field]: invalid }));
               }}
             />
           ))}
           <div className="actions">
-            <Button type="submit" disabled={!formValid || sending}>
+            <Button type="submit" disabled={sending}>
               <Send size={16} aria-hidden="true" />
               {COPY.SUBMIT}
             </Button>

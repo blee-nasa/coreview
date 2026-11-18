@@ -31,6 +31,7 @@
     "PASSWORD_CONFIRMATION": "Confirm new password",
     "PASSWORD_MATCH": "Passwords match",
     "PASSWORD_UPDATED": "Password updated",
+    "PASSWORDS_REQUIRED": "Fill in all password fields.",
     "PASSWORD_MISMATCH": "Passwords do not match",
     "CURRENT_PASSWORD_INVALID": "Current password is invalid"
   },

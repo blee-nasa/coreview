@@ -11,6 +11,7 @@ const CHANGE_PASSWORD_CONFIG = PROFILE_CONFIG.CHANGE_PASSWORD;
 const COMMON_CONFIG = PROFILE_CONFIG.COMMON;
 const PASSWORD_FEEDBACK_PLACEHOLDER = [
   CHANGE_PASSWORD_CONFIG.PASSWORD_MISMATCH,
+  CHANGE_PASSWORD_CONFIG.PASSWORDS_REQUIRED,
   CHANGE_PASSWORD_CONFIG.CURRENT_PASSWORD_INVALID,
   CHANGE_PASSWORD_CONFIG.PASSWORD_MATCH,
   PROFILE_CONFIG.PAGE.SAVE_ERROR,
@@ -45,7 +46,6 @@ export const ChangePasswordModal = ({ busy, passwords, error, notice, onPassword
       cancelLabel={COMMON_CONFIG.CANCEL}
       busyLabel={COMMON_CONFIG.UPDATING}
       busy={busy}
-      confirmDisabled={Object.values(passwords).some((value) => !value.trim())}
       notice={<Notice message={error ?? notice} icon={error ? OctagonAlert : CircleCheck} variant={error ? "error" : "success"} />}
       reserveErrorSpace
       errorPlaceholder={PASSWORD_FEEDBACK_PLACEHOLDER}

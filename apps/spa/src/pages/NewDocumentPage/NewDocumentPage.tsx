@@ -16,7 +16,6 @@ import {
 } from "@components/DocumentForm";
 import { MessageSlot } from "@components/MessageSlot";
 import { Notice } from "@components/Notice";
-import { Tooltip } from "@components/Tooltip";
 import { useCache, useLoadFailure, useSession, useSessionExpiration, useToasts } from "@contexts";
 import { authorFromChoice, createDocument, isUnauthorized, type Author, type PotentialAuthor } from "@services";
 import { ClearFormDialog } from "./ClearFormDialog";
@@ -28,7 +27,6 @@ const COPY = NEW_DOCUMENT_CONFIG.PAGE;
 const DRAFT_CACHE_KEY = "newDocumentDraft";
 const MESSAGE_PLACEHOLDER = [COPY.SUBMITTING, COPY.SUBMIT_ERROR]
   .reduce((longest, message) => message.length > longest.length ? message : longest, "");
-const REQUIRED_FIELDS: (keyof DraftErrors)[] = ["title", "authors", "category", "otherDocType", "subjectId", "otherSubject", "file"];
 
 const defaultAuthors = (users: PotentialAuthor[] | null, userId: number | undefined): Author[] => {
   const user = users?.find(({ id }) => id === userId);
@@ -51,10 +49,6 @@ export const NewDocumentPage = () => {
     COPY.VALIDATION_INTRO,
     () => setSubmitError(null),
   );
-  const currentErrors = options ? validateDraft(draft, options.subjects) : {};
-  const requiredFieldsInvalid = REQUIRED_FIELDS.some((field) => currentErrors[field]);
-  const submitDisabled = !options || submitting || requiredFieldsInvalid;
-  const submitButton = <Button type="submit" disabled={submitDisabled}>{COPY.SUBMIT}</Button>;
   const authorsSeededRef = useRef(cache.get(DRAFT_CACHE_KEY) !== undefined || draft.authors.length > 0);
 
   useEffect(() => {
@@ -119,9 +113,7 @@ export const NewDocumentPage = () => {
         onSubmit={submit}
         actions={<>
           <Button variant="secondary" disabled={submitting} onClick={() => setClearing(true)}>{COPY.CLEAR}</Button>
-          {requiredFieldsInvalid
-            ? <Tooltip message={COPY.SUBMIT_DISABLED_HINT}>{submitButton}</Tooltip>
-            : submitButton}
+          <Button type="submit" disabled={!options || submitting}>{COPY.SUBMIT}</Button>
         </>}
       >
         <SubmissionSummary draft={draft} options={options} />

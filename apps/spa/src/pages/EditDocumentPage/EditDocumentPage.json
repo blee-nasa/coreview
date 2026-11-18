@@ -3,7 +3,6 @@
     "TITLE": "Edit document",
     "REQUIRED_HINT": "Fields marked * are required.",
     "SAVE": "Save changes",
-    "SAVE_DISABLED_HINT": "Complete all required fields before saving.",
     "SAVING": "Saving changes…",
     "CANCEL": "Cancel",
     "SAVE_ERROR": "Unable to save changes",
