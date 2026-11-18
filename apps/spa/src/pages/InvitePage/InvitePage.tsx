@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { CircleCheck, LoaderCircle, OctagonAlert, Send } from "lucide-react";
 import { Button } from "@components/Button";
+import { MessageSlot } from "@components/MessageSlot";
 import { Notice } from "@components/Notice";
 import { TextField } from "@components/TextField";
 import { useSessionExpiration } from "@contexts";
-import { createInvitation, getInvitationOptions, isUnauthorized, type Invitation } from "@services";
+import { createInvitation, getInvitationOptions, isUnauthorized, longestText, withErrorDetail, type Invitation } from "@services";
 import INVITE_CONFIG from "./InvitePage.json";
 import "./InvitePage.css";
 
@@ -19,8 +20,7 @@ const FIELD_LABELS: Record<keyof Invitation, string> = {
 };
 const FIELD_NAMES = Object.keys(FIELD_LABELS) as (keyof Invitation)[];
 const isValidField = (input: HTMLInputElement) => input.validity.valid && Boolean(input.value.trim());
-const MESSAGE_PLACEHOLDER = [COPY.SENDING, COPY.SENT, COPY.SEND_ERROR]
-  .reduce((longest, message) => message.length > longest.length ? message : longest, "");
+const MESSAGE_PLACEHOLDER = longestText(COPY.SENDING, COPY.SENT, COPY.SEND_ERROR);
 
 export const InvitePage = () => {
   const expireSession = useSessionExpiration();
@@ -52,7 +52,7 @@ export const InvitePage = () => {
         expireSession();
         return;
       }
-      setError(failure instanceof Error && failure.message ? `${COPY.SEND_ERROR} ${failure.message}` : COPY.SEND_ERROR);
+      setError(withErrorDetail(COPY.SEND_ERROR, failure, " "));
     } finally {
       setSending(false);
     }
@@ -91,14 +91,15 @@ export const InvitePage = () => {
               {COPY.SUBMIT}
             </Button>
           </div>
-          <div className="messages">
-            <div className="messagePlaceholder" aria-hidden="true">{MESSAGE_PLACEHOLDER}</div>
-            <Notice
-              message={sending ? COPY.SENDING : error ?? (sent ? COPY.SENT : null)}
-              icon={sending ? LoaderCircle : error ? OctagonAlert : CircleCheck}
-              variant={sending ? "loading" : error ? "error" : "success"}
-            />
-          </div>
+          <MessageSlot placeholder={MESSAGE_PLACEHOLDER}>
+            {(sending || error || sent) && (
+              <Notice
+                message={sending ? COPY.SENDING : error ?? COPY.SENT}
+                icon={sending ? LoaderCircle : error ? OctagonAlert : CircleCheck}
+                variant={sending ? "loading" : error ? "error" : "success"}
+              />
+            )}
+          </MessageSlot>
         </form>
       </div>
     </div>

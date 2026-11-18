@@ -29,18 +29,4 @@
       white-space: nowrap;
     }
   }
-
-  .messages {
-    display: grid;
-
-    >* {
-      grid-area: 1 / 1;
-    }
-  }
-
-  .messagePlaceholder {
-    visibility: hidden;
-    user-select: none;
-    pointer-events: none;
-  }
 }
