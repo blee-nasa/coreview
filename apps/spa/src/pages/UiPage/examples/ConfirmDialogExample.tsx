@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { Button } from "@components/Button";
 import { ConfirmDialog } from "@components/ConfirmDialog";
+import { Select } from "@components/Select";
 
 export const ConfirmDialogExample = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [singleActionOpen, setSingleActionOpen] = useState(false);
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
+  const [choice, setChoice] = useState("");
 
   return (
     <div className="item">
@@ -13,6 +16,7 @@ export const ConfirmDialogExample = () => {
       <Button onClick={() => setSingleActionOpen(true)}>Open single-action dialog</Button>
       {singleActionOpen && (
         <ConfirmDialog
+          className="exampleDialog"
           title="Welcome"
           role="dialog"
           confirmVariant="primary"
@@ -22,6 +26,17 @@ export const ConfirmDialogExample = () => {
           onCancel={() => setSingleActionOpen(false)}
         >
           <p>Welcome to CoReview.</p>
+          <div ref={setPortalContainer}>
+            <Select
+              label="Document"
+              placeholder="Select a document"
+              options={[{ value: "sample", label: "Sample document" }]}
+              value={choice}
+              onChange={setChoice}
+              searchable
+              portalContainer={portalContainer ?? undefined}
+            />
+          </div>
         </ConfirmDialog>
       )}
       {dialogOpen && (

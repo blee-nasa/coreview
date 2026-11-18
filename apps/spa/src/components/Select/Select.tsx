@@ -29,6 +29,7 @@ export interface SelectOption {
 
 interface SelectProps {
   className?: string;
+  portalContainer?: Element;
   label?: string;
   name?: string;
   options: SelectOption[];
@@ -67,6 +68,7 @@ const Highlighted = ({ text, ranges }: HighlightedText) => {
 
 export const Select = ({
   className,
+  portalContainer,
   label,
   name,
   options,
@@ -145,7 +147,7 @@ export const Select = ({
           <SelectValue>{({ selectedText, isPlaceholder }) => isPlaceholder ? placeholder : selectedText}</SelectValue>
         </Button>
       </div>
-      <Popover className="SelectPopover" offset={4}>
+      <Popover className="SelectPopover" offset={4} UNSTABLE_portalContainer={portalContainer}>
         {searchable ? (
           <Autocomplete inputValue={query} onInputChange={setQuery}>
             <SearchField className="search" aria-label={searchLabel} autoFocus>

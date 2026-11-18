@@ -1,8 +1,10 @@
 import { useEffect, useEffectEvent, useId, useRef, type ReactNode, type RefObject } from "react";
 import { Button } from "@components/Button";
+import { cx } from "@services";
 import "./ConfirmDialog.css";
 
 interface ConfirmDialogProps {
+  className?: string;
   title: string;
   children: ReactNode;
   decoration?: ReactNode;
@@ -23,7 +25,7 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-export const ConfirmDialog = ({ title, children, decoration, showCancel = true, restoreFocusRef, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
+export const ConfirmDialog = ({ className, title, children, decoration, showCancel = true, restoreFocusRef, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -58,7 +60,7 @@ export const ConfirmDialog = ({ title, children, decoration, showCancel = true, 
   return (
     <dialog
       ref={dialogRef}
-      className={decoration ? "ConfirmDialog decorated" : "ConfirmDialog"}
+      className={cx("ConfirmDialog", !!decoration && "decorated", className)}
       role={role}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
