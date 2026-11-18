@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
-import { Archive, X } from "lucide-react";
+import { Archive, Rows3, Rows4, X } from "lucide-react";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
 import { useDocumentDeletion } from "@components/DeleteDocumentModal";
@@ -8,8 +8,9 @@ import { DocumentTable, DocumentTableSkeleton, type DocumentField } from "@compo
 import { EmptyState } from "@components/EmptyState";
 import { Select } from "@components/Select";
 import { TextField } from "@components/TextField";
-import { useCache, useLoadFailure } from "@contexts";
-import { getDocumentArchive, isUnauthorized, type DocumentArchive } from "@services";
+import { Toggle } from "@components/Toggle";
+import { useCache, useCompactMode, useLoadFailure } from "@contexts";
+import { cx, getDocumentArchive, isUnauthorized, type DocumentArchive } from "@services";
 
 import ARCHIVE_PAGE_CONFIG from "./ArchivePage.json";
 import "./ArchivePage.css";
@@ -51,6 +52,7 @@ export const ArchivePage = () => {
   const { attempt, reportLoadFailure } = useLoadFailure(ARCHIVE_COPY.LOAD_ERROR, ARCHIVE_COPY.RETRY);
   const urlQuery = archiveQuery(searchParams);
   const draft = filtersFrom(searchParams);
+  const [compact, setCompact] = useCompactMode();
   const [query, setQuery] = useState(urlQuery);
   const [archive, setArchive] = useState<LoadedArchive | null>(() => {
     const data = cache.get<DocumentArchive>(`${ARCHIVE_CACHE_KEY}?${query}`);
@@ -196,7 +198,7 @@ export const ArchivePage = () => {
   };
 
   return (
-    <div className="ArchivePage">
+    <div className={cx("ArchivePage", compact && "compact")}>
       {deleteModal}
       <section aria-labelledby="archive-title">
         <h1 id="archive-title">
@@ -261,6 +263,13 @@ export const ArchivePage = () => {
                 <X size={16} aria-hidden="true" />
                 {FILTERS_COPY.CLEAR}
               </Button>
+              <Toggle
+                checked={compact}
+                onChange={(event) => setCompact(event.target.checked)}
+                offIcon={<Rows3 size={16} />}
+                onIcon={<Rows4 size={16} />}
+                aria-label={ARCHIVE_COPY.COMPACT_MODE}
+              />
             </div>
           </form>
         </Card>
@@ -273,6 +282,7 @@ export const ArchivePage = () => {
                 <DocumentTable
                   docs={results.documents}
                   fields={ARCHIVE_FIELDS}
+                  compact={compact}
                   highlights={highlights}
                   onDelete={requestDelete}
                   deletingId={deletingId}

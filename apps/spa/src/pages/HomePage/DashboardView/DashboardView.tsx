@@ -6,7 +6,7 @@ import type { DocumentField } from "@components/DocumentTable";
 import { Link } from "@components/Link";
 import { SearchField } from "@components/SearchField";
 import { Toggle } from "@components/Toggle";
-import { useCache, useLoadFailure, useStoredBoolean } from "@contexts";
+import { useCache, useCompactMode, useLoadFailure } from "@contexts";
 import { cx, getDocumentDashboard, type DocumentDashboard } from "@services";
 
 import HOME_CONFIG from "../HomePage.json";
@@ -16,7 +16,6 @@ import "./DashboardView.css";
 
 const DASHBOARD_COPY = HOME_CONFIG.DASHBOARD;
 const DASHBOARD_CACHE_KEY = "dashboard";
-const COMPACT_STORAGE_KEY = "coreview.dashboard.compact";
 const SEARCH_DEBOUNCE_MS = 300;
 
 const DASHBOARD_CONFIG = {
@@ -54,7 +53,7 @@ export const DashboardView = () => {
   const { key: navigationKey } = useLocation();
   const { attempt, reportLoadFailure } = useLoadFailure(DASHBOARD_COPY.LOAD_ERROR, DASHBOARD_COPY.RETRY);
   const [dashboard, setDashboard] = useState<DocumentDashboard | null>(() => cache.get<DocumentDashboard>(DASHBOARD_CACHE_KEY) ?? null);
-  const [compact, setCompact] = useStoredBoolean(COMPACT_STORAGE_KEY);
+  const [compact, setCompact] = useCompactMode();
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const index = useMemo(() => createDashboardIndex(dashboard ? [

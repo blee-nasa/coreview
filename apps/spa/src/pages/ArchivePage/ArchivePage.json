@@ -5,6 +5,7 @@
     "LOAD_ERROR": "Unable to load archived documents.",
     "RETRY": "Try again",
     "RESULTS_LABEL": "Archived documents",
+    "COMPACT_MODE": "Compact mode",
     "FILTERS": {
       "LABEL": "Filter archived documents",
       "SCOPE": "Show",

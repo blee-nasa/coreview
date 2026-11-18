@@ -113,7 +113,8 @@
 
   .formActions {
     display: flex;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.75rem;
 
     button {
       white-space: nowrap;
@@ -130,5 +131,26 @@
     color: var(--color-gray);
     font-size: 0.9375rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  &.compact {
+    padding: 0.5rem 0.5rem 1rem;
+
+    section {
+      gap: 0.5rem;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    .filters {
+      padding: 0.5rem;
+    }
+
+    .resultsFrame {
+      padding: 0;
+    }
   }
 }
