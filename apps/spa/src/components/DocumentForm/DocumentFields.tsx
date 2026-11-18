@@ -34,7 +34,7 @@ export const DocumentFields = ({ draft, errors, options, disabled, subjectLocked
         required
         loading={loading}
         isValid={errors.category ? false : undefined}
-        onChange={(event) => onChange("category", event.target.value)}
+        onChange={(value) => onChange("category", value)}
       />
       <TextField
         label={COPY.OTHER_TYPE}
@@ -53,7 +53,7 @@ export const DocumentFields = ({ draft, errors, options, disabled, subjectLocked
         disabled={subjectLocked}
         loading={loading}
         isValid={errors.subjectId ? false : undefined}
-        onChange={(event) => onChange("subjectId", event.target.value)}
+        onChange={(value) => onChange("subjectId", value)}
       />
       <TextField
         label={COPY.OTHER_SUBJECT}

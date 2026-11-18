@@ -181,8 +181,7 @@ export const ArchivePage = () => {
     return () => observer.disconnect();
   }, [pending, failed, results, query, archive?.query]);
 
-  const updateDraft = (key: FilterKey) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { value } = event.target;
+  const setFilter = (key: FilterKey) => (value: string) => {
     setSearchParams((current) => {
       const next = new URLSearchParams(current);
       if (value) next.set(key, value);
@@ -217,10 +216,10 @@ export const ArchivePage = () => {
               ]}
               value={draft.scope}
               loading={!options}
-              onChange={updateDraft("scope")}
+              onChange={setFilter("scope")}
             />
-            <TextField label={FILTERS_COPY.TITLE} name="title" value={draft.title} placeholder={FILTERS_COPY.TITLE_PLACEHOLDER} onChange={updateDraft("title")} />
-            <TextField label={FILTERS_COPY.AUTHOR} name="author" value={draft.author} placeholder={FILTERS_COPY.AUTHOR_PLACEHOLDER} onChange={updateDraft("author")} />
+            <TextField label={FILTERS_COPY.TITLE} name="title" value={draft.title} placeholder={FILTERS_COPY.TITLE_PLACEHOLDER} onChange={(event) => setFilter("title")(event.target.value)} />
+            <TextField label={FILTERS_COPY.AUTHOR} name="author" value={draft.author} placeholder={FILTERS_COPY.AUTHOR_PLACEHOLDER} onChange={(event) => setFilter("author")(event.target.value)} />
             <Select
               label={FILTERS_COPY.YEAR}
               name="year"
@@ -228,7 +227,7 @@ export const ArchivePage = () => {
               options={options?.years.map((year) => ({ value: String(year), label: String(year) })) ?? []}
               value={draft.year}
               loading={!options}
-              onChange={updateDraft("year")}
+              onChange={setFilter("year")}
             />
             <Select
               label={FILTERS_COPY.SUBJECT}
@@ -237,7 +236,7 @@ export const ArchivePage = () => {
               options={options?.subjects.map((subject) => ({ value: String(subject.id), label: subject.name })) ?? []}
               value={draft.subjectId}
               loading={!options}
-              onChange={updateDraft("subjectId")}
+              onChange={setFilter("subjectId")}
             />
             <Select
               label={FILTERS_COPY.CATEGORY}
@@ -246,7 +245,7 @@ export const ArchivePage = () => {
               options={options?.documentTypes ?? []}
               value={draft.category}
               loading={!options}
-              onChange={updateDraft("category")}
+              onChange={setFilter("category")}
             />
             <Select
               label={FILTERS_COPY.CONTACT}
@@ -255,7 +254,7 @@ export const ArchivePage = () => {
               options={options?.contacts.map((contact) => ({ value: String(contact.id), label: contact.name ?? "" })) ?? []}
               value={draft.contactId}
               loading={!options}
-              onChange={updateDraft("contactId")}
+              onChange={setFilter("contactId")}
             />
             <div className="formActions">
               <Button variant="secondary" onClick={clear}>

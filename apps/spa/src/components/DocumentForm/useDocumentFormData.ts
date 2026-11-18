@@ -3,11 +3,13 @@ import { useCache } from "@contexts";
 import {
   documentCacheKey,
   getAuthors,
+  getAuthorSuggestions,
   getDocument,
   getNewDocumentOptions,
   HttpError,
   isUnauthorized,
-  type Author,
+  type AuthorChoice,
+  type PotentialAuthor,
   type DocumentDetail,
   type NewDocumentOptions,
 } from "@services";
@@ -26,7 +28,8 @@ export const useDocumentFormData = (
 ) => {
   const cache = useCache();
   const detailKey = documentId === undefined ? null : documentCacheKey(documentId);
-  const [users, setUsers] = useState(() => cache.get<Author[]>(AUTHORS_CACHE_KEY) ?? null);
+  const [users, setUsers] = useState(() => cache.get<PotentialAuthor[]>(AUTHORS_CACHE_KEY) ?? null);
+  const [suggestions, setSuggestions] = useState<AuthorChoice[] | null>(null);
   const [options, setOptions] = useState(() => cache.get<NewDocumentOptions>(OPTIONS_CACHE_KEY) ?? null);
   const [detail, setDetail] = useState(() => detailKey ? cache.get<DocumentDetail>(detailKey) ?? null : null);
   const [notFound, setNotFound] = useState(false);
@@ -36,9 +39,15 @@ export const useDocumentFormData = (
     const { signal } = controller;
     let dismissErrorToast: (() => void) | undefined;
     Promise.allSettled([
-      getAuthors(signal).then((result) => {
-        if (!signal.aborted) setUsers(result);
-      }),
+      documentId === undefined
+        ? getAuthorSuggestions(signal).then((result) => {
+          if (signal.aborted) return;
+          setSuggestions(result);
+          setUsers(result.filter(({ source }) => source === "user"));
+        })
+        : getAuthors(signal).then((result) => {
+          if (!signal.aborted) setUsers(result);
+        }),
       getNewDocumentOptions(signal).then((result) => {
         if (!signal.aborted) setOptions(result);
       }),
@@ -73,5 +82,6 @@ export const useDocumentFormData = (
     if (detail && detailKey) cache.set(detailKey, detail);
   }, [cache, detail, detailKey]);
 
-  return { users, options, detail, notFound };
+  const authorChoices = documentId === undefined ? suggestions : users;
+  return { users, authorChoices, options, detail, notFound };
 };

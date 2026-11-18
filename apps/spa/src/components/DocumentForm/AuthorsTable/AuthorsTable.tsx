@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { EditableCell } from "@components/EditableCell";
 import { IconButton } from "@components/IconButton";
 import { Select } from "@components/Select";
-import { cx, type Author } from "@services";
+import { authorFromChoice, cx, type Author, type AuthorChoice } from "@services";
 import DOCUMENT_FORM_CONFIG from "../DocumentForm.json";
 import "./AuthorsTable.css";
 
@@ -16,20 +16,23 @@ const AUTHOR_FIELDS = [
 ] as const;
 
 type AuthorField = (typeof AUTHOR_FIELDS)[number]["field"];
+const choiceValue = ({ id, source = "user" }: AuthorChoice) => `${source}:${id}`;
 
 interface AuthorsTableProps {
   authors: Author[];
-  /** Users who can be added; null while they load. */
-  users: Author[] | null;
+  choices: AuthorChoice[] | null;
   disabled?: boolean;
   /** false highlights the table and any author missing a name. */
   isValid?: boolean;
   onChange: (authors: Author[]) => void;
 }
 
-export const AuthorsTable = ({ authors, users, disabled, isValid, onChange }: AuthorsTableProps) => {
-  const loading = users === null;
-  const available = (users ?? []).filter(({ id }) => !authors.some((author) => author.id === id));
+export const AuthorsTable = ({ authors, choices, disabled, isValid, onChange }: AuthorsTableProps) => {
+  const loading = choices === null;
+  const available = (choices ?? []).filter(({ id, source }) => !authors.some((author) =>
+    source === "historical" ? author.historicalId === id : author.id === id,
+  ));
+  const nextDraftId = () => Math.min(0, ...authors.map(({ id }) => id)) - 1;
 
   const update = (id: number, field: AuthorField, value: string) =>
     onChange(authors.map((author) => author.id === id ? { ...author, [field]: value } : author));
@@ -41,14 +44,17 @@ export const AuthorsTable = ({ authors, users, disabled, isValid, onChange }: Au
     onChange(reordered);
   };
 
-  const add = (value: string) => {
+  const add = (value: string, query: string) => {
     if (value === BLANK_AUTHOR_VALUE) {
-      const id = Math.min(0, ...authors.map((author) => author.id)) - 1;
-      onChange([...authors, { id, name: "", affiliation: "", phone: "", email: "" }]);
+      onChange([...authors, { id: nextDraftId(), name: query, affiliation: "", phone: "", email: "" }]);
       return;
     }
-    const user = available.find(({ id }) => String(id) === value);
-    if (user) onChange([...authors, { ...user, affiliation: user.affiliation ?? "", phone: user.phone ?? "" }]);
+    const choice = available.find((option) => choiceValue(option) === value);
+    if (!choice) return;
+    const author = authorFromChoice(choice);
+    onChange([...authors, choice.source === "historical"
+      ? { ...author, id: nextDraftId(), historicalId: choice.id }
+      : author]);
   };
 
   return (
@@ -107,13 +113,29 @@ export const AuthorsTable = ({ authors, users, disabled, isValid, onChange }: Au
                     value=""
                     placeholder={COPY.ADD_ANOTHER}
                     options={[
-                      ...available.map(({ id, name }) => ({ value: String(id), label: name })),
-                      { value: BLANK_AUTHOR_VALUE, label: COPY.BLANK_AUTHOR },
+                      ...available.map((choice) => ({
+                        value: choiceValue(choice),
+                        label: choice.name,
+                        note: choice.source === "historical" ? COPY.HISTORICAL_AUTHOR : undefined,
+                        searchTerms: [choice.email, choice.affiliation, choice.org].filter((term): term is string => !!term),
+                      })),
+                      {
+                        value: BLANK_AUTHOR_VALUE,
+                        label: COPY.BLANK_AUTHOR,
+                        pinned: true,
+                        queryLabel: (query) => {
+                          const [before, after] = COPY.NAMED_AUTHOR.split("{name}");
+                          return <>{before}<strong>{query}</strong>{after}</>;
+                        },
+                      },
                     ]}
+                    searchable
+                    searchLabel={COPY.SEARCH}
+                    noResultsMessage={COPY.NO_MATCHES}
                     loading={loading}
                     disabled={disabled}
                     isValid={isValid === false && authors.length === 0 ? false : undefined}
-                    onChange={(event) => add(event.target.value)}
+                    onChange={add}
                   />
                 </div>
               </td>

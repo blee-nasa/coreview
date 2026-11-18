@@ -1,5 +1,5 @@
 export { canAccess, getPageAccess } from "./access";
-export { getAuthors, type Author } from "./authors";
+export { authorFromChoice, getAuthors, getAuthorSuggestions, type Author, type AuthorChoice, type PotentialAuthor } from "./authors";
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
 export { approveDocument, createDocument, deleteDocument, documentCacheKey, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
 export { cx } from "./classNames";

@@ -13,7 +13,11 @@
     "EMPTY": "No authors added yet.",
     "ADD_LABEL": "Add author",
     "ADD_ANOTHER": "Add another author",
+    "HISTORICAL_AUTHOR": "(Previous Submission)",
     "BLANK_AUTHOR": "Author not in CoReview…",
+    "NAMED_AUTHOR": "Add {name} to CoReview…",
+    "SEARCH": "Search by name, email, affiliation, or organization",
+    "NO_MATCHES": "No matching authors",
     "MOVE_UP": "Move author up",
     "MOVE_DOWN": "Move author down",
     "REMOVE": "Remove author"

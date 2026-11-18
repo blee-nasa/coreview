@@ -18,7 +18,7 @@ import { MessageSlot } from "@components/MessageSlot";
 import { Notice } from "@components/Notice";
 import { Tooltip } from "@components/Tooltip";
 import { useCache, useLoadFailure, useSession, useSessionExpiration, useToasts } from "@contexts";
-import { createDocument, isUnauthorized, type Author } from "@services";
+import { authorFromChoice, createDocument, isUnauthorized, type Author, type PotentialAuthor } from "@services";
 import { ClearFormDialog } from "./ClearFormDialog";
 import { SubmissionSummary } from "./SubmissionSummary";
 import NEW_DOCUMENT_CONFIG from "./NewDocumentPage.json";
@@ -30,9 +30,9 @@ const MESSAGE_PLACEHOLDER = [COPY.SUBMITTING, COPY.SUBMIT_ERROR]
   .reduce((longest, message) => message.length > longest.length ? message : longest, "");
 const REQUIRED_FIELDS: (keyof DraftErrors)[] = ["title", "authors", "category", "otherDocType", "subjectId", "otherSubject", "file"];
 
-const defaultAuthors = (users: Author[] | null, userId: number | undefined): Author[] => {
+const defaultAuthors = (users: PotentialAuthor[] | null, userId: number | undefined): Author[] => {
   const user = users?.find(({ id }) => id === userId);
-  return user ? [{ ...user, affiliation: user.affiliation ?? "", phone: user.phone ?? "" }] : [];
+  return user ? [authorFromChoice(user)] : [];
 };
 
 export const NewDocumentPage = () => {
@@ -42,7 +42,7 @@ export const NewDocumentPage = () => {
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
   const { attempt, reportLoadFailure } = useLoadFailure(COPY.LOAD_ERROR, COPY.RETRY);
-  const { users, options } = useDocumentFormData(attempt, reportLoadFailure);
+  const { users, authorChoices, options } = useDocumentFormData(attempt, reportLoadFailure);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [clearing, setClearing] = useState(false);
@@ -113,7 +113,7 @@ export const NewDocumentPage = () => {
         draft={draft}
         errors={errors}
         options={options}
-        users={users}
+        authorChoices={authorChoices}
         busy={submitting}
         onChange={change}
         onSubmit={submit}

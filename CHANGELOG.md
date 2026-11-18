@@ -5,7 +5,7 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-##### **2.0.0** - 2026-11-13
+##### **2.0.0** - UNRELEASED
 
 CoReview 2.0 is a redesigned interface for every part of the document review process. The classic interface is still available: opt out from **Settings**, and opt back in from the classic **Edit Account** page.
 
@@ -18,6 +18,7 @@ CoReview 2.0 is a redesigned interface for every part of the document review pro
 - **Archive** - search completed documents by title, author, year, subject, type, point of contact, or whether they're yours or managed by you. Matches are highlighted, more results load as you scroll, and the filters are part of the address, so a search can be bookmarked or shared. View and download files and NF1915 forms straight from the list.
 - **Profile** - edit your details in place; each change saves when you leave the field. Change your password or delete your account from the same page.
 - **Invite users** - branch managers can invite new users from the navigation menu.
+- **Author search** - when adding an author, type to search users by name, email, affiliation, or organization. Close misspellings still match, matching text is highlighted, and a match found outside the name is shown beside it. If nobody matches, add the typed name as an author who isn't in CoReview.
 - **Settings** - opt out of CoReview 2.0. A short countdown takes you to the classic interface, which confirms the change.
 
 ###### Changed

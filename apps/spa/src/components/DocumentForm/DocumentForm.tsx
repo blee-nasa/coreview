@@ -1,6 +1,6 @@
 import type { FormEvent, ReactNode, RefObject } from "react";
 import { TextField } from "@components/TextField";
-import type { Author, NewDocumentOptions } from "@services";
+import type { AuthorChoice, NewDocumentOptions } from "@services";
 import { AuthorsTable } from "./AuthorsTable";
 import { ConferenceFields } from "./ConferenceFields";
 import { DetailsFields } from "./DetailsFields";
@@ -16,8 +16,8 @@ interface DocumentFormProps {
   errors: DraftErrors;
   /** null while the choices load. */
   options: NewDocumentOptions | null;
-  /** Users who can be added as authors; null while they load. */
-  users: Author[] | null;
+  /** Authors who can be added; null while they load. */
+  authorChoices: AuthorChoice[] | null;
   /** Disables the fields while a save is pending. */
   busy?: boolean;
   /** Shows empty, pulsing fields while the document being edited loads. */
@@ -38,7 +38,7 @@ export const DocumentForm = ({
   draft,
   errors,
   options,
-  users,
+  authorChoices,
   busy = false,
   loading = false,
   editing = false,
@@ -61,7 +61,7 @@ export const DocumentForm = ({
       />
       <AuthorsTable
         authors={draft.authors}
-        users={loading ? null : users}
+        choices={loading ? null : authorChoices}
         disabled={busy || loading}
         isValid={errors.authors ? false : undefined}
         onChange={(authors) => onChange("authors", authors)}

@@ -75,7 +75,29 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/Author"
+                  $ref: "#/components/schemas/PotentialAuthor"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/authors/suggestions:
+    get:
+      operationId: getAuthorSuggestions
+      summary: List account and historical author suggestions for new document submissions, by name
+      description: Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email.
+      responses:
+        "200":
+          description: Account and historical author suggestions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuthorSuggestion"
         "304":
           description: Unchanged since the ETag sent in If-None-Match
         "401":
@@ -744,6 +766,50 @@ components:
           nullable: true
         email:
           type: string
+    PotentialAuthor:
+      type: object
+      required: [id, name, affiliation, phone, email, org]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        affiliation:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        email:
+          type: string
+        org:
+          type: string
+          nullable: true
+    AuthorSuggestion:
+      type: object
+      required: [source, id, name, affiliation, phone, email, org]
+      additionalProperties: false
+      properties:
+        source:
+          type: string
+          enum: [user, historical]
+        id:
+          type: integer
+          description: User ID for account suggestions, or document-author record ID for historical suggestions
+        name:
+          type: string
+        affiliation:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        email:
+          type: string
+        org:
+          type: string
+          nullable: true
     NewDocumentOptions:
       type: object
       required: [documentTypes, subjects, availabilityTypes, csrfToken]

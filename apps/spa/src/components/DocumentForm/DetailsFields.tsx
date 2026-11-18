@@ -42,7 +42,7 @@ export const DetailsFields = ({ draft, errors, options, disabled, withFile = tru
       options={(options?.availabilityTypes ?? []).map((type) => ({ value: type, label: type }))}
       value={draft.availability}
       loading={!options}
-      onChange={(event) => onChange("availability", event.target.value)}
+      onChange={(value) => onChange("availability", value)}
     />
     <TextField label={COPY.WBS} value={draft.wbs} onChange={(event) => onChange("wbs", event.target.value)} />
     <TextField

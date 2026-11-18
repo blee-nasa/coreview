@@ -63,7 +63,7 @@ export const EditDocumentPage = () => {
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
   const { attempt, reportLoadFailure } = useLoadFailure(COPY.LOAD_ERROR, COPY.RETRY);
-  const { users, options, detail, notFound } = useDocumentFormData(attempt, reportLoadFailure, validId ? id : undefined);
+  const { authorChoices, options, detail, notFound } = useDocumentFormData(attempt, reportLoadFailure, validId ? id : undefined);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const { draft, setDraft, errors, change, report, formRef } = useDocumentDraft(
@@ -135,7 +135,7 @@ export const EditDocumentPage = () => {
         draft={draft}
         errors={errors}
         options={options}
-        users={users}
+        authorChoices={authorChoices}
         busy={saving}
         loading={!detail}
         editing

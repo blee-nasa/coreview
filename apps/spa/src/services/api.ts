@@ -55,6 +55,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/authors/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List account and historical author suggestions for new document submissions, by name
+         * @description Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email.
+         */
+        get: operations["getAuthorSuggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/documents": {
         parameters: {
             query?: never;
@@ -327,6 +347,25 @@ export interface components {
             affiliation: string | null;
             phone: string | null;
             email: string;
+        };
+        PotentialAuthor: {
+            id: number;
+            name: string;
+            affiliation: string | null;
+            phone: string | null;
+            email: string;
+            org: string | null;
+        };
+        AuthorSuggestion: {
+            /** @enum {string} */
+            source: "user" | "historical";
+            /** @description User ID for account suggestions, or document-author record ID for historical suggestions */
+            id: number;
+            name: string;
+            affiliation: string | null;
+            phone: string | null;
+            email: string;
+            org: string | null;
         };
         NewDocumentOptions: {
             documentTypes: {
@@ -760,7 +799,43 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Author"][];
+                    "application/json": components["schemas"]["PotentialAuthor"][];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAuthorSuggestions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Account and historical author suggestions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorSuggestion"][];
                 };
             };
             /** @description Unchanged since the ETag sent in If-None-Match */

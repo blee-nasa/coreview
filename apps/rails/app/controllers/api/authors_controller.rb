@@ -2,12 +2,19 @@
 
 module Api
   class AuthorsController < ActionController::API
-    def index
-      user = request.env['warden']&.user
-      return render json: { error: 'Not signed in' }, status: :unauthorized unless user
-      return unless stale?(etag: User.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)')))
+    include ApiAuthentication
 
-      render json: User.order(:name).as_json(only: %i[id name affiliation phone email])
+    def index
+      return unless stale?(etag: ['authors-v2', User.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)'))])
+
+      render json: User.order(:name).as_json(only: %i[id name affiliation phone email org])
+    end
+
+    def suggestions
+      author_suggestions = AuthorSuggestions.new(@user)
+      return unless stale?(etag: author_suggestions.etag)
+
+      render json: author_suggestions.call
     end
   end
 end

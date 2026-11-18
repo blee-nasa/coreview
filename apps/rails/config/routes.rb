@@ -13,7 +13,9 @@ Rails.application.routes.draw do
   get 'health', to: 'health#show'
 
   namespace :api do
-    resources :authors, only: [:index]
+    resources :authors, only: [:index] do
+      get :suggestions, on: :collection
+    end
     resources :documents, only: %i[index show new create update destroy] do
       get :dashboard, on: :collection
       get :archive, on: :collection
