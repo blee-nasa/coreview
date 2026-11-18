@@ -56,12 +56,29 @@
 
   .filters form {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem 0.75rem;
     align-items: end;
 
     >* {
       min-width: 0;
+    }
+
+    >.formActions {
+      justify-self: start;
+    }
+
+    /* Seven fields and Clear: one row, else two balanced rows of four. */
+    @container (min-width: 46rem) {
+      & {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @container (min-width: 88rem) {
+      & {
+        grid-template-columns: repeat(7, minmax(0, 1fr)) auto;
+      }
     }
 
     label {
@@ -73,6 +90,7 @@
 
   .filters {
     flex-shrink: 0;
+    container-type: inline-size;
   }
 
   .resultsFrame {
