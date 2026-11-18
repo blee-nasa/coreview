@@ -84,11 +84,32 @@
   }
 
   .toolbar {
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: minmax(6rem, 1fr) minmax(0, 40rem) minmax(6rem, 1fr);
+    align-items: center;
+    gap: 1rem;
     margin-bottom: -1.25rem;
     font-size: 0.875rem;
     color: var(--color-gray);
+
+    .SearchField {
+      grid-column: 2;
+      max-width: 40rem;
+    }
+
+    .Toggle {
+      grid-column: 3;
+      justify-self: start;
+    }
+  }
+
+  .searchStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   &.compact {

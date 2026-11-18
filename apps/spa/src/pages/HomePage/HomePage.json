@@ -1,5 +1,12 @@
 {
   "DASHBOARD": {
+    "SEARCH": {
+      "LABEL": "Search active documents",
+      "PLACEHOLDER": "Search active documents...",
+      "CLEAR": "Clear search",
+      "NO_MATCHES": "No matching documents in this section.",
+      "RESULT_COUNT": "Matching documents: {count}"
+    },
     "ACTIONS": {
       "TITLE": "Your Actions",
       "EMPTY_MESSAGE": "No documents awaiting your review."

@@ -440,6 +440,7 @@ export interface components {
             stage: string;
             category: string | null;
             contact: string;
+            subject: string | null;
             lastRevised: string | null;
             /** Format: date */
             dueDate: string | null;

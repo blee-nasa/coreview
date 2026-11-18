@@ -1,0 +1,10 @@
+{
+  "SEARCH_FIELD": {
+    "TITLE": "<SearchField />",
+    "LABEL": "Search documents",
+    "PLACEHOLDER": "Search documents...",
+    "CLEAR": "Clear search",
+    "DISABLED": "Disabled search",
+    "LOADING": "Loading search"
+  }
+}

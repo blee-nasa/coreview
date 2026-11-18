@@ -24,6 +24,7 @@ import {
   MessageSlotExample,
   NasaMeatballExample,
   NoticeExample,
+  SearchFieldExample,
   SectionHeadingExample,
   SelectExample,
   SkeletonExample,
@@ -65,6 +66,7 @@ export const UiPage = () => (
     <MessageSlotExample />
     <NasaMeatballExample />
     <NoticeExample />
+    <SearchFieldExample />
     <SectionHeadingExample />
     <SelectExample />
     <SkeletonExample />

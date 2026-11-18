@@ -39,6 +39,7 @@ const cellClass = (field: DocumentField) => ACTION_FIELDS.includes(field) ? `${f
 
 export type DocumentField = keyof typeof FIELD_LABELS;
 export type DeletableDocument = DashboardDocument | ArchiveDocument;
+export type DocumentHighlights = Partial<Record<DocumentField, (readonly [number, number])[]>>;
 
 interface DocumentTableProps {
   docs?: (DocumentSummary | DashboardDocument | ArchiveDocument)[];
@@ -46,12 +47,13 @@ interface DocumentTableProps {
   onDelete?: (document: DeletableDocument) => void;
   deletingId?: number | null;
   highlights?: Partial<Record<DocumentField, string>>;
+  matchHighlights?: ReadonlyMap<number, DocumentHighlights>;
   compact?: boolean;
 }
 
 const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
-export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, compact = false }: DocumentTableProps) => {
+export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, matchHighlights, compact = false }: DocumentTableProps) => {
   const navigate = useNavigate();
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
   const displayFields = compact ? [...fields] : fields;
@@ -64,15 +66,29 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     : docs;
   const SortIcon = sortDirection === "asc" ? ArrowUp : sortDirection === "desc" ? ArrowDown : ArrowUpDown;
 
-  const highlightText = (text: string, field: DocumentField) => {
+  const highlightText = (text: string, field: DocumentField, id: number) => {
+    const ranges = matchHighlights?.get(id)?.[field];
+    if (ranges?.length) {
+      const parts = [];
+      let cursor = 0;
+      for (const [start, end] of [...ranges].sort(([first], [second]) => first - second)) {
+        if (end < cursor) continue;
+        const from = Math.max(start, cursor);
+        if (from > cursor) parts.push(text.slice(cursor, from));
+        parts.push(<mark key={from}>{text.slice(from, end + 1)}</mark>);
+        cursor = end + 1;
+      }
+      parts.push(text.slice(cursor));
+      return parts;
+    }
     const term = highlights[field]?.trim();
     if (!term) return text;
     const pattern = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
     return text.split(pattern).map((part, index) => index % 2 === 1 ? <mark key={index}>{part}</mark> : part);
   };
 
-  const clipText = (text: string, field: DocumentField) => (
-    <span className="clip" title={text}>{highlightText(text, field)}</span>
+  const clipText = (text: string, field: DocumentField, id: number) => (
+    <span className="clip" title={text}>{highlightText(text, field, id)}</span>
   );
 
   const renderField = (document: DocumentSummary | DashboardDocument | ArchiveDocument, field: DocumentField) => {
@@ -80,28 +96,31 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     const archived = "completedOn" in document ? document : null;
     const deletable = details ?? archived;
     const category = "category" in document ? document.category : null;
+    const matched = matchHighlights?.get(document.id);
 
     switch (field) {
       case "stage":
-        return <DocumentStatusBadge status={details?.stage} compact={compact} />;
+        return matched?.stage?.length
+          ? <mark><DocumentStatusBadge status={details?.stage} compact={compact} /></mark>
+          : <DocumentStatusBadge status={details?.stage} compact={compact} />;
       case "category": {
         const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
         if (compact) {
-          const IconBox = category && category === highlights.category ? "mark" : "span";
+          const IconBox = matched?.category?.length || (category && category === highlights.category) ? "mark" : "span";
           return (
             <IconBox className="iconBox">
               <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />
             </IconBox>
           );
         }
-        return category && category === highlights.category
+        return matched?.category?.length || (category && category === highlights.category)
           ? <mark><DocumentTypeBadge type={category} /></mark>
           : <DocumentTypeBadge type={category} />;
       }
       case "contact":
-        return clipText(("contact" in document && document.contact) || "-", field);
+        return clipText(("contact" in document && document.contact) || "-", field, document.id);
       case "subject":
-        return clipText(archived?.subject || "-", field);
+        return clipText(("subject" in document && document.subject) || "-", field, document.id);
       case "completedOn":
         return archived?.completedOn || "-";
       case "file":
@@ -154,11 +173,11 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         return (
           <div className="titleContent">
             {!compact && <DocumentIcon type={category} />}
-            <span title={compact ? document.title : undefined}>{highlightText(document.title, field)}</span>
+            <span title={compact ? document.title : undefined}>{highlightText(document.title, field, document.id)}</span>
           </div>
         );
       case "authors":
-        return clipText(document.authors.map((author) => author.name).filter(Boolean).join(", "), field);
+        return clipText(document.authors.map((author) => author.name).filter(Boolean).join(", "), field, document.id);
       case "delete":
         return deletable?.canDelete && onDelete ? (
           <button

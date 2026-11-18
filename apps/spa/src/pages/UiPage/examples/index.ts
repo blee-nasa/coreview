@@ -22,6 +22,7 @@ export { LinkExample } from "./LinkExample";
 export { MessageSlotExample } from "./MessageSlotExample";
 export { NasaMeatballExample } from "./NasaMeatballExample";
 export { NoticeExample } from "./NoticeExample";
+export { SearchFieldExample } from "./SearchFieldExample";
 export { SectionHeadingExample } from "./SectionHeadingExample";
 export { SelectExample } from "./SelectExample";
 export { SkeletonExample } from "./SkeletonExample";

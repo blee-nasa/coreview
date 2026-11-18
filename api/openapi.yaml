@@ -954,7 +954,7 @@ components:
           type: string
     DashboardDocument:
       type: object
-      required: [id, title, authors, stage, category, contact, lastRevised, dueDate, submittedOn, roles, canView, assignmentPath, canDelete]
+      required: [id, title, authors, stage, category, contact, subject, lastRevised, dueDate, submittedOn, roles, canView, assignmentPath, canDelete]
       additionalProperties: false
       properties:
         id:
@@ -970,6 +970,9 @@ components:
           nullable: true
         contact:
           type: string
+        subject:
+          type: string
+          nullable: true
         lastRevised:
           type: string
           nullable: true

@@ -26,9 +26,11 @@ module Api
     end
 
     def dashboard
-      return unless stale?(etag: ['dashboard-v2', @user, session_etag, dashboard_fingerprint])
+      return unless stale?(etag: ['dashboard-v3', @user, session_etag, dashboard_fingerprint])
 
       groups = DocumentDashboard.new(@user).call
+      documents = groups.values_at(:assigned, :submitted, :managed, :pending_assignment).flat_map(&:to_a)
+      ActiveRecord::Associations::Preloader.new(records: documents, associations: :subject).call
       render json: {
         assigned: groups[:assigned].map { |document| dashboard_document(document) },
         submitted: groups[:submitted].map { |document| dashboard_document(document) },
@@ -255,6 +257,7 @@ module Api
         stage: DocumentStatus.new(document, true).call,
         category: document.category,
         contact: document.user.name,
+        subject: document.subject && document_subject_label(document.subject),
         lastRevised: formatted_date,
         dueDate: document.date_due&.iso8601,
         submittedOn: document.created_at.to_date.iso8601,

@@ -10,6 +10,7 @@ export const DocumentTableExample = () => (
     <DocumentTable
       compact
       docs={[{ id: 2, title: "Compact mode truncates long titles and shows the full title on hover: thermal protection system qualification report", authors: [{ id: 2, name: "Jordan Lee" }] }]}
+      matchHighlights={new Map([[2, { title: [[0, 11]] }]])}
     />
   </div>
 );
