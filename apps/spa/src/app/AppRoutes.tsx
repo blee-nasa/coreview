@@ -1,16 +1,9 @@
-import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router";
 import { NotFound } from "@components/NotFound";
 import { useSession } from "@contexts";
-import { canAccess, getPageAccess, redirectToRails } from "@services";
+import { canAccess, getPageAccess } from "@services";
 import { AssignmentsPage, ChangelogPage, DocumentPage, EditDocumentPage, HomePage, NewDocumentPage, ProfilePage, SettingsPage, UiPage, ArchivePage, InvitePage } from "@pages";
-interface RedirectProps {
-  to: string;
-}
-const Redirect = ({ to }: RedirectProps) => {
-  useEffect(() => redirectToRails(to), []);
-  return null;
-};
+
 export const AppRoutes = () => {
   const user = useSession();
   const location = useLocation();
