@@ -6,13 +6,12 @@ import {
   DocumentForm,
   draftFromDetail,
   emptyDraft,
-  OTHER_CATEGORY,
-  OTHER_SUBJECT,
+  findSubject,
   sanitizeTitle,
   useDocumentDraft,
   useDocumentFormData,
   validateDraft,
-  type DraftErrors,
+  withUnusedOtherFieldsCleared,
   type NewDocumentDraft,
 } from "@components/DocumentForm";
 import { Link } from "@components/Link";
@@ -20,15 +19,22 @@ import { MessageSlot } from "@components/MessageSlot";
 import { NotFound } from "@components/NotFound";
 import { Notice } from "@components/Notice";
 import { useCache, useLoadFailure, useSessionExpiration, useToasts } from "@contexts";
-import { documentCacheKey, isUnauthorized, updateDocument } from "@services";
+import { documentCacheKey, isUnauthorized, longestText, updateDocument, withErrorDetail } from "@services";
 import EDIT_DOCUMENT_CONFIG from "./EditDocumentPage.json";
 import "./EditDocumentPage.css";
 
 const COPY = EDIT_DOCUMENT_CONFIG.PAGE;
-const MESSAGE_PLACEHOLDER = [COPY.SAVING, COPY.SAVE_ERROR]
-  .reduce((longest, message) => message.length > longest.length ? message : longest, "");
+const MESSAGE_PLACEHOLDER = longestText(COPY.SAVING, COPY.SAVE_ERROR);
 
 const sameValue = (first: unknown, second: unknown) => JSON.stringify(first) === JSON.stringify(second);
+
+const applyRefreshToUneditedFields = (current: NewDocumentDraft, saved: NewDocumentDraft, refreshed: NewDocumentDraft) => {
+  const merged = { ...current };
+  for (const field of Object.keys(refreshed) as (keyof NewDocumentDraft)[]) {
+    if (sameValue(current[field], saved[field])) Object.assign(merged, { [field]: refreshed[field] });
+  }
+  return merged;
+};
 
 export const EditDocumentPage = () => {
   const id = Number(useParams().id);
@@ -49,21 +55,13 @@ export const EditDocumentPage = () => {
   const savedRef = useRef<NewDocumentDraft | null>(detail && draftFromDetail(detail));
   const savingRef = useRef(false);
 
-  // A refresh only updates fields the user hasn't changed, and is ignored once a save starts.
   useEffect(() => {
     if (!detail || savingRef.current) return;
     const next = draftFromDetail(detail);
     const saved = savedRef.current;
     savedRef.current = next;
     if (sameValue(saved, next)) return;
-    setDraft((current) => {
-      if (!saved) return next;
-      const merged = { ...current };
-      for (const field of Object.keys(next) as (keyof NewDocumentDraft)[]) {
-        if (sameValue(current[field], saved[field])) Object.assign(merged, { [field]: next[field] });
-      }
-      return merged;
-    });
+    setDraft((current) => saved ? applyRefreshToUneditedFields(current, saved, next) : next);
   }, [detail, setDraft]);
 
   const submit = async (event: FormEvent) => {
@@ -72,16 +70,16 @@ export const EditDocumentPage = () => {
     const submission = { ...draft, title: sanitizeTitle(draft.title) };
     if (submission.title !== draft.title) setDraft(submission);
     setSaveError(null);
-    if (!report(validateDraft(submission, options.subjects, { requireFile: false, saved: savedRef.current ?? undefined }))) return;
-    const subject = options.subjects.find(({ id: subjectId }) => String(subjectId) === submission.subjectId);
+    if (!report(validateDraft(submission, options.subjects, { requireFile: false, allowPastDatesFrom: savedRef.current ?? undefined }))) return;
+    const subject = findSubject(options.subjects, submission.subjectId);
     savingRef.current = true;
     setSaving(true);
     try {
-      const { notice, document } = await updateDocument(detail.id, {
-        ...submission,
-        otherDocType: submission.category === OTHER_CATEGORY ? submission.otherDocType.trim() : "",
-        otherSubject: subject?.name === OTHER_SUBJECT ? submission.otherSubject.trim() : "",
-      }, detail.csrfToken);
+      const { notice, document } = await updateDocument(
+        detail.id,
+        withUnusedOtherFieldsCleared(submission, subject?.name),
+        detail.csrfToken,
+      );
       if (document) cache.set(documentCacheKey(detail.id), document);
       if (notice) addToast("success", notice);
       navigate(`/documents/${detail.id}`);
@@ -92,7 +90,7 @@ export const EditDocumentPage = () => {
         expireSession();
         return;
       }
-      setSaveError(failure instanceof Error && failure.message ? `${COPY.SAVE_ERROR}: ${failure.message}` : COPY.SAVE_ERROR);
+      setSaveError(withErrorDetail(COPY.SAVE_ERROR, failure));
     }
   };
 

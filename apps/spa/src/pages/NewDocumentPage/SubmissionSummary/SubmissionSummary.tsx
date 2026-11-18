@@ -2,7 +2,7 @@ import { Card } from "@components/Card";
 import { DetailList } from "@components/DetailList";
 import { DocumentHeader } from "@components/DocumentHeader";
 import { formatDate, type NewDocumentOptions } from "@services";
-import { OTHER_CATEGORY, OTHER_SUBJECT, type NewDocumentDraft } from "@components/DocumentForm";
+import { findSubject, OTHER_CATEGORY, OTHER_SUBJECT, type NewDocumentDraft } from "@components/DocumentForm";
 import NEW_DOCUMENT_CONFIG from "../NewDocumentPage.json";
 import "./SubmissionSummary.css";
 
@@ -15,7 +15,7 @@ interface SubmissionSummaryProps {
 
 export const SubmissionSummary = ({ draft, options }: SubmissionSummaryProps) => {
   const type = options?.documentTypes.find(({ value }) => value === draft.category);
-  const subject = options?.subjects.find(({ id }) => String(id) === draft.subjectId);
+  const subject = options && findSubject(options.subjects, draft.subjectId);
   const typeLabel = type && (type.value === OTHER_CATEGORY && draft.otherDocType.trim() || type.label);
   const subjectLabel = subject && (subject.name === OTHER_SUBJECT && draft.otherSubject.trim() || subject.name);
   const details = [

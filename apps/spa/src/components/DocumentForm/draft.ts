@@ -1,4 +1,4 @@
-import type { Author, DocumentDetail } from "@services";
+import type { Author, DocumentDetail, NewDocumentOptions } from "@services";
 
 export interface NewDocumentDraft {
   title: string;
@@ -23,6 +23,15 @@ export type DraftChange = <K extends DraftField>(field: K, value: NewDocumentDra
 
 export const OTHER_CATEGORY = "Other";
 export const OTHER_SUBJECT = "Other";
+
+export const findSubject = (subjects: NewDocumentOptions["subjects"], subjectId: string) =>
+  subjects.find(({ id }) => String(id) === subjectId);
+
+export const withUnusedOtherFieldsCleared = (draft: NewDocumentDraft, subjectName: string | undefined): NewDocumentDraft => ({
+  ...draft,
+  otherDocType: draft.category === OTHER_CATEGORY ? draft.otherDocType.trim() : "",
+  otherSubject: subjectName === OTHER_SUBJECT ? draft.otherSubject.trim() : "",
+});
 
 export const emptyDraft = (authors: Author[] = []): NewDocumentDraft => ({
   title: "",
