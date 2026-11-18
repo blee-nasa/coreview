@@ -6,9 +6,11 @@
   padding-bottom: 0.5rem;
   font-size: 0.875rem;
   font-weight: 400;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 
-
+  strong {
+    min-width: 0;
+  }
 
   &.placeholder {
     visibility: hidden;

@@ -54,7 +54,7 @@
       border: 1px solid transparent;
       font-size: 1rem;
       line-height: 1.5rem;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
 
       &.unset {
         color: var(--color-gray);

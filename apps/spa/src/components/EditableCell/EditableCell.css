@@ -17,7 +17,7 @@
   .display {
     background: transparent;
     color: inherit;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
     &:enabled {
       cursor: text;

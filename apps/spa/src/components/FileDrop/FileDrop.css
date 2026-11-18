@@ -75,6 +75,6 @@
   .fileName {
     color: var(--color-base);
     font-weight: 600;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }

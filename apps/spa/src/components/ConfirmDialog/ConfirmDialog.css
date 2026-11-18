@@ -46,7 +46,7 @@
   }
 
   .description {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     font-size: 0.9375rem;
   }
 
@@ -58,8 +58,9 @@
 
   .feedback {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 1rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     font-size: 0.9375rem;
 
     >* {

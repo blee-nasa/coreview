@@ -33,7 +33,7 @@
     flex-grow: 1;
     min-width: 0;
     max-width: 42rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   @media (max-width: 40rem) {

@@ -9,7 +9,7 @@
   li {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.125rem 1rem;
     padding: 0 0 1rem 1.5rem;
 
@@ -44,7 +44,7 @@
 
   .label {
     font-weight: 600;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   time {

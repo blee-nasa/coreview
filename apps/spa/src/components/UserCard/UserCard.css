@@ -13,7 +13,8 @@
   letter-spacing: 0;
 
   .name {
-    overflow-wrap: anywhere;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 
   .logged-out {

@@ -20,11 +20,15 @@
     gap: 0.5rem;
     font-size: 1.125rem;
     font-weight: 600;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
     svg {
       flex: 0 0 auto;
       margin-top: 0.15rem;
+    }
+
+    span {
+      min-width: 0;
     }
   }
 
