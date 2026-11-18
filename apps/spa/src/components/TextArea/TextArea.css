@@ -37,7 +37,7 @@
     }
 
     &.loading:disabled {
-      animation: TextAreaPulse 1.4s ease-in-out infinite;
+      animation: pulse 1.4s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -70,17 +70,5 @@
         box-shadow: 0 0 0 2px var(--color-secondary-lightest);
       }
     }
-  }
-}
-
-@keyframes TextAreaPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
   }
 }

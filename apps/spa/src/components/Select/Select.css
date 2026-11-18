@@ -82,7 +82,7 @@
     }
 
     &.loading:disabled {
-      animation: SelectPulse 1.4s ease-in-out infinite;
+      animation: pulse 1.4s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -235,17 +235,5 @@
     color: var(--color-gray);
     font-size: 0.875rem;
     font-style: italic;
-  }
-}
-
-@keyframes SelectPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
   }
 }

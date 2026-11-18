@@ -160,3 +160,9 @@ a:hover {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}

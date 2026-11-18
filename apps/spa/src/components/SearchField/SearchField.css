@@ -82,7 +82,7 @@
   }
 
   &.loading input:disabled {
-    animation: SearchFieldPulse 1.4s ease-in-out infinite;
+    animation: pulse 1.4s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -102,16 +102,4 @@
   line-height: 1.4;
   background: var(--color-base);
   border-radius: 4px;
-}
-
-@keyframes SearchFieldPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
-  }
 }

@@ -72,24 +72,12 @@
     margin: 0.625rem 0.5rem;
     border-radius: 3px;
     background: var(--color-gray-lighter);
-    animation: EditableCellPulse 1.5s ease-in-out infinite;
+    animation: pulse 1.5s ease-in-out infinite;
 
     @media (prefers-reduced-motion: reduce) {
       & {
         animation: none;
       }
     }
-  }
-}
-
-@keyframes EditableCellPulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.45;
   }
 }

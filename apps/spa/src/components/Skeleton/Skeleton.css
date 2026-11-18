@@ -5,7 +5,7 @@
   margin-block: 0.25rem;
   border-radius: 3px;
   background: var(--color-gray-lighter);
-  animation: SkeletonPulse 1.5s ease-in-out infinite;
+  animation: pulse 1.5s ease-in-out infinite;
 
   &.pill {
     height: 1.5rem;
@@ -17,11 +17,5 @@
     & {
       animation: none;
     }
-  }
-}
-
-@keyframes SkeletonPulse {
-  50% {
-    opacity: 0.45;
   }
 }
