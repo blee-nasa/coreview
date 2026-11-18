@@ -25,6 +25,10 @@ Use quick searches from `apps/spa/src` (Bash terminal; the repo uses `bun`, not 
   ```bash
   grep -rlE '^    \S' --include=*.tsx --include=*.ts --include=*.css . | while read f; do awk 'NR==1{min=99} /^ +\S/{match($0,/^ +/); if(RLENGTH<min) min=RLENGTH} END{if(min==4) print FILENAME}' "$f"; done
   ```
+- **Comments:** none allowed; rewrite with clearer names or extracted helpers.
+  ```bash
+  grep -rnE '^\s*(//|/\*)|\{/\*|\s//\s' --include=*.ts --include=*.tsx --include=*.css . | grep -v services/api.ts
+  ```
 - **Structure:** PascalCase folders without a CSS file (unstyled components belong as standalone TSX unless the folder holds other assets, such as `NasaMeatball`'s SVG), empty CSS files, non-PascalCase TSX filenames (`main.tsx` is the entry point and exempt), imports that bypass barrels, `function` declarations, and default exports.
 - **CSS:** each stylesheet's root selector matches its component name; no BEM (`__`, `--`), Tailwind directives, or un-nested media queries; page max widths match the conventions.
 - **Shared primitives:** raw `<button>`/`<input>` in pages where `Button`/`TextField` apply; `window.confirm`; icon-only buttons missing an accessible label or a `title` tooltip.

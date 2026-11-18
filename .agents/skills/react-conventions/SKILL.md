@@ -20,6 +20,7 @@ Apply these conventions to all React components, including pages, alternative vi
 - Use arrow functions for components, providers, hooks, and component-local helpers and event handlers. Use `async` arrows for asynchronous handlers.
 - Export components by name and expose folder-based components through `index.ts` barrels.
 - These rules also apply outside the `components` directory. For example, use `App.tsx`, `AppProviders.tsx`, `AppRoutes.tsx`, and `SessionProvider.tsx`, not lowercase generic filenames.
+- Do not write comments in TSX, TypeScript, or CSS, including prop JSDoc. Make the code explain itself instead: extract a named helper (`applyRefreshToUneditedFields`), name a constant or option for its purpose (`DEVISE_EMAIL_REGEXP`, `allowPastDatesFrom`), or introduce a named intermediate value (`hasFieldErrors`).
 
 ```tsx
 export const DocumentTable = () => (
