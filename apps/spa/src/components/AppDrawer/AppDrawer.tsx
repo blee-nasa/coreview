@@ -1,9 +1,7 @@
-import "./AppDrawer.css";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { useNavigate } from "react-router";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { useMetadata, useSession, useSetSession, useToasts } from "@contexts";
-import { canAccess, destroySession, SessionError } from "@services";
+import { canAccess, cx, destroySession, SessionError } from "@services";
 import {
   Archive,
   ClipboardList,
@@ -23,6 +21,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import "./AppDrawer.css";
+
 interface AppDrawerProps {
   open: boolean;
   onClose: () => void;
@@ -144,9 +144,7 @@ export const AppDrawer = ({
         to={item.to}
         end
         onClick={onClose}
-        className={({ isActive }) =>
-          ["link", isActive ? "activeLink" : "idleLink"].join(" ")
-        }
+        className={({ isActive }) => cx("link", isActive ? "activeLink" : "idleLink")}
       >
         <Icon className="icon" aria-hidden="true" />
         <span>{item.label}</span>
@@ -167,7 +165,7 @@ export const AppDrawer = ({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={["backdrop", open ? "open" : ""].join(" ")}
+        className={cx("backdrop", open && "open")}
       />
       <aside
         id="app-drawer"
@@ -178,15 +176,13 @@ export const AppDrawer = ({
         aria-hidden={!open}
         inert={!open}
         onKeyDown={handleKeyDown}
-        className={["drawer", open ? "open" : "", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={cx("drawer", open && "open", className)}
       >
-        <div className={"header"}>
+        <div className="header">
           <span className="title">CoReview · {branchNameShort}</span>
           <button
             type="button"
-            className={"close"}
+            className="close"
             onClick={onClose}
             aria-label="Close navigation"
             title="Close navigation"
@@ -194,27 +190,27 @@ export const AppDrawer = ({
             <X className="icon" aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Main" className={"navigation"}>
+        <nav aria-label="Main" className="navigation">
           {visibleSections.map((section) => (
             <div
               key={section.label ?? "Home"}
-              className={section.label ? "section" : ""}
+              className={section.label ? "section" : undefined}
             >
               {section.label && <h2>{section.label}</h2>}
               {section.items.map(renderItem)}
             </div>
           ))}
-          <div className={"bottom"}>
+          <div className="bottom">
             <button
               type="button"
-              className={"logout"}
+              className="logout"
               disabled={loggingOut}
               onClick={logOut}
             >
               <LogOut className="icon" aria-hidden="true" />
               <span>Log Out</span>
             </button>
-            <div className={"bottomLinksSeparated"}>
+            <div className="bottomLinksSeparated">
               {visibleBottomItems.map(renderItem)}
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { UserRound } from "lucide-react";
+import { cx } from "@services";
 import "./Avatar.css";
 
 interface AvatarProps {
@@ -22,9 +23,10 @@ export const Avatar = ({ name, imageUrl, level }: AvatarProps) => {
     .map((part) => Array.from(part)[0])
     .join("")
     .toLocaleUpperCase();
+  const levelClass = level && Object.prototype.hasOwnProperty.call(AVATAR_LEVELS, level) ? AVATAR_LEVELS[level] : "unknown";
 
   return (
-    <div className={`Avatar ${level && Object.prototype.hasOwnProperty.call(AVATAR_LEVELS, level) ? AVATAR_LEVELS[level] : "unknown"}`} role="img" aria-label={name || undefined}>
+    <div className={cx("Avatar", levelClass)} role="img" aria-label={name || undefined}>
       {imageUrl && imageUrl !== failedImageUrl ? (
         <img
           key={imageUrl}

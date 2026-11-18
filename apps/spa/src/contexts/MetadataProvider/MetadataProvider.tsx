@@ -15,7 +15,7 @@ export const MetadataProvider = ({ children }: {
   }, []);
   if (failed) {
     return (
-      <div className={"MetadataProvider"}>
+      <div className="MetadataProvider">
         <Card role="alert">CoReview is unavailable right now. Please try again later.</Card>
       </div>
     );

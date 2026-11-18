@@ -42,12 +42,12 @@ export const AppBar = ({ onLoggingOutChange }: AppBarProps) => {
   const userCard = <UserCard name={user?.name} level={user?.level} loading={user === undefined} />;
   return (
     <>
-      <header ref={headerRef} className={"AppBar"}>
-        <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+      <header ref={headerRef} className="AppBar">
+        <div className="brand">
           <button
             ref={navigationRef}
             type="button"
-            className={"button"}
+            className="button"
             aria-expanded={drawerOpen}
             aria-controls="app-drawer"
             aria-haspopup="dialog"

@@ -39,7 +39,7 @@ export const LoginView = () => {
     }
   };
   return (
-    <form className={"LoginView"} onSubmit={onSubmit} noValidate>
+    <form className="LoginView" onSubmit={onSubmit} noValidate>
       <h1>{LOGIN_CONFIG.TITLE}</h1>
       <TextField
         label={LOGIN_CONFIG.EMAIL}

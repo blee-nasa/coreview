@@ -11,6 +11,12 @@
   font-style: italic;
   letter-spacing: 0.025em;
 
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
   .button {
     display: flex;
     align-items: center;

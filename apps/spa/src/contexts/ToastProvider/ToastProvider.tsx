@@ -12,6 +12,7 @@ import { Transition, TransitionGroup } from "react-transition-group";
 import type { TransitionStatus } from "react-transition-group";
 import { Toast } from "@components/Toast";
 import type { ToastVariant } from "@components/Toast";
+import { cx } from "@services";
 const TRANSITION_MS = 300;
 interface ToastOptions {
   persistent?: boolean;
@@ -73,7 +74,7 @@ export const ToastProvider = ({ children }: { children?: React.ReactNode }) => {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <TransitionGroup component="div" className={"ToastProvider"}>
+      <TransitionGroup component="div" className="ToastProvider">
         {toasts.map(({ id, nodeRef, message, ...toastProps }) => (
           <Transition
             key={id}
@@ -85,7 +86,7 @@ export const ToastProvider = ({ children }: { children?: React.ReactNode }) => {
             {(state) => (
               <div
                 ref={nodeRef}
-                className={["item", STATE_CLASSES[state] ?? ""].join(" ")}
+                className={cx("item", STATE_CLASSES[state])}
               >
                 <ToastEntry {...toastProps} id={id} onRemove={removeToast}>
                   {message}

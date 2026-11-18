@@ -8,11 +8,11 @@ export const Footer = () => {
   const version = getVersion();
   const buildDate = getBuildDate();
   return (
-    <footer className={"Footer"}>
+    <footer className="Footer">
       <div className="logo">
         <NasaMeatball className="meatball" />
       </div>
-      <div className={"metadata"}>
+      <div className="metadata">
         <span>
           NASA Responsible Official: <strong>{responsibleOfficial}</strong>
         </span>

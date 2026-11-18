@@ -17,8 +17,7 @@
     overflow-wrap: break-word;
   }
 
-  .logged-out {
-    color: var(--color-muted);
+  .loggedOut {
     opacity: 0.5;
   }
 }

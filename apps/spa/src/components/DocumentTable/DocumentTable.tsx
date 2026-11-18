@@ -32,7 +32,7 @@ const FIELD_LABELS = {
 const FIELD_LABELS_COMPACT = {
   ...FIELD_LABELS,
   category: " ",
-}
+};
 
 const ACTION_FIELDS: DocumentField[] = ["delete", "assignment", "file", "form"];
 const cellClass = (field: DocumentField) => ACTION_FIELDS.includes(field) ? `${field} action` : field;
@@ -105,15 +105,16 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           : <DocumentStatusBadge status={details?.stage} compact={compact} />;
       case "category": {
         const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
+        const highlighted = matched?.category?.length || (category && category === highlights.category);
         if (compact) {
-          const IconBox = matched?.category?.length || (category && category === highlights.category) ? "mark" : "span";
+          const IconBox = highlighted ? "mark" : "span";
           return (
             <IconBox className="iconBox">
               <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />
             </IconBox>
           );
         }
-        return matched?.category?.length || (category && category === highlights.category)
+        return highlighted
           ? <mark><DocumentTypeBadge type={category} /></mark>
           : <DocumentTypeBadge type={category} />;
       }

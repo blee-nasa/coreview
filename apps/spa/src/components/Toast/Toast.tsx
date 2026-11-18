@@ -1,6 +1,7 @@
 import "./Toast.css";
 import { useEffect } from "react";
 import { CircleCheck, Info, OctagonAlert, TriangleAlert, X } from "lucide-react";
+import { cx } from "@services";
 type ToastVariant = "error" | "warning" | "info" | "success";
 const AUTO_DISMISS_MS = 5000;
 const DEFAULT_ICONS: Record<ToastVariant, React.ReactNode> = {
@@ -38,17 +39,14 @@ export const Toast = ({
     const timer = setTimeout(onDismiss, AUTO_DISMISS_MS);
     return () => clearTimeout(timer);
   }, [persistent, onDismiss]);
-  const classNames = ["Toast", `${variant}`, className ?? ""]
-    .filter(Boolean)
-    .join(" ");
   return (
-    <div className={classNames} role="alert">
-      <span className={"icon"}>{icon}</span>
+    <div className={cx("Toast", variant, className)} role="alert">
+      <span className="icon">{icon}</span>
       <div className="content">{children}</div>
       {actions && <div className="actions">{actions}</div>}
       <button
         type="button"
-        className={"close"}
+        className="close"
         aria-label="Close"
         title="Close"
         onClick={onDismiss}

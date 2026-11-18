@@ -19,7 +19,6 @@
   }
 
   .icon {
-    color: var(--color-text-muted);
     flex: 0 0 auto;
     translate: 0 -1px;
   }

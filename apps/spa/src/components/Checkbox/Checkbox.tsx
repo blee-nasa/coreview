@@ -16,7 +16,7 @@ export const Checkbox = ({
 }: CheckboxProps) => {
   const checkboxClasses = cx("checkbox", className);
   return (
-    <label className={"Checkbox"}>
+    <label className="Checkbox">
       <input
         type="checkbox"
         className={checkboxClasses}

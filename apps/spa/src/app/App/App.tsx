@@ -23,7 +23,7 @@ export const App = () => {
             <Footer />
           </div>
           {loggingOut && (
-            <div role="status" aria-live="polite" className={"logoutOverlay"}>
+            <div role="status" aria-live="polite" className="logoutOverlay">
               <Card>
                 Logging out...
               </Card>

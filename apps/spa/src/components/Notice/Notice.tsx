@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import { cx } from "@services";
 import "./Notice.css";
 
 interface NoticeProps {
@@ -9,12 +10,9 @@ interface NoticeProps {
 
 export const Notice = ({ message, icon: Icon, variant }: NoticeProps) => {
   const placeholder = !message;
-  const classes = ["Notice", variant, placeholder && "placeholder"]
-    .filter(Boolean)
-    .join(" ");
 
   return (
-    <p className={classes} role={placeholder ? undefined : variant === "error" ? "alert" : "status"} aria-hidden={placeholder || undefined}>
+    <p className={cx("Notice", variant, placeholder && "placeholder")} role={placeholder ? undefined : variant === "error" ? "alert" : "status"} aria-hidden={placeholder || undefined}>
       <Icon className="icon" size={16} aria-hidden="true" />
       <strong>{message || "Notice"}</strong>
     </p>

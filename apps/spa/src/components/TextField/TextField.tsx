@@ -1,5 +1,4 @@
 import "./TextField.css";
-// Styling reference: see the "Rails sign-in fields" comment on issue #52.
 import { useId } from "react";
 import { cx } from "@services";
 interface TextFieldProps {
@@ -18,7 +17,6 @@ interface TextFieldProps {
   onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
   onFocus?: (event: React.FocusEvent<HTMLInputElement>) => void;
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-  /** true shows the valid state, false the invalid state, undefined neither. */
   isValid?: boolean;
 }
 export const TextField = ({
@@ -46,7 +44,7 @@ export const TextField = ({
   const inputClasses = cx("input", validity, loading && "loading");
   return (
     <div className={fieldClasses}>
-      <div className={"labelRow"}>
+      <div className="labelRow">
         <label htmlFor={id}>{label}</label>
         {labelEnd}
       </div>
