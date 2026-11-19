@@ -1,7 +1,8 @@
 export { canAccess, getPageAccess } from "./access";
+export { assignmentCacheKey, getAssignment, updateAssignment, type Assignment, type AssignmentMutation, type AssignmentUpdate, type AssignmentUser } from "./assignments";
 export { authorFromChoice, getAuthors, getAuthorSuggestions, type Author, type AuthorChoice, type PotentialAuthor } from "./authors";
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
-export { approveDocument, createDocument, deleteDocument, documentCacheKey, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getImportSources, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
+export { approveDocument, createDocument, deleteDocument, documentCacheKey, getAssignableDocuments, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getImportSources, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type AssignableDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
 export { cx } from "./classNames";
 export { formatDate, formatDateTime } from "./dates";
 export { errorMessage, longestText, withErrorDetail } from "./messages";

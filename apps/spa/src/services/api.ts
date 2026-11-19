@@ -113,6 +113,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/documents/assignable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List in-review documents the signed-in user may assign reviewers to, newest first
+         * @description All in-review documents for branch management, the documents in their groups' subjects for group leaders, and an empty list for everyone else.
+         */
+        get: operations["getAssignableDocuments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/documents/new": {
         parameters: {
             query?: never;
@@ -249,6 +269,24 @@ export interface paths {
         head?: never;
         /** Set or clear a completed document revision's version tag */
         patch: operations["tagRevision"];
+        trace?: never;
+    };
+    "/api/documents/{documentId}/assignment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A document's reviewer assignment, review phase, and the users who may be assigned */
+        get: operations["getAssignment"];
+        /** Assign reviewers and notify whoever the change affects */
+        put: operations["updateAssignment"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/metadata": {
@@ -637,6 +675,79 @@ export interface components {
             /** @description Rails download path */
             path: string;
         } | null;
+        AssignableDocument: {
+            id: number;
+            title: string;
+            category: string | null;
+            otherDocType: string | null;
+            subject: string | null;
+            /** @description Subject category entered when the subject is Other */
+            otherSubject: string | null;
+            /** @description Same values as DashboardDocument.stage */
+            stage: string;
+            /** Format: date */
+            submittedOn: string;
+            /** Format: date */
+            dueDate: string | null;
+            wbs: string | null;
+            availability: string | null;
+            conferenceName: string | null;
+            conferenceLocation: string | null;
+            /** Format: date */
+            conferenceDate: string | null;
+            presenter: string | null;
+            notes: string | null;
+            authors: {
+                id: number;
+                name: string | null;
+                affiliation: string | null;
+                /** @description Organization of the CoReview user this author is, if any */
+                org: string | null;
+                email: string | null;
+            }[];
+            contact: components["schemas"]["AssignablePerson"] | null;
+            reviewers: (components["schemas"]["AssignablePerson"] & {
+                /** @description Same values as Reviewer.role */
+                role: string;
+            })[];
+        };
+        AssignablePerson: {
+            name: string | null;
+            org: string | null;
+            email: string;
+        };
+        Assignment: {
+            /**
+             * @description The earliest stage that can still be reassigned
+             * @enum {string}
+             */
+            reviewPhase: "initial" | "committee" | "final";
+            firstReviewerId: number | null;
+            chairId: number | null;
+            /** @description Committee members besides the chair, at most five */
+            memberIds: number[];
+            finalReviewerId: number | null;
+            /** @description Every user, including inactive ones, by name */
+            users: {
+                id: number;
+                name: string | null;
+                email: string;
+                org: string | null;
+                active: boolean;
+            }[];
+            csrfToken: string;
+        };
+        AssignmentUpdate: {
+            firstReviewerId: number | null;
+            chairId: number | null;
+            memberIds: number[];
+            finalReviewerId: number;
+        };
+        AssignmentMutation: {
+            notice: string;
+            assignment: components["schemas"]["Assignment"];
+            document: components["schemas"]["AssignableDocument"];
+        };
         DocumentSummary: {
             id: number;
             title: string;
@@ -968,6 +1079,42 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DocumentSummary"][];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getAssignableDocuments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Assignable documents */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignableDocument"][];
                 };
             };
             /** @description Unchanged since the ETag sent in If-None-Match */
@@ -1344,6 +1491,76 @@ export interface operations {
             200: components["responses"]["DocumentMutation"];
             401: components["responses"]["Failure"];
             403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    getAssignment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                documentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Current assignment */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Assignment"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            /** @description Not found, or the user may not assign reviewers to it */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateAssignment: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                documentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssignmentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Saved assignment and the refreshed document */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
             404: components["responses"]["Failure"];
             422: components["responses"]["Failure"];
         };

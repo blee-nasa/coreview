@@ -9,6 +9,7 @@ export type ArchiveDocument = components["schemas"]["ArchiveDocument"];
 export type DocumentArchive = components["schemas"]["DocumentArchive"];
 export type NewDocumentOptions = components["schemas"]["NewDocumentOptions"];
 export type DocumentDetail = components["schemas"]["DocumentDetail"];
+export type AssignableDocument = components["schemas"]["AssignableDocument"];
 export type DocumentMutation = components["schemas"]["DocumentMutation"];
 export type Revision = components["schemas"]["Revision"];
 export type VersionTag = NonNullable<Revision["versionTag"]>;
@@ -116,3 +117,6 @@ export const getDocuments = (signal?: AbortSignal) =>
 
 export const getImportSources = (signal?: AbortSignal) =>
   requestJson<DocumentSummary[]>("GET", "documents/import_sources", { signal });
+
+export const getAssignableDocuments = (signal?: AbortSignal) =>
+  requestJson<AssignableDocument[]>("GET", "documents/assignable", { signal });

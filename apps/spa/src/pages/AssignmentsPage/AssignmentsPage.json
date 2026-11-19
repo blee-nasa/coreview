@@ -1,3 +1,152 @@
 {
-  "TITLE": "Assign Reviewers"
+  "TITLE": "Assign Reviewers",
+  "SELECTOR": {
+    "LABEL": "Document",
+    "PLACEHOLDER": "Select a document",
+    "EMPTY": "No documents need reviewers assigned",
+    "SEARCH": "Search by title, people, type, or subject",
+    "NO_MATCHES": "No matching documents"
+  },
+  "SUMMARY": {
+    "HEADING": "Summary",
+    "OTHER_SUBJECT_SEPARATOR": ": ",
+    "STAGE": "Stage",
+    "CONTACT": "Point of contact",
+    "SUBMITTED": "Submitted",
+    "DUE_DATE": "Due date",
+    "NO_DUE_DATE": "None",
+    "REVIEWERS": "Assigned reviewers",
+    "NO_REVIEWERS": "None",
+    "WBS": "WBS",
+    "AVAILABILITY": "Availability",
+    "CONFERENCE_NAME": "Conference",
+    "CONFERENCE_LOCATION": "Location",
+    "CONFERENCE_DATE": "Conference date",
+    "PRESENTER": "Presenter",
+    "NOTES": "Notes"
+  },
+  "LOAD_ERROR": "Unable to load documents to assign",
+  "RETRY": "Try again",
+  "FORM": {
+    "FIRST_REVIEW": "First Review",
+    "COMMITTEE_REVIEW": "Committee Review",
+    "FINAL_REVIEW": "Final Review",
+    "FIRST_REVIEWER": "First reviewer",
+    "CHAIR": "Committee chair",
+    "MEMBER": "Committee member {number}",
+    "FINAL_REVIEWER": "Final reviewer *",
+    "PLACEHOLDER": "Select a reviewer",
+    "UNASSIGNED": "No reviewer",
+    "SEARCH": "Search by name, email, or org",
+    "NO_MATCHES": "No matching users",
+    "INACTIVE": "Inactive",
+    "ON_COMMITTEE": "On committee",
+    "FIRST_ENDED": "First review has ended, so it can no longer be reassigned.",
+    "COMMITTEE_ENDED": "Committee review has ended, so it can no longer be reassigned.",
+    "ADD_MEMBER": "Add member",
+    "REMOVE_MEMBER": "Remove committee member {number}",
+    "MINIMUMS_INFO": "Minimum committee members by submission type",
+    "SAVE": "Save changes",
+    "REVERT": "Revert changes",
+    "SAVING": "Saving assignments…",
+    "SAVE_ERROR": "Unable to save assignments",
+    "FINAL_REQUIRED": "Select a final reviewer before saving.",
+    "LOAD_ERROR": "Unable to load this document's assignments",
+    "RETRY": "Try again"
+  },
+  "MINIMUMS_DIALOG": {
+    "TITLE": "Minimum committee members",
+    "DESCRIPTION": "STRIVES requires at least this many committee members, including the chair. This document's type is in bold.",
+    "TYPE": "STRIVES submission type",
+    "MINIMUM": "Minimum committee members",
+    "EXCEPTION_MARK": "*",
+    "EXCEPTION_NOTE": "* Exceptions for an external first author",
+    "CLOSE": "Close",
+    "ROWS": [
+      {
+        "TYPE": "Abstracts",
+        "MINIMUM": 1,
+        "CATEGORIES": [
+          "Abstract"
+        ]
+      },
+      {
+        "TYPE": "Articles/reports not subject to additional outside peer review",
+        "MINIMUM": 2,
+        "CATEGORIES": []
+      },
+      {
+        "TYPE": "Books/Book chapters",
+        "MINIMUM": 3,
+        "CATEGORIES": [
+          "Book"
+        ]
+      },
+      {
+        "TYPE": "Conference papers",
+        "MINIMUM": 2,
+        "CATEGORIES": [
+          "Conf_paper"
+        ]
+      },
+      {
+        "TYPE": "Conference posters",
+        "MINIMUM": 1,
+        "CATEGORIES": [
+          "Conf_poster"
+        ]
+      },
+      {
+        "TYPE": "Conference presentations or external presentations",
+        "MINIMUM": 0,
+        "CATEGORIES": [
+          "Conf_presentation",
+          "Video"
+        ]
+      },
+      {
+        "TYPE": "Conference proceedings",
+        "MINIMUM": 2,
+        "CATEGORIES": [
+          "CP"
+        ]
+      },
+      {
+        "TYPE": "NASA Contractor Reports (CR)",
+        "MINIMUM": 2,
+        "CATEGORIES": [
+          "CR"
+        ]
+      },
+      {
+        "TYPE": "Formally peer-reviewed publications (e.g. technical journal articles, NASA Technical Publications/TP)",
+        "MINIMUM": 3,
+        "EXCEPTION": true,
+        "CATEGORIES": [
+          "TP",
+          "Journal_article"
+        ]
+      },
+      {
+        "TYPE": "NASA Special Publications (SP)",
+        "MINIMUM": 3,
+        "CATEGORIES": [
+          "SP"
+        ]
+      },
+      {
+        "TYPE": "NASA Technical Memorandums (TM)",
+        "MINIMUM": 2,
+        "CATEGORIES": [
+          "TM"
+        ]
+      }
+    ]
+  },
+  "DISCARD_DIALOG": {
+    "TITLE": "Discard unsaved changes?",
+    "DESCRIPTION": "The reviewer assignments for this document have unsaved changes. Switching documents will discard them.",
+    "CONFIRM": "Discard changes",
+    "CANCEL": "Keep editing"
+  }
 }

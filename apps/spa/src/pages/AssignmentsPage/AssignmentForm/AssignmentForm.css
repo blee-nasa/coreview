@@ -1,0 +1,44 @@
+.AssignmentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .Fieldset {
+    @media (max-width: 60rem) {
+      & {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .member {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.5rem;
+    min-width: 0;
+
+    .IconButton {
+      flex-shrink: 0;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  .locked {
+    margin: 0;
+    color: var(--color-gray);
+    font-size: 0.875rem;
+    font-style: italic;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+}
