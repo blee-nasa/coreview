@@ -59,6 +59,14 @@ if Rails.env.development?
     end
   end
 
+  User.find_or_create_by!(email: 'genesis@test.dev') do |u|
+    u.name        = 'Genesis Rhapsodos'
+    u.password    = 'testpass'
+    u.phone       = '555-555-5555'
+    u.org         = 'SOLDIER'
+    u.affiliation = 'Shinra Military'
+  end.update!(active: false)
+
   documents = [
     {
       title: 'Mako Reactor Structural Integrity Under Sustained Load',
