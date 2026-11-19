@@ -12,6 +12,8 @@ const PEOPLE = [
   { value: "2", label: "Grace Hopper", searchTerms: ["grace@example.com", "Compilers"] },
   { value: "3", label: "Katherine Johnson", note: "Guest", searchTerms: ["katherine@example.com", "Flight Research"] },
   { value: "4", label: "Margaret Hamilton", searchTerms: ["margaret@example.com", "Flight Software"] },
+  { value: "5", label: "Dorothy Vaughan", note: "Unavailable", disabled: true, searchTerms: ["dorothy@example.com", "Computing"] },
+  { value: "6", label: "Mary Jackson", note: "Inactive", disabled: true, exactMatchOnly: true, searchTerms: ["mary@example.com"] },
   { value: "other", label: "Someone else…", pinned: true },
 ];
 
@@ -28,7 +30,7 @@ export const SelectExample = () => {
         <Select label="Disabled" options={OPTIONS} value="TM" disabled onChange={() => { }} />
         <Select label="Loading" placeholder="" options={[]} value="" loading onChange={() => { }} />
         <Select
-          label="Searchable (try “flight” or “grase”)"
+          label="Searchable (try “flight”, “grase”, or exactly “mary@example.com”)"
           placeholder="Select a person…"
           options={PEOPLE}
           value={person}

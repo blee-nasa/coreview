@@ -21,6 +21,8 @@ export interface SelectOption {
   note?: string;
   searchTerms?: string[];
   pinned?: boolean;
+  disabled?: boolean;
+  exactMatchOnly?: boolean;
   queryLabel?: (query: string) => ReactNode;
 }
 
@@ -104,6 +106,7 @@ export const Select = ({
         <ListBoxItem
           id={id}
           textValue={result.option.label}
+          isDisabled={result.option.disabled}
           className={cx("option", id === PLACEHOLDER_KEY && "unset", result.option.pinned && "pinned")}
         >
           <span className="optionLabel">

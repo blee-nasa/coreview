@@ -185,6 +185,11 @@
       font-weight: 600;
     }
 
+    &[data-disabled] {
+      color: var(--color-gray);
+      cursor: not-allowed;
+    }
+
     &.unset,
     &.pinned {
       color: var(--color-gray);

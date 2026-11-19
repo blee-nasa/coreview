@@ -3,7 +3,7 @@ import { cx } from "@services";
 
 interface FieldsetProps {
   className?: string;
-  legend: string;
+  legend: React.ReactNode;
   columns?: number;
   disabled?: boolean;
   children: React.ReactNode;
