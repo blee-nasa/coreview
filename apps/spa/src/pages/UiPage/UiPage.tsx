@@ -12,6 +12,7 @@ import {
   DocumentIconExample,
   DocumentRoleBadgeExample,
   DocumentStatusBadgeExample,
+  DocumentSummaryExample,
   DocumentTableExample,
   DocumentTableSkeletonExample,
   DocumentTypeBadgeExample,
@@ -53,6 +54,7 @@ export const UiPage = () => (
     <DocumentIconExample />
     <DocumentRoleBadgeExample />
     <DocumentStatusBadgeExample />
+    <DocumentSummaryExample />
     <DocumentTableExample />
     <DocumentTableSkeletonExample />
     <DocumentTypeBadgeExample />

@@ -10,6 +10,7 @@ export { DocumentHeaderExample } from "./DocumentHeaderExample";
 export { DocumentIconExample } from "./DocumentIconExample";
 export { DocumentRoleBadgeExample } from "./DocumentRoleBadgeExample";
 export { DocumentStatusBadgeExample } from "./DocumentStatusBadgeExample";
+export { DocumentSummaryExample } from "./DocumentSummaryExample";
 export { DocumentTableExample } from "./DocumentTableExample";
 export { DocumentTableSkeletonExample } from "./DocumentTableSkeletonExample";
 export { DocumentTypeBadgeExample } from "./DocumentTypeBadgeExample";
