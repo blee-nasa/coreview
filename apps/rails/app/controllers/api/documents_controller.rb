@@ -33,6 +33,16 @@ module Api
       render json: documents.as_json(only: %i[id title], include: { authors: { only: %i[id name] } })
     end
 
+    def assignable
+      return unless stale?(etag: ['assignable-v1', @user, dashboard_fingerprint])
+
+      documents = AssignmentPolicy::Scope.new(@user, Document).resolve
+      return render json: [] unless documents
+
+      documents = documents.preload(*AssignableDocument::PRELOADS)
+      render json: documents.map { |document| AssignableDocument.new(document).call }
+    end
+
     def dashboard
       return unless stale?(etag: ['dashboard-v3', @user, session_etag, dashboard_fingerprint])
 

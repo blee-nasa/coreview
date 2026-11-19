@@ -20,9 +20,11 @@ Rails.application.routes.draw do
       get :dashboard, on: :collection
       get :archive, on: :collection
       get :import_sources, on: :collection
+      get :assignable, on: :collection
       post :approve, on: :member
       patch :redact, on: :member
       resources :revisions, only: %i[create update]
+      resource :assignment, only: %i[show update]
     end
     resources :document_types, only: [:index]
     resource :metadata, only: [:show]

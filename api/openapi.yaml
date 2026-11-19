@@ -186,6 +186,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/documents/assignable:
+    get:
+      operationId: getAssignableDocuments
+      summary: List in-review documents the signed-in user may assign reviewers to, newest first
+      description: All in-review documents for branch management, the documents in their groups' subjects for group leaders, and an empty list for everyone else.
+      responses:
+        "200":
+          description: Assignable documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AssignableDocument"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          description: Not signed in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
   /api/documents/new:
     get:
       operationId: getNewDocumentOptions
@@ -500,6 +522,62 @@ paths:
         "401":
           $ref: "#/components/responses/Failure"
         "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/documents/{documentId}/assignment:
+    get:
+      operationId: getAssignment
+      summary: A document's reviewer assignment, review phase, and the users who may be assigned
+      parameters:
+        - in: path
+          name: documentId
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Current assignment
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Assignment"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          $ref: "#/components/responses/Failure"
+        "404":
+          description: Not found, or the user may not assign reviewers to it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      operationId: updateAssignment
+      summary: Assign reviewers and notify whoever the change affects
+      parameters:
+        - in: path
+          name: documentId
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AssignmentUpdate"
+      responses:
+        "200":
+          description: Saved assignment and the refreshed document
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssignmentMutation"
+        "401":
           $ref: "#/components/responses/Failure"
         "404":
           $ref: "#/components/responses/Failure"
@@ -1359,6 +1437,183 @@ components:
         path:
           type: string
           description: Rails download path
+    AssignableDocument:
+      type: object
+      required: [id, title, category, otherDocType, subject, otherSubject, stage, submittedOn, dueDate, wbs, availability, conferenceName, conferenceLocation, conferenceDate, presenter, notes, authors, contact, reviewers]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+          nullable: true
+        otherDocType:
+          type: string
+          nullable: true
+        subject:
+          type: string
+          nullable: true
+        otherSubject:
+          type: string
+          nullable: true
+          description: Subject category entered when the subject is Other
+        stage:
+          type: string
+          description: Same values as DashboardDocument.stage
+        submittedOn:
+          type: string
+          format: date
+        dueDate:
+          type: string
+          format: date
+          nullable: true
+        wbs:
+          type: string
+          nullable: true
+        availability:
+          type: string
+          nullable: true
+        conferenceName:
+          type: string
+          nullable: true
+        conferenceLocation:
+          type: string
+          nullable: true
+        conferenceDate:
+          type: string
+          format: date
+          nullable: true
+        presenter:
+          type: string
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        authors:
+          type: array
+          items:
+            type: object
+            required: [id, name, affiliation, org, email]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+                nullable: true
+              affiliation:
+                type: string
+                nullable: true
+              org:
+                type: string
+                nullable: true
+                description: Organization of the CoReview user this author is, if any
+              email:
+                type: string
+                nullable: true
+        contact:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AssignablePerson"
+        reviewers:
+          type: array
+          items:
+            allOf:
+              - $ref: "#/components/schemas/AssignablePerson"
+              - type: object
+                required: [role]
+                properties:
+                  role:
+                    type: string
+                    description: Same values as Reviewer.role
+    AssignablePerson:
+      type: object
+      required: [name, org, email]
+      properties:
+        name:
+          type: string
+          nullable: true
+        org:
+          type: string
+          nullable: true
+        email:
+          type: string
+    Assignment:
+      type: object
+      required: [reviewPhase, firstReviewerId, chairId, memberIds, finalReviewerId, users, csrfToken]
+      additionalProperties: false
+      properties:
+        reviewPhase:
+          type: string
+          enum: [initial, committee, final]
+          description: The earliest stage that can still be reassigned
+        firstReviewerId:
+          type: integer
+          nullable: true
+        chairId:
+          type: integer
+          nullable: true
+        memberIds:
+          type: array
+          description: Committee members besides the chair, at most five
+          items:
+            type: integer
+        finalReviewerId:
+          type: integer
+          nullable: true
+        users:
+          type: array
+          description: Every user, including inactive ones, by name
+          items:
+            type: object
+            required: [id, name, email, org, active]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+                nullable: true
+              email:
+                type: string
+              org:
+                type: string
+                nullable: true
+              active:
+                type: boolean
+        csrfToken:
+          type: string
+    AssignmentUpdate:
+      type: object
+      required: [firstReviewerId, chairId, memberIds, finalReviewerId]
+      additionalProperties: false
+      properties:
+        firstReviewerId:
+          type: integer
+          nullable: true
+        chairId:
+          type: integer
+          nullable: true
+        memberIds:
+          type: array
+          maxItems: 5
+          items:
+            type: integer
+        finalReviewerId:
+          type: integer
+    AssignmentMutation:
+      type: object
+      required: [notice, assignment, document]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        assignment:
+          $ref: "#/components/schemas/Assignment"
+        document:
+          $ref: "#/components/schemas/AssignableDocument"
     DocumentSummary:
       type: object
       required: [id, title, authors]
