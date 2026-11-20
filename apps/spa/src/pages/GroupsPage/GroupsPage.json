@@ -1,0 +1,63 @@
+{
+  "TITLE": "Manage Groups",
+  "LOAD_ERROR": "Unable to load groups",
+  "RETRY": "Try again",
+  "TABLE": {
+    "CAPTION": "Groups",
+    "EMPTY": "There are no groups.",
+    "COLUMNS": {
+      "NAME": "Group name",
+      "SUBJECT": "Subject",
+      "LEADERS": "Group leaders",
+      "ACTIONS": "Actions"
+    },
+    "CELL_LABEL": "{field}, {name}"
+  },
+  "SUBJECT": {
+    "USED_BY": "Used by {name}"
+  },
+  "LEADERS": {
+    "ADD": "Add leader",
+    "ADD_LABEL": "Add a leader to {name}",
+    "SEARCH": "Search users",
+    "NO_MATCHES": "No users match your search.",
+    "REMOVE": "Remove {leader} from {name}",
+    "LAST_LEADER": "A group needs at least one leader",
+    "INACTIVE": "Inactive"
+  },
+  "STATUS": {
+    "SAVING": "Saving {name}…",
+    "SAVED": "Saved {name}",
+    "SAVE_ERROR": "Unable to save {name}"
+  },
+  "ADD": {
+    "HEADING": "Add a group",
+    "NAME": "Group name",
+    "NAME_PLACEHOLDER": "e.g. Structures Group",
+    "SUBJECT": "Subject",
+    "SUBJECT_PLACEHOLDER": "Choose a subject",
+    "LEADER": "Group leader",
+    "LEADER_PLACEHOLDER": "Choose a leader",
+    "SUBMIT": "Add group",
+    "ADDING": "Adding…",
+    "REQUIRED": "Enter a name, subject, and leader for the new group.",
+    "ERROR": "Unable to add the group.",
+    "SUCCESS": "{name} was added."
+  },
+  "DELETE": {
+    "LABEL": "Delete {name}",
+    "BLOCKERS": {
+      "REVIEWS": "Can't delete: documents in this subject are in review"
+    },
+    "DIALOG": {
+      "TITLE": "Delete group?",
+      "CONFIRM": "Delete group",
+      "CANCEL": "Cancel",
+      "BUSY": "Deleting…",
+      "DESCRIPTION_PREFIX": "Delete ",
+      "DESCRIPTION_SUFFIX": "? Its leaders will no longer manage documents in its subject.",
+      "ERROR": "Unable to delete group."
+    },
+    "SUCCESS": "{name} was deleted."
+  }
+}

@@ -873,6 +873,245 @@ paths:
           $ref: "#/components/responses/Failure"
         "422":
           $ref: "#/components/responses/Failure"
+  /api/groups:
+    get:
+      operationId: getManagedGroups
+      summary: List every group by name, with subject and leader choices, for administrators
+      responses:
+        "200":
+          description: Groups, the subjects and users they can use, and the CSRF token for editing them
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedGroupList"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+    post:
+      operationId: createGroup
+      summary: Add a group for a subject not covered by another group
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [group]
+              properties:
+                group:
+                  allOf:
+                    - $ref: "#/components/schemas/ManagedGroupUpdate"
+                    - required: [name, subjectId, leaderIds]
+      responses:
+        "201":
+          description: The notice and the new group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedGroupMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/groups/{id}:
+    patch:
+      operationId: updateGroup
+      summary: Rename a group, change its subject, or replace its leaders
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [group]
+              properties:
+                group:
+                  $ref: "#/components/schemas/ManagedGroupUpdate"
+      responses:
+        "200":
+          description: The notice and the updated group
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedGroupMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+    delete:
+      operationId: deleteGroup
+      summary: Delete a group whose subject has no documents in review
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Group deleted
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/subjects:
+    post:
+      operationId: createSubject
+      summary: Add a subject at the end of the list, for administrators
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject]
+              properties:
+                subject:
+                  $ref: "#/components/schemas/SubjectUpdate"
+      responses:
+        "201":
+          description: The notice and the new subject
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSubjectMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/subjects/manage:
+    get:
+      operationId: getManagedSubjects
+      summary: List every subject in display order, for administrators
+      responses:
+        "200":
+          description: Subjects and the CSRF token for editing them
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSubjectList"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+  /api/subjects/sort:
+    patch:
+      operationId: sortSubjects
+      summary: Reorder the subjects shown in the document forms
+      parameters:
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  description: Every subject id, in the new order
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: The notice and the reordered subjects
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSubjectOrder"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+  /api/subjects/{id}:
+    patch:
+      operationId: updateSubject
+      summary: Rename a subject's internal name
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject]
+              properties:
+                subject:
+                  $ref: "#/components/schemas/SubjectUpdate"
+      responses:
+        "200":
+          description: The notice and the updated subject
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSubjectMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+    delete:
+      operationId: deleteSubject
+      summary: Delete a subject that no document or group uses
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Subject deleted
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
 components:
   parameters:
     DocumentId:
@@ -1183,6 +1422,150 @@ components:
           type: string
         user:
           $ref: "#/components/schemas/ManagedUser"
+    ManagedGroupList:
+      type: object
+      required: [groups, subjects, users, csrfToken]
+      additionalProperties: false
+      properties:
+        groups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedGroup"
+        subjects:
+          type: array
+          description: Every subject in display order, with its display name
+          items:
+            type: object
+            required: [id, name]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+        users:
+          type: array
+          description: Active users, plus any inactive current leaders, by name
+          items:
+            type: object
+            required: [id, name, email, active]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+              email:
+                type: string
+              active:
+                type: boolean
+        csrfToken:
+          type: string
+    ManagedGroup:
+      type: object
+      required: [id, name, subjectId, leaders, deleteBlocker]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        subjectId:
+          type: integer
+        leaders:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            additionalProperties: false
+            properties:
+              id:
+                type: integer
+              name:
+                type: string
+        deleteBlocker:
+          type: string
+          nullable: true
+          enum: [reviews, null]
+          description: Why the group can't be deleted, or null when it can
+    ManagedGroupUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        subjectId:
+          type: integer
+        leaderIds:
+          type: array
+          minItems: 1
+          items:
+            type: integer
+    ManagedGroupMutation:
+      type: object
+      required: [notice, group]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        group:
+          $ref: "#/components/schemas/ManagedGroup"
+    ManagedSubjectList:
+      type: object
+      required: [subjects, csrfToken]
+      additionalProperties: false
+      properties:
+        subjects:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedSubject"
+        csrfToken:
+          type: string
+    ManagedSubject:
+      type: object
+      required: [id, name, displayName, deleteBlocker]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: Internal name stored on the subject
+        displayName:
+          type: string
+          description: Label shown in document forms and lists
+        deleteBlocker:
+          type: string
+          nullable: true
+          enum: [documents, groups, null]
+          description: Why the subject can't be deleted, or null when it can
+    SubjectUpdate:
+      type: object
+      required: [name]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+    ManagedSubjectMutation:
+      type: object
+      required: [notice, subject]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        subject:
+          $ref: "#/components/schemas/ManagedSubject"
+    ManagedSubjectOrder:
+      type: object
+      required: [notice, subjects]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        subjects:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedSubject"
     DocumentDashboard:
       type: object
       required: [assigned, submitted, managed, pendingAssignment, canManage, groupLeader, csrfToken]

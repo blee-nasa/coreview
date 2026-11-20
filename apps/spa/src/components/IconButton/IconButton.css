@@ -44,6 +44,7 @@
     color: white;
     font-size: 0.75rem;
     line-height: 1.4;
+    white-space: normal;
     translate: -50% 0;
     visibility: hidden;
     opacity: 0;

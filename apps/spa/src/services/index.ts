@@ -14,3 +14,5 @@ export { cancelAccount, fetchProfile, updateProfile, type Profile, type ProfileU
 export { HttpError, isUnauthorized } from "./HttpError";
 export { createInvitation, getInvitationOptions, type Invitation, type InvitationOptions } from "./invitations";
 export { deleteManagedUser, getManagedUsers, updateManagedUser, type ManagedUser, type ManagedUserList, type ManagedUserMutation, type ManagedUserUpdate } from "./users";
+export { createSubject, deleteSubject, getManagedSubjects, sortSubjects, updateSubject, type ManagedSubject, type ManagedSubjectList, type ManagedSubjectMutation, type ManagedSubjectOrder } from "./subjects";
+export { createGroup, deleteGroup, getManagedGroups, updateGroup, type ManagedGroup, type ManagedGroupList, type ManagedGroupMutation, type ManagedGroupUpdate } from "./groups";

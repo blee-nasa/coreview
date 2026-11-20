@@ -67,6 +67,17 @@ if Rails.env.development?
     u.affiliation = 'Shinra Military'
   end.update!(active: false)
 
+  [
+    { name: 'Composites Group', subject: composites, leaders: [yuffie] },
+    { name: 'Metals Group', subject: metals, leaders: [cid, manager] },
+    { name: 'Space Radiation Group', subject: radiation, leaders: [aerith] }
+  ].each do |entry|
+    group = Group.find_or_initialize_by(subject: entry[:subject])
+    group.name = entry[:name]
+    group.managers = entry[:leaders].map { |leader| group.managers.find_or_initialize_by(user: leader) }
+    group.save!
+  end
+
   documents = [
     {
       title: 'Mako Reactor Structural Integrity Under Sustained Load',

@@ -1,0 +1,52 @@
+{
+  "TITLE": "Manage Subjects",
+  "LOAD_ERROR": "Unable to load subjects",
+  "RETRY": "Try again",
+  "TABLE": {
+    "CAPTION": "Subjects, in the order shown in document forms",
+    "EMPTY": "There are no subjects.",
+    "COLUMNS": {
+      "ORDER": "Order",
+      "DISPLAY_NAME": "Display name",
+      "NAME": "Internal name",
+      "ACTIONS": "Actions"
+    },
+    "NAME_LABEL": "Internal name, {name}"
+  },
+  "REORDER": {
+    "LABEL": "Move {name} (drag or use arrow keys)",
+    "MOVED": "{name} moved to position {position} of {total}",
+    "SAVE_ERROR": "Unable to save the subject order"
+  },
+  "STATUS": {
+    "SAVING": "Saving {name}…",
+    "SAVED": "Saved {name}",
+    "SAVE_ERROR": "Unable to save {name}"
+  },
+  "ADD": {
+    "LABEL": "New subject internal name",
+    "PLACEHOLDER": "e.g. Structural_Mechanics",
+    "SUBMIT": "Add subject",
+    "ADDING": "Adding…",
+    "REQUIRED": "Enter an internal name for the new subject.",
+    "ERROR": "Unable to add the subject.",
+    "SUCCESS": "{name} was added."
+  },
+  "DELETE": {
+    "LABEL": "Delete {name}",
+    "BLOCKERS": {
+      "DOCUMENTS": "Can't delete: documents use this subject",
+      "GROUPS": "Can't delete: a group covers this subject"
+    },
+    "DIALOG": {
+      "TITLE": "Delete subject?",
+      "CONFIRM": "Delete subject",
+      "CANCEL": "Cancel",
+      "BUSY": "Deleting…",
+      "DESCRIPTION_PREFIX": "Delete the subject ",
+      "DESCRIPTION_SUFFIX": "? This cannot be undone.",
+      "ERROR": "Unable to delete subject."
+    },
+    "SUCCESS": "{name} was deleted."
+  }
+}

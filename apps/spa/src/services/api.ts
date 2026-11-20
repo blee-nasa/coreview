@@ -422,6 +422,111 @@ export interface paths {
         patch: operations["updateManagedUser"];
         trace?: never;
     };
+    "/api/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List every group by name, with subject and leader choices, for administrators */
+        get: operations["getManagedGroups"];
+        put?: never;
+        /** Add a group for a subject not covered by another group */
+        post: operations["createGroup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a group whose subject has no documents in review */
+        delete: operations["deleteGroup"];
+        options?: never;
+        head?: never;
+        /** Rename a group, change its subject, or replace its leaders */
+        patch: operations["updateGroup"];
+        trace?: never;
+    };
+    "/api/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a subject at the end of the list, for administrators */
+        post: operations["createSubject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/subjects/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List every subject in display order, for administrators */
+        get: operations["getManagedSubjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/subjects/sort": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reorder the subjects shown in the document forms */
+        patch: operations["sortSubjects"];
+        trace?: never;
+    };
+    "/api/subjects/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a subject that no document or group uses */
+        delete: operations["deleteSubject"];
+        options?: never;
+        head?: never;
+        /** Rename a subject's internal name */
+        patch: operations["updateSubject"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -560,6 +665,72 @@ export interface components {
         ManagedUserMutation: {
             notice: string;
             user: components["schemas"]["ManagedUser"];
+        };
+        ManagedGroupList: {
+            groups: components["schemas"]["ManagedGroup"][];
+            /** @description Every subject in display order, with its display name */
+            subjects: {
+                id: number;
+                name: string;
+            }[];
+            /** @description Active users, plus any inactive current leaders, by name */
+            users: {
+                id: number;
+                name: string;
+                email: string;
+                active: boolean;
+            }[];
+            csrfToken: string;
+        };
+        ManagedGroup: {
+            id: number;
+            name: string;
+            subjectId: number;
+            leaders: {
+                id: number;
+                name: string;
+            }[];
+            /**
+             * @description Why the group can't be deleted, or null when it can
+             * @enum {string|null}
+             */
+            deleteBlocker: "reviews" | null;
+        };
+        ManagedGroupUpdate: {
+            name?: string;
+            subjectId?: number;
+            leaderIds?: number[];
+        };
+        ManagedGroupMutation: {
+            notice: string;
+            group: components["schemas"]["ManagedGroup"];
+        };
+        ManagedSubjectList: {
+            subjects: components["schemas"]["ManagedSubject"][];
+            csrfToken: string;
+        };
+        ManagedSubject: {
+            id: number;
+            /** @description Internal name stored on the subject */
+            name: string;
+            /** @description Label shown in document forms and lists */
+            displayName: string;
+            /**
+             * @description Why the subject can't be deleted, or null when it can
+             * @enum {string|null}
+             */
+            deleteBlocker: "documents" | "groups" | null;
+        };
+        SubjectUpdate: {
+            name: string;
+        };
+        ManagedSubjectMutation: {
+            notice: string;
+            subject: components["schemas"]["ManagedSubject"];
+        };
+        ManagedSubjectOrder: {
+            notice: string;
+            subjects: components["schemas"]["ManagedSubject"][];
         };
         DocumentDashboard: {
             assigned: components["schemas"]["DashboardDocument"][];
@@ -2056,6 +2227,278 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ManagedUserMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    getManagedGroups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Groups, the subjects and users they can use, and the CSRF token for editing them */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedGroupList"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+        };
+    };
+    createGroup: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    group: components["schemas"]["ManagedGroupUpdate"] & unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the new group */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedGroupMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    deleteGroup: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Group deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    updateGroup: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    group: components["schemas"]["ManagedGroupUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the updated group */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedGroupMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    createSubject: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    subject: components["schemas"]["SubjectUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the new subject */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSubjectMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    getManagedSubjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Subjects and the CSRF token for editing them */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSubjectList"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+        };
+    };
+    sortSubjects: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description Every subject id, in the new order */
+                    ids: number[];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the reordered subjects */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSubjectOrder"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    deleteSubject: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Subject deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    updateSubject: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    subject: components["schemas"]["SubjectUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the updated subject */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSubjectMutation"];
                 };
             };
             401: components["responses"]["Failure"];

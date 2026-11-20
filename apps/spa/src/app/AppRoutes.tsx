@@ -2,7 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router";
 import { NotFound } from "@components/NotFound";
 import { useSession } from "@contexts";
 import { canAccess, getPageAccess } from "@services";
-import { AssignmentsPage, ChangelogPage, DocumentPage, EditDocumentPage, HomePage, NewDocumentPage, ProfilePage, SettingsPage, UiPage, ArchivePage, InvitePage, UsersPage } from "@pages";
+import { AssignmentsPage, ChangelogPage, DocumentPage, EditDocumentPage, GroupsPage, HomePage, NewDocumentPage, ProfilePage, SettingsPage, SubjectsPage, UiPage, ArchivePage, InvitePage, UsersPage } from "@pages";
 
 export const AppRoutes = () => {
   const user = useSession();
@@ -34,8 +34,8 @@ export const AppRoutes = () => {
       <Route path="/invite" element={<InvitePage />} />
       <Route path="/assign" element={<AssignmentsPage />} />
       <Route path="/users/" element={<UsersPage />} />
-      <Route path="/subjects" element={<p>[subjects page]</p>} />
-      <Route path="/groups" element={<p>[groups page]</p>} />
+      <Route path="/subjects" element={<SubjectsPage />} />
+      <Route path="/groups" element={<GroupsPage />} />
       <Route path="/app-settings" element={<p>[app-settings page]</p>} />
       <Route path="/request" element={<p>[request page]</p>} />
       <Route path="/changelog" element={<ChangelogPage />} />

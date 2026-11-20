@@ -19,6 +19,8 @@ CoReview 2.0 is a redesigned interface for every part of the document review pro
 - **Profile** - edit your details in place; each change saves when you leave the field. Change your password or delete your account from the same page.
 - **Invite users** - branch managers can invite new users from the navigation menu.
 - **Manage users** - administrators can search all accounts and edit names and contact details directly in the list; each change saves as you make it. Change a user's privileges and active status from their permissions action. Accounts that can't be deleted say why.
+- **Manage subjects** - administrators can see each subject's display name beside its internal name, rename subjects in place, add new ones, and drag subjects (or use the arrow keys) to set the order they appear in document forms. Subjects in use by documents or groups can't be deleted, and say why.
+- **Manage groups** - administrators can rename groups, change their subjects, and add or remove leaders directly in the list, and add new groups from the same page. Subjects already covered by another group are marked, and groups with documents still in review can't be deleted, and say why.
 - **Author search** - when adding an author, type to search users by name, email, affiliation, or organization. Close misspellings still match, matching text is highlighted, and a match found outside the name is shown beside it. If nobody matches, add the typed name as an author who isn't in CoReview. Inactive users only appear, marked inactive, when you type their exact name or email.
 - **Settings** - opt out of CoReview 2.0. A short countdown takes you to the classic interface, which confirms the change.
 
@@ -26,7 +28,7 @@ CoReview 2.0 is a redesigned interface for every part of the document review pro
 - **Faster pages** - pages you've already visited appear immediately and update in the background.
 - **Error recovery** - if a page can't load, a message offers to try again without losing what's on screen. If your session expires, you're asked to sign in again and returned to the page you were on.
 - **Links** to documents, including those in notification emails, open the matching CoReview 2.0 page, or the classic page if you've opted out.
-- Assigning reviewers and managing subjects and groups still use the classic pages.
+- Assigning reviewers still uses the classic pages.
 
 ##### **1.2.20** - 2026-11-03
 
