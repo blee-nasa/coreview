@@ -34,7 +34,7 @@ export const DocumentActions = ({ detail, onApprove, onUpload, onDelete }: Docum
       </Link>
     )}
     {detail.assignmentPath && (
-      <Link to={railsUrl(detail.assignmentPath)} variant="secondary">
+      <Link to={`/assign?document=${detail.id}`} variant="secondary">
         <UserPlus size={16} aria-hidden="true" />
         {COPY.ASSIGN}
       </Link>

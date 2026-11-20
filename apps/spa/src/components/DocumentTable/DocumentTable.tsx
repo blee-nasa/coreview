@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, Eye, Trash2, UserPlus } from "lucide-react";
 import { cx, railsUrl, type ArchiveDocument, type DashboardDocument, type DocumentSummary } from "@services";
 import { badgeFor } from "@components/Badge";
@@ -198,14 +198,14 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
         ) : null;
       case "assignment":
         return details?.assignmentPath ? (
-          <a
+          <Link
             className="iconBox iconAction assign"
-            href={railsUrl(details.assignmentPath)}
+            to={`/assign?document=${document.id}`}
             aria-label={`Assign reviewers for ${document.title}`}
             title="Assign reviewers"
           >
             <UserPlus size={16} aria-hidden="true" />
-          </a>
+          </Link>
         ) : null;
       default:
         return details?.[field] || "-";
