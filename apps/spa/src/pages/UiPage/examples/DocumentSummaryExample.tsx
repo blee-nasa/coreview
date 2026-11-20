@@ -23,6 +23,11 @@ export const DocumentSummaryExample = () => (
         missing={{ type: "No type selected", subject: "No subject selected", title: "No title provided", authors: "No authors provided" }}
         details={[{ label: "Due date", value: "None" }]}
       />
+      <DocumentSummary
+        heading="Summary"
+        loading
+        details={[{ label: "Stage" }, { label: "Due date" }, { label: "WBS" }, { label: "Notes", wide: true }]}
+      />
     </div>
   </div>
 );

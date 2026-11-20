@@ -3,4 +3,21 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+
+  .spinner {
+    color: var(--color-gray);
+    animation: MetadataProviderSpin 1300ms linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+    }
+  }
+}
+
+@keyframes MetadataProviderSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }

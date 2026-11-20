@@ -60,6 +60,14 @@ const summaryDetails = (document: AssignableDocument) => [
   { label: COPY.SUMMARY.NOTES, value: document.notes, wide: true },
 ];
 
+const SKELETON_DETAILS = [
+  { label: COPY.SUMMARY.STAGE },
+  { label: COPY.SUMMARY.CONTACT },
+  { label: COPY.SUMMARY.SUBMITTED },
+  { label: COPY.SUMMARY.DUE_DATE },
+  { label: COPY.SUMMARY.REVIEWERS, wide: true },
+];
+
 export const AssignmentsPage = () => {
   const cache = useCache();
   const { key: navigationKey } = useLocation();
@@ -102,6 +110,7 @@ export const AssignmentsPage = () => {
 
   const firstId = documents?.[0]?.id;
   const hasSelectionParam = searchParams.has(DOCUMENT_PARAM);
+  const awaitingSelection = !selected && (documents === null || (!hasSelectionParam && documents.length > 0));
   useEffect(() => {
     if (!hasSelectionParam && firstId !== undefined) select(String(firstId));
   }, [hasSelectionParam, firstId, select]);
@@ -144,7 +153,10 @@ export const AssignmentsPage = () => {
           details={summaryDetails(selected)}
         />
       )}
-      {selected && <AssignmentForm key={selected.id} document={selected} onSaved={replaceDocument} onDirtyChange={setDirty} />}
+      {awaitingSelection && <DocumentSummary heading={COPY.SUMMARY.HEADING} details={SKELETON_DETAILS} loading />}
+      {(selected || awaitingSelection) && (
+        <AssignmentForm key={selected?.id} document={selected ?? null} onSaved={replaceDocument} onDirtyChange={setDirty} />
+      )}
       {pendingId !== null && (
         <ConfirmDialog
           title={COPY.DISCARD_DIALOG.TITLE}

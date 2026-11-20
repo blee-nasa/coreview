@@ -60,20 +60,34 @@ const userOptions = (users: AssignmentUser[], value: string, takenIds: Set<strin
     };
   });
 
+interface LockedMessageProps {
+  message: string;
+  visible: boolean;
+}
+
+const LockedMessage = ({ message, visible }: LockedMessageProps) => (
+  <div className="lockedSlot wide">
+    <p className="locked placeholder" aria-hidden="true">{message}</p>
+    {visible && <p className="locked">{message}</p>}
+  </div>
+);
+
 interface AssignmentFormProps {
-  document: AssignableDocument;
+  document: AssignableDocument | null;
   onSaved: (document: AssignableDocument) => void;
   onDirtyChange: (dirty: boolean) => void;
 }
 
 export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentFormProps) => {
   const cache = useCache();
-  const cacheKey = assignmentCacheKey(document.id);
+  const documentId = document?.id;
+  const category = document?.category ?? null;
+  const cacheKey = documentId === undefined ? null : assignmentCacheKey(documentId);
   const { addToast } = useToasts();
   const expireSession = useSessionExpiration();
   const { attempt, reportLoadFailure } = useLoadFailure(COPY.LOAD_ERROR, COPY.RETRY);
-  const minimumMemberRows = Math.max(committeeMinimum(document.category) - 1, 0);
-  const [assignment, setAssignment] = useState<Assignment | null>(() => cache.get<Assignment>(cacheKey) ?? null);
+  const minimumMemberRows = Math.max(committeeMinimum(category) - 1, 0);
+  const [assignment, setAssignment] = useState<Assignment | null>(() => (cacheKey ? cache.get<Assignment>(cacheKey) : null) ?? null);
   const [draft, setDraft] = useState<Draft | null>(() => assignment && draftFrom(assignment, minimumMemberRows));
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -83,9 +97,10 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
   const finalMissing = message === COPY.FINAL_REQUIRED && !draft?.finalReviewerId;
 
   useEffect(() => {
+    if (documentId === undefined) return;
     const controller = new AbortController();
     let dismissErrorToast: (() => void) | undefined;
-    getAssignment(document.id, controller.signal)
+    getAssignment(documentId, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) setAssignment(data);
       })
@@ -96,10 +111,10 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
       controller.abort();
       dismissErrorToast?.();
     };
-  }, [document.id, attempt, reportLoadFailure]);
+  }, [documentId, attempt, reportLoadFailure]);
 
   useEffect(() => {
-    if (assignment) cache.set(cacheKey, assignment);
+    if (cacheKey && assignment) cache.set(cacheKey, assignment);
   }, [cache, cacheKey, assignment]);
 
   const [appliedSaved, setAppliedSaved] = useState(savedDraft);
@@ -124,7 +139,7 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
 
   const save = async (event: FormEvent) => {
     event.preventDefault();
-    if (!draft || !assignment || saving) return;
+    if (!document || !draft || !assignment || saving) return;
     if (!draft.finalReviewerId) {
       setMessage(COPY.FINAL_REQUIRED);
       return;
@@ -180,7 +195,7 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
           disabled={saving || (!loading && firstLocked)}
           onChange={(value) => change({ firstReviewerId: value })}
         />
-        {!loading && firstLocked && <p className="locked wide">{COPY.FIRST_ENDED}</p>}
+        <LockedMessage message={COPY.FIRST_ENDED} visible={!loading && firstLocked} />
       </Fieldset>
       <Fieldset
         className="committee"
@@ -229,7 +244,7 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
             <Plus size={16} aria-hidden="true" />{COPY.ADD_MEMBER}
           </Button>
         </div>
-        {!loading && committeeLocked && <p className="locked wide">{COPY.COMMITTEE_ENDED}</p>}
+        <LockedMessage message={COPY.COMMITTEE_ENDED} visible={!loading && committeeLocked} />
       </Fieldset>
       <Fieldset legend={COPY.FINAL_REVIEW}>
         <Select
@@ -256,7 +271,7 @@ export const AssignmentForm = ({ document, onSaved, onDirtyChange }: AssignmentF
         }}>{COPY.REVERT}</Button>
         <Button type="submit" disabled={!dirty || saving}>{COPY.SAVE}</Button>
       </div>
-      {showMinimums && <CommitteeMinimumsDialog category={document.category} onClose={() => setShowMinimums(false)} />}
+      {showMinimums && <CommitteeMinimumsDialog category={category} onClose={() => setShowMinimums(false)} />}
     </form>
   );
 };

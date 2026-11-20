@@ -8,7 +8,7 @@ export const SessionProvider = ({ children }: {
 }) => {
   const [user, setUser] = useState<User | null>();
   useEffect(() => {
-    fetchSession().then(setUser);
+    fetchSession().then(setUser).catch(() => setUser(null));
   }, []);
   return (
     <SessionContext value={user}>
