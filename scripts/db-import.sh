@@ -10,9 +10,11 @@ done
 [[ "${CONFIRM:-}" == 1 ]] || { echo "Refusing: this drops the target DB. Pass --yes or CONFIRM=1." >&2; exit 1; }
 [[ -f "$DUMP" ]] || { echo "Dump not found: $DUMP" >&2; exit 1; }
 
-set -a; source .env; set +a
-DB_NAME="${DB_NAME:-coreview_dev}"
-DB_USER="${DB_USER:-user}"
+# .env is compose-style (unquoted spaces), so don't source it
+envval() { sed -nE "s/^$1=(.*)$/\1/p" .env | head -1; }
+DB_PASS="${DB_PASS:-$(envval DB_PASS)}"
+DB_NAME="${DB_NAME:-$(envval DB_NAME)}"; DB_NAME="${DB_NAME:-coreview_dev}"
+DB_USER="${DB_USER:-$(envval DB_USER)}"; DB_USER="${DB_USER:-user}"
 [[ "$DB_NAME" =~ ^[A-Za-z0-9_]+$ && "$DB_USER" =~ ^[A-Za-z0-9_]+$ ]] || { echo "Bad DB_NAME/DB_USER" >&2; exit 1; }
 
 docker compose up -d mariadb

@@ -11,6 +11,7 @@
     "rollback": "bash scripts/rollback.sh",
     "db:dump": "bash scripts/db-dump.sh",
     "db:import": "bash scripts/db-import.sh",
+    "db:verify": "bash scripts/db-verify.sh",
     "nuke": "docker compose down -v --remove-orphans && docker compose build --no-cache && docker compose up -d",
     "lint": "cd apps/react && bun run lint --fix && bun run format",
     "build": "cd apps/react && bun run build",
