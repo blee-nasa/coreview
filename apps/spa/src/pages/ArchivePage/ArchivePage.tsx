@@ -271,7 +271,7 @@ export const ArchivePage = () => {
         <Card className="resultsFrame">
           <div className="results" ref={scrollContainer} role="region" aria-label={ARCHIVE_COPY.RESULTS_LABEL} tabIndex={0} aria-busy={pending}>
             {!results ? (
-              <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={5} />
+              <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={5} compact={compact} />
             ) : results.documents.length > 0 ? (
               <>
                 <DocumentTable
@@ -283,7 +283,7 @@ export const ArchivePage = () => {
                   deletingId={deletingId}
                 />
                 <div className="sentinel" ref={sentinel}>
-                  {pending && <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={3} />}
+                  {pending && <DocumentTableSkeleton fields={ARCHIVE_FIELDS} rows={3} compact={compact} />}
                 </div>
               </>
             ) : (
