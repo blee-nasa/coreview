@@ -116,7 +116,13 @@ Verification: the public staging root rendered the SPA password sign-in screen, 
 
 ## Deployment
 
-Production runs under Phusion Passenger as the `rail_admin` user, with this layout:
+To update a Docker instance, run `bun run deploy` from its checkout. It fast-forwards the current branch with `git pull --ff-only`, then runs `docker compose down` and `docker compose up -d --build`. Data volumes are kept.
+
+### Legacy Passenger deployment
+
+The `release` and `rollback` scripts still target this setup. The `deploy` steps below describe the old script and no longer apply.
+
+Production ran under Phusion Passenger as the `rail_admin` user, with this layout:
 
 ```
 ~/Rails/<app>/
