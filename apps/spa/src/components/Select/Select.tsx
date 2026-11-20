@@ -3,15 +3,18 @@ import { useMemo, useState, type ReactNode } from "react";
 import {
   Autocomplete,
   Button,
+  Collection,
   Input,
   Label,
   ListBox,
   ListBoxItem,
+  ListBoxLoadMoreItem,
   Popover,
   Select as AriaSelect,
   SearchField,
   SelectValue,
 } from "react-aria-components";
+import { useDebouncedValue } from "@contexts";
 import { cx } from "@services";
 import { createOptionIndex, searchOptions, type HighlightedText, type SearchResult } from "./searchOptions";
 
@@ -42,9 +45,11 @@ interface SelectProps {
   searchable?: boolean;
   searchLabel?: string;
   noResultsMessage?: string;
+  pageSize?: number;
 }
 
 const PLACEHOLDER_KEY = "\u0000placeholder";
+const SEARCH_DEBOUNCE_MS = 200;
 
 const Highlighted = ({ text, ranges }: HighlightedText) => {
   if (!ranges.length) return text;
@@ -77,49 +82,61 @@ export const Select = ({
   searchable = false,
   searchLabel = "Search",
   noResultsMessage = "No matches",
+  pageSize,
 }: SelectProps) => {
   const [query, setQuery] = useState("");
+  const searchQuery = useDebouncedValue(query, SEARCH_DEBOUNCE_MS).trim();
+  const [page, setPage] = useState({ query: "", count: pageSize ?? 0 });
   const index = useMemo(() => searchable ? createOptionIndex(options) : null, [searchable, options]);
   const trimmedQuery = query.trim();
-  const exactMatch = !!trimmedQuery && options.some(({ label, pinned }) => !pinned && label.toLowerCase() === trimmedQuery.toLowerCase());
+  const exactMatch = !!searchQuery && options.some(({ label, pinned }) => !pinned && label.toLowerCase() === searchQuery.toLowerCase());
   const results: SearchResult[] = index
-    ? searchOptions(options, index, query)
+    ? searchOptions(options, index, searchQuery)
     : options.map((option) => ({ option, label: { text: option.label, ranges: [] } }));
+  const visibleCount = page.query === searchQuery ? page.count : pageSize ?? 0;
+  const unpinned = results.filter(({ option }) => !option.pinned);
+  const hasMore = !!pageSize && unpinned.length > visibleCount;
+  const pageResults = hasMore ? [...unpinned.slice(0, visibleCount), ...results.filter(({ option }) => option.pinned)] : results;
   const items = [
-    ...(placeholder !== undefined && !required && value && !trimmedQuery
+    ...(placeholder !== undefined && !required && value && !searchQuery
       ? [{ id: PLACEHOLDER_KEY, result: { option: { value: "", label: placeholder }, label: { text: placeholder, ranges: [] } } }]
       : []),
-    ...results
+    ...pageResults
       .filter(({ option }) => !(option.queryLabel && exactMatch))
       .map((result) => ({ id: result.option.value, result })),
   ];
   const validity = isValid === true ? "valid" : isValid === false ? "invalid" : "neutral";
-  const showQueryLabel = trimmedQuery && !exactMatch;
+  const showQueryLabel = searchQuery && !exactMatch;
 
   const list = (
     <ListBox
       className="options"
-      items={items}
       renderEmptyState={() => <div className="noResults">{noResultsMessage}</div>}
     >
-      {({ id, result }) => (
-        <ListBoxItem
-          id={id}
-          textValue={result.option.label}
-          isDisabled={result.option.disabled}
-          className={cx("option", id === PLACEHOLDER_KEY && "unset", result.option.pinned && "pinned")}
-        >
-          <span className="optionLabel">
-            {showQueryLabel && result.option.queryLabel ? result.option.queryLabel(trimmedQuery) : <Highlighted {...result.label} />}
-          </span>
-          {(result.detail || result.option.note) && (
-            <span className="detail">
-              {result.option.note && <span className="note">{result.option.note}</span>}
-              {result.detail && <span className="match"><Highlighted {...result.detail} /></span>}
+      <Collection items={items}>
+        {({ id, result }) => (
+          <ListBoxItem
+            id={id}
+            textValue={result.option.label}
+            isDisabled={result.option.disabled}
+            className={cx("option", id === PLACEHOLDER_KEY && "unset", result.option.pinned && "pinned")}
+          >
+            <span className="optionLabel">
+              {showQueryLabel && result.option.queryLabel ? result.option.queryLabel(searchQuery) : <Highlighted {...result.label} />}
             </span>
-          )}
-        </ListBoxItem>
-      )}
+            {(result.detail || result.option.note) && (
+              <span className="detail">
+                {result.option.note && <span className="note">{result.option.note}</span>}
+                {result.detail && <span className="match"><Highlighted {...result.detail} /></span>}
+              </span>
+            )}
+          </ListBoxItem>
+        )}
+      </Collection>
+      {hasMore && <ListBoxLoadMoreItem
+        className="loadMore"
+        onLoadMore={() => setPage({ query: searchQuery, count: visibleCount + (pageSize ?? 0) })}
+      />}
     </ListBox>
   );
 
@@ -129,7 +146,11 @@ export const Select = ({
       name={name}
       value={value || null}
       onChange={(key) => onChange?.(key === null || key === PLACEHOLDER_KEY ? "" : String(key), trimmedQuery)}
-      onOpenChange={(isOpen) => !isOpen && setQuery("")}
+      onOpenChange={(isOpen) => {
+        if (isOpen) return;
+        setQuery("");
+        setPage({ query: "", count: pageSize ?? 0 });
+      }}
       placeholder={placeholder ?? ""}
       isDisabled={disabled || loading}
       isRequired={required}
@@ -143,7 +164,12 @@ export const Select = ({
           <SelectValue>{({ selectedText, isPlaceholder }) => isPlaceholder ? placeholder : selectedText}</SelectValue>
         </Button>
       </div>
-      <Popover className="SelectPopover" offset={4} UNSTABLE_portalContainer={portalContainer}>
+      <Popover
+        className="SelectPopover"
+        offset={4}
+        UNSTABLE_portalContainer={portalContainer}
+        boundaryElement={portalContainer?.closest("dialog") ?? undefined}
+      >
         {searchable ? (
           <Autocomplete inputValue={query} onInputChange={setQuery}>
             <SearchField className="search" aria-label={searchLabel} autoFocus>

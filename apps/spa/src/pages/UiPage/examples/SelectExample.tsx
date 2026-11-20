@@ -17,9 +17,16 @@ const PEOPLE = [
   { value: "other", label: "Someone else…", pinned: true },
 ];
 
+const REPORTS = Array.from({ length: 60 }, (_, index) => ({
+  value: String(index + 1),
+  label: `Report ${index + 1}`,
+  note: `Document #${index + 1}`,
+}));
+
 export const SelectExample = () => {
   const [value, setValue] = useState("");
   const [person, setPerson] = useState("");
+  const [report, setReport] = useState("");
 
   return (
     <div className="item">
@@ -37,6 +44,15 @@ export const SelectExample = () => {
           searchable
           searchLabel="Search by name, email, or team"
           onChange={setPerson}
+        />
+        <Select
+          label="Paged (15 at a time; scroll for more)"
+          placeholder="Select a report…"
+          options={REPORTS}
+          value={report}
+          searchable
+          pageSize={15}
+          onChange={setReport}
         />
       </div>
     </div>

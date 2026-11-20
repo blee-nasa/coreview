@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { Button } from "@components/Button";
 import { ConfirmDialog } from "@components/ConfirmDialog";
 import { draftFromDetail, type NewDocumentDraft } from "@components/DocumentForm";
@@ -13,6 +13,7 @@ import "./ImportPreviousDialog.css";
 
 const COPY = NEW_DOCUMENT_CONFIG.IMPORT_DIALOG;
 const ERROR_PLACEHOLDER = longestText(COPY.LIST_ERROR, COPY.DETAIL_ERROR, COPY.SOURCE_REQUIRED, COPY.FIELDS_REQUIRED);
+const SOURCE_PAGE_SIZE = 15;
 
 interface ImportPreviousDialogProps {
   draft: NewDocumentDraft;
@@ -63,6 +64,12 @@ export const ImportPreviousDialog = ({ draft, options, onCancel, onImport }: Imp
   }, [sourceId, attempt]);
 
   const selectedSource = source?.id === sourceId ? source.draft : null;
+  const sourceOptions = useMemo(() => (sources ?? []).map((document) => ({
+    value: String(document.id),
+    label: document.title,
+    note: COPY.DOCUMENT_ID.replace("{id}", String(document.id)),
+    searchTerms: [String(document.id), ...document.authors.map(({ name }) => name ?? "")],
+  })), [sources]);
   const preview = selectedSource ? mergeImportedDraft(draft, selectedSource, selection) : draft;
   const loadError = listError ?? detailError;
   const hasSelectedFields = IMPORT_GROUP_KEYS.some((group) => selection[group]);
@@ -97,17 +104,13 @@ export const ImportPreviousDialog = ({ draft, options, onCancel, onImport }: Imp
           portalContainer={portalContainer ?? undefined}
           label={COPY.SOURCE}
           placeholder={sources?.length === 0 ? COPY.EMPTY : COPY.PLACEHOLDER}
-          options={(sources ?? []).map((document) => ({
-            value: String(document.id),
-            label: document.title,
-            note: COPY.DOCUMENT_ID.replace("{id}", String(document.id)),
-            searchTerms: document.authors.map(({ name }) => name ?? ""),
-          }))}
+          options={sourceOptions}
           value={sourceId}
           isValid={attemptedImport && !sourceId ? false : undefined}
           loading={sources === null && !listError}
           disabled={sources === null || sources.length === 0}
           searchable
+          pageSize={SOURCE_PAGE_SIZE}
           searchLabel={COPY.SEARCH}
           noResultsMessage={COPY.NO_MATCHES}
           onChange={(value) => {
