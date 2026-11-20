@@ -1,0 +1,210 @@
+.UsersPage {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--color-base);
+  text-align: left;
+
+  h1 {
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: center;
+
+    .SearchField {
+      max-width: 40rem;
+    }
+  }
+
+  .tableCard {
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .singleRow col {
+    &.name {
+      width: 16%;
+    }
+
+    &.email {
+      width: 22%;
+    }
+
+    &.phone {
+      width: 9rem;
+    }
+
+    &.affiliation {
+      width: 14%;
+    }
+
+    &.org {
+      width: 10%;
+    }
+
+    &.signInCount {
+      width: 5.5rem;
+    }
+
+    &.lastSeen {
+      width: 8rem;
+    }
+  }
+
+  .twoRow col {
+    &.first {
+      width: 28%;
+    }
+
+    &.second {
+      width: 34%;
+    }
+  }
+
+  col.rowActions {
+    width: 7rem;
+  }
+
+  th {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-gray-lighter);
+    background: var(--color-gray-lightest);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  thead tr:first-child:not(:last-child) th:not([rowspan]) {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+
+  tbody+tbody {
+    border-top: 1px solid var(--color-gray-lighter);
+  }
+
+  .inactive td:not(.rowActions) {
+    opacity: 0.6;
+  }
+
+  .EditableCell {
+    .display {
+      white-space: nowrap;
+    }
+
+    .value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  :is(th, td).signInCount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  td:is(.signInCount, .lastSeen, .activity) {
+    padding: 0 0.75rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .signIns {
+    color: var(--color-gray);
+
+    &::before {
+      content: "\00b7";
+      margin-inline: 0.5rem;
+    }
+  }
+
+  .never {
+    color: var(--color-gray);
+    font-style: italic;
+  }
+
+  td.rowActions {
+    padding: 0 0.5rem;
+    white-space: nowrap;
+
+    >* {
+      vertical-align: middle;
+    }
+
+    .IconButton .tooltip {
+      right: 0;
+      left: auto;
+      translate: none;
+    }
+  }
+
+  .rowStatus {
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+    color: var(--color-gray);
+
+    &.saved {
+      color: var(--color-success);
+    }
+
+    &.error {
+      color: var(--color-error);
+    }
+
+    &.saving svg {
+      animation: UsersPageSpin 1s linear infinite;
+
+      @media (prefers-reduced-motion: reduce) {
+        & {
+          animation: none;
+        }
+      }
+    }
+  }
+
+  .emptyMessage {
+    padding: 0.75rem;
+    color: var(--color-gray);
+    font-style: italic;
+  }
+
+  .visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@keyframes UsersPageSpin {
+  to {
+    rotate: 360deg;
+  }
+}

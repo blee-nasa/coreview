@@ -1,0 +1,77 @@
+{
+  "TITLE": "Manage Users",
+  "LOAD_ERROR": "Unable to load users",
+  "RETRY": "Try again",
+  "SEARCH": {
+    "LABEL": "Search users",
+    "PLACEHOLDER": "Search by name, email, phone, affiliation, or org",
+    "CLEAR": "Clear search",
+    "RESULT_COUNT": "{count} matching users",
+    "NO_MATCHES": "No users match your search."
+  },
+  "TABLE": {
+    "CAPTION": "Users",
+    "EMPTY": "There are no users.",
+    "COLUMNS": {
+      "NAME": "Name",
+      "EMAIL": "Email",
+      "PHONE": "Phone",
+      "AFFILIATION": "Affiliation",
+      "ORG": "Org",
+      "SIGN_IN_COUNT": "Sign-ins",
+      "LAST_SEEN": "Last seen",
+      "ACTIVITY": "Last seen · Sign-ins",
+      "ACTIONS": "Actions"
+    },
+    "CELL_LABEL": "{field}, {name}",
+    "NEVER_SEEN": "Never",
+    "SIGN_IN_SUMMARY": "{count} sign-ins"
+  },
+  "PERMISSIONS": {
+    "LABEL": "Edit permissions for {name}",
+    "TITLE": "Permissions for {name}",
+    "ADMIN": {
+      "LABEL": "Site administrator",
+      "DESCRIPTION": "Can manage users, subjects, groups, and application settings."
+    },
+    "MGMT": {
+      "LABEL": "Branch manager",
+      "DESCRIPTION": "Can invite users, assign reviewers, and manage the branch's documents."
+    },
+    "ACTIVE": {
+      "LABEL": "Active account",
+      "DESCRIPTION": "Turn off for people who no longer use CoReview."
+    },
+    "OWN_ACCESS_LOCKED": "You can't remove this from your own account.",
+    "SAVE": "Save permissions",
+    "SAVING": "Saving…",
+    "CANCEL": "Cancel",
+    "ERROR": "Unable to save permissions.",
+    "SUCCESS": "Permissions updated for {name}."
+  },
+  "STATUS": {
+    "SAVING": "Saving {name}…",
+    "SAVED": "Saved {name}",
+    "SAVE_ERROR": "Unable to save {name}"
+  },
+  "DELETE": {
+    "LABEL": "Delete {name}",
+    "BLOCKERS": {
+      "SELF": "You can't delete your own account here",
+      "DOCUMENTS": "Can't delete: point of contact for documents",
+      "GROUPS": "Can't delete: leads one or more groups",
+      "REVIEWS": "Can't delete: assigned to document reviews",
+      "AUTHORSHIPS": "Can't delete: author on documents"
+    },
+    "DIALOG": {
+      "TITLE": "Delete user?",
+      "CONFIRM": "Delete user",
+      "CANCEL": "Cancel",
+      "BUSY": "Deleting…",
+      "DESCRIPTION_PREFIX": "Delete ",
+      "DESCRIPTION_SUFFIX": "'s account? This cannot be undone.",
+      "ERROR": "Unable to delete user."
+    },
+    "SUCCESS": "{name} was deleted."
+  }
+}

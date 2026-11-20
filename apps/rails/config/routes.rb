@@ -36,6 +36,7 @@ Rails.application.routes.draw do
     resource :settings, only: [:update], controller: 'settings'
     resource :profile, only: %i[show update destroy]
     resources :invitations, only: %i[new create]
+    resources :users, only: %i[index update destroy]
   end
 
   # CoReview 2.0 pages for everyone except opted-out users, who fall through to the classic routes below.
@@ -43,7 +44,7 @@ Rails.application.routes.draw do
     scope format: false, controller: 'spa', action: 'index' do
       get '/', as: nil
       get 'documents/:id(/edit)', as: nil, constraints: { id: /\d+/ }
-      %w[active profile settings new archive invite changelog ui assign app-settings request].each { |page| get page, as: nil }
+      %w[active profile settings new archive invite changelog ui assign users app-settings request].each { |page| get page, as: nil }
     end
   end
 

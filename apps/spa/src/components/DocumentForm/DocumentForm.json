@@ -14,6 +14,7 @@
     "ADD_LABEL": "Add author",
     "ADD_ANOTHER": "Add another author",
     "HISTORICAL_AUTHOR": "(Previous Submission)",
+    "INACTIVE": "Inactive",
     "BLANK_AUTHOR": "Author not in CoReview…",
     "NAMED_AUTHOR": "Add {name} to CoReview…",
     "SEARCH": "Search by name, email, affiliation, or organization",

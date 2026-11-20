@@ -37,6 +37,11 @@
     }
   }
 
+  .value {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
   .unset {
     color: color-mix(in srgb, var(--color-gray) 70%, transparent);
     font-size: 0.875rem;

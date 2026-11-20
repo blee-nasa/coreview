@@ -53,7 +53,7 @@ const userOptions = (users: AssignmentUser[], value: string, takenIds: Set<strin
     return {
       value: optionValue,
       label: name || email,
-      searchTerms: [email, org].filter((term): term is string => !!term),
+      searchTerms: (active ? [email, org] : [email]).filter((term): term is string => !!term),
       note: !active ? COPY.INACTIVE : taken ? COPY.ON_COMMITTEE : undefined,
       disabled: !active || taken,
       exactMatchOnly: !active && optionValue !== value,

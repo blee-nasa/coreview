@@ -6,13 +6,15 @@ class AuthorSuggestions
   end
 
   def etag
-    ['author-suggestions-v1', @user.id, visible_document_ids,
+    ['author-suggestions-v2', @user.id, visible_document_ids,
      fingerprint(User.all), fingerprint(historical_authors)]
   end
 
   def call
-    users = User.pluck(:id, :name, :affiliation, :phone, :email, :org).map do |id, name, affiliation, phone, email, org|
-      { source: 'user', id: id, name: name, affiliation: affiliation, phone: phone, email: email, org: org }
+    users = User.pluck(:id, :name, :affiliation, :phone, :email, :org, :active)
+                .map do |id, name, affiliation, phone, email, org, active|
+      { source: 'user', id: id, name: name, affiliation: affiliation, phone: phone, email: email, org: org,
+        active: active }
     end
     user_emails = users.map { |user| normalize(user[:email]) }.to_set
     history = historical_authors.order(updated_at: :desc, id: :desc)
@@ -26,7 +28,7 @@ class AuthorSuggestions
 
       identity = normalized_email.present? ? [:email, normalized_email] : [:name, normalize(name)]
       suggestions[identity] ||= { source: 'historical', id: id, name: name, affiliation: affiliation,
-                                  phone: phone, email: email.to_s, org: nil }
+                                  phone: phone, email: email.to_s, org: nil, active: true }
     end
     (users + suggestions.values).sort_by { |option| [normalize(option[:name]), option[:source], option[:id]] }
   end

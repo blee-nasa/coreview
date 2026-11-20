@@ -6,5 +6,6 @@ export { useCompactMode } from "./useCompactMode";
 export { useDebouncedValue } from "./useDebouncedValue";
 export { useDialogAction } from "./useDialogAction";
 export { useLoadFailure } from "./useLoadFailure";
+export { useMediaQuery } from "./useMediaQuery";
 export { useSessionExpiration } from "./useSessionExpiration";
 export { useStoredBoolean } from "./useStoredBoolean";

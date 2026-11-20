@@ -69,7 +69,7 @@ export const EditableCell = ({ className, value, label, placeholder = "", disabl
           disabled={disabled}
           onClick={() => setDraft(value)}
         >
-          {value || <span className="unset">{placeholder}</span>}
+          {value ? <span className="value">{value}</span> : <span className="unset">{placeholder}</span>}
         </button>
       )}
     </td>

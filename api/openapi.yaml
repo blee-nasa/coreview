@@ -798,6 +798,81 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/users:
+    get:
+      operationId: getManagedUsers
+      summary: List every user account, by name, for administrators and branch managers
+      responses:
+        "200":
+          description: User accounts and the CSRF token for editing them
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedUserList"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+  /api/users/{id}:
+    patch:
+      operationId: updateManagedUser
+      summary: Update a user account's details, privileges, or active state
+      description: Users cannot remove their own administrator access or deactivate their own account.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user]
+              properties:
+                user:
+                  $ref: "#/components/schemas/ManagedUserUpdate"
+      responses:
+        "200":
+          description: The notice and the updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedUserMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+    delete:
+      operationId: deleteManagedUser
+      summary: Delete a user account that has no documents, groups, reviews, or authorships
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: User deleted
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
 components:
   parameters:
     DocumentId:
@@ -868,7 +943,7 @@ components:
           type: string
     PotentialAuthor:
       type: object
-      required: [id, name, affiliation, phone, email, org]
+      required: [id, name, affiliation, phone, email, org, active]
       additionalProperties: false
       properties:
         id:
@@ -886,9 +961,11 @@ components:
         org:
           type: string
           nullable: true
+        active:
+          type: boolean
     AuthorSuggestion:
       type: object
-      required: [source, id, name, affiliation, phone, email, org]
+      required: [source, id, name, affiliation, phone, email, org, active]
       additionalProperties: false
       properties:
         source:
@@ -910,6 +987,9 @@ components:
         org:
           type: string
           nullable: true
+        active:
+          type: boolean
+          description: Always true for historical suggestions
     NewDocumentOptions:
       type: object
       required: [documentTypes, subjects, availabilityTypes, csrfToken]
@@ -1025,6 +1105,84 @@ components:
           type: string
         password_confirmation:
           type: string
+    ManagedUserList:
+      type: object
+      required: [users, csrfToken]
+      additionalProperties: false
+      properties:
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedUser"
+        csrfToken:
+          type: string
+    ManagedUser:
+      type: object
+      required: [id, name, email, phone, affiliation, org, admin, mgmt, active, signInCount, lastSeen, deleteBlocker]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        affiliation:
+          type: string
+          nullable: true
+        org:
+          type: string
+          nullable: true
+        admin:
+          type: boolean
+        mgmt:
+          type: boolean
+          description: Branch management privileges
+        active:
+          type: boolean
+        signInCount:
+          type: integer
+        lastSeen:
+          type: string
+          format: date-time
+          nullable: true
+        deleteBlocker:
+          type: string
+          nullable: true
+          enum: [self, documents, groups, reviews, authorships, null]
+          description: Why the account can't be deleted, or null when it can
+    ManagedUserUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        affiliation:
+          type: string
+        org:
+          type: string
+        admin:
+          type: boolean
+        mgmt:
+          type: boolean
+        active:
+          type: boolean
+    ManagedUserMutation:
+      type: object
+      required: [notice, user]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        user:
+          $ref: "#/components/schemas/ManagedUser"
     DocumentDashboard:
       type: object
       required: [assigned, submitted, managed, pendingAssignment, canManage, groupLeader, csrfToken]

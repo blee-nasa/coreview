@@ -115,8 +115,11 @@ export const AuthorsTable = ({ authors, choices, disabled, isValid, onChange }: 
                       ...available.map((choice) => ({
                         value: choiceValue(choice),
                         label: choice.name,
-                        note: choice.source === "historical" ? COPY.HISTORICAL_AUTHOR : undefined,
-                        searchTerms: [choice.email, choice.affiliation, choice.org].filter((term): term is string => !!term),
+                        note: choice.source === "historical" ? COPY.HISTORICAL_AUTHOR : !choice.active ? COPY.INACTIVE : undefined,
+                        searchTerms: (choice.active
+                          ? [choice.email, choice.affiliation, choice.org]
+                          : [choice.email]).filter((term): term is string => !!term),
+                        exactMatchOnly: !choice.active,
                       })),
                       {
                         value: BLANK_AUTHOR_VALUE,

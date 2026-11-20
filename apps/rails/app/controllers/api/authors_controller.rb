@@ -5,9 +5,9 @@ module Api
     include ApiAuthentication
 
     def index
-      return unless stale?(etag: ['authors-v2', User.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)'))])
+      return unless stale?(etag: ['authors-v3', User.unscoped.pick(Arel.sql('COUNT(*)'), Arel.sql('MAX(updated_at)'))])
 
-      render json: User.order(:name).as_json(only: %i[id name affiliation phone email org])
+      render json: User.order(:name).as_json(only: %i[id name affiliation phone email org active])
     end
 
     def suggestions

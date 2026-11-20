@@ -4,7 +4,7 @@ export { authorFromChoice, getAuthors, getAuthorSuggestions, type Author, type A
 export { getBuildDate, getMetadata, getVersion, type Metadata } from "./application";
 export { approveDocument, createDocument, deleteDocument, documentCacheKey, getAssignableDocuments, getDocument, getDocumentArchive, getDocumentDashboard, getDocuments, getImportSources, getNewDocumentOptions, redactDocument, tagRevision, updateDocument, uploadRevision, type ArchiveDocument, type AssignableDocument, type DashboardDocument, type DocumentArchive, type DocumentDashboard, type DocumentDetail, type DocumentMetadata, type DocumentMutation, type DocumentSubmission, type DocumentSummary, type NewDocumentOptions, type Revision, type RevisionUpload, type VersionTag } from "./documents";
 export { cx } from "./classNames";
-export { formatDate, formatDateTime } from "./dates";
+export { formatDate, formatDateTime, formatRelativeTime } from "./dates";
 export { errorMessage, longestText, withErrorDetail } from "./messages";
 export { uniqueById } from "./uniqueById";
 export { apiUrl, railsUrl, redirectToRails, rootPath } from "./paths";
@@ -13,3 +13,4 @@ export { isValidEmail } from "./validation";
 export { cancelAccount, fetchProfile, updateProfile, type Profile, type ProfileUpdate } from "./profile";
 export { HttpError, isUnauthorized } from "./HttpError";
 export { createInvitation, getInvitationOptions, type Invitation, type InvitationOptions } from "./invitations";
+export { deleteManagedUser, getManagedUsers, updateManagedUser, type ManagedUser, type ManagedUserList, type ManagedUserMutation, type ManagedUserUpdate } from "./users";

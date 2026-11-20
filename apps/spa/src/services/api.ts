@@ -384,6 +384,44 @@ export interface paths {
         patch: operations["updateProfile"];
         trace?: never;
     };
+    "/api/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List every user account, by name, for administrators and branch managers */
+        get: operations["getManagedUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a user account that has no documents, groups, reviews, or authorships */
+        delete: operations["deleteManagedUser"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a user account's details, privileges, or active state
+         * @description Users cannot remove their own administrator access or deactivate their own account.
+         */
+        patch: operations["updateManagedUser"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -413,6 +451,7 @@ export interface components {
             phone: string | null;
             email: string;
             org: string | null;
+            active: boolean;
         };
         AuthorSuggestion: {
             /** @enum {string} */
@@ -424,6 +463,8 @@ export interface components {
             phone: string | null;
             email: string;
             org: string | null;
+            /** @description Always true for historical suggestions */
+            active: boolean;
         };
         NewDocumentOptions: {
             documentTypes: {
@@ -481,6 +522,44 @@ export interface components {
             current_password?: string;
             password?: string;
             password_confirmation?: string;
+        };
+        ManagedUserList: {
+            users: components["schemas"]["ManagedUser"][];
+            csrfToken: string;
+        };
+        ManagedUser: {
+            id: number;
+            name: string;
+            email: string;
+            phone: string | null;
+            affiliation: string | null;
+            org: string | null;
+            admin: boolean;
+            /** @description Branch management privileges */
+            mgmt: boolean;
+            active: boolean;
+            signInCount: number;
+            /** Format: date-time */
+            lastSeen: string | null;
+            /**
+             * @description Why the account can't be deleted, or null when it can
+             * @enum {string|null}
+             */
+            deleteBlocker: "self" | "documents" | "groups" | "reviews" | "authorships" | null;
+        };
+        ManagedUserUpdate: {
+            name?: string;
+            email?: string;
+            phone?: string;
+            affiliation?: string;
+            org?: string;
+            admin?: boolean;
+            mgmt?: boolean;
+            active?: boolean;
+        };
+        ManagedUserMutation: {
+            notice: string;
+            user: components["schemas"]["ManagedUser"];
         };
         DocumentDashboard: {
             assigned: components["schemas"]["DashboardDocument"][];
@@ -1894,6 +1973,95 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    getManagedUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description User accounts and the CSRF token for editing them */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedUserList"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+        };
+    };
+    deleteManagedUser: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description User deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    updateManagedUser: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    user: components["schemas"]["ManagedUserUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the updated user */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedUserMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
         };
     };
 }
