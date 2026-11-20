@@ -99,6 +99,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
     const archived = "completedOn" in document ? document : null;
     const deletable = details ?? archived;
     const category = "category" in document ? document.category : null;
+    const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
     const matched = matchHighlights?.get(document.id);
 
     switch (field) {
@@ -107,7 +108,6 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
           ? <mark><DocumentStatusBadge status={details?.stage} compact={compact} /></mark>
           : <DocumentStatusBadge status={details?.stage} compact={compact} />;
       case "category": {
-        const typeLabel = category ? badgeFor(DOCUMENT_TYPE_BADGES, category).text : "Unknown";
         const highlighted = matched?.category?.length || (category && category === highlights.category);
         if (compact) {
           const IconBox = highlighted ? "mark" : "span";
@@ -176,7 +176,7 @@ export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, de
       case "title":
         return (
           <div className="titleContent">
-            {!compact && <DocumentIcon type={category} />}
+            {!compact && <DocumentIcon type={category} aria-label={typeLabel} title={typeLabel} />}
             <span title={compact ? document.title : undefined}>{highlightText(document.title, field, document.id)}</span>
           </div>
         );

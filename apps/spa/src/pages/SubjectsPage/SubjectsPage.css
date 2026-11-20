@@ -96,12 +96,6 @@
     >* {
       vertical-align: middle;
     }
-
-    .IconButton .tooltip {
-      right: 0;
-      left: auto;
-      translate: none;
-    }
   }
 
   .rowStatus {

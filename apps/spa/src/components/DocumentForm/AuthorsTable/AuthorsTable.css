@@ -52,6 +52,7 @@
 
   .phone {
     width: 15%;
+    white-space: nowrap;
   }
 
   td.rowActions {

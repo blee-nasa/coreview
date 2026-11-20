@@ -108,6 +108,10 @@
     scrollbar-gutter: stable;
     border: 1px solid var(--color-gray-lighter);
     background-color: var(--color-gray-lightest);
+
+    .DataTable {
+      overflow-x: visible;
+    }
   }
 
   .formActions {

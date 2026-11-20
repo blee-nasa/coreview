@@ -10,6 +10,7 @@ Apply these conventions to all React components, including pages, alternative vi
 ## Target Platform
 
 - CoReview is a desktop-only application. Design and verify its UI for desktop browsers and desktop window sizes.
+- Users commonly run CoReview in a half-screen window (roughly `900`–`960px` wide, taller than it is wide). Consider that width when making UI changes: layouts should collapse, wrap, or scroll within their own cards rather than overflow the page or crowd controls.
 - Do not add mobile-specific layouts or run mobile viewport checks unless explicitly requested. Preserve existing responsive behavior unless the task requires changing it.
 
 ## Names and Functions
@@ -208,6 +209,6 @@ export const UiPage = () => (
 2. Rename related files, folders, stylesheet imports, exported symbols, barrel exports, consumer imports, route elements, root/child selectors, and JSX class expressions consistently. Do not leave duplicate old implementations or stale imports.
 3. Ensure casing is correct on disk as well as in imports. Windows can hide case mismatches that fail TypeScript checks or builds on case-sensitive systems.
 4. Run a focused build after changes. Use this machine's Bun runtime for JavaScript commands (`bun`, `bun run`, and `bunx`), not an assumed `node`, `npm`, or `npx` installation.
-5. For styling changes, check the affected UI in the browser at desktop window sizes. Check wrapping and overflow as well as relevant variants, disabled and validation states, drawer focus/keyboard behavior, toast transitions, and reduced-motion styles. Mobile checks are not required unless explicitly requested.
+5. For styling changes, check the affected UI in the browser at desktop window sizes, including a half-screen width (about `900px`). Check wrapping and overflow as well as relevant variants, disabled and validation states, drawer focus/keyboard behavior, toast transitions, and reduced-motion styles. Mobile checks are not required unless explicitly requested.
 6. Preserve the CSS property actually being animated. Drawer and toast movement use the individual `translate` property, so their transitions must include `translate`, not only `transform`.
 7. For form feedback changes, compare field and button positions across loading, loaded, saving, saved, and configured error states. Verify placeholder text is absent from the accessibility tree and cannot be selected, loading inputs actually pulse, ordinary disabled inputs remain static, reduced motion is respected, and Escape still works after a pending request fails.

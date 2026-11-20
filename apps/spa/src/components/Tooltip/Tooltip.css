@@ -4,8 +4,12 @@
 
   &:hover .tooltip,
   &:focus-visible .tooltip {
-    visibility: visible;
+    display: block;
     opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 
   .tooltip {
@@ -23,9 +27,11 @@
     line-height: 1.4;
     overflow-wrap: break-word;
     white-space: normal;
-    visibility: hidden;
+    display: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 120ms ease;
+    transition:
+      opacity 120ms ease,
+      display 120ms allow-discrete;
   }
 }

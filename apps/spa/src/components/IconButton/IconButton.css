@@ -46,15 +46,27 @@
     line-height: 1.4;
     white-space: normal;
     translate: -50% 0;
-    visibility: hidden;
+    display: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 120ms ease;
+    transition:
+      opacity 120ms ease,
+      display 120ms allow-discrete;
+  }
+
+  td:last-child & .tooltip {
+    right: 0;
+    left: auto;
+    translate: none;
   }
 
   &:enabled:hover .tooltip,
   &:focus-visible .tooltip {
-    visibility: visible;
+    display: block;
     opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
   }
 }

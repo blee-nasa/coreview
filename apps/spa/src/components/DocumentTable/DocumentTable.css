@@ -103,6 +103,14 @@
     }
   }
 
+  &:not(.compact) {
+    @container (max-width: 64rem) {
+      .category {
+        display: none;
+      }
+    }
+  }
+
   .titleContent {
     display: flex;
     align-items: center;
