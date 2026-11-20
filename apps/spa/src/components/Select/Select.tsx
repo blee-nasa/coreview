@@ -1,5 +1,5 @@
 import "./Select.css";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Autocomplete,
   Button,
@@ -50,6 +50,8 @@ interface SelectProps {
 
 const PLACEHOLDER_KEY = "\u0000placeholder";
 const SEARCH_DEBOUNCE_MS = 200;
+const POPOVER_OFFSET = 4;
+const DIALOG_EDGE_GAP = 16;
 
 const Highlighted = ({ text, ranges }: HighlightedText) => {
   if (!ranges.length) return text;
@@ -87,6 +89,8 @@ export const Select = ({
   const [query, setQuery] = useState("");
   const searchQuery = useDebouncedValue(query, SEARCH_DEBOUNCE_MS).trim();
   const [page, setPage] = useState({ query: "", count: pageSize ?? 0 });
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [popoverMaxHeight, setPopoverMaxHeight] = useState<number>();
   const index = useMemo(() => searchable ? createOptionIndex(options) : null, [searchable, options]);
   const trimmedQuery = query.trim();
   const exactMatch = !!searchQuery && options.some(({ label, pinned }) => !pinned && label.toLowerCase() === searchQuery.toLowerCase());
@@ -147,7 +151,14 @@ export const Select = ({
       value={value || null}
       onChange={(key) => onChange?.(key === null || key === PLACEHOLDER_KEY ? "" : String(key), trimmedQuery)}
       onOpenChange={(isOpen) => {
-        if (isOpen) return;
+        if (isOpen) {
+          const dialog = portalContainer?.closest("dialog");
+          const trigger = triggerRef.current;
+          setPopoverMaxHeight(dialog && trigger
+            ? dialog.getBoundingClientRect().bottom - trigger.getBoundingClientRect().bottom - POPOVER_OFFSET - DIALOG_EDGE_GAP
+            : undefined);
+          return;
+        }
         setQuery("");
         setPage({ query: "", count: pageSize ?? 0 });
       }}
@@ -160,15 +171,15 @@ export const Select = ({
     >
       <Label className="fieldLabel">{label}</Label>
       <div className="control">
-        <Button className={cx("input", validity, loading && "loading", !value && "unselected")}>
+        <Button ref={triggerRef} className={cx("input", validity, loading && "loading", !value && "unselected")}>
           <SelectValue>{({ selectedText, isPlaceholder }) => isPlaceholder ? placeholder : selectedText}</SelectValue>
         </Button>
       </div>
       <Popover
         className="SelectPopover"
-        offset={4}
+        offset={POPOVER_OFFSET}
+        maxHeight={popoverMaxHeight}
         UNSTABLE_portalContainer={portalContainer}
-        boundaryElement={portalContainer?.closest("dialog") ?? undefined}
       >
         {searchable ? (
           <Autocomplete inputValue={query} onInputChange={setQuery}>

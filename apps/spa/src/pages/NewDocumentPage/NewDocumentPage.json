@@ -33,7 +33,7 @@
     "TITLE": "Import Previous",
     "SOURCE": "Previous document",
     "PLACEHOLDER": "Select a document",
-    "SEARCH": "Search by title or author",
+    "SEARCH": "Search by title, author, or document ID",
     "NO_MATCHES": "No matching documents",
     "EMPTY": "No accessible documents",
     "DOCUMENT_ID": "Document #{id}",
