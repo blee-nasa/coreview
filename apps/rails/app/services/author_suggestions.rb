@@ -6,7 +6,7 @@ class AuthorSuggestions
   end
 
   def etag
-    ['author-suggestions-v3', @user.id, visible_document_ids,
+    ['author-suggestions-v4', @user.id, visible_document_ids,
      fingerprint(User.all), fingerprint(historical_authors)]
   end
 
@@ -20,7 +20,7 @@ class AuthorSuggestions
     history = historical_authors.order(updated_at: :desc, id: :desc)
                                 .pluck(:id, :name, :affiliation, :extension, :email)
     suggestions = {}
-    seen_names = Set.new
+    seen_names = users.map { |user| user[:name] }.to_set
     history.each do |id, name, affiliation, phone, email|
       next if name.blank?
 

@@ -88,7 +88,7 @@ paths:
     get:
       operationId: getAuthorSuggestions
       summary: List account and historical author suggestions for new document submissions, by name
-      description: Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email. Historical entries are then deduplicated by exact name, keeping the latest.
+      description: Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email. Historical entries are then dropped if an account has the exact same name, and otherwise deduplicated by exact name, keeping the latest.
       responses:
         "200":
           description: Account and historical author suggestions

@@ -82,6 +82,10 @@ if Rails.env.development?
     {
       title: 'Mako Reactor Structural Integrity Under Sustained Load',
       subject: composites, category: :TM, user: author, authors: [author],
+      historical_authors: [
+        # Same name as the reviewer account, but a different email
+        { name: 'Tifa Lockhart', email: 'tifa@seventhheaven.dev', affiliation: '7th Heaven', extension: '555-0107' }
+      ],
       status: :DS_SUBMITTED, events: [],
       reviewers: { branch_first: reviewer, chair_reviewer: manager, branch_final: admin }
     },
@@ -230,6 +234,7 @@ if Rails.env.development?
           name: contributor.name, affiliation: contributor.affiliation, email: contributor.email
         )
       end
+      (entry[:historical_authors] || []).each { |attributes| doc.authors.create!(attributes) }
 
       revision = doc.attached_files.find_or_initialize_by(version_tag: entry[:tag])
       revision.assign_attributes(label: entry[:tag] ? 'Approved revision' : 'Draft', submitted_by_author: true)
