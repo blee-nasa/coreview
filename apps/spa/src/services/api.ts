@@ -64,7 +64,7 @@ export interface paths {
         };
         /**
          * List account and historical author suggestions for new document submissions, by name
-         * @description Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email.
+         * @description Only authors from viewable documents are eligible. The latest historical entry per normalized email (or normalized name when email is absent) is used, unless an account has that email. Historical entries are then deduplicated by exact name, keeping the latest.
          */
         get: operations["getAuthorSuggestions"];
         put?: never;

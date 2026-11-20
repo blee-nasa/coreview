@@ -6,7 +6,7 @@ class AuthorSuggestions
   end
 
   def etag
-    ['author-suggestions-v2', @user.id, visible_document_ids,
+    ['author-suggestions-v3', @user.id, visible_document_ids,
      fingerprint(User.all), fingerprint(historical_authors)]
   end
 
@@ -20,6 +20,7 @@ class AuthorSuggestions
     history = historical_authors.order(updated_at: :desc, id: :desc)
                                 .pluck(:id, :name, :affiliation, :extension, :email)
     suggestions = {}
+    seen_names = Set.new
     history.each do |id, name, affiliation, phone, email|
       next if name.blank?
 
@@ -27,8 +28,10 @@ class AuthorSuggestions
       next if normalized_email.present? && user_emails.include?(normalized_email)
 
       identity = normalized_email.present? ? [:email, normalized_email] : [:name, normalize(name)]
-      suggestions[identity] ||= { source: 'historical', id: id, name: name, affiliation: affiliation,
-                                  phone: phone, email: email.to_s, org: nil, active: true }
+      next if suggestions.key?(identity) || !seen_names.add?(name)
+
+      suggestions[identity] = { source: 'historical', id: id, name: name, affiliation: affiliation,
+                                phone: phone, email: email.to_s, org: nil, active: true }
     end
     (users + suggestions.values).sort_by { |option| [normalize(option[:name]), option[:source], option[:id]] }
   end
