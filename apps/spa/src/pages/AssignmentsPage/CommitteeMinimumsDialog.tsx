@@ -30,6 +30,7 @@ export const CommitteeMinimumsDialog = ({ category, onClose }: CommitteeMinimums
     <ConfirmDialog
       className="CommitteeMinimumsDialog"
       title={COPY.TITLE}
+      wide
       role="dialog"
       showCancel={false}
       confirmVariant="primary"

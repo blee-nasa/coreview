@@ -8,6 +8,7 @@ interface ConfirmDialogProps {
   title: string;
   children: ReactNode;
   decoration?: ReactNode;
+  wide?: boolean;
   showCancel?: boolean;
   restoreFocusRef?: RefObject<HTMLElement | null>;
   confirmLabel: string;
@@ -25,7 +26,7 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-export const ConfirmDialog = ({ className, title, children, decoration, showCancel = true, restoreFocusRef, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
+export const ConfirmDialog = ({ className, title, children, decoration, wide = false, showCancel = true, restoreFocusRef, confirmLabel, cancelLabel = "Cancel", busyLabel = "Deleting...", confirmVariant = "destructive", role = "alertdialog", busy = false, confirmDisabled = false, error, notice, reserveErrorSpace = false, errorPlaceholder = "", onConfirm, onCancel }: ConfirmDialogProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descriptionId = useId();
@@ -60,7 +61,7 @@ export const ConfirmDialog = ({ className, title, children, decoration, showCanc
   return (
     <dialog
       ref={dialogRef}
-      className={cx("ConfirmDialog", !!decoration && "decorated", className)}
+      className={cx("ConfirmDialog", !!decoration && "decorated", wide && "wide", className)}
       role={role}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
