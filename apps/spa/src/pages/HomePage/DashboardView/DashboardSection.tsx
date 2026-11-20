@@ -44,7 +44,7 @@ export const DashboardSection = ({
     <>
       {heading}
       <Card>
-        <DocumentTableSkeleton fields={fields} />
+        <DocumentTableSkeleton fields={fields} compact={compact} />
       </Card>
     </>
   ) : compact && docs.length === 0 ? heading : (

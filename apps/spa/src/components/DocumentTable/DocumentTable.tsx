@@ -53,14 +53,17 @@ interface DocumentTableProps {
 
 const DEFAULT_FIELDS: DocumentField[] = ["title", "authors"];
 
+export const displayFieldsFor = (fields: DocumentField[], compact: boolean) => {
+  if (!compact || !fields.includes("category") || !fields.includes("title")) return fields;
+  const reordered: DocumentField[] = fields.filter((field) => field !== "category");
+  reordered.splice(reordered.indexOf("title"), 0, "category");
+  return reordered;
+};
+
 export const DocumentTable = ({ docs = [], fields = DEFAULT_FIELDS, onDelete, deletingId, highlights = {}, matchHighlights, compact = false }: DocumentTableProps) => {
   const navigate = useNavigate();
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | null>(null);
-  const displayFields = compact ? [...fields] : fields;
-  if (compact && displayFields.includes("category") && displayFields.includes("title")) {
-    displayFields.splice(displayFields.indexOf("category"), 1);
-    displayFields.splice(displayFields.indexOf("title"), 0, "category");
-  }
+  const displayFields = displayFieldsFor(fields, compact);
   const sortedDocs = sortDirection
     ? [...docs].sort((first, second) => first.title.localeCompare(second.title) * (sortDirection === "asc" ? 1 : -1))
     : docs;

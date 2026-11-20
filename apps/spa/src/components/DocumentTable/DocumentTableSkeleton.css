@@ -16,4 +16,29 @@
   tbody tr:nth-child(even) .title .Skeleton {
     width: 60%;
   }
+
+  &.compact {
+    th.title {
+      width: 45%;
+      max-width: none;
+    }
+
+    th.category {
+      width: 2.25rem;
+    }
+
+    th.stage {
+      width: 3.5rem;
+    }
+
+    td.category .Skeleton {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-inline: auto;
+    }
+
+    .Skeleton.pill {
+      height: 1.25rem;
+    }
+  }
 }
