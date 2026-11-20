@@ -1,0 +1,1 @@
+export { CHANGE_PASSWORD_COPY, ChangePasswordModal } from "./ChangePasswordModal";

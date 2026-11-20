@@ -1,5 +1,6 @@
 import "./UiPage.css";
 import {
+  ActionListExample,
   AvatarExample,
   BadgeExample,
   ButtonExample,
@@ -42,6 +43,7 @@ import {
 export const UiPage = () => (
   <div className="UiPage">
     <h1>UI Primitives</h1>
+    <ActionListExample />
     <AvatarExample />
     <BadgeExample />
     <ButtonExample />

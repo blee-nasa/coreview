@@ -12,7 +12,7 @@
     font-weight: 500;
   }
 
-  h2 {
+  section>h2 {
     margin: 0 0 0.75rem;
     font-size: 1.125rem;
   }
@@ -23,6 +23,10 @@
     justify-content: space-between;
     gap: 2rem;
     padding: 1.25rem 1.5rem;
+
+    >.Button {
+      white-space: nowrap;
+    }
 
     &+.setting {
       margin-top: 0.75rem;

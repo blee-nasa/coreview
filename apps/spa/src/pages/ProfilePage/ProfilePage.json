@@ -1,6 +1,7 @@
 {
   "PAGE": {
     "TITLE": "Your profile",
+    "ACCOUNT": "Account",
     "EDIT": "Edit profile",
     "DONE": "Done",
     "EMPTY_VALUE": "Not provided",
@@ -18,22 +19,14 @@
     "LOADING": "Loading your profile…",
     "LOAD_ERROR": "Unable to load profile",
     "RETRY": "Try again",
-    "SAVE_ERROR": "Unable to save changes"
+    "SAVE_ERROR": "Unable to save changes",
+    "LOG_OUT": "Log out",
+    "LOGGING_OUT": "Logging out…",
+    "LOGGED_OUT": "You have been logged out.",
+    "LOG_OUT_ERROR": "Could not log out. Check your connection and try again."
   },
   "COMMON": {
-    "CANCEL": "Cancel",
-    "UPDATING": "Updating…"
-  },
-  "CHANGE_PASSWORD": {
-    "TITLE": "Change password",
-    "CURRENT_PASSWORD": "Current password",
-    "PASSWORD": "New password",
-    "PASSWORD_CONFIRMATION": "Confirm new password",
-    "PASSWORD_MATCH": "Passwords match",
-    "PASSWORD_UPDATED": "Password updated",
-    "PASSWORDS_REQUIRED": "Fill in all password fields.",
-    "PASSWORD_MISMATCH": "Passwords do not match",
-    "CURRENT_PASSWORD_INVALID": "Current password is invalid"
+    "CANCEL": "Cancel"
   },
   "DELETE_ACCOUNT": {
     "TITLE": "Delete account",

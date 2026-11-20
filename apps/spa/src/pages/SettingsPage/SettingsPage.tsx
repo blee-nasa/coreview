@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
-import { CircleCheck, LoaderCircle, Rows3, Rows4, TriangleAlert } from "lucide-react";
+import { CircleCheck, KeyRound, LoaderCircle, Rows3, Rows4, TriangleAlert } from "lucide-react";
 import { useCompactMode, useSession, useSetSession, useSessionExpiration, useToasts } from "@contexts";
 import { errorMessage, isUnauthorized, updateSettings } from "@services";
 import { Button } from "@components/Button";
 import { Card } from "@components/Card";
+import { CHANGE_PASSWORD_COPY, ChangePasswordModal } from "@components/ChangePasswordModal";
 import { MessageSlot } from "@components/MessageSlot";
 import { Notice } from "@components/Notice";
 import { Toggle } from "@components/Toggle";
@@ -22,6 +23,12 @@ export const SettingsPage = () => {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
   const [compact, setCompact] = useCompactMode();
+  const [changingPassword, setChangingPassword] = useState(false);
+
+  const finishPasswordChange = () => {
+    setChangingPassword(false);
+    addToast("success", CHANGE_PASSWORD_COPY.PASSWORD_UPDATED);
+  };
 
   const toggleOptOut = async () => {
     if (!user || pending.current) return;
@@ -87,6 +94,26 @@ export const SettingsPage = () => {
           />
         </Card>
       </section>
+      <section>
+        <h2>{COPY.ACCOUNT}</h2>
+        <Card className="setting">
+          <div className="text">
+            <h3>{COPY.PASSWORD}</h3>
+            <p>{COPY.PASSWORD_HINT}</p>
+          </div>
+          <Button variant="secondary" disabled={!user} onClick={() => setChangingPassword(true)}>
+            <KeyRound size={16} aria-hidden="true" />
+            {CHANGE_PASSWORD_COPY.TITLE}
+          </Button>
+        </Card>
+      </section>
+      {changingPassword && user && (
+        <ChangePasswordModal
+          csrfToken={user.csrfToken}
+          onSaved={finishPasswordChange}
+          onCancel={() => setChangingPassword(false)}
+        />
+      )}
     </div>
   );
 };

@@ -1,0 +1,47 @@
+.ActionList {
+  display: flex;
+  flex-direction: column;
+
+  .ActionListItem+.ActionListItem {
+    border-top: 1px solid var(--color-gray-lighter);
+  }
+
+  .Tooltip {
+    display: flex;
+  }
+
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.625rem 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--color-nasa-blue);
+    font-weight: 500;
+    text-align: left;
+
+    svg {
+      flex: none;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    &:enabled {
+      cursor: pointer;
+
+      &:hover {
+        background: var(--color-gray-lightest);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &.destructive {
+      color: var(--color-nasa-red);
+    }
+  }
+}
