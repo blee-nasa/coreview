@@ -75,6 +75,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/authors/manage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List every document author record, by name, for administrators */
+        get: operations["getManagedAuthors"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/authors/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a document author record that isn't its document's only author */
+        delete: operations["deleteManagedAuthor"];
+        options?: never;
+        head?: never;
+        /** Update a document author record's details */
+        patch: operations["updateManagedAuthor"];
+        trace?: never;
+    };
     "/api/documents": {
         parameters: {
             query?: never;
@@ -666,6 +701,33 @@ export interface components {
             notice: string;
             user: components["schemas"]["ManagedUser"];
         };
+        ManagedAuthorList: {
+            authors: components["schemas"]["ManagedAuthor"][];
+            csrfToken: string;
+        };
+        ManagedAuthor: {
+            id: number;
+            documentId: number;
+            name: string;
+            email: string | null;
+            phone: string | null;
+            affiliation: string | null;
+            /**
+             * @description Why the author can't be deleted, or null when it can
+             * @enum {string|null}
+             */
+            deleteBlocker: "only_author" | null;
+        };
+        ManagedAuthorUpdate: {
+            name?: string;
+            email?: string;
+            phone?: string;
+            affiliation?: string;
+        };
+        ManagedAuthorMutation: {
+            notice: string;
+            author: components["schemas"]["ManagedAuthor"];
+        };
         ManagedGroupList: {
             groups: components["schemas"]["ManagedGroup"][];
             /** @description Every subject in display order, with its display name */
@@ -1236,6 +1298,95 @@ export interface operations {
                     "application/json": components["schemas"]["Error"];
                 };
             };
+        };
+    };
+    getManagedAuthors: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document author records and the CSRF token for editing them */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedAuthorList"];
+                };
+            };
+            /** @description Unchanged since the ETag sent in If-None-Match */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+        };
+    };
+    deleteManagedAuthor: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Author deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+        };
+    };
+    updateManagedAuthor: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    author: components["schemas"]["ManagedAuthorUpdate"];
+                };
+            };
+        };
+        responses: {
+            /** @description The notice and the updated author */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedAuthorMutation"];
+                };
+            };
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
         };
     };
     getDocuments: {

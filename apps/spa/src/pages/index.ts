@@ -8,6 +8,7 @@ export { NewDocumentPage } from "./NewDocumentPage";
 export { ProfilePage } from "./ProfilePage/index";
 export { UiPage } from "./UiPage";
 export { ArchivePage } from "./ArchivePage";
+export { AuthorsPage } from "./AuthorsPage";
 export { InvitePage } from "./InvitePage";
 export { SettingsPage } from "./SettingsPage";
 export { SubjectsPage } from "./SubjectsPage";

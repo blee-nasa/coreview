@@ -13,8 +13,9 @@ Rails.application.routes.draw do
   get 'health', to: 'health#show'
 
   namespace :api do
-    resources :authors, only: [:index] do
+    resources :authors, only: %i[index update destroy] do
       get :suggestions, on: :collection
+      get :manage, on: :collection
     end
     resources :documents, only: %i[index show new create update destroy] do
       get :dashboard, on: :collection
@@ -48,7 +49,7 @@ Rails.application.routes.draw do
     scope format: false, controller: 'spa', action: 'index' do
       get '/', as: nil
       get 'documents/:id(/edit)', as: nil, constraints: { id: /\d+/ }
-      %w[active profile settings new archive invite changelog ui assign users subjects groups app-settings request].each { |page| get page, as: nil }
+      %w[active profile settings new archive invite changelog ui assign users authors subjects groups app-settings request].each { |page| get page, as: nil }
     end
   end
 
@@ -59,7 +60,7 @@ Rails.application.routes.draw do
       'active' => 'documents', 'profile' => 'user/edit', 'settings' => 'user/edit', 'new' => 'documents/new',
       'archive' => 'archived_docs', 'invite' => 'user/invitation/new', 'assign' => 'assignments'
     }.each { |page, target| get page, to: redirect(target, status: 302), as: nil }
-    %w[ui app-settings request].each do |page|
+    %w[ui authors app-settings request].each do |page|
       get page, to: redirect(status: 302) { |_params, req| "#{req.script_name}/" }, as: nil
     end
   end

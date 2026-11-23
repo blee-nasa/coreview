@@ -106,6 +106,80 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/authors/manage:
+    get:
+      operationId: getManagedAuthors
+      summary: List every document author record, by name, for administrators
+      responses:
+        "200":
+          description: Document author records and the CSRF token for editing them
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedAuthorList"
+        "304":
+          description: Unchanged since the ETag sent in If-None-Match
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+  /api/authors/{id}:
+    patch:
+      operationId: updateManagedAuthor
+      summary: Update a document author record's details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [author]
+              properties:
+                author:
+                  $ref: "#/components/schemas/ManagedAuthorUpdate"
+      responses:
+        "200":
+          description: The notice and the updated author
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedAuthorMutation"
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
+    delete:
+      operationId: deleteManagedAuthor
+      summary: Delete a document author record that isn't its document's only author
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - $ref: "#/components/parameters/CsrfToken"
+      responses:
+        "204":
+          description: Author deleted
+        "401":
+          $ref: "#/components/responses/Failure"
+        "403":
+          $ref: "#/components/responses/Failure"
+        "404":
+          $ref: "#/components/responses/Failure"
+        "422":
+          $ref: "#/components/responses/Failure"
   /api/documents:
     get:
       operationId: getDocuments
@@ -1422,6 +1496,63 @@ components:
           type: string
         user:
           $ref: "#/components/schemas/ManagedUser"
+    ManagedAuthorList:
+      type: object
+      required: [authors, csrfToken]
+      additionalProperties: false
+      properties:
+        authors:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedAuthor"
+        csrfToken:
+          type: string
+    ManagedAuthor:
+      type: object
+      required: [id, documentId, name, email, phone, affiliation, deleteBlocker]
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+        documentId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+        affiliation:
+          type: string
+          nullable: true
+        deleteBlocker:
+          type: string
+          nullable: true
+          enum: [only_author, null]
+          description: Why the author can't be deleted, or null when it can
+    ManagedAuthorUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        affiliation:
+          type: string
+    ManagedAuthorMutation:
+      type: object
+      required: [notice, author]
+      additionalProperties: false
+      properties:
+        notice:
+          type: string
+        author:
+          $ref: "#/components/schemas/ManagedAuthor"
     ManagedGroupList:
       type: object
       required: [groups, subjects, users, csrfToken]

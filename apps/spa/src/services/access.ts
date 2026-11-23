@@ -23,6 +23,7 @@ const PAGE_ACCESS: Record<string, PageAccess> = {
   "/invite": MANAGERS,
   "/assign": MANAGERS,
   "/users": ADMINISTRATORS,
+  "/authors": ADMINISTRATORS,
   "/subjects": ADMINISTRATORS,
   "/groups": ADMINISTRATORS,
   "/app-settings": ADMINISTRATORS,

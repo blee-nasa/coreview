@@ -1,0 +1,48 @@
+{
+  "TITLE": "Manage Authors",
+  "LOAD_ERROR": "Unable to load authors",
+  "RETRY": "Try again",
+  "SEARCH": {
+    "LABEL": "Search authors",
+    "PLACEHOLDER": "Search by document ID, name, email, phone, or affiliation",
+    "CLEAR": "Clear search",
+    "RESULT_COUNT": "{count} matching authors",
+    "NO_MATCHES": "No authors match your search."
+  },
+  "TABLE": {
+    "CAPTION": "Document authors",
+    "EMPTY": "There are no authors.",
+    "COLUMNS": {
+      "DOCUMENT": "Document",
+      "NAME": "Name",
+      "EMAIL": "Email",
+      "PHONE": "Phone",
+      "AFFILIATION": "Affiliation",
+      "ACTIONS": "Actions"
+    },
+    "CELL_LABEL": "{field}, {name}",
+    "DOCUMENT_LINK": "Open document {id}"
+  },
+  "STATUS": {
+    "SAVING": "Saving {name}…",
+    "SAVED": "Saved {name}",
+    "SAVE_ERROR": "Unable to save {name}"
+  },
+  "DELETE": {
+    "LABEL": "Delete {name}",
+    "BLOCKERS": {
+      "ONLY_AUTHOR": "Can't delete: only author of this document"
+    },
+    "DIALOG": {
+      "TITLE": "Delete author?",
+      "CONFIRM": "Delete author",
+      "CANCEL": "Cancel",
+      "BUSY": "Deleting…",
+      "DESCRIPTION_PREFIX": "Remove ",
+      "DESCRIPTION_MIDDLE": " from document ",
+      "DESCRIPTION_SUFFIX": "? This cannot be undone.",
+      "ERROR": "Unable to delete author."
+    },
+    "SUCCESS": "{name} was deleted."
+  }
+}

@@ -16,6 +16,7 @@ import {
   Settings,
   Tags,
   User,
+  UserPen,
   UserPlus,
   Users,
   X,
@@ -56,6 +57,7 @@ const sections = [
     label: "Administrator",
     items: [
       { label: "Manage Users", to: "/users/", icon: Users },
+      { label: "Manage Authors", to: "/authors", icon: UserPen },
       { label: "Manage Subjects", to: "/subjects", icon: Tags },
       { label: "Manage Groups", to: "/groups", icon: FolderTree },
       { label: "Application Settings", to: "/app-settings", icon: Settings },
