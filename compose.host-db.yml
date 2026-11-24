@@ -1,0 +1,12 @@
+# Use the host's MariaDB instead of the bundled container: add to COMPOSE_FILE (see .env.example).
+# Rails connects through the host's socket, so the host's 'user'@'localhost' grants apply.
+services:
+  rails:
+    environment:
+      DB_HOST: localhost
+      DB_SOCKET: /run/mysqld/mysqld.sock
+    volumes:
+      - ${HOST_DB_SOCKET_DIR-/var/run/mysqld}:/run/mysqld
+    depends_on: !reset {}
+  mariadb:
+    profiles: [bundled-db]

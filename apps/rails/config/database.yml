@@ -7,6 +7,9 @@ default: &default
 production:
   <<: *default
   host: <%= ENV.fetch( "DB_HOST", "127.0.0.1" ) %>
+  <% if ENV[ "DB_SOCKET" ].present? %>
+  socket: <%= ENV[ "DB_SOCKET" ] %>
+  <% end %>
   database: <%= ENV[ "DB_PROD" ] %>
   username: <%= ENV[ "DB_USER" ] %>
   password: <%= ENV[ "DB_PASS" ] %>

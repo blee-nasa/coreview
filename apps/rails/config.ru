@@ -2,7 +2,7 @@
 
 require_relative 'config/environment'
 
-# Docker serves the app under URL_PREFIX; Passenger strips its own sub-URI and leaves this unset.
+# Docker serves the app under URL_PREFIX
 map(ENV['URL_PREFIX'].to_s.chomp('/').presence || '/') do
   run Rails.application
 end

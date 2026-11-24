@@ -60,6 +60,21 @@ Run `docker compose up -d --build` from each checkout. Compose scopes containers
 
 For an existing deployment, preserve its current project name (for example, `ddtrb` for volumes named `ddtrb_mariadb_data` and `ddtrb_rails_storage`). Changing it selects new, empty volumes, not the existing data. Stop the old deployment with `docker compose down` from its checkout before recreating it with automatic container names; do not use `down -v`, which deletes its data volumes. Do not remove another instance's containers to resolve a name conflict.
 
+### Using the host's MariaDB
+
+By default Rails uses the bundled `mariadb` container. To use a MariaDB server running on the host machine instead, add `compose.host-db.yml` to `COMPOSE_FILE` in `.env`:
+
+```sh
+COMPOSE_FILE=compose.yml:compose.host-db.yml
+DB_USER=<host database user>
+DB_PASS=<host database password>
+DB_NAME=<host database name>
+# Only if the host's socket is not in /var/run/mysqld
+# HOST_DB_SOCKET_DIR=/var/run/mysqld
+```
+
+This turns off the bundled `mariadb` service and mounts the host's socket directory into the Rails container, which connects through the socket. Because the connection is local, the host's `'user'@'localhost'` grants apply, and MariaDB does not need to listen on a network interface. The override requires Docker Compose 2.24 or later. Bundled Keycloak is a development stand-in that needs the `mariadb` container, so it is not available with this override.
+
 ### Behind a reverse proxy
 
 Set `PUBLIC_ORIGIN` and `URL_PREFIX` to the public address (for example `https://datalab.larc.nasa.gov` and `/mrl_app`) and forward to `RAILS_PORT`. The proxy may keep or strip the prefix; nginx adds it back when it is missing. Keycloak redirect URIs, OIDC endpoints and links derive from these two values. Apache's `mod_proxy` already sends `X-Forwarded-Host`; nginx passes it and `X-Forwarded-Proto` through.
@@ -116,76 +131,19 @@ Verification: the public staging root rendered the SPA password sign-in screen, 
 
 ## Deployment
 
-To update a Docker instance, run `bun run deploy` from its checkout. It fast-forwards the current branch with `git pull --ff-only`, then runs `docker compose down` and `docker compose up -d --build`. Data volumes are kept.
+Deploy from your own machine with `bun run deploy`. It connects to `datalab.larc.nasa.gov` over SSH, so enter your PIV PIN in the terminal when SSH prompts for it.
 
-### Legacy Passenger deployment
-
-The `release` and `rollback` scripts still target this setup. The `deploy` steps below describe the old script and no longer apply.
-
-Production ran under Phusion Passenger as the `rail_admin` user, with this layout:
-
-```
-~/Rails/<app>/
-  current -> releases/<version>/apps/rails   (what Passenger serves)
-  releases/<version>/                        (one clone per release branch)
-  shared/config/application.yml
-  shared/storage/
-  shared/log/
+```sh
+bun run deploy                                  # highest release/* branch to staging
+bun run deploy --instance production            # production, staging or smcb
+bun run deploy --instance production --version 2.0.x
 ```
 
-All deploy commands are run as `rail_admin` from inside a release directory (e.g. `releases/1.1.x`).
+On the server, it aborts if the instance's checkout has uncommitted changes. Otherwise it checks out and fast-forwards the release branch, then runs `docker compose down` and `docker compose up -d --build --wait`. Data volumes are kept, and Rails applies pending migrations when it starts. The instance checkouts live under `~/coreview/` on the server and are listed in `scripts/deploy.ts`.
 
-### Authentication
+To set up a new instance, clone the repo into its directory and create its `.env` (see [Multiple Docker instances](#multiple-docker-instances)) before the first deploy.
 
-`npm run release` clones with the same `origin` URL as the release you run it from. If that is an HTTPS URL to a private GitHub repo, git needs a token. Either store one in a credential helper, or pass it for a single run:
-
-```
-GITHUB_TOKEN=$(gh auth token) npm run release -- 1.2.x
-```
-
-with `origin` set to `https://x-access-token:${GITHUB_TOKEN}@github.com/blee-nasa/coreview.git`. An SSH remote with a deploy key needs nothing extra.
-
-### Deploying a new release branch
-
-```
-su - rail_admin
-cd ~/Rails/<app>/releases/<current version>
-npm run release -- <new version>
-cd ../<new version>
-RAILS_RELATIVE_URL_ROOT=/<app path> npm run deploy
-```
-
-`release` clones `release/<new version>` into `releases/<new version>` and pins that directory to its branch: `git checkout` of any other branch is reverted with a message (override deliberately with `git config release.branch <branch>`).
-
-`deploy` installs gems and JS dependencies, builds the React bundle and the SPA, precompiles assets, runs database migrations, and only then points `current` at the new release and restarts Passenger. It finishes by polling `/health` and fails if the app does not return 200 within 60 seconds. If any step fails, `current` is left on the previous release.
-
-`RAILS_RELATIVE_URL_ROOT` must be passed on the command line (see #19); the script refuses to run without it.
-
-### Deploying an update to the current release branch
-
-```
-su - rail_admin
-cd ~/Rails/<app>/releases/<version>
-git pull
-RAILS_RELATIVE_URL_ROOT=/<app path> npm run deploy
-```
-
-### Rolling back
-
-```
-cd ~/Rails/<app>/releases/<any version>
-npm run rollback -- <previous version>
-```
-
-This repoints `current` and restarts Passenger. It refuses a version that was never deployed, and warns if the current release applied migrations the target does not know about — the schema stays ahead of the code, which is fine for additive migrations.
-
-### First deploy on a new host
-
-`shared/config/application.yml` (copy from `apps/rails/config/application.yml.example`) and `shared/storage/` must exist before the first deploy. The deploy script does not create the database schema; run `RAILS_ENV=production rails db:schema:load` once from `current` after the first deploy.
-
-### Testing deployments
-
-A Docker replica of the production host lives outside this repo in `../coreview-deploy-sandbox/`; see its README.
+There is no rollback script. To roll back, deploy an earlier release with `--version`. Migrations already applied by the newer release stay in place.
 
 ## Support/Contributing
 
